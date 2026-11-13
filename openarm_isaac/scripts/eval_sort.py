@@ -32,7 +32,7 @@ from icl.sort_data import MAX_DEMO_FRAMES, QUERY_ID
 from icl.sort_model import SortICLModel, decode
 
 scene = TableScene(app); scene.build_world(); scene.load_robot()
-env = TaskEnv(scene, n_copies=2, sizes=("short", "tall"), bins=True)
+env = TaskEnv(scene, n_copies=3, sizes=("short", "tall"), bins=True)   # up to 3 objects of one type per scene (5% of sampled scenes)
 scene.add_overhead_camera(); scene.add_wrist_camera("right"); scene.add_wrist_camera("left")
 scene.render(rt_subframes=4)
 scene.start_physics(); env.start()

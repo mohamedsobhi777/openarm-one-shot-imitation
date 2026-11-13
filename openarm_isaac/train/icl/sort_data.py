@@ -19,7 +19,7 @@ from .camera import CAM, TABLE_Z
 MAX_DEMO_FRAMES = 5          # demo start + up to 4 steps
 QUERY_ID = MAX_DEMO_FRAMES   # frame-type id of the query frame
 N_FRAME_TYPES = MAX_DEMO_FRAMES + 1
-HEIGHTS = {"short": 0.05, "tall": 0.09, "cylinder": 0.05}
+HEIGHTS = {"short": 0.05, "tall": 0.07, "cylinder": 0.05}   # layout.CYL_HEIGHT, CYL_TALL_HEIGHT (tall became 7 cm)
 PLACE_DZ = 0.006             # tray floor thickness (task_env.TaskEnv.place_dz with bins)
 # Held-out (type -> bin) assignments: a pair is held out if its rule contains any of them.
 HELD_OUT_SORT = {("red", "short", "A"), ("blue", "tall", "B"), ("green", "tall", "A"), ("yellow", "short", "B")}

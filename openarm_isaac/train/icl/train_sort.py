@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from .camera import CAM, TABLE_Z
-from .sort_data import PLACE_DZ, SortStepDataset
+from .sort_data import HEIGHTS, PLACE_DZ, SortStepDataset
 from .sort_model import SortICLModel, decode, loss_fn
 
 BIN_XY = {"A": (0.20, 0.0), "B": (0.34, 0.0)}; BIN_SIZE = (0.12, 0.24)   # layout.SORT_BIN_XY / SORT_BIN_SIZE
@@ -16,6 +16,19 @@ BIN_XY = {"A": (0.20, 0.0), "B": (0.34, 0.0)}; BIN_SIZE = (0.12, 0.24)   # layou
 def in_bin(xy, b, margin=0.02):
     bx, by = BIN_XY[b]
     return abs(xy[0] - bx) <= BIN_SIZE[0] / 2 - margin and abs(xy[1] - by) <= BIN_SIZE[1] / 2 - margin
+
+
+def snap_object(ex: dict, j: int, px) -> str:
+    """Object of an execution record nearest (in the external image) to pixel px after j steps; objects already
+    moved sit at their goals on the tray floor."""
+    done = set(ex["order"][:j]); best, best_d = None, np.inf
+    for n, o in ex["objects"].items():
+        xy = ex["goals"][n] if n in done else o["xy"]
+        q = CAM.project([xy[0], xy[1], TABLE_Z + (PLACE_DZ if n in done else 0.0) + HEIGHTS[o["kind"]] / 2])
+        dist = float(np.linalg.norm(q - np.asarray(px)))
+        if dist < best_d:
+            best, best_d = n, dist
+    return best
 
 
 def collate(items):
@@ -55,22 +68,34 @@ def evaluate(model, ds, dev, batch=48):
                 r.update(pick_patch_ok=bool(pick_ok[i]), pick_err_px=float(pick_err[i]), goal_err_m=float(np.linalg.norm(gxy - goal_xy)),
                          goal_in_bin=bool(in_bin(gxy, "A" if in_bin(goal_xy, "A", 0) else "B")))
                 r["step_ok"] = (not r["stop_pred"]) and r["pick_patch_ok"] and r["goal_err_m"] < 0.02
+                # set-valued: any object still to be sorted is a correct pick, placed within 2 cm of its own slot
+                ex = ds.pairs[r["pair"]]["demo" if bool(b["is_demo_scene"][i]) else "execution"]
+                obj = snap_object(ex, r["j"], d["pick"][i].cpu().numpy())
+                r["pick_valid"] = obj in ex["order"][r["j"]:]
+                if r["pick_valid"]:
+                    g_obj = CAM.unproject(d["goal"][i].cpu().numpy(), TABLE_Z + PLACE_DZ + HEIGHTS[ex["objects"][obj]["kind"]] / 2)[:2]
+                    r["goal_err_set_m"] = float(np.linalg.norm(g_obj - np.array(ex["goals"][obj])))
+                else:
+                    r["goal_err_set_m"] = float("inf")
+                r["step_ok_set"] = (not r["stop_pred"]) and r["pick_valid"] and r["goal_err_set_m"] < 0.02
             else:
-                r["step_ok"] = r["stop_pred"]
+                r["step_ok"] = r["stop_pred"]; r["step_ok_set"] = r["stop_pred"]
             rows.append(r)
     model.train()
 
     def summ(rs):
         if not rs: return {}
         acts = [r for r in rs if not r["stop"]]
-        by_pair = {}
+        by_pair, by_pair_set = {}, {}
         for r in rs:
-            by_pair.setdefault(r["pair"], []).append(r["step_ok"])
+            by_pair.setdefault(r["pair"], []).append(r["step_ok"]); by_pair_set.setdefault(r["pair"], []).append(r["step_ok_set"])
         return {"n_steps": len(rs), "n_pairs": len(by_pair), "stop_acc": float(np.mean([r["stop"] == r["stop_pred"] for r in rs])),
                 "pick_patch_acc": float(np.mean([r["pick_patch_ok"] for r in acts])), "pick_within_2cm": float(np.mean([r["pick_err_px"] < pick_tol_px for r in acts])),
                 "goal_err_cm_median": float(100 * np.median([r["goal_err_m"] for r in acts])), "goal_within_2cm": float(np.mean([r["goal_err_m"] < 0.02 for r in acts])),
                 "goal_in_bin": float(np.mean([r["goal_in_bin"] for r in acts])),
-                "step_ok": float(np.mean([r["step_ok"] for r in rs])), "episode_ok": float(np.mean([all(v) for v in by_pair.values()]))}
+                "step_ok": float(np.mean([r["step_ok"] for r in rs])), "episode_ok": float(np.mean([all(v) for v in by_pair.values()])),
+                "pick_valid": float(np.mean([r["pick_valid"] for r in acts])),
+                "step_ok_set": float(np.mean([r["step_ok_set"] for r in rs])), "episode_ok_set": float(np.mean([all(v) for v in by_pair_set.values()]))}
     return {"all": summ(rows), "seen": summ([r for r in rows if not r["held_out"]]), "held_out": summ([r for r in rows if r["held_out"]])}, rows
 
 
@@ -116,8 +141,8 @@ def main():
                 log.append({"step": step, **m}); (out / "log.json").write_text(json.dumps(log, indent=1))
                 print(f"  eval@{step}: all {m['all']} | held_out {m['held_out']}", flush=True)
                 ck = {"model": model.state_dict(), "config": vars(a), "grids": grids, "step": step}
-                if m["all"]["episode_ok"] >= best:
-                    best = m["all"]["episode_ok"]; torch.save(ck, out / "best.pt")
+                if m["all"]["episode_ok_set"] >= best:   # any valid next object counts (the order is random)
+                    best = m["all"]["episode_ok_set"]; torch.save(ck, out / "best.pt")
                 torch.save(ck, out / "last.pt")
             if step >= a.steps:
                 break
