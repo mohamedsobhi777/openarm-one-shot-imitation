@@ -1,0 +1,36 @@
+{
+ "encoder": "vit_small_patch14_reg4_dinov2.lvd142m",
+ "n_pairs": 20,
+ "frames": [
+  [
+   "demo",
+   "start"
+  ],
+  [
+   "demo",
+   "end"
+  ],
+  [
+   "execution",
+   "start"
+  ]
+ ],
+ "cams": {
+  "overhead": {
+   "px": 448,
+   "grid": 16,
+   "tokens": 256
+  },
+  "wrist_left": {
+   "px": 224,
+   "grid": 8,
+   "tokens": 64
+  },
+  "wrist_right": {
+   "px": 224,
+   "grid": 8,
+   "tokens": 64
+  }
+ },
+ "dim": 384
+}

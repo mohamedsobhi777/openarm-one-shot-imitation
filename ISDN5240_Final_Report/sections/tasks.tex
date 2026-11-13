@@ -1,0 +1,24 @@
+\section{Tasks}
+\label{sec:tasks}
+
+\textbf{Relational placement.} A demonstration moves one cylinder to a relation (left, right, in front of, behind) at 12--14~cm from the cup; the execution scene has the same colours, the cup moved, every object re-sampled and the goal at least 8~cm from the cylinder's start, with 1--4 distractor cylinders. Success: the moved cylinder ends within 2~cm of the goal, upright, and no other object moved more than 1.5~cm. The cup is always moved between demonstration and execution so that the goal cannot be copied as an absolute position. Figure~\ref{fig:pair} shows one pair.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/relational_pair.png}
+\caption{A training pair (``put the red cylinder to the left of the cup''). Top: demonstration start and end (the target teleported to its goal), and the execution scene the policy must act in. Bottom: the two wrist views of the execution scene. The cup has moved and every object was re-sampled.}
+\label{fig:pair}
+\end{figure}
+
+\textbf{Selective sorting.} Object types are (colour, size) with two sizes (5 and 7~cm). Two trays A and B sit on the table's centre line so that either arm can feed either tray. A rule maps each type present in the demonstration to A, B or \emph{leave}; rule families are colour only, size only, and joint. The execution scene contains only types seen in the demonstration, with up to four objects per side, and the expert moves objects in a random order so that the final-image baseline and an order-copying policy can be told apart. Success: every sortable object inside its tray and upright, every other object within 1.5~cm of its start, and no object moved twice.
+
+\textbf{Identifiability.} Before a pair is accepted, the generator enumerates every rule of every family that is consistent with the demonstration and requires all of them to agree on the execution scene's types. This guarantees that the execution scene is solvable from the demonstration alone, which the review flagged as the usual gap in sorting benchmarks. Over 300 sampled pairs the check runs in 0.1~s. Figure~\ref{fig:sorting} shows one sorting step under physics.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/sorting_phases.png}
+\caption{One sorting step executed by the scripted expert (overhead and wrist views for each controller phase): a short cylinder is picked from the right and placed in a tray slot.}
+\label{fig:sorting}
+\end{figure}
+
+\textbf{Pouring extension.} The two-handed marble pour of the design proposal is not started; only the scripted environment preview exists. It is kept as a stretch goal (Section~\ref{sec:plan}) and we make no claim about it.

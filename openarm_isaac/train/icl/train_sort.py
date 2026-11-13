@@ -1,0 +1,127 @@
+"""Train the multi-step (sorting) in-context decision model on the sorting token cache.
+
+python -m icl.train_sort <train_dir> <val_dir> --out runs/<name> [--steps 20000] [--max-pairs N] [--seed 0]
+"""
+import argparse, json, time
+from pathlib import Path
+import numpy as np
+import torch
+from .camera import CAM, TABLE_Z
+from .sort_data import PLACE_DZ, SortStepDataset
+from .sort_model import SortICLModel, decode, loss_fn
+
+BIN_XY = {"A": (0.20, 0.0), "B": (0.34, 0.0)}; BIN_SIZE = (0.12, 0.24)   # layout.SORT_BIN_XY / SORT_BIN_SIZE
+
+
+def in_bin(xy, b, margin=0.02):
+    bx, by = BIN_XY[b]
+    return abs(xy[0] - bx) <= BIN_SIZE[0] / 2 - margin and abs(xy[1] - by) <= BIN_SIZE[1] / 2 - margin
+
+
+def collate(items):
+    out = {}
+    for k in items[0]:
+        if k == "tokens":
+            out[k] = {c: torch.stack([it[k][c] for it in items]) for c in items[0][k]}
+        elif isinstance(items[0][k], torch.Tensor):
+            out[k] = torch.stack([it[k] for it in items])
+        else:
+            out[k] = torch.tensor([it[k] for it in items])
+    return out
+
+
+@torch.no_grad()
+def evaluate(model, ds, dev, batch=48):
+    model.eval()
+    dl = torch.utils.data.DataLoader(ds, batch_size=batch, shuffle=False, collate_fn=collate, num_workers=2)
+    pick_tol_px = 0.02 / (1.05 / CAM.res)
+    rows = []
+    for b in dl:
+        tokens = {c: t.to(dev) for c, t in b["tokens"].items()}
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            out = model(tokens, b["frame_ids"].to(dev), b["valid"].to(dev))
+        out = {k: v.float() for k, v in out.items()}
+        d = decode(out, ds.grid, ds.ppx)
+        stop_pred = (out["stop_logit"] > 0).cpu()
+        pick_err = (d["pick"].cpu() - b["pick_px"]).norm(dim=-1)
+        pick_ok = (out["pick_logits"].argmax(-1).cpu() == b["pick_idx"])
+        for i in range(len(stop_pred)):
+            stop = bool(b["stop"][i] > 0.5)
+            r = {"pair": int(b["pair"][i]), "j": int(b["j"][i]), "held_out": bool(b["held_out"][i]), "stop": stop, "stop_pred": bool(stop_pred[i])}
+            if not stop:
+                h = float(b["obj_h"][i])
+                gxy = CAM.unproject(d["goal"][i].cpu().numpy(), TABLE_Z + PLACE_DZ + h / 2)[:2]
+                goal_xy = b["goal_xy"][i].numpy()
+                r.update(pick_patch_ok=bool(pick_ok[i]), pick_err_px=float(pick_err[i]), goal_err_m=float(np.linalg.norm(gxy - goal_xy)),
+                         goal_in_bin=bool(in_bin(gxy, "A" if in_bin(goal_xy, "A", 0) else "B")))
+                r["step_ok"] = (not r["stop_pred"]) and r["pick_patch_ok"] and r["goal_err_m"] < 0.02
+            else:
+                r["step_ok"] = r["stop_pred"]
+            rows.append(r)
+    model.train()
+
+    def summ(rs):
+        if not rs: return {}
+        acts = [r for r in rs if not r["stop"]]
+        by_pair = {}
+        for r in rs:
+            by_pair.setdefault(r["pair"], []).append(r["step_ok"])
+        return {"n_steps": len(rs), "n_pairs": len(by_pair), "stop_acc": float(np.mean([r["stop"] == r["stop_pred"] for r in rs])),
+                "pick_patch_acc": float(np.mean([r["pick_patch_ok"] for r in acts])), "pick_within_2cm": float(np.mean([r["pick_err_px"] < pick_tol_px for r in acts])),
+                "goal_err_cm_median": float(100 * np.median([r["goal_err_m"] for r in acts])), "goal_within_2cm": float(np.mean([r["goal_err_m"] < 0.02 for r in acts])),
+                "goal_in_bin": float(np.mean([r["goal_in_bin"] for r in acts])),
+                "step_ok": float(np.mean([r["step_ok"] for r in rs])), "episode_ok": float(np.mean([all(v) for v in by_pair.values()]))}
+    return {"all": summ(rows), "seen": summ([r for r in rows if not r["held_out"]]), "held_out": summ([r for r in rows if r["held_out"]])}, rows
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("train_dir"); ap.add_argument("val_dir"); ap.add_argument("--out", required=True)
+    ap.add_argument("--steps", type=int, default=20000); ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--lr", type=float, default=3e-4); ap.add_argument("--max-pairs", type=int, default=None)
+    ap.add_argument("--seed", type=int, default=0); ap.add_argument("--cams", default="overhead,wrist_left,wrist_right")
+    ap.add_argument("--eval-every", type=int, default=1000); ap.add_argument("--d", type=int, default=256)
+    ap.add_argument("--n-cross", type=int, default=4); ap.add_argument("--n-spatial", type=int, default=2)
+    ap.add_argument("--fixed-pairs", action="store_true", help="no demo re-pairing and no demo scenes as queries (ablation)")
+    a = ap.parse_args()
+    torch.manual_seed(a.seed); np.random.seed(a.seed)
+    dev = "cuda"
+    cams = a.cams.split(",")
+    tr = SortStepDataset(a.train_dir, split="seen", cams=cams, max_pairs=a.max_pairs, repair=not a.fixed_pairs, demo_scenes=not a.fixed_pairs)
+    va = SortStepDataset(a.val_dir, split="all", cams=cams)
+    grids = {c: tr.meta["cams"][c]["grid"] for c in cams}
+    model = SortICLModel(in_dim=tr.meta["dim"], d=a.d, grids=grids, n_cross=a.n_cross, n_spatial=a.n_spatial).to(dev)
+    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.05)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=a.steps, pct_start=0.05)
+    dl = torch.utils.data.DataLoader(tr, batch_size=a.batch, shuffle=True, collate_fn=collate, num_workers=4, drop_last=True, persistent_workers=True)
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    n_par = sum(p.numel() for p in model.parameters())
+    (out / "config.json").write_text(json.dumps({**vars(a), "n_train_steps": len(tr), "n_val_steps": len(va), "params": n_par}, indent=1))
+    print(f"train samples {len(tr)} (seen rules only), val samples {len(va)}, params {n_par / 1e6:.2f} M", flush=True)
+    step, t0, log, best = 0, time.perf_counter(), [], -1.0
+    while step < a.steps:
+        for b in dl:
+            tokens = {c: t.to(dev, non_blocking=True) for c, t in b["tokens"].items()}
+            tgt = {k: b[k].to(dev) for k in ("pick_idx", "goal_idx", "pick_off", "goal_off", "stop")}
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                o = model(tokens, b["frame_ids"].to(dev), b["valid"].to(dev))
+            loss, parts = loss_fn({k: v.float() for k, v in o.items()}, tgt)
+            opt.zero_grad(set_to_none=True); loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step(); sched.step(); step += 1
+            if step % 100 == 0:
+                print(f"step {step} loss {loss.item():.3f} {parts} {time.perf_counter() - t0:.0f}s", flush=True)
+            if step % a.eval_every == 0 or step == a.steps:
+                m, _ = evaluate(model, va, dev)
+                log.append({"step": step, **m}); (out / "log.json").write_text(json.dumps(log, indent=1))
+                print(f"  eval@{step}: all {m['all']} | held_out {m['held_out']}", flush=True)
+                ck = {"model": model.state_dict(), "config": vars(a), "grids": grids, "step": step}
+                if m["all"]["episode_ok"] >= best:
+                    best = m["all"]["episode_ok"]; torch.save(ck, out / "best.pt")
+                torch.save(ck, out / "last.pt")
+            if step >= a.steps:
+                break
+
+
+if __name__ == "__main__":
+    main()

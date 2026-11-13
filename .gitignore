@@ -1,0 +1,40 @@
+# Whitelist. This folder also holds about 45 GB of datasets, virtual environments, the Isaac Sim install,
+# third-party assets and the submitted proposals; none of that belongs in git. Only the paths below are tracked.
+/*
+!/.gitignore
+!/README.md
+!/openarm_isaac/
+!/sim/
+!/scene/
+!/ISDN5240_Final_Report/
+
+# Isaac Sim install, the teammate's shared pour scene and its renders stay local: only our render script is tracked
+/scene/*
+!/scene/render/
+
+# openarm_isaac: datasets, token caches, checkpoints and images stay local; configs, metrics and logs are tracked
+/openarm_isaac/data/
+/openarm_isaac/train/.venv/
+*.pt
+*.npy
+*.npz
+/openarm_isaac/out/**/*.png
+/openarm_isaac/out/**/*.jpg
+/openarm_isaac/out/**/*.mp4
+/openarm_isaac/runs*/**/*.png
+
+# MuJoCo prototype: third-party models are fetched by sim/setup_third_party.sh; run outputs stay local
+/sim/third_party/
+/sim/runs/
+
+# Report: the PDF is compiled on Overleaf; the Overleaf link file is machine-specific
+/ISDN5240_Final_Report/*.pdf
+/ISDN5240_Final_Report/*.log
+/ISDN5240_Final_Report/*.aux
+/ISDN5240_Final_Report/.olcli.json
+
+# Python and tooling
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/

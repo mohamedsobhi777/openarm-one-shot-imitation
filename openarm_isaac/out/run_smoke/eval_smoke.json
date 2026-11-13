@@ -1,0 +1,177 @@
+{
+ "checkpoint": "/home/mohamed/tries/2026-10-21-ISDN5240/openarm_isaac/out/run_smoke/best.pt",
+ "seed": 5,
+ "summary": {
+  "informative": {
+   "n": 1,
+   "success": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.7934567085261071
+   ],
+   "pick_acc": 0.0,
+   "goal_err_cm_median": 9.913509798720476
+  },
+  "no_demo": {
+   "n": 1,
+   "success": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.7934567085261071
+   ],
+   "pick_acc": 0.0,
+   "goal_err_cm_median": 69.74628754529816
+  },
+  "final_only": {
+   "n": 1,
+   "success": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.7934567085261071
+   ],
+   "pick_acc": 0.0,
+   "goal_err_cm_median": 69.46126750215959
+  },
+  "wrong_demo": {
+   "n": 1,
+   "success": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.7934567085261071
+   ],
+   "pick_acc": 0.0,
+   "goal_err_cm_median": 62.73325642998534,
+   "followed_wrong_demo": 0.0
+  },
+  "switch": {
+   "n": 0,
+   "success": 0,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "episodes": {
+  "informative": [
+   {
+    "ep": 0,
+    "demo": "put the green cylinder behind the cup",
+    "picked": "cyl1",
+    "pick_correct": false,
+    "pred_goal": [
+     0.2169585692574621,
+     0.2769565970675907
+    ],
+    "goal_err_cm": 9.913509798720476,
+    "verdict": {
+     "success": false,
+     "reason": "placement_error",
+     "pos_err": 0.17900829462544823,
+     "upright": 1.0,
+     "disturbed": 3.0988241315225633e-07
+    },
+    "expert": {
+     "azimuths": [
+      null,
+      0
+     ],
+     "place_mode": null,
+     "ik_ok": false
+    }
+   }
+  ],
+  "no_demo": [
+   {
+    "ep": 0,
+    "demo": "put the green cylinder behind the cup",
+    "picked": "cyl1",
+    "pick_correct": false,
+    "pred_goal": [
+     0.1713665152141317,
+     -0.34114194872184195
+    ],
+    "goal_err_cm": 69.74628754529816,
+    "verdict": {
+     "success": false,
+     "reason": "placement_error",
+     "pos_err": 0.17900829462544823,
+     "upright": 1.0,
+     "disturbed": 3.0988241315225633e-07
+    },
+    "expert": {
+     "azimuths": [
+      null,
+      null
+     ],
+     "place_mode": null,
+     "ik_ok": false
+    }
+   }
+  ],
+  "final_only": [
+   {
+    "ep": 0,
+    "demo": "put the green cylinder behind the cup",
+    "picked": "cyl1",
+    "pick_correct": false,
+    "pred_goal": [
+     0.18321836534416858,
+     -0.3401563723618238
+    ],
+    "goal_err_cm": 69.46126750215959,
+    "verdict": {
+     "success": false,
+     "reason": "placement_error",
+     "pos_err": 0.17900829462544823,
+     "upright": 1.0,
+     "disturbed": 2.775588018234233e-07
+    },
+    "expert": {
+     "azimuths": [
+      null,
+      null
+     ],
+     "place_mode": null,
+     "ik_ok": false
+    }
+   }
+  ],
+  "wrong_demo": [
+   {
+    "ep": 0,
+    "demo": "put the green cylinder behind the cup",
+    "picked": "cyl1",
+    "pick_correct": false,
+    "pred_goal": [
+     0.22020726116992045,
+     -0.2771304730240921
+    ],
+    "goal_err_cm": 62.73325642998534,
+    "verdict": {
+     "success": false,
+     "reason": "placement_error",
+     "pos_err": 0.17900829462544823,
+     "upright": 1.0,
+     "disturbed": 3.0988241315225633e-07
+    },
+    "expert": {
+     "azimuths": [
+      null,
+      null
+     ],
+     "place_mode": null,
+     "ik_ok": false
+    },
+    "alt_goal_err_cm": null,
+    "wrong_relation": "left"
+   }
+  ],
+  "switch": []
+ }
+}

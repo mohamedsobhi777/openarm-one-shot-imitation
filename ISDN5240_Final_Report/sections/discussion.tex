@@ -1,0 +1,8 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{What the project established.} A complete, reproducible one-shot imitation pipeline on a realistic bimanual platform, with the execution problem solved by a scripted expert so that every learned-policy failure is a decision failure. The two training findings are the project's main lessons so far: paired data that is fixed at generation time is memorised even at 3000 pairs, and the remedy is cheap (re-pair at every step, reuse demonstration scenes, augment labels over every feasible goal in a scene). Relation inference then transfers to held-out combinations, while visual object matching between frames does not emerge on its own in a 5~M-parameter model and has to be given an explicit pathway. \todo{revise once closed-loop results exist}
+
+\textbf{Limitations.} Demonstrations are rendered key frames, not motions, so the policy never sees how a task was executed; the pick is resolved to the nearest object with privileged positions; the scenes use primitive objects on a fixed table; and no physical trial was possible. Results so far are offline metrics at one seed.
+
+\textbf{Link to fabrication.} In a fabrication cell the cost of a new task is the changeover: re-teaching or re-programming the robot. A policy that takes a new sorting or placement rule from a single shown example reduces that changeover to one demonstration. \confirm{} We plan to state this as a changeover-time claim with the measured decision latency, and not to optimise the latency itself.

@@ -1,0 +1,28 @@
+\section{Results So Far}
+\label{sec:results}
+
+All numbers below are offline validation metrics on the 300 validation pairs (seed 0 only), measured every 1000 steps; closed-loop success in the simulator is the next step (Section~\ref{sec:plan}). ``Pick'' is the fraction of queries whose predicted pick patch is the target's patch; ``goal within 2~cm'' is the fraction whose decoded goal lies within the task tolerance; ``both'' requires both.
+
+\begin{table}[H]
+\centering\small
+\caption{Offline validation metrics of the relational decision model (seed 0). Rows are the data-design steps; the last column is the held-out colour--relation combinations. Numbers are the last evaluation of each run; n/r = not recorded.}
+\label{tab:offline}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Training data design & Steps & Pick & Goal $\le$2~cm & Both & Both, held out \\
+\midrule
+Fixed pairs (one demo per scene) & 6000 & 0.56 & 0.61 & 0.35 & 0.28 \\
+Re-pairing + demo scenes + label augmentation & 7000 & 0.65 & 0.96 & 0.63 & 0.66 \\
+\quad same, bilinear matching pick head & 4000 & 0.66 & 0.88 & 0.58 & 0.51 \\
+\quad same, $32\times32$ external grid (4$\times$ slower) & 4000 & 0.66 & n/r & n/r & n/r \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Memorisation with fixed pairs.} The first run reached pick accuracy 0.99 on its training scenes and 0.56 on validation, which is close to chance among the cylinders of a scene and gets worse with more distractors. The model had learned the 3000 scenes, not the mapping from demonstration to action. This is the failure the review predicted for small paired datasets and is kept as the data-design ablation.
+
+\textbf{Goal inference works.} With re-pairing and label augmentation, the decoded goal lies within 2~cm of the correct relation in 96\% of validation queries (median error 0.7~cm) and in 98\% of the held-out combinations, so the relation is read from the demonstration and applied to the moved cup rather than memorised per colour.
+
+\textbf{Object selection is the open problem.} Pick accuracy plateaus at 0.64--0.66 whatever the head or token grid. Diagnostics on the cached tokens show the information is present: a linear probe reads the cylinder colour from a pooled token with 99.7\% accuracy, and an oracle bilinear matching probe between the demonstration's moved object and the query's cylinders reaches 0.85--0.89. The model therefore lacks an effective matching pathway rather than the signal. The fix under test trains the pick head on mask-pooled demonstration-object tokens matched against query patches, which is the pathway the probe used. \todo{result of this fix; then the three-seed main runs}
+
+\textbf{Sorting under physics.} The scripted sorting expert went through three revisions driven by the physics check: 10/12, then 9/12 after the first fixes exposed a second failure (the palm of the tilted hand hitting the rim of a 9~cm cylinder, and near-top grasps pivoting to $90^\circ$), then 7/7 with 7~cm tall cylinders, a grasp at 55\% of the object height, and the obstacle-aware approach. The third run stopped after seven episodes on a scene that needed three cylinders of one type when the environment pool held two; this is a configuration limit, now raised. \todo{complete sorting check, then dataset, training and closed-loop sorting evaluation}

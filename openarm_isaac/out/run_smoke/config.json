@@ -1,0 +1,18 @@
+{
+ "train_dir": "/home/mohamed/tries/2026-10-21-ISDN5240/openarm_isaac/out/ds_test",
+ "val_dir": "/home/mohamed/tries/2026-10-21-ISDN5240/openarm_isaac/out/ds_test",
+ "out": "/home/mohamed/tries/2026-10-21-ISDN5240/openarm_isaac/out/run_smoke",
+ "steps": 300,
+ "batch": 8,
+ "lr": 0.0003,
+ "max_pairs": null,
+ "seed": 0,
+ "cams": "overhead,wrist_left,wrist_right",
+ "eval_every": 100,
+ "d": 256,
+ "n_cross": 4,
+ "n_spatial": 2,
+ "n_train": 17,
+ "n_val": 20,
+ "params": 4939014
+}

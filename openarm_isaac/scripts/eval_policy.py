@@ -1,0 +1,175 @@
+"""Evaluate a trained in-context policy inside Isaac Sim with the scripted executor.
+
+Per episode: sample a demo task and an execution variant, render the demo (start, end-by-teleport) and the
+execution start frame, run the frozen encoder + model, map the predicted pick/goal pixels to the table, pick the
+cylinder nearest the predicted pick point (privileged state resolves the pointer to an object), run the expert
+to the predicted goal and judge against the execution task's true goal.
+
+Controls (--modes): informative (normal demo), no_demo (demo frames replaced by the execution frame), final_only
+(demo start replaced by demo end), wrong_demo (demo of an unrelated task: different relation and target colour,
+records which goal the policy went for), switch (paired: the same execution scene run with two demos of
+different relations; the scene passes only if both goals are achieved).
+
+Usage: run_isaac.sh scripts/eval_policy.py <checkpoint> <n_episodes> [seed] [--modes informative,no_demo,...] [--out file.json]
+"""
+import json, sys, time
+from pathlib import Path
+import numpy as np
+ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "openarm_isaac" / "train"))
+sys.argv += ["--portable-root", str(ROOT / "scene" / "extracted" / ".isaac_home" / "kit_portable")]
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+CKPT = Path(args[0]); N = int(args[1]); SEED = int(args[2]) if len(args) > 2 else 100
+MODES = (sys.argv[sys.argv.index("--modes") + 1] if "--modes" in sys.argv else "informative,no_demo,final_only,wrong_demo,switch").split(",")
+OUT_FILE = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else CKPT.parent / f"eval_seed{SEED}.json"
+from openarm_isaac import layout as L, tasks as T
+from isaacsim import SimulationApp
+app = SimulationApp({"headless": True})
+import torch
+from openarm_isaac.isaac_scene import TableScene
+from openarm_isaac.task_env import TaskEnv
+from icl.camera import CAM, CYL_HEIGHT, TABLE_Z
+from icl.encode import FrozenEncoder
+from icl.model import ICLModel, decode
+
+scene = TableScene(app); scene.build_world(); scene.load_robot()
+env = TaskEnv(scene)
+scene.add_overhead_camera(); scene.add_wrist_camera("right"); scene.add_wrist_camera("left")
+scene.render(rt_subframes=4)
+scene.start_physics(); env.start()
+
+ck = torch.load(CKPT, map_location="cuda", weights_only=False)
+cfg = ck["config"]; cams = cfg["cams"].split(",")
+enc = FrozenEncoder(grids=ck["grids"])   # same pooling as the training cache
+model = ICLModel(in_dim=enc.dim, d=cfg["d"], grids={c: ck["grids"][c] for c in cams}, n_cross=cfg["n_cross"], n_spatial=cfg["n_spatial"], diff_tokens=cfg.get("diff_tokens", False), pick_head=cfg.get("pick_head", "linear")).cuda()
+model.load_state_dict(ck["model"]); model.eval()
+grid = ck["grids"]["overhead"]; ppx = CAM.res / grid
+
+
+def encode_frame(imgs):
+    return {c: enc(c, imgs[c][None])[0] for c in cams}          # (1, T, D) per cam
+
+
+def predict(frames):
+    """frames: list of 3 encoded frames [demo_start, demo_end, query] -> (pick_xy, goal_xy) on the table."""
+    tokens = {c: torch.stack([f[c][0] for f in frames], 0)[None].float() for c in cams}
+    with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+        out = model(tokens)
+    d = decode({k: v.float() for k, v in out.items()}, grid, ppx)
+    pick = CAM.unproject(d["pick"][0].cpu().numpy(), TABLE_Z + CYL_HEIGHT / 2)[:2]
+    goal = CAM.unproject(d["goal"][0].cpu().numpy(), TABLE_Z + CYL_HEIGHT / 2)[:2]
+    return pick, goal
+
+
+def teleport(task, obj, xy, h):
+    body = env.bodies[env.prim_for(task, obj)]
+    body.set_world_poses(np.array([[xy[0], xy[1], TABLE_Z + h / 2 + 0.003]]), np.array([[1.0, 0, 0, 0]]))
+    body.set_velocities(np.zeros((1, 3)), np.zeros((1, 3)))
+
+
+def demo_frames(task):
+    env.load_task(task)
+    start = encode_frame(scene.render())
+    teleport(task, task.target, task.goal_xy, CYL_HEIGHT); scene.step(10)
+    end = encode_frame(scene.render())
+    return start, end
+
+
+def run_execution(exec_task, frames, judge_task):
+    """Load exec_task, predict from frames (demo_start, demo_end, query encoded after loading), execute, judge."""
+    env.load_task(exec_task)
+    query = encode_frame(scene.render())
+    pick_xy, goal_xy = predict([frames[0], frames[1], query])
+    cyls = {n: o.xy for n, o in exec_task.objects.items() if o.kind == "cylinder"}
+    picked = min(cyls, key=lambda n: np.linalg.norm(cyls[n] - pick_xy))
+    info = env.ctrl[exec_task.side if True else None].pick_and_place(cyls[picked], goal_xy, object_pose=lambda: env.object_pose(exec_task, picked))
+    env.ctrl[exec_task.side].go_home()
+    # judge against judge_task (its target / goal); the "disturbed" check must ignore the picked object only when it is the target
+    pos, up = env.object_state(exec_task)
+    start_xy = {n: o.xy for n, o in exec_task.objects.items()}
+    verdict = T.judge(judge_task, pos, up, start_xy)
+    return {"picked": picked, "pick_correct": picked == judge_task.target, "pred_goal": goal_xy.tolist(),
+            "goal_err_cm": float(100 * np.linalg.norm(goal_xy - judge_task.goal_xy)), "verdict": verdict, "expert": {k: info.get(k) for k in ("azimuths", "place_mode", "ik_ok")}}
+
+
+def with_relation(task, relation, rng, max_tries=200):
+    """Copy of task with another relation (same reference position): goal = ref + relation offset, must stay in a box."""
+    d = np.array(T.RELATIONS[relation])
+    for _ in range(max_tries):
+        goal = task.objects[task.ref].xy + d * rng.uniform(*T.OFFSET_RANGE)
+        if T.in_any_box(goal) and np.linalg.norm(goal - task.objects[task.target].xy) >= T.MIN_MOVE \
+                and all(np.linalg.norm(goal - o.xy) >= T.MIN_SEP for n, o in task.objects.items() if n not in (task.target, task.ref)):
+            return T.RelationalTask(relation, task.target, task.ref, task.objects, goal, list(task.distractors))
+    return None
+
+
+def sample_switch(rng):
+    """(demo, execution, demo_b, exec_b): a demo/execution pair for which a second relation is feasible in both scenes."""
+    while True:
+        demo = T.sample_relational_task(rng, int(rng.integers(1, 5)))
+        execution = T.execution_variant(demo, rng)
+        for other_rel in rng.permutation([x for x in T.RELATIONS if x != demo.relation]):
+            demo_b = with_relation(demo, str(other_rel), rng); exec_b = with_relation(execution, str(other_rel), rng)
+            if demo_b is not None and exec_b is not None:
+                return demo, execution, demo_b, exec_b
+
+
+rng = np.random.default_rng(SEED)
+results = {m: [] for m in MODES}
+t0 = time.perf_counter()
+ep = 0
+while ep < N:
+    demo = T.sample_relational_task(rng, int(rng.integers(1, 5)))
+    execution = T.execution_variant(demo, rng)
+    ds = de = None
+    for mode in MODES:
+        if mode != "switch" and ds is None:
+            ds, de = demo_frames(demo)
+        if mode == "informative":
+            r = run_execution(execution, (ds, de), execution)
+        elif mode == "no_demo":
+            env.load_task(execution); q = encode_frame(scene.render())
+            r = run_execution(execution, (q, q), execution)
+        elif mode == "final_only":
+            r = run_execution(execution, (de, de), execution)
+        elif mode == "wrong_demo":
+            other_rel = str(rng.choice([x for x in T.RELATIONS if x != demo.relation]))
+            other = T.sample_relational_task(rng, int(rng.integers(1, 5)), relation=other_rel,
+                                             colours=[c for c in L.OBJECT_COLOURS if c != demo.objects[demo.target].colour])
+            os_, oe = demo_frames(other)
+            r = run_execution(execution, (os_, oe), execution)
+            # which goal did it go for? distance of the final target position to the true goal vs the "wrong" relation's goal
+            alt = with_relation(execution, other_rel, rng)
+            r["alt_goal_err_cm"] = None if alt is None else float(100 * np.linalg.norm(np.array(r["pred_goal"]) - alt.goal_xy))
+            r["wrong_relation"] = other_rel
+        elif mode == "switch":
+            sd, se, demo_b, exec_b = sample_switch(rng)       # own scenes: only ~19% of random pairs allow a second relation
+            sds, sde = demo_frames(sd)
+            ra = run_execution(se, (sds, sde), se)
+            bs, be = demo_frames(demo_b)
+            rb = run_execution(exec_b, (bs, be), exec_b)
+            r = {"a": ra, "b": rb, "relations": (sd.relation, demo_b.relation), "both": ra["verdict"]["success"] and rb["verdict"]["success"],
+                 "verdict": {"success": ra["verdict"]["success"] and rb["verdict"]["success"], "reason": "paired"}}
+        results[mode].append({"ep": ep, "demo": demo.instruction(), **r})
+        print(f"ep {ep} {mode}: {'OK' if r['verdict']['success'] else 'FAIL'} {r['verdict'].get('reason')} "
+              f"{'pick ' + str(r.get('pick_correct')) + ' goal_err %.1f cm' % r['goal_err_cm'] if 'goal_err_cm' in r else ''} {time.perf_counter() - t0:.0f}s", flush=True)
+    ep += 1
+
+
+def wilson(k, n, z=1.96):
+    if n == 0: return (0.0, 0.0, 0.0)
+    p = k / n; d = 1 + z * z / n; c = (p + z * z / (2 * n)) / d; h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (p, c - h, c + h)
+
+
+summary = {}
+for mode, rs in results.items():
+    k = sum(r["verdict"]["success"] for r in rs); p, lo, hi = wilson(k, len(rs))
+    summary[mode] = {"n": len(rs), "success": k, "rate": p, "wilson95": [lo, hi]}
+    if mode != "switch":
+        summary[mode]["pick_acc"] = float(np.mean([r["pick_correct"] for r in rs])) if rs else None
+        summary[mode]["goal_err_cm_median"] = float(np.median([r["goal_err_cm"] for r in rs])) if rs else None
+    if mode == "wrong_demo" and rs:
+        summary[mode]["followed_wrong_demo"] = float(np.mean([r["alt_goal_err_cm"] is not None and r["alt_goal_err_cm"] < 2.0 for r in rs]))
+print("SUMMARY", json.dumps(summary), flush=True)
+OUT_FILE.write_text(json.dumps({"checkpoint": str(CKPT), "seed": SEED, "summary": summary, "episodes": results}, indent=1))
+app.close()

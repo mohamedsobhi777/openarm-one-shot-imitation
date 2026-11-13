@@ -1,0 +1,8 @@
+\section{Reproducibility and Versions}
+\label{sec:repro}
+
+\textbf{Versions.} Isaac Sim 6.1 (PhysX, RTX rendering, headless), OpenArm bimanual USD shipped with it (v1 kinematics), Python 3.12, PyTorch 2.15 with CUDA~13.2, timm 1.0.31, DINOv2 ViT-S/14 with registers from timm. Isaac Lab is not used. \todo{OpenArm USD commit, Isaac Sim build number}
+
+\textbf{Code and outputs} (all under \texttt{openarm\_isaac/}): \texttt{layout.py}, \texttt{kinematics.py}, \texttt{expert.py}, \texttt{tasks.py}, \texttt{sorting.py}, \texttt{task\_env.py}; data generators and checks in \texttt{scripts/}; training in \texttt{train/icl/}; logs and metrics in \texttt{out/} and \texttt{runs/}. Table~\ref{tab:expert} comes from \texttt{out/expert\_check\_seed\{3,7\}.log}, \texttt{out/task\_check.log} and \texttt{out/sort\_check\_seed0\_v3.log}; Table~\ref{tab:offline} from \texttt{runs\_old/main\_s0\_fixed\_pairs\_overfit}, \texttt{runs\_old/main\_s0\_pool2} and \texttt{runs/check\_bilinear\_pool2}. \todo{public repository link}
+
+\textbf{Three traps worth recording.} (1) \texttt{Articulation.get\_dof\_positions().numpy()} returns a view of a buffer that physics rewrites every step; a home pose written into it was silently lost until copied. (2) The replicator's render step pauses the timeline by default, so after the first mid-episode render the joint targets did nothing. (3) The axis-rotation helper returns a $4\times4$ matrix and must be sliced before multiplying $3\times3$ rotations.

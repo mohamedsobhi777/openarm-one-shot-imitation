@@ -1,0 +1,692 @@
+[
+ {
+  "i": 0,
+  "family": "joint",
+  "instruction": "put the short orange cylinders into bin A; put the short green cylinders into bin B; leave the rest",
+  "n_objects": 5,
+  "n_sortable": 2,
+  "verdict": {
+   "sorted": 1,
+   "n_sortable": 2,
+   "wrong_bin": 0,
+   "missed": 1,
+   "moved_leave": 1,
+   "toppled": 1,
+   "success": false,
+   "reason": "toppled"
+  },
+  "steps": [
+   {
+    "obj": "obj0",
+    "type": [
+     "green",
+     "short"
+    ],
+    "side": "right",
+    "bin": "B",
+    "azimuths": [
+     60,
+     0
+    ],
+    "place_mode": "upright",
+    "held_tilt": 21.93463897705078,
+    "ik_ok": false,
+    "worst_lag_deg": 0.11189708726765275,
+    "finger": 0.02118713967502117
+   },
+   {
+    "obj": "obj1",
+    "type": [
+     "orange",
+     "short"
+    ],
+    "side": "left",
+    "bin": "A",
+    "azimuths": [
+     30,
+     -30
+    ],
+    "place_mode": "translate",
+    "held_tilt": 0.0,
+    "ik_ok": false,
+    "worst_lag_deg": 0.22593501413082906,
+    "finger": 0.04400177672505379
+   }
+  ],
+  "wall_s": 177.19901932380162
+ },
+ {
+  "i": 1,
+  "family": "joint",
+  "instruction": "put the tall purple cylinders into bin A; put the short purple, short yellow cylinders into bin B; leave the rest",
+  "n_objects": 5,
+  "n_sortable": 3,
+  "verdict": {
+   "sorted": 3,
+   "n_sortable": 3,
+   "wrong_bin": 0,
+   "missed": 0,
+   "moved_leave": 0,
+   "toppled": 0,
+   "success": true,
+   "reason": "success"
+  },
+  "steps": [
+   {
+    "obj": "obj2",
+    "type": [
+     "purple",
+     "short"
+    ],
+    "side": "right",
+    "bin": "B",
+    "azimuths": [
+     0,
+     0
+    ],
+    "place_mode": "upright",
+    "held_tilt": 46.93189239501953,
+    "ik_ok": false,
+    "worst_lag_deg": 0.7351869546526758,
+    "finger": 0.021274825558066368
+   },
+   {
+    "obj": "obj1",
+    "type": [
+     "yellow",
+     "short"
+    ],
+    "side": "left",
+    "bin": "B",
+    "azimuths": [
+     0,
+     0
+    ],
+    "place_mode": "upright",
+    "held_tilt": 39.67924118041992,
+    "ik_ok": false,
+    "worst_lag_deg": 0.05635387655547901,
+    "finger": 0.022124173119664192
+   },
+   {
+    "obj": "obj0",
+    "type": [
+     "purple",
+     "tall"
+    ],
+    "side": "left",
+    "bin": "A",
+    "azimuths": [
+     0,
+     -30
+    ],
+    "place_mode": "upright",
+    "held_tilt": 25.681215286254883,
+    "ik_ok": true,
+    "worst_lag_deg": 0.16029696512017227,
+    "finger": 0.024223187938332558
+   }
+  ],
+  "wall_s": 217.87267488311045
+ },
+ {
+  "i": 2,
+  "family": "colour",
+  "instruction": "put the short yellow cylinders into bin B; leave the rest",
+  "n_objects": 4,
+  "n_sortable": 1,
+  "verdict": {
+   "sorted": 1,
+   "n_sortable": 1,
+   "wrong_bin": 0,
+   "missed": 0,
+   "moved_leave": 0,
+   "toppled": 0,
+   "success": true,
+   "reason": "success"
+  },
+  "steps": [
+   {
+    "obj": "obj0",
+    "type": [
+     "yellow",
+     "short"
+    ],
+    "side": "left",
+    "bin": "B",
+    "azimuths": [
+     0,
+     0
+    ],
+    "place_mode": "upright",
+    "held_tilt": 37.78939437866211,
+    "ik_ok": false,
+    "worst_lag_deg": 0.11224662875349284,
+    "finger": 0.0214903112500906
+   }
+  ],
+  "wall_s": 101.56457644701004
+ },
+ {
+  "i": 3,
+  "family": "joint",
+  "instruction": "put the short red cylinders into bin B; leave the rest",
+  "n_objects": 3,
+  "n_sortable": 1,
+  "verdict": {
+   "sorted": 1,
+   "n_sortable": 1,
+   "wrong_bin": 0,
+   "missed": 0,
+   "moved_leave": 0,
+   "toppled": 0,
+   "success": true,
+   "reason": "success"
+  },
+  "steps": [
+   {
+    "obj": "obj0",
+    "type": [
+     "red",
+     "short"
+    ],
+    "side": "left",
+    "bin": "B",
+    "azimuths": [
+     30,
+     0
+    ],
+    "place_mode": "upright",
+    "held_tilt": 25.007993698120117,
+    "ik_ok": false,
+    "worst_lag_deg": 0.1706890100316769,
+    "finger": 0.021793238818645477
+   }
+  ],
+  "wall_s": 124.65089175384492
+ },
+ {
+  "i": 4,
+  "family": "joint",
+  "instruction": "put the short red cylinders into bin A; put the tall purple cylinders into bin B; leave the rest",
+  "n_objects": 4,
+  "n_sortable": 2,
+  "verdict": {
+   "sorted": 1,
+   "n_sortable": 2,
+   "wrong_bin": 0,
+   "missed": 1,
+   "moved_leave": 0,
+   "toppled": 1,
+   "success": false,
+   "reason": "toppled"
+  },
+  "steps": [
+   {
+    "obj": "obj0",
+    "type": [
+     "red",
+     "short"
+    ],
+    "side": "left",
+    "bin": "A",
+    "azimuths": [
+     0,
+     -30
+    ],
+    "place_mode": "upright",
+    "held_tilt": 47.425750732421875,
+    "ik_ok": true,
+    "worst_lag_deg": 0.11909516603649525,
+    "finger": 0.021276423707604408
+   },
+   {
+    "obj": "obj1",
+    "type": [
+     "purple",
+     "tall"
+    ],
+    "side": "left",
+    "bin": "B",
+    "azimuths": [
+     0,
+     0
+    ],
+    "place_mode": "translate",
+    "held_tilt": 89.99999237060547,
+    "ik_ok": false,
+    "worst_lag_deg": 0.2202626932414324,
+    "finger": 0.0211880411952734
+   }
+  ],
+  "wall_s": 284.50672501302324
+ },
+ {
+  "i": 5,
+  "family": "joint",
+  "instruction": "put the short green, tall orange cylinders into bin B; leave the rest",
+  "n_objects": 4,
+  "n_sortable": 2,
+  "verdict": {
+   "sorted": 2,
+   "n_sortable": 2,
+   "wrong_bin": 0,
+   "missed": 0,
+   "moved_leave": 0,
+   "toppled": 1,
+   "success": false,
+   "reason": "toppled"
+  },
+  "steps": [
+   {
+    "obj": "obj1",
+    "type": [
+     "green",
+     "short"
+    ],
+    "side": "right",
+    "bin": "B",
+    "azimuths": [
+     30,
+     0
+    ],
+    "place_mode": "upright",
+    "held_tilt": 21.73344612121582,
+    "ik_ok": false,
+    "worst_lag_deg": 0.14838817344295907,
+    "finger": 0.02119063213467598
+   },
+   {
+    "obj": "obj0",
+    "type": [
+     "orange",
+     "tall"
+    ],
+    "side": "left",
+    "bin": "B",
+    "azimuths": [
+     0,
+     0
+    ],
+    "place_mode": "translate",
+    "held_tilt": 89.99996948242188,
+    "ik_ok": false,
+    "worst_lag_deg": 0.21967060121775692,
+    "finger": 0.021339809522032738
+   }
+  ],
+  "wall_s": 211.63254259107634
+ },
+ {
+  "i": 6,
+  "family": "colour",
+  "instruction": "put the short blue cylinders into bin B; leave the rest",
+  "n_objects": 2,
+  "n_sortable": 1,
+  "verdict": {
+   "sorted": 1,
+   "n_sortable": 1,
+   "wrong_bin": 0,
+   "missed": 0,
+   "moved_leave": 0,
+   "toppled": 0,
+   "success": true,
+   "reason": "success"
+  },
+  "steps": [
+   {
+    "obj": "obj0",
+    "type": [
+     "blue",
+     "short"
+    ],
+    "side": "left",
+    "bin": "B",
+    "azimuths": [
+     0,
+     0
+    ],
+    "place_mode": "upright",
+    "held_tilt": 25.346572875976562,
+    "ik_ok": false,
+    "worst_lag_deg": 0.10236823393849849,
+    "finger": 0.021339159458875656
+   }
+  ],
+  "wall_s": 119.88508423208259
+ },
+ {
+  "i": 7,
+  "family": "colour",
+  "instruction": "put the short purple cylinders into bin A; put the tall orange cylinders into bin B; leave the rest",
+  "n_objects": 4,
+  "n_sortable": 1,
+  "verdict": {
+   "sorted": 1,
+   "n_sortable": 1,
+   "wrong_bin": 0,
+   "missed": 0,
+   "moved_leave": 0,
+   "toppled": 0,
+   "success": true,
+   "reason": "success"
+  },
+  "steps": [
+   {
+    "obj": "obj0",
+    "type": [
+     "purple",
+     "short"
+    ],
+    "side": "left",
+    "bin": "A",
+    "azimuths": [
+     0,
+     -30
+    ],
+    "place_mode": "upright",
+    "held_tilt": 31.584470748901367,
+    "ik_ok": true,
+    "worst_lag_deg": 0.06599409515820909,
+    "finger": 0.02179040014743805
+   }
+  ],
+  "wall_s": 89.72699039801955
+ },
+ {
+  "i": 8,
+  "family": "joint",
+  "instruction": "put the short green cylinders into bin A; put the short blue, tall purple cylinders into bin B; leave the rest",
+  "n_objects": 6,
+  "n_sortable": 3,
+  "verdict": {
+   "sorted": 3,
+   "n_sortable": 3,
+   "wrong_bin": 0,
+   "missed": 0,
+   "moved_leave": 0,
+   "toppled": 0,
+   "success": true,
+   "reason": "success"
+  },
+  "steps": [
+   {
+    "obj": "obj2",
+    "type": [
+     "purple",
+     "tall"
+    ],
+    "side": "left",
+    "bin": "B",
+    "azimuths": [
+     30,
+     0
+    ],
+    "place_mode": "upright",
+    "held_tilt": 24.181900024414062,
+    "ik_ok": false,
+    "worst_lag_deg": 0.21983794085242223,
+    "finger": 0.023498788475990295
+   },
+   {
+    "obj": "obj0",
+    "type": [
+     "green",
+     "short"
+    ],
+    "side": "right",
+    "bin": "A",
+    "azimuths": [
+     -30,
+     -30
+    ],
+    "place_mode": "upright",
+    "held_tilt": 31.700029373168945,
+    "ik_ok": true,
+    "worst_lag_deg": 0.08475903479013394,
+    "finger": 0.022303931415081024
+   },
+   {
+    "obj": "obj1",
+    "type": [
+     "blue",
+     "short"
+    ],
+    "side": "right",
+    "bin": "B",
+    "azimuths": [
+     30,
+     0
+    ],
+    "place_mode": "upright",
+    "held_tilt": 21.872241973876953,
+    "ik_ok": false,
+    "worst_lag_deg": 0.09126370508745511,
+    "finger": 0.023416385054588318
+   }
+  ],
+  "wall_s": 357.6767751760781
+ },
+ {
+  "i": 9,
+  "family": "colour",
+  "instruction": "put the tall yellow cylinders into bin A; put the short orange cylinders into bin B; leave the rest",
+  "n_objects": 5,
+  "n_sortable": 4,
+  "verdict": {
+   "sorted": 4,
+   "n_sortable": 4,
+   "wrong_bin": 0,
+   "missed": 0,
+   "moved_leave": 0,
+   "toppled": 0,
+   "success": true,
+   "reason": "success"
+  },
+  "steps": [
+   {
+    "obj": "obj1",
+    "type": [
+     "orange",
+     "short"
+    ],
+    "side": "left",
+    "bin": "B",
+    "azimuths": [
+     0,
+     0
+    ],
+    "place_mode": "upright",
+    "held_tilt": 34.386695861816406,
+    "ik_ok": false,
+    "worst_lag_deg": 0.6315281961707709,
+    "finger": 0.022164607420563698
+   },
+   {
+    "obj": "obj2",
+    "type": [
+     "yellow",
+     "tall"
+    ],
+    "side": "right",
+    "bin": "A",
+    "azimuths": [
+     0,
+     -30
+    ],
+    "place_mode": "upright",
+    "held_tilt": 27.002336502075195,
+    "ik_ok": true,
+    "worst_lag_deg": 0.570099156992904,
+    "finger": 0.026290923357009888
+   },
+   {
+    "obj": "obj3",
+    "type": [
+     "orange",
+     "short"
+    ],
+    "side": "right",
+    "bin": "B",
+    "azimuths": [
+     0,
+     0
+    ],
+    "place_mode": "upright",
+    "held_tilt": 28.644079208374023,
+    "ik_ok": true,
+    "worst_lag_deg": 0.07903963973366358,
+    "finger": 0.021831337362527847
+   },
+   {
+    "obj": "obj0",
+    "type": [
+     "yellow",
+     "tall"
+    ],
+    "side": "left",
+    "bin": "A",
+    "azimuths": [
+     0,
+     -30
+    ],
+    "place_mode": "upright",
+    "held_tilt": 27.130693435668945,
+    "ik_ok": false,
+    "worst_lag_deg": 0.1599717840826562,
+    "finger": 0.022155677899718285
+   }
+  ],
+  "wall_s": 393.17882150178775
+ },
+ {
+  "i": 10,
+  "family": "joint",
+  "instruction": "put the tall green cylinders into bin A; leave the rest",
+  "n_objects": 2,
+  "n_sortable": 1,
+  "verdict": {
+   "sorted": 1,
+   "n_sortable": 1,
+   "wrong_bin": 0,
+   "missed": 0,
+   "moved_leave": 0,
+   "toppled": 0,
+   "success": true,
+   "reason": "success"
+  },
+  "steps": [
+   {
+    "obj": "obj0",
+    "type": [
+     "green",
+     "tall"
+    ],
+    "side": "right",
+    "bin": "A",
+    "azimuths": [
+     0,
+     -30
+    ],
+    "place_mode": "upright",
+    "held_tilt": 26.51102638244629,
+    "ik_ok": true,
+    "worst_lag_deg": 0.15450136979235923,
+    "finger": 0.022444162517786026
+   }
+  ],
+  "wall_s": 81.74620844284073
+ },
+ {
+  "i": 11,
+  "family": "joint",
+  "instruction": "put the tall green, short purple cylinders into bin A; put the short green cylinders into bin B; leave the rest",
+  "n_objects": 7,
+  "n_sortable": 4,
+  "verdict": {
+   "sorted": 4,
+   "n_sortable": 4,
+   "wrong_bin": 0,
+   "missed": 0,
+   "moved_leave": 0,
+   "toppled": 0,
+   "success": true,
+   "reason": "success"
+  },
+  "steps": [
+   {
+    "obj": "obj0",
+    "type": [
+     "purple",
+     "short"
+    ],
+    "side": "left",
+    "bin": "A",
+    "azimuths": [
+     0,
+     -30
+    ],
+    "place_mode": "upright",
+    "held_tilt": 30.43315315246582,
+    "ik_ok": true,
+    "worst_lag_deg": 0.1418044792243706,
+    "finger": 0.02131078764796257
+   },
+   {
+    "obj": "obj2",
+    "type": [
+     "green",
+     "short"
+    ],
+    "side": "left",
+    "bin": "B",
+    "azimuths": [
+     0,
+     0
+    ],
+    "place_mode": "upright",
+    "held_tilt": 49.98745346069336,
+    "ik_ok": false,
+    "worst_lag_deg": 0.853389031250478,
+    "finger": 0.02117811143398285
+   },
+   {
+    "obj": "obj3",
+    "type": [
+     "green",
+     "short"
+    ],
+    "side": "right",
+    "bin": "B",
+    "azimuths": [
+     0,
+     0
+    ],
+    "place_mode": "upright",
+    "held_tilt": 21.725006103515625,
+    "ik_ok": false,
+    "worst_lag_deg": 0.1365495721584691,
+    "finger": 0.023995064198970795
+   },
+   {
+    "obj": "obj1",
+    "type": [
+     "green",
+     "tall"
+    ],
+    "side": "right",
+    "bin": "A",
+    "azimuths": [
+     0,
+     -30
+    ],
+    "place_mode": "upright",
+    "held_tilt": 24.934614181518555,
+    "ik_ok": true,
+    "worst_lag_deg": 0.1547265525915581,
+    "finger": 0.02322889119386673
+   }
+  ],
+  "wall_s": 353.6625251499936
+ }
+]

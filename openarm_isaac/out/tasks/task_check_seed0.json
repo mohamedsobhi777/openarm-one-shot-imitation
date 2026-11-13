@@ -1,0 +1,210 @@
+[
+ {
+  "i": 0,
+  "instruction": "put the purple cylinder behind the cup",
+  "relation": "behind",
+  "side": "left",
+  "goal": [
+   0.3445215318848533,
+   0.18321209366104751
+  ],
+  "verdict": {
+   "success": true,
+   "reason": "success",
+   "pos_err": 0.00036655449192456873,
+   "upright": 1.0,
+   "disturbed": 3.070373846038473e-07
+  },
+  "azimuths": [
+   0,
+   0
+  ],
+  "place_mode": "upright",
+  "held_tilt": 29.86785888671875,
+  "ik_ok": false,
+  "worst_lag_deg": 0.17392062086084434,
+  "wall_s": 42.80745608685538
+ },
+ {
+  "i": 1,
+  "instruction": "put the blue cylinder behind the cup",
+  "relation": "behind",
+  "side": "left",
+  "goal": [
+   0.35890523426025006,
+   0.13802130713349547
+  ],
+  "verdict": {
+   "success": true,
+   "reason": "success",
+   "pos_err": 0.0002965392694875414,
+   "upright": 1.0,
+   "disturbed": 0.0004335504566626251
+  },
+  "azimuths": [
+   0,
+   0
+  ],
+  "place_mode": "upright",
+  "held_tilt": 43.130455017089844,
+  "ik_ok": false,
+  "worst_lag_deg": 0.16605024668990903,
+  "wall_s": 35.305731314001605
+ },
+ {
+  "i": 2,
+  "instruction": "put the yellow cylinder to the left of the cup",
+  "relation": "left",
+  "side": "left",
+  "goal": [
+   0.18949640535912238,
+   0.10950436273645497
+  ],
+  "verdict": {
+   "success": true,
+   "reason": "success",
+   "pos_err": 0.00028221428979265535,
+   "upright": 1.0,
+   "disturbed": 2.6111733794179415e-07
+  },
+  "azimuths": [
+   30,
+   60
+  ],
+  "place_mode": "upright",
+  "held_tilt": 26.944580078125,
+  "ik_ok": true,
+  "worst_lag_deg": 0.12357977970720108,
+  "wall_s": 49.0308731070254
+ },
+ {
+  "i": 3,
+  "instruction": "put the green cylinder to the left of the cup",
+  "relation": "left",
+  "side": "right",
+  "goal": [
+   0.16960528026853972,
+   -0.13163715241776383
+  ],
+  "verdict": {
+   "success": true,
+   "reason": "success",
+   "pos_err": 1.707858884162905e-05,
+   "upright": 1.0,
+   "disturbed": 2.9977050673770167e-07
+  },
+  "azimuths": [
+   0,
+   -60
+  ],
+  "place_mode": "upright",
+  "held_tilt": 26.6982479095459,
+  "ik_ok": true,
+  "worst_lag_deg": 0.381798270362185,
+  "wall_s": 44.25581247382797
+ },
+ {
+  "i": 4,
+  "instruction": "put the orange cylinder to the right of the cup",
+  "relation": "right",
+  "side": "right",
+  "goal": [
+   0.30109736627856204,
+   -0.11266796340721941
+  ],
+  "verdict": {
+   "success": true,
+   "reason": "success",
+   "pos_err": 0.01140534547516457,
+   "upright": 1.0,
+   "disturbed": 2.545690444908718e-07
+  },
+  "azimuths": [
+   0,
+   0
+  ],
+  "place_mode": "upright",
+  "held_tilt": 22.774465560913086,
+  "ik_ok": false,
+  "worst_lag_deg": 0.2169058409866732,
+  "wall_s": 42.591280254069716
+ },
+ {
+  "i": 5,
+  "instruction": "put the purple cylinder behind the cup",
+  "relation": "behind",
+  "side": "left",
+  "goal": [
+   0.3587493792375289,
+   0.06175835918927258
+  ],
+  "verdict": {
+   "success": true,
+   "reason": "success",
+   "pos_err": 0.00011180632309041486,
+   "upright": 1.0,
+   "disturbed": 2.3692400543029573e-07
+  },
+  "azimuths": [
+   0,
+   0
+  ],
+  "place_mode": "upright",
+  "held_tilt": 38.97420883178711,
+  "ik_ok": false,
+  "worst_lag_deg": 0.15840889273282582,
+  "wall_s": 36.288336989004165
+ },
+ {
+  "i": 6,
+  "instruction": "put the yellow cylinder in front of the cup",
+  "relation": "front",
+  "side": "right",
+  "goal": [
+   0.2803241711909762,
+   -0.24672864309875342
+  ],
+  "verdict": {
+   "success": true,
+   "reason": "success",
+   "pos_err": 0.0007401419563572672,
+   "upright": 1.0,
+   "disturbed": 2.578917333402448e-07
+  },
+  "azimuths": [
+   -30,
+   0
+  ],
+  "place_mode": "upright",
+  "held_tilt": 16.596637725830078,
+  "ik_ok": true,
+  "worst_lag_deg": 0.2613136240792644,
+  "wall_s": 33.31441452703439
+ },
+ {
+  "i": 7,
+  "instruction": "put the red cylinder to the right of the cup",
+  "relation": "right",
+  "side": "left",
+  "goal": [
+   0.1925294765227828,
+   0.16134847985097978
+  ],
+  "verdict": {
+   "success": true,
+   "reason": "success",
+   "pos_err": 0.00021006920826713033,
+   "upright": 1.0,
+   "disturbed": 2.7442329533539935e-07
+  },
+  "azimuths": [
+   -30,
+   60
+  ],
+  "place_mode": "upright",
+  "held_tilt": 31.30034828186035,
+  "ik_ok": true,
+  "worst_lag_deg": 0.07250298258800986,
+  "wall_s": 52.544878031127155
+ }
+]

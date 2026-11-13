@@ -1,0 +1,30 @@
+\section{Remaining Experiments and Compute}
+\label{sec:plan}
+
+Everything in this section is planned, not done. Times are for the single laptop GPU running one job at a time (the simulator and a training job together exhaust the 31~GB of RAM, and GPU contention slowed physics episodes by up to ten times). The whole offline queue could also run on a Colab A100 from the 3~GB token caches, but the simulator stages stay local.
+
+\begin{table}[H]
+\centering\small
+\caption{Planned runs. Each closed-loop control uses at least 100 episodes per seed with Wilson intervals, gaps under 2 points are reported as ties, and thresholds are fixed before the test split is touched.}
+\label{tab:plan}
+\begin{tabularx}{\linewidth}{@{}L{0.30\linewidth}XL{0.13\linewidth}@{}}
+\toprule
+Run & Purpose & Time \\
+\midrule
+Pick-head fix, 4k steps & gate: pick above 0.85 on validation & 6~min \\
+Main model, seeds 0/1/2, 20k steps & headline model and seed variance & 1.5~h \\
+Data sweep, 250 / 500 / 1000 pairs & task-diversity threshold~\cite{patel2026behavior} & 1.5~h \\
+Fixed pairs; external camera only & data-design ablation; wrist-camera dependence & 1~h \\
+Offline test evaluation & per-run numbers on the untouched test split & minutes \\
+Closed-loop relational, 5 controls & informative / no demo / final image / wrong demo / scripted ceiling; paired switch test on fixed scenes & 4~h per seed \\
+Sorting data, cache, training & 1500/150/150 pairs, 20k steps & 2.5~h \\
+Closed-loop sorting, 5 modes $\times$ 50 & rule inference across families, decision-level script as the bar & 8--10~h \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Roughly one day of GPU time gives the core results at one evaluation seed and two days with three seeds. After the headline results, in order of value: physics demonstrations with the arm visible for the meaning-preserving control; flow-matching versus the pointer/regression heads at matched steps and three seeds~\cite{ding2026contextflow}; query-side fine-tuning of the encoder and the object-token arm; the pour extension only if a scripted expert succeeds under full physics first.
+
+\textbf{Roles.} \todo{who did what, agreed by the team}
+
+\textbf{Schedule.} \todo{course deadline and page limit; dates of the final demo}

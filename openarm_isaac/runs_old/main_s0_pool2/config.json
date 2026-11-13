@@ -1,0 +1,20 @@
+{
+ "train_dir": "../data/rel_train",
+ "val_dir": "../data/rel_val",
+ "out": "../runs/main_s0",
+ "steps": 20000,
+ "batch": 32,
+ "lr": 0.0003,
+ "max_pairs": null,
+ "seed": 0,
+ "cams": "overhead,wrist_left,wrist_right",
+ "eval_every": 1000,
+ "d": 256,
+ "n_cross": 4,
+ "n_spatial": 2,
+ "fixed_pairs": false,
+ "no_augment": false,
+ "n_train": 12881,
+ "n_val": 300,
+ "params": 4939014
+}

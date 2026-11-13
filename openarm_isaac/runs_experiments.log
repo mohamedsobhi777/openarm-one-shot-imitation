@@ -1,0 +1,9 @@
+overhead: 9000 images -> 16x16 tokens, 27s
+wrist_left: 9000 images -> 8x8 tokens, 35s
+wrist_right: 9000 images -> 8x8 tokens, 41s
+overhead: 900 images -> 16x16 tokens, 3s
+wrist_left: 900 images -> 8x8 tokens, 3s
+wrist_right: 900 images -> 8x8 tokens, 4s
+overhead: 900 images -> 16x16 tokens, 3s
+wrist_left: 900 images -> 8x8 tokens, 3s
+wrist_right: 900 images -> 8x8 tokens, 4s

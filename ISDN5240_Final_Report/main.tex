@@ -1,0 +1,75 @@
+% ISDN5240 RoboFab -- Final Report (DRAFT, started 2026-11-11)
+% Conventions (same as the design proposal)
+%   \todo{...}  (red)     missing content, numbers that are not measured yet, names or dates
+%   \confirm    (orange)  a statement the team has not confirmed
+% Every number in this draft is traceable to a file under openarm_isaac/ (see sections/reproducibility.tex).
+% Planned work is labelled as planned. Before submitting: search for "TODO" and "confirm", check the page limit.
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{graphicx}
+
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,
+  pdftitle={One-Shot In-Context Learning for Simulated Robotic Manipulation},
+  pdfauthor={Mohamed Sobhy Mohamed Morsi, Hongyi Chen, Qiuxiao Feng}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\definecolor{robotblue}{HTML}{176B85}
+\definecolor{taskorange}{HTML}{D9783D}
+
+\newcommand{\todo}[1]{\leavevmode{\color{red}\textbf{[TODO: #1]}}}
+\newcommand{\confirm}{\leavevmode{\color{taskorange}\textbf{[confirm]}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries One-Shot In-Context Learning for Simulated Robotic Manipulation\par}
+  \vspace{0.4em}
+  {\large ISDN5240 RoboFab Final Report \todo{confirm the title the course expects}}\par
+  \vspace{0.65em}
+  \begin{minipage}[t]{0.38\textwidth}
+    \centering
+    \textbf{Mohamed Sobhy Mohamed Morsi}\\[-0.15em]
+    {\footnotesize\href{mailto:msmhmorsi@connect.ust.hk}{msmhmorsi@connect.ust.hk}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.30\textwidth}
+    \centering
+    \textbf{Hongyi Chen}\\[-0.15em]
+    {\footnotesize\href{mailto:hchengc@connect.ust.hk}{hchengc@connect.ust.hk}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.30\textwidth}
+    \centering
+    \textbf{Qiuxiao Feng}\\[-0.15em]
+    {\footnotesize\href{mailto:qfengag@connect.ust.hk}{qfengag@connect.ust.hk}}
+  \end{minipage}
+\end{center}
+
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/system}
+\input{sections/tasks}
+\input{sections/data}
+\input{sections/model}
+\input{sections/results}
+\input{sections/plan}
+\input{sections/discussion}
+\input{sections/reproducibility}
+\input{sections/references}
+\end{document}
