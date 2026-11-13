@@ -8,7 +8,9 @@ to the predicted goal and judge against the execution task's true goal.
 Controls (--modes): informative (normal demo), no_demo (demo frames replaced by the execution frame), final_only
 (demo start replaced by demo end), wrong_demo (demo of an unrelated task: different relation and target colour,
 records which goal the policy went for), switch (paired: the same execution scene run with two demos of
-different relations; the scene passes only if both goals are achieved).
+different relations; the scene passes only if both goals are achieved), switch_obj (paired: one demo scene shown with
+two different cylinders moved to the same goal, then the same execution scene run with each demo; passes only if
+the policy moves the demonstrated cylinder both times, the closed-loop version of the offline pick swap test).
 
 Usage: run_isaac.sh scripts/eval_policy.py <checkpoint> <n_episodes> [seed] [--modes informative,no_demo,...] [--out file.json]
 """
@@ -19,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); sys.p
 sys.argv += ["--portable-root", str(ROOT / "scene" / "extracted" / ".isaac_home" / "kit_portable")]
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 CKPT = Path(args[0]); N = int(args[1]); SEED = int(args[2]) if len(args) > 2 else 100
-MODES = (sys.argv[sys.argv.index("--modes") + 1] if "--modes" in sys.argv else "informative,no_demo,final_only,wrong_demo,switch").split(",")
+MODES = (sys.argv[sys.argv.index("--modes") + 1] if "--modes" in sys.argv else "informative,no_demo,final_only,wrong_demo,switch,switch_obj").split(",")
 OUT_FILE = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else CKPT.parent / f"eval_seed{SEED}.json"
 from openarm_isaac import layout as L, tasks as T
 from isaacsim import SimulationApp
@@ -124,6 +126,27 @@ def sample_switch(rng):
                 return demo, execution, demo_b, exec_b
 
 
+def sample_switch_obj(rng, max_tries=1000):
+    """(demo, execution, demo_b, exec_b) with the same scenes, relation and goals but another target cylinder: one
+    that sits in the goal arm's box in both scenes, at least MIN_MOVE from the goal, with the original target at
+    least MIN_SEP from the goal (it stays on the table as a distractor)."""
+    def ok(task, n):
+        side = task.side; xy = task.objects[n].xy; old = task.objects[task.target].xy
+        return T.in_box(xy, side) and np.linalg.norm(xy - task.goal_xy) >= T.MIN_MOVE and np.linalg.norm(old - task.goal_xy) >= T.MIN_SEP
+    for _ in range(max_tries):
+        demo = T.sample_relational_task(rng, int(rng.integers(1, 5)))
+        execution = T.execution_variant(demo, rng)
+        cands = [n for n in demo.distractors if ok(demo, n) and ok(execution, n)]
+        if not cands:
+            continue
+        n = str(cands[int(rng.integers(len(cands)))])
+        rest = lambda task: [x for x in task.objects if x not in (n, task.ref)]
+        demo_b = T.RelationalTask(demo.relation, n, demo.ref, demo.objects, demo.goal_xy, rest(demo))
+        exec_b = T.RelationalTask(execution.relation, n, execution.ref, execution.objects, execution.goal_xy, rest(execution))
+        return demo, execution, demo_b, exec_b
+    raise RuntimeError("no object-switch pair found")
+
+
 rng = np.random.default_rng(SEED)
 results = {m: [] for m in MODES}
 t0 = time.perf_counter()
@@ -160,6 +183,15 @@ while ep < N:
             rb = run_execution(exec_b, (bs, be), exec_b)
             r = {"a": ra, "b": rb, "relations": (sd.relation, demo_b.relation), "both": ra["verdict"]["success"] and rb["verdict"]["success"],
                  "verdict": {"success": ra["verdict"]["success"] and rb["verdict"]["success"], "reason": "paired"}}
+        elif mode == "switch_obj":
+            sd, se, demo_b, exec_b = sample_switch_obj(rng)
+            sds, sde = demo_frames(sd)
+            ra = run_execution(se, (sds, sde), se)
+            bs, be = demo_frames(demo_b)
+            rb = run_execution(exec_b, (bs, be), exec_b)
+            r = {"a": ra, "b": rb, "targets": (sd.objects[sd.target].colour, demo_b.objects[demo_b.target].colour),
+                 "both_picks": ra["pick_correct"] and rb["pick_correct"],
+                 "verdict": {"success": ra["verdict"]["success"] and rb["verdict"]["success"], "reason": "paired"}}
         results[mode].append({"ep": ep, "demo": demo.instruction(), **r})
         print(f"ep {ep} {mode}: {'OK' if r['verdict']['success'] else 'FAIL'} {r['verdict'].get('reason')} "
               f"{'pick ' + str(r.get('pick_correct')) + ' goal_err %.1f cm' % r['goal_err_cm'] if 'goal_err_cm' in r else ''} {time.perf_counter() - t0:.0f}s", flush=True)
@@ -176,7 +208,10 @@ summary = {}
 for mode, rs in results.items():
     k = sum(r["verdict"]["success"] for r in rs); p, lo, hi = wilson(k, len(rs))
     summary[mode] = {"n": len(rs), "success": k, "rate": p, "wilson95": [lo, hi]}
-    if mode != "switch":
+    if mode in ("switch", "switch_obj") and rs:
+        summary[mode]["half_success"] = float(np.mean([h["verdict"]["success"] for r in rs for h in (r["a"], r["b"])]))
+        summary[mode]["half_pick_acc"] = float(np.mean([h["pick_correct"] for r in rs for h in (r["a"], r["b"])]))
+    if mode not in ("switch", "switch_obj"):
         summary[mode]["pick_acc"] = float(np.mean([r["pick_correct"] for r in rs])) if rs else None
         summary[mode]["goal_err_cm_median"] = float(np.median([r["goal_err_cm"] for r in rs])) if rs else None
     if mode == "wrong_demo" and rs:

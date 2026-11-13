@@ -1,1 +1,1 @@
-Scheduled for 60k steps (one-cycle schedule over 60k); stopped by hand at about step 20k once the pick had reached 1.0 at the 15k and 20k evaluations. log.json holds the evaluations at 5k, 10k, 15k and 20k; last.pt is the 20k state.
+Scheduled for 60k steps (one-cycle schedule over 60k); stopped by hand near step 23k once the pick had reached 1.0 at the 15k and 20k evaluations. log.json holds the evaluations at 5k, 10k, 15k and 20k (evaluations every 5k); the training log runs to the last logged step.
