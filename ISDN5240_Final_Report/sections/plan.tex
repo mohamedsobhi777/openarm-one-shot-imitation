@@ -1,25 +1,24 @@
 \section{Remaining Experiments and Compute}
 \label{sec:plan}
 
-Everything in this section is planned, not done. Times are for the single laptop GPU running one job at a time (the simulator and a training job together exhaust the 31~GB of RAM, and GPU contention slowed physics episodes by up to ten times). The whole offline queue could also run on a Colab A100 from the 3~GB token caches, but the simulator stages stay local.
+The runs in Table~\ref{tab:plan} are under way or planned; none of their results is reported above. The demonstrated-object screening and the state oracle are done (Section~\ref{sec:results}). The offline runs now execute on a rented Colab L4 GPU from the 3~GB token caches, three at a time, while the laptop runs the simulator stages one at a time (the simulator and a training job together exhaust its 31~GB of RAM, and GPU contention slowed physics episodes by up to ten times).
 
 \begin{table}[H]
 \centering\small
-\caption{Planned runs. Each closed-loop control uses at least 100 episodes per seed with Wilson intervals, gaps under 2 points are reported as ties, and thresholds are fixed before the test split is touched.}
+\caption{Remaining runs. Main model: pointer + match (Section~\ref{sec:model}). Each closed-loop control uses 100 episodes per seed with Wilson intervals, gaps under 2 points are reported as ties, and thresholds are fixed before the test split is touched.}
 \label{tab:plan}
-\begin{tabularx}{\linewidth}{@{}L{0.30\linewidth}XL{0.13\linewidth}@{}}
+\begin{tabularx}{\linewidth}{@{}L{0.30\linewidth}XL{0.16\linewidth}@{}}
 \toprule
-Run & Purpose & Time \\
+Run & Purpose & Where, time \\
 \midrule
-Demonstrated-object pathway, four screening runs & pass: pick follows a swapped demonstration above 0.9 and per-object pick above 0.85 with $\ge$2 legal cylinders & 1.5~h \\
-State oracle; object tokens from simulator masks & decision ceiling without vision; privileged perception reference & 1~h \\
-Main model, seeds 0/1/2, 20k steps & headline model and seed variance & 1.5~h \\
-Data sweep, 250 / 500 / 1000 pairs & task-diversity threshold~\cite{patel2026behavior} & 1.5~h \\
-Fixed pairs; external camera only & data-design ablation; wrist-camera dependence & 1~h \\
-Offline test evaluation & per-run numbers on the untouched test split & minutes \\
-Closed-loop relational, 5 controls & informative / no demo / final image / wrong demo / scripted ceiling; paired switch test on fixed scenes & 4~h per seed \\
-Sorting data, cache, training & 1500/150/150 pairs, 20k steps & 2.5~h \\
-Closed-loop sorting, 5 modes $\times$ 50 & rule inference across families, decision-level script as the bar & 8--10~h \\
+Main model, seeds 1/2 (8k steps); unchanged model, seeds 1/2 (20k) & seed variance; does the late transition recur & Colab, running \\
+Fixed pairs; re-pairing without augmentation; external camera only & data-design ablations; wrist-camera dependence & Colab, running \\
+Data sweep, 250 / 500 / 1000 pairs & task-diversity threshold~\cite{patel2026behavior} & Colab, running \\
+Offline test evaluation & every run on the untouched test split & with each run \\
+Closed-loop relational, 6 controls & informative / no demo / final image / wrong demo; paired relation switch and object switch on fixed scenes & laptop, 4--5~h per seed \\
+Sorting physics check, data & expert with three objects per type; 1500/150/150 pairs & laptop, 2.5~h \\
+Sorting cache, training & decision model with set-valued step metrics & Colab, 1~h \\
+Closed-loop sorting, 5 modes $\times$ 50 & rule inference across families, decision-level script as the bar & laptop, 8--10~h \\
 \bottomrule
 \end{tabularx}
 \end{table}

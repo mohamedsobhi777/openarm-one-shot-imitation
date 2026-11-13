@@ -52,11 +52,14 @@ Token caches and training run from `openarm_isaac/train`:
 ```bash
 P="env -u PYTHONPATH .venv/bin/python"
 for s in rel_train rel_val rel_test; do $P -m icl.cache_tokens ../data/$s --out tokens_pool2 --overhead-grid 16; done
-$P -m icl.train ../data/rel_train ../data/rel_val --out ../runs/main_s0 --tokens-dir tokens_pool2 --seed 0
-$P -m icl.test_eval ../runs ../data/rel_test
+$P -m icl.cache_rgb ../data/rel_train --tokens-dir tokens_pool2       # cell colours, only for --rgb
+$P -m icl.train ../data/rel_train ../data/rel_val --out ../runs/main_m1_s0 --tokens-dir tokens_pool2 --seed 0 --steps 8000 --demo-pointer
+$P -m icl.eval_ckpt ../runs/main_m1_s0/best.pt ../data/rel_test --name test   # per-object metrics and swap tests
+$P -m icl.state_oracle ../data/rel_train ../data/rel_val --out ../runs/oracle_s0 [--match]   # exact-state diagnostic
 ```
 
-Closed-loop evaluation of a checkpoint in the simulator (modes: informative, no_demo, final_only, wrong_demo, switch):
+Closed-loop evaluation of a checkpoint in the simulator (modes: informative, no_demo, final_only, wrong_demo, switch,
+switch_obj):
 
 ```bash
 openarm_isaac/run_isaac.sh openarm_isaac/scripts/eval_policy.py openarm_isaac/runs/main_s0/best.pt 100 0
@@ -70,6 +73,12 @@ Every number below is traceable to a log or metrics file in this repository; the
   7/7 sorting episodes after three revisions).
 - Fixed demonstration/execution pairs are memorised. Re-pairing demonstrations across scenes and augmenting labels
   makes the relation transfer: the goal follows a swapped demonstration's relation in 98% of validation queries.
-- The same model ignores **which object** the demonstration moved: its picks are at chance among the cylinders that can
-  legally reach the goal, and a demonstration of another colour does not change the pick. The current experiments
-  give the model an explicit pathway for the demonstrated object.
+- The same model, trained for up to 7000 steps, ignores **which object** the demonstration moved: its picks are at
+  chance among the cylinders that can legally reach the goal, and a demonstration of another colour does not change
+  the pick (`icl/diag.py` swap tests, now computed at every evaluation).
+- A state oracle (`icl/state_oracle.py`, exact positions and colours) shows this is a learning-dynamics effect, not
+  missing information: the plain Transformer learns the goal first and only later, abruptly, the object rule
+  (pick loss 0.5 -> 0.01 between 10k and 14k steps), while an explicit pointer-and-match pathway learns it within 2000.
+- Image model, validation (seed 0): the unchanged model at 20k steps also makes the late transition (both pick and
+  goal right 0.95, follows a swapped demonstration 0.90); the pointer-and-match model (`--demo-pointer`) reaches 0.99
+  in 8000 steps (follows 0.99, held-out combinations 0.98). Seeds, ablations, test split and closed-loop runs follow.

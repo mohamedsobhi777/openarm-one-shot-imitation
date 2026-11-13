@@ -1,0 +1,79 @@
+"""LaTeX table rows from run metrics (no hand transcription). Usage: python figs/tables.py <table> [split]
+Tables: screen (validation screening runs), main (seeds and ablations on a split: val or test)."""
+import json, sys
+from pathlib import Path
+import numpy as np
+
+R = Path(__file__).resolve().parents[2] / "runs"
+RO = Path(__file__).resolve().parents[2] / "runs_old"
+
+
+def load(path):
+    try:
+        t = Path(path).read_text().strip()
+        return json.loads(t) if t else None
+    except FileNotFoundError:
+        return None
+
+
+def f(x, nd=2):
+    return "--" if x is None else f"{x:.{nd}f}"
+
+
+def row(r):
+    a, h, s = r["all"], r["held_out"], r.get("swap") or {}
+    return [f(a["pick_obj_acc"]), f(a["pick_obj_acc_multi"]), f(a["goal_within_2cm"]), f(a["both_obj_ok"]), f(h["both_obj_ok"]), f(s.get("pick_follow"))]
+
+
+def screen():
+    items = [("Unchanged (earlier run)", "7k", RO / "main_s0_pool2" / "eval_val.json"),
+             ("Unchanged", "20k", R / "gate_m0_linear_s0.val.json"),
+             ("Pointer + match", "8k", R / "gate_m1_ptr_s0.val.json"),
+             ("Pointer + match + cell colours", "8k", R / "gate_m2_ptr_rgb_s0.val.json"),
+             ("Cell colours only", "8k", R / "gate_m2b_rgb_s0.val.json")]
+    for name, steps, p in items:
+        r = load(p)
+        if r is None:
+            print(f"% {name}: missing {p}"); continue
+        best = f" (best {r['step'] // 1000}k)" if str(r["step"] // 1000) + "k" != steps else ""
+        print(" & ".join([name, steps + best] + row(r)) + r" \\")
+
+
+def main(split="test"):
+    groups = [("Pointer + match, 8k", ["gate_m1_ptr_s0", "main_m1_s1", "main_m1_s2"]),
+              ("Unchanged, 20k", ["gate_m0_linear_s0", "main_m0_s1", "main_m0_s2"]),
+              ("Fixed pairs", ["abl_m1_fixed_s0"]), ("Re-pairing, no label augmentation", ["abl_m1_noaug_s0"]),
+              ("External camera only", ["abl_m1_extonly_s0"]),
+              ("250 training pairs", ["abl_m1_n250_s0"]), ("500 training pairs", ["abl_m1_n500_s0"]), ("1000 training pairs", ["abl_m1_n1000_s0"])]
+    keys = [("all", "pick_obj_acc"), ("all", "pick_obj_acc_multi"), ("all", "goal_within_2cm"), ("all", "both_obj_ok"), ("held_out", "both_obj_ok"), ("swap", "pick_follow")]
+    for name, runs in groups:
+        rs = [load(R / f"{n}.{split}.json") for n in runs]
+        rs = [r for r in rs if r]
+        if not rs:
+            print(f"% {name}: no results"); continue
+        cells = []
+        for g, k in keys:
+            v = [r[g][k] for r in rs if r.get(g) and r[g].get(k) is not None]
+            cells.append("--" if not v else (f"{np.mean(v):.2f}" if len(v) == 1 else f"{np.mean(v):.2f} $\\pm$ {np.std(v, ddof=1):.2f}"))
+        print(" & ".join([name + (f" ({len(rs)} seeds)" if len(rs) > 1 else "")] + cells) + r" \\")
+
+
+def oracle():
+    """Last evaluation of each state-oracle run (the 60k-schedule run: its 10k and 20k evaluations)."""
+    items = [("Transformer", "gate_m4_state_s0", None), ("\\quad + auxiliary pointer to the moved object", "gate_m4_state_auxmoved_s0", None),
+             ("\\quad + moved object flagged in the input (privileged)", "gate_m4_state_movedflag_s0", None),
+             ("\\quad goal loss weight 0.05", "gate_m4_state_gw005_s0", None), ("\\quad pick loss only", "gate_m4_state_pickonly_s0", None),
+             ("\\quad 60k-step schedule (stopped near 23k)", "gate_m4_state_long60k_s0", 10000), ("", "gate_m4_state_long60k_s0", 20000),
+             ("Pointer + match pathway", "gate_m4_state_match_s0", None)]
+    for name, run, step in items:
+        L = json.loads((R / run / "log.json").read_text())
+        r = L[-1] if step is None else next(x for x in L if x["step"] == step)
+        a, sw = r["all"], r["swap"]
+        goal_trained = "pickonly" not in run
+        cells = [f"{r['step'] // 1000}k", f(a["pick_obj_acc_multi"]), f(sw["pick_follow"]),
+                 f(a["goal_within_2cm"]) if goal_trained else "--", f(a["both_obj_ok"]) if goal_trained else "--"]
+        print(" & ".join([name] + cells) + r" \\")
+
+
+if __name__ == "__main__":
+    {"screen": screen, "oracle": oracle, "main": lambda: main(sys.argv[2] if len(sys.argv) > 2 else "test")}[sys.argv[1]]()
