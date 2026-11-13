@@ -37,6 +37,17 @@ def in_box(p) -> bool:
     return BOX_X[0] <= p[0] <= BOX_X[1] and y0 <= p[1] <= y1
 
 
+def feasible_cyls(rec: dict, goal) -> list[int]:
+    """Cylinders of a scene that could be moved to `goal` by the goal's arm: on the goal's side and at least MIN_MOVE
+    away (the constraints of the generator and of the label augmentation). A colour-blind policy picks among these."""
+    goal = np.asarray(goal, float); out = []
+    for c in range(MAX_CYL):
+        o = rec["objects"].get(f"cyl{c}")
+        if o and side_of(o["xy"][1]) == side_of(goal[1]) and np.linalg.norm(np.array(o["xy"]) - goal) >= MIN_MOVE:
+            out.append(c)
+    return out
+
+
 def object_pixel(root: Path, rec: dict, name: str, mask=None, labels=None) -> np.ndarray:
     """Pixel of an object's mask centroid in the start frame (projection of its known position if occluded)."""
     fr = rec["frames"]["start"]
@@ -70,7 +81,7 @@ class PairDataset(torch.utils.data.Dataset):
     """
 
     def __init__(self, root: str | Path, split: str = "all", cams=("overhead", "wrist_left", "wrist_right"), max_pairs: int | None = None,
-                 repair: bool = False, demo_scenes: bool = False, augment: bool = False, tokens_dir: str = "tokens"):
+                 repair: bool = False, demo_scenes: bool = False, augment: bool = False, tokens_dir: str = "tokens", rgb: bool = False):
         self.root = Path(root)
         self.tok = self.root / tokens_dir
         self.pairs = [json.loads(l) for l in open(self.root / "index.jsonl")]
@@ -78,6 +89,8 @@ class PairDataset(torch.utils.data.Dataset):
         self.cams = list(cams)
         self.patch = {c: np.load(self.tok / f"{c}_patch.npy", mmap_mode="r") for c in self.cams}
         self.cls = {c: np.load(self.tok / f"{c}_cls.npy", mmap_mode="r") for c in self.cams}
+        # optional mean colour per token cell (icl.cache_rgb), appended to every token as 3 extra channels
+        self.rgb = {c: np.load(self.tok / f"{c}_rgb.npy", mmap_mode="r") for c in self.cams} if rgb else None
         self.grid = self.meta["cams"]["overhead"]["grid"]
         self.ppx = CAM.res / self.grid    # pixels per patch
         self.frame_of = {h: fi for fi, (h, f) in enumerate(self.meta["frames"]) if f == "start"}   # half -> frame index of its start
@@ -150,16 +163,31 @@ class PairDataset(torch.utils.data.Dataset):
         off = px / self.ppx - g
         return int(g[1] * self.grid + g[0]), off.astype(np.float32)
 
+    def context(self, k: int, half: str, d: int) -> dict:
+        """Tokens (3 frames, T, D[+3]) per camera: demo start and end of pair d, then the start frame of (k, half)."""
+        rows = [(d, 0), (d, self.demo_end), (k, self.frame_of[half])]
+        tokens = {}
+        for cam in self.cams:
+            t = np.stack([self.patch[cam][p][f] for p, f in rows]).astype(np.float32)
+            if self.rgb is not None:
+                t = np.concatenate([t, np.stack([self.rgb[cam][p][f] for p, f in rows]).astype(np.float32)], axis=-1)
+            tokens[cam] = torch.from_numpy(t)
+        return tokens
+
+    def demo_labels(self, d: int):
+        """Patch indices of the demonstrated cylinder in the demo start frame (mask centroid) and end frame (its goal)."""
+        dt = int(self.pairs[d]["demo"]["target"][3:])
+        return self.px_to_label(self.obj_px[d, 0, dt])[0], self.px_to_label(self.goal_px["demo"][d])[0]
+
     def __getitem__(self, i):
         k, half, c, rel, goal_xy = self.scenes[i]
         colour = self.pairs[k][half]["objects"][f"cyl{c}"]["colour"]
         pool = self.demo_pool[(colour, rel)]
         d = pool[int(torch.randint(len(pool), (1,)))] if self.repair else k
         qf = self.frame_of[half]
-        tokens, cls = {}, {}
-        for cam in self.cams:
-            tokens[cam] = torch.from_numpy(np.stack([self.patch[cam][d][0], self.patch[cam][d][self.demo_end], self.patch[cam][k][qf]]).astype(np.float32))   # (3 frames, T, D)
-            cls[cam] = torch.from_numpy(np.stack([self.cls[cam][d][0], self.cls[cam][d][self.demo_end], self.cls[cam][k][qf]]).astype(np.float32))
+        tokens = self.context(k, half, d)
+        cls = {cam: torch.from_numpy(np.stack([self.cls[cam][d][0], self.cls[cam][d][self.demo_end], self.cls[cam][k][qf]]).astype(np.float32)) for cam in self.cams}
+        demo_start_idx, demo_end_idx = self.demo_labels(d)
         hi = 0 if half == "demo" else 1
         pick_px = self.obj_px[k, hi, c]
         goal_px = CAM.project([goal_xy[0], goal_xy[1], TABLE_Z + CYL_HEIGHT / 2])
@@ -170,4 +198,5 @@ class PairDataset(torch.utils.data.Dataset):
                 "goal_idx": goal_idx, "goal_off": torch.from_numpy(goal_off),
                 "pick_px": torch.from_numpy(pick_px.astype(np.float32)), "goal_px": torch.from_numpy(goal_px.astype(np.float32)),
                 "goal_xy": torch.from_numpy(np.asarray(goal_xy, np.float32)), "pair": k, "demo_pair": d,
+                "half_i": hi, "cyl": c, "demo_start_idx": demo_start_idx, "demo_end_idx": demo_end_idx,
                 "held_out": bool((colour, rel) in HELD_OUT)}

@@ -1,7 +1,7 @@
 \section{Results So Far}
 \label{sec:results}
 
-All numbers below are offline validation metrics on the 300 validation pairs (seed 0 only), measured every 1000 steps; closed-loop success in the simulator is the next step (Section~\ref{sec:plan}). ``Pick'' is the fraction of queries whose predicted pick patch is the target's patch; ``goal within 2~cm'' is the fraction whose decoded goal lies within the task tolerance; ``both'' requires both.
+All numbers below are offline validation metrics on the 300 validation pairs (seed 0 only); closed-loop success in the simulator is the next step (Section~\ref{sec:plan}). In Table~\ref{tab:offline} ``pick'' is the fraction of queries whose predicted pick patch is the target's patch, the training target; ``goal within 2~cm'' is the fraction whose decoded goal lies within the task tolerance; ``both'' requires both. From Table~\ref{tab:swap} on, the pick is scored \emph{per object}: the decoded pick is snapped to the nearest cylinder, exactly as the simulator evaluator executes it.
 
 \begin{table}[H]
 \centering\small
@@ -21,8 +21,28 @@ Re-pairing + demo scenes + label augmentation & 7000 & 0.65 & 0.96 & 0.63 & 0.66
 
 \textbf{Memorisation with fixed pairs.} The first run reached pick accuracy 0.99 on its training scenes and 0.56 on validation, which is close to chance among the cylinders of a scene and gets worse with more distractors. The model had learned the 3000 scenes, not the mapping from demonstration to action. This is the failure the review predicted for small paired datasets and is kept as the data-design ablation.
 
-\textbf{Goal inference works.} With re-pairing and label augmentation, the decoded goal lies within 2~cm of the correct relation in 96\% of validation queries (median error 0.7~cm) and in 98\% of the held-out combinations, so the relation is read from the demonstration and applied to the moved cup rather than memorised per colour.
+\textbf{Goal inference works.} With re-pairing and label augmentation, the decoded goal lies within 2~cm of the correct relation in 96\% of validation queries (median error 0.7~cm) and in 98\% of the held-out combinations. The swap test below confirms that the relation is read from the demonstration: replacing the demonstration with one of another feasible relation moves the goal to the new relation in 98\% of 157 queries and leaves it at the old goal in none.
 
-\textbf{Object selection is the open problem.} Pick accuracy plateaus at 0.64--0.66 whatever the head or token grid. Diagnostics on the cached tokens show the information is present: a linear probe reads the cylinder colour from a pooled token with 99.7\% accuracy, and an oracle bilinear matching probe between the demonstration's moved object and the query's cylinders reaches 0.85--0.89. The model therefore lacks an effective matching pathway rather than the signal. The fix under test trains the pick head on mask-pooled demonstration-object tokens matched against query patches, which is the pathway the probe used. \todo{result of this fix; then the three-seed main runs}
+\textbf{The model ignores which object was demonstrated.} Pick accuracy plateaus at 0.64--0.66 whatever the head or token grid, and a diagnostic shows why (Table~\ref{tab:swap}). We count, for each validation query, the cylinders that could legally be moved to the goal (on the goal's side of the table and at least 10~cm from it, the generator's constraints). In 124 of the 300 scenes only one cylinder qualifies; in the other 176 the model's per-object pick accuracy is 0.46, exactly the 0.46 expected from choosing uniformly among the legal cylinders, and every wrong pick (96 of 96) is one of them. Swapping the demonstration for one whose moved cylinder has the colour of another legal cylinder, with the same relation, leaves the pick unchanged as often as it moves it. The policy thus reads the relation from the demonstration but selects the object by geometry alone: the relation is a large displacement relative to the cup, while the object's identity requires two steps (find which cylinder moved in the demonstration, then find that colour in the new scene) that nothing in the loss rewards directly. The training pick loss stays near $\ln 2$, the signature of a coin flip between two legal cylinders. The information is available: a linear probe reads the cylinder colour from a pooled token with 99.7\% accuracy, and a matching probe given the demonstrated cylinder's token finds its patch in the query 85--89\% of the time.
+
+\begin{table}[H]
+\centering\small
+\caption{Does the decision model use the demonstrated object? Validation pairs; picks scored per object. ``Legal'' cylinders are those that could be moved to the goal; chance is a uniform choice among them. Swap tests keep the query scene and replace only the demonstration (216 pick swaps, 157 relation swaps).}
+\label{tab:swap}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Augmented model & Bilinear pick head & Chance among legal \\
+ & (7000 steps) & (4000 steps) & cylinders \\
+\midrule
+Pick accuracy, all 300 queries & 0.68 & 0.67 & 0.69 \\
+Pick accuracy, 176 queries with $\ge$2 legal cylinders & 0.46 & 0.46 & 0.46 \\
+Pick follows a demonstration of another legal cylinder's colour & 0.43 & 0.40 & \\
+Pick stays on the original target despite that demonstration & 0.44 & 0.49 & \\
+Goal follows a demonstration of another relation & 0.98 & 0.90 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Giving the model a pathway for the demonstrated object.} The fixes under test target the missing step directly. (i) An auxiliary pointer finds the demonstrated cylinder in the demonstration's start and end frames, trained with labels the generator already records, so nothing privileged is used at test time; the appearance of the pointed-at cells forms a descriptor, and the pick adds a match score between that descriptor and every query patch. (ii) The mean colour of each token cell is appended to the frozen tokens, since DINOv2 is trained with colour-jitter augmentation and its features are partly colour-invariant. The swap tests are now computed at every evaluation, so a fix is accepted only if the pick follows a swapped demonstration. \todo{screening results: unchanged model at 20k steps; pointer; pointer with colour; colour only}
 
 \textbf{Sorting under physics.} The scripted sorting expert went through three revisions driven by the physics check: 10/12, then 9/12 after the first fixes exposed a second failure (the palm of the tilted hand hitting the rim of a 9~cm cylinder, and near-top grasps pivoting to $90^\circ$), then 7/7 with 7~cm tall cylinders, a grasp at 55\% of the object height, and the obstacle-aware approach. The third run stopped after seven episodes on a scene that needed three cylinders of one type when the environment pool held two; this is a configuration limit, now raised. \todo{complete sorting check, then dataset, training and closed-loop sorting evaluation}

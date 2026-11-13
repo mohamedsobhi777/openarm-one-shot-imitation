@@ -29,7 +29,8 @@ from openarm_isaac.isaac_scene import TableScene
 from openarm_isaac.task_env import TaskEnv
 from icl.camera import CAM, CYL_HEIGHT, TABLE_Z
 from icl.encode import FrozenEncoder
-from icl.model import ICLModel, decode
+from icl.cache_rgb import cell_rgb
+from icl.model import build_model, decode
 
 scene = TableScene(app); scene.build_world(); scene.load_robot()
 env = TaskEnv(scene)
@@ -40,13 +41,23 @@ scene.start_physics(); env.start()
 ck = torch.load(CKPT, map_location="cuda", weights_only=False)
 cfg = ck["config"]; cams = cfg["cams"].split(",")
 enc = FrozenEncoder(grids=ck["grids"])   # same pooling as the training cache
-model = ICLModel(in_dim=enc.dim, d=cfg["d"], grids={c: ck["grids"][c] for c in cams}, n_cross=cfg["n_cross"], n_spatial=cfg["n_spatial"], diff_tokens=cfg.get("diff_tokens", False), pick_head=cfg.get("pick_head", "linear")).cuda()
+model = build_model(cfg, {c: ck["grids"][c] for c in cams}, in_dim=enc.dim).cuda()
 model.load_state_dict(ck["model"]); model.eval()
 grid = ck["grids"]["overhead"]; ppx = CAM.res / grid
 
 
+RGB = cfg.get("rgb", False)   # the model also reads the mean colour of every token cell (icl.cache_rgb)
+
+
 def encode_frame(imgs):
-    return {c: enc(c, imgs[c][None])[0] for c in cams}          # (1, T, D) per cam
+    """(1, T, D[+3]) tokens per camera, built exactly like the training cache."""
+    out = {}
+    for c in cams:
+        t = enc(c, imgs[c][None])[0].float()
+        if RGB:
+            t = torch.cat([t, torch.from_numpy(cell_rgb(imgs[c], ck["grids"][c]))[None].to(t)], dim=-1)
+        out[c] = t
+    return out
 
 
 def predict(frames):

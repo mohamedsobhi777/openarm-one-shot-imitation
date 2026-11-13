@@ -8,7 +8,9 @@ import numpy as np
 import torch
 from .camera import CAM, CYL_HEIGHT, TABLE_Z
 from .data import PairDataset
-from .model import ICLModel, decode, loss_fn
+from .model import build_model, decode, loss_fn
+from .data import feasible_cyls
+from .diag import snap, swap_tests
 
 
 def collate(items):
@@ -24,7 +26,10 @@ def collate(items):
 
 
 @torch.no_grad()
-def evaluate(model, ds, dev, batch=64, pick_tol_px=None):
+def evaluate(model, ds, dev, batch=64, pick_tol_px=None, swaps=True):
+    """Metrics on fixed pairs. Pick is scored per patch (the training target) and per object (the decoded pick
+    snapped to the nearest cylinder, as the simulator evaluator does); `multi` restricts to queries where at least two
+    cylinders could legally reach the goal, i.e. where the demonstrated object is needed. Swap tests: icl.diag."""
     model.eval()
     dl = torch.utils.data.DataLoader(ds, batch_size=batch, shuffle=False, collate_fn=collate, num_workers=2)
     ppx = ds.ppx
@@ -34,23 +39,45 @@ def evaluate(model, ds, dev, batch=64, pick_tol_px=None):
         tokens = {c: t.to(dev) for c, t in b["tokens"].items()}
         with torch.autocast("cuda", dtype=torch.bfloat16):
             out = model(tokens)
-        d = decode({k: v.float() for k, v in out.items()}, ds.grid, ppx)
+        out = {k: v.float() for k, v in out.items()}
+        d = decode(out, ds.grid, ppx)
         pick_err = (d["pick"].cpu() - b["pick_px"]).norm(dim=-1)
         goal_xy = torch.from_numpy(CAM.unproject(d["goal"].cpu().numpy(), TABLE_Z + CYL_HEIGHT / 2)[:, :2]).float()
         goal_err = (goal_xy - b["goal_xy"]).norm(dim=-1)
         pick_ok = (out["pick_logits"].argmax(-1).cpu() == b["pick_idx"])
+        pick_np = d["pick"].cpu().numpy()
+        ptr_ok = None
+        if "dptr_start_logits" in out:
+            ptr_ok = ((out["dptr_start_logits"].argmax(-1).cpu() == b["demo_start_idx"]) & (out["dptr_end_logits"].argmax(-1).cpu() == b["demo_end_idx"]))
         for i in range(len(pick_err)):
-            rows.append({"pair": int(b["pair"][i]), "held_out": bool(b["held_out"][i]), "pick_patch_ok": bool(pick_ok[i]),
-                         "pick_err_px": float(pick_err[i]), "goal_err_m": float(goal_err[i])})
+            k, hi, c = int(b["pair"][i]), int(b["half_i"][i]), int(b["cyl"][i])
+            rec = ds.pairs[k]["demo" if hi == 0 else "execution"]
+            r = {"pair": k, "held_out": bool(b["held_out"][i]), "pick_patch_ok": bool(pick_ok[i]), "pick_err_px": float(pick_err[i]),
+                 "goal_err_m": float(goal_err[i]), "pick_obj_ok": snap(ds, k, hi, pick_np[i]) == c,
+                 "n_feasible": len(set(feasible_cyls(rec, b["goal_xy"][i].numpy())) | {c})}
+            if ptr_ok is not None:
+                r["demo_ptr_ok"] = bool(ptr_ok[i])
+            rows.append(r)
     model.train()
+
     def summ(rs):
         if not rs: return {}
-        return {"n": len(rs), "pick_patch_acc": float(np.mean([r["pick_patch_ok"] for r in rs])),
-                "pick_within_2cm": float(np.mean([r["pick_err_px"] < pick_tol_px for r in rs])),
-                "goal_err_cm_median": float(100 * np.median([r["goal_err_m"] for r in rs])),
-                "goal_within_2cm": float(np.mean([r["goal_err_m"] < 0.02 for r in rs])),
-                "both_ok": float(np.mean([r["pick_patch_ok"] and r["goal_err_m"] < 0.02 for r in rs]))}
-    return {"all": summ(rows), "seen": summ([r for r in rows if not r["held_out"]]), "held_out": summ([r for r in rows if r["held_out"]])}, rows
+        multi = [r for r in rs if r["n_feasible"] >= 2]
+        m = {"n": len(rs), "pick_patch_acc": float(np.mean([r["pick_patch_ok"] for r in rs])),
+             "pick_within_2cm": float(np.mean([r["pick_err_px"] < pick_tol_px for r in rs])),
+             "pick_obj_acc": float(np.mean([r["pick_obj_ok"] for r in rs])),
+             "pick_obj_acc_multi": float(np.mean([r["pick_obj_ok"] for r in multi])) if multi else None, "n_multi": len(multi),
+             "goal_err_cm_median": float(100 * np.median([r["goal_err_m"] for r in rs])),
+             "goal_within_2cm": float(np.mean([r["goal_err_m"] < 0.02 for r in rs])),
+             "both_ok": float(np.mean([r["pick_patch_ok"] and r["goal_err_m"] < 0.02 for r in rs])),
+             "both_obj_ok": float(np.mean([r["pick_obj_ok"] and r["goal_err_m"] < 0.02 for r in rs]))}
+        if "demo_ptr_ok" in rs[0]:
+            m["demo_ptr_acc"] = float(np.mean([r["demo_ptr_ok"] for r in rs]))
+        return m
+    res = {"all": summ(rows), "seen": summ([r for r in rows if not r["held_out"]]), "held_out": summ([r for r in rows if r["held_out"]])}
+    if swaps and not ds.augment:
+        res["swap"] = swap_tests(model, ds, dev)
+    return res, rows
 
 
 def main():
@@ -66,15 +93,18 @@ def main():
     ap.add_argument("--tokens-dir", default="tokens", help="token cache folder inside each dataset dir")
     ap.add_argument("--diff-tokens", action="store_true", help="add demo change tokens (end - start) as a third demo frame")
     ap.add_argument("--no-augment", action="store_true", help="re-pairing only, without (cylinder, relation) label augmentation (ablation)")
+    ap.add_argument("--rgb", action="store_true", help="append the mean colour of each token cell (needs icl.cache_rgb)")
+    ap.add_argument("--demo-pointer", action="store_true", help="auxiliary pointers to the demonstrated object; pick matches its appearance")
+    ap.add_argument("--ptr-weight", type=float, default=1.0, help="weight of the demo pointer loss")
     a = ap.parse_args()
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     dev = "cuda"
     cams = a.cams.split(",")
     tr = PairDataset(a.train_dir, split="seen", cams=cams, max_pairs=a.max_pairs, repair=not a.fixed_pairs, demo_scenes=not a.fixed_pairs,
-                     augment=not (a.fixed_pairs or a.no_augment), tokens_dir=a.tokens_dir)
-    va = PairDataset(a.val_dir, split="all", cams=cams, tokens_dir=a.tokens_dir)
+                     augment=not (a.fixed_pairs or a.no_augment), tokens_dir=a.tokens_dir, rgb=a.rgb)
+    va = PairDataset(a.val_dir, split="all", cams=cams, tokens_dir=a.tokens_dir, rgb=a.rgb)
     grids = {c: tr.meta["cams"][c]["grid"] for c in cams}
-    model = ICLModel(in_dim=tr.meta["dim"], d=a.d, grids=grids, n_cross=a.n_cross, n_spatial=a.n_spatial, diff_tokens=a.diff_tokens, pick_head=a.pick_head).to(dev)
+    model = build_model(vars(a), grids, in_dim=tr.meta["dim"]).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.05)   # fp32 master weights; bf16 autocast
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=a.steps, pct_start=0.05)
     dl = torch.utils.data.DataLoader(tr, batch_size=a.batch, shuffle=True, collate_fn=collate, num_workers=4, drop_last=True, persistent_workers=True)
@@ -86,10 +116,10 @@ def main():
     while step < a.steps:
         for b in dl:
             tokens = {c: t.to(dev, non_blocking=True) for c, t in b["tokens"].items()}
-            tgt = {k: b[k].to(dev) for k in ("pick_idx", "goal_idx", "pick_off", "goal_off")}
+            tgt = {k: b[k].to(dev) for k in ("pick_idx", "goal_idx", "pick_off", "goal_off", "demo_start_idx", "demo_end_idx")}
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 o = model(tokens)
-            loss, parts = loss_fn({k: v.float() for k, v in o.items()}, tgt)
+            loss, parts = loss_fn({k: v.float() for k, v in o.items()}, tgt, ptr_weight=a.ptr_weight)
             opt.zero_grad(set_to_none=True); loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step(); sched.step(); step += 1
@@ -98,9 +128,9 @@ def main():
             if step % a.eval_every == 0 or step == a.steps:
                 m, _ = evaluate(model, va, dev)
                 log.append({"step": step, **m}); (out / "log.json").write_text(json.dumps(log, indent=1))
-                print(f"  eval@{step}: all {m['all']} | held_out {m['held_out']}", flush=True)
-                if m["all"]["both_ok"] >= best:
-                    best = m["all"]["both_ok"]; torch.save({"model": model.state_dict(), "config": vars(a), "grids": grids, "step": step}, out / "best.pt")
+                print(f"  eval@{step}: all {m['all']} | held_out {m['held_out']} | swap {m.get('swap')}", flush=True)
+                if m["all"]["both_obj_ok"] >= best:   # per-object pick, as executed in the simulator
+                    best = m["all"]["both_obj_ok"]; torch.save({"model": model.state_dict(), "config": vars(a), "grids": grids, "step": step}, out / "best.pt")
                 torch.save({"model": model.state_dict(), "config": vars(a), "grids": grids, "step": step}, out / "last.pt")
             if step >= a.steps:
                 break
