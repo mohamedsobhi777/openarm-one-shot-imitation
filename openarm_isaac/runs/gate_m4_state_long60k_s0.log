@@ -1,0 +1,51 @@
+state oracle: train scenes 12881, val pairs 300, params 0.83 M
+step 500 pick 1.571 goal_cm 12.79 10s
+step 1000 pick 1.397 goal_cm 12.73 20s
+step 1500 pick 1.277 goal_cm 7.63 29s
+step 2000 pick 0.979 goal_cm 8.13 39s
+step 2500 pick 0.828 goal_cm 7.57 49s
+step 3000 pick 0.903 goal_cm 7.27 59s
+step 3500 pick 0.559 goal_cm 5.53 68s
+step 4000 pick 0.810 goal_cm 3.90 78s
+step 4500 pick 0.784 goal_cm 2.16 88s
+step 5000 pick 0.738 goal_cm 1.97 98s
+  eval@5000: all {'n': 300, 'pick_obj_acc': 0.6933333333333334, 'pick_obj_acc_multi': 0.48295454545454547, 'goal_err_cm_median': 1.9380141980946064, 'goal_within_2cm': 0.52, 'both_obj_ok': 0.37} | held_out {'n': 47, 'pick_obj_acc': 0.6595744680851063, 'pick_obj_acc_multi': 0.375, 'goal_err_cm_median': 2.270860970020294, 'goal_within_2cm': 0.44680851063829785, 'both_obj_ok': 0.3191489361702128} | swap {'pick_swaps': 216, 'pick_follow': 0.44907407407407407, 'pick_stay': 0.3888888888888889, 'rel_swaps': 157, 'rel_follow': 0.6560509554140127, 'rel_stay': 0.006369426751592357}
+step 5500 pick 0.717 goal_cm 1.84 109s
+step 6000 pick 0.635 goal_cm 1.17 119s
+step 6500 pick 0.590 goal_cm 0.84 129s
+step 7000 pick 0.616 goal_cm 1.12 137s
+step 7500 pick 0.675 goal_cm 0.64 146s
+step 8000 pick 0.546 goal_cm 0.73 154s
+step 8500 pick 0.631 goal_cm 0.66 162s
+step 9000 pick 0.484 goal_cm 0.57 171s
+step 9500 pick 0.502 goal_cm 0.68 179s
+step 10000 pick 0.515 goal_cm 0.68 191s
+  eval@10000: all {'n': 300, 'pick_obj_acc': 0.7033333333333334, 'pick_obj_acc_multi': 0.5, 'goal_err_cm_median': 0.8943720255047083, 'goal_within_2cm': 0.98, 'both_obj_ok': 0.6866666666666666} | held_out {'n': 47, 'pick_obj_acc': 0.48936170212765956, 'pick_obj_acc_multi': 0.041666666666666664, 'goal_err_cm_median': 0.7685390766710043, 'goal_within_2cm': 1.0, 'both_obj_ok': 0.48936170212765956} | swap {'pick_swaps': 216, 'pick_follow': 0.44907407407407407, 'pick_stay': 0.4722222222222222, 'rel_swaps': 157, 'rel_follow': 1.0, 'rel_stay': 0.0}
+step 10500 pick 0.533 goal_cm 0.84 205s
+step 11000 pick 0.384 goal_cm 0.73 217s
+step 11500 pick 0.210 goal_cm 0.66 229s
+step 12000 pick 0.200 goal_cm 0.51 242s
+step 12500 pick 0.059 goal_cm 0.80 254s
+step 13000 pick 0.030 goal_cm 0.69 266s
+step 13500 pick 0.035 goal_cm 0.73 279s
+step 14000 pick 0.013 goal_cm 0.44 291s
+step 14500 pick 0.046 goal_cm 0.77 304s
+step 15000 pick 0.018 goal_cm 0.44 316s
+  eval@15000: all {'n': 300, 'pick_obj_acc': 1.0, 'pick_obj_acc_multi': 1.0, 'goal_err_cm_median': 0.7441528374329209, 'goal_within_2cm': 0.9933333333333333, 'both_obj_ok': 0.9933333333333333} | held_out {'n': 47, 'pick_obj_acc': 1.0, 'pick_obj_acc_multi': 1.0, 'goal_err_cm_median': 0.7207143120467663, 'goal_within_2cm': 1.0, 'both_obj_ok': 1.0} | swap {'pick_swaps': 216, 'pick_follow': 1.0, 'pick_stay': 0.0, 'rel_swaps': 157, 'rel_follow': 1.0, 'rel_stay': 0.0}
+step 15500 pick 0.016 goal_cm 0.48 330s
+step 16000 pick 0.006 goal_cm 0.55 342s
+step 16500 pick 0.029 goal_cm 0.54 355s
+step 17000 pick 0.002 goal_cm 0.51 367s
+step 17500 pick 0.019 goal_cm 0.54 380s
+step 18000 pick 0.052 goal_cm 0.43 392s
+step 18500 pick 0.028 goal_cm 0.65 400s
+step 19000 pick 0.008 goal_cm 0.43 409s
+step 19500 pick 0.011 goal_cm 0.51 417s
+step 20000 pick 0.026 goal_cm 0.45 426s
+  eval@20000: all {'n': 300, 'pick_obj_acc': 1.0, 'pick_obj_acc_multi': 1.0, 'goal_err_cm_median': 0.7129311095923185, 'goal_within_2cm': 0.9666666666666667, 'both_obj_ok': 0.9666666666666667} | held_out {'n': 47, 'pick_obj_acc': 1.0, 'pick_obj_acc_multi': 1.0, 'goal_err_cm_median': 0.6786358542740345, 'goal_within_2cm': 1.0, 'both_obj_ok': 1.0} | swap {'pick_swaps': 216, 'pick_follow': 1.0, 'pick_stay': 0.0, 'rel_swaps': 157, 'rel_follow': 1.0, 'rel_stay': 0.0}
+step 20500 pick 0.154 goal_cm 0.47 434s
+step 21000 pick 0.010 goal_cm 0.43 441s
+step 21500 pick 0.004 goal_cm 0.40 448s
+step 22000 pick 0.001 goal_cm 0.66 455s
+step 22500 pick 0.005 goal_cm 0.42 462s
+step 23000 pick 0.010 goal_cm 0.50 469s

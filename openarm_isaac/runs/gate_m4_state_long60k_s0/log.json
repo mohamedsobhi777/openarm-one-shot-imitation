@@ -1,0 +1,110 @@
+[
+ {
+  "step": 5000,
+  "all": {
+   "n": 300,
+   "pick_obj_acc": 0.6933333333333334,
+   "pick_obj_acc_multi": 0.48295454545454547,
+   "goal_err_cm_median": 1.9380141980946064,
+   "goal_within_2cm": 0.52,
+   "both_obj_ok": 0.37
+  },
+  "held_out": {
+   "n": 47,
+   "pick_obj_acc": 0.6595744680851063,
+   "pick_obj_acc_multi": 0.375,
+   "goal_err_cm_median": 2.270860970020294,
+   "goal_within_2cm": 0.44680851063829785,
+   "both_obj_ok": 0.3191489361702128
+  },
+  "swap": {
+   "pick_swaps": 216,
+   "pick_follow": 0.44907407407407407,
+   "pick_stay": 0.3888888888888889,
+   "rel_swaps": 157,
+   "rel_follow": 0.6560509554140127,
+   "rel_stay": 0.006369426751592357
+  }
+ },
+ {
+  "step": 10000,
+  "all": {
+   "n": 300,
+   "pick_obj_acc": 0.7033333333333334,
+   "pick_obj_acc_multi": 0.5,
+   "goal_err_cm_median": 0.8943720255047083,
+   "goal_within_2cm": 0.98,
+   "both_obj_ok": 0.6866666666666666
+  },
+  "held_out": {
+   "n": 47,
+   "pick_obj_acc": 0.48936170212765956,
+   "pick_obj_acc_multi": 0.041666666666666664,
+   "goal_err_cm_median": 0.7685390766710043,
+   "goal_within_2cm": 1.0,
+   "both_obj_ok": 0.48936170212765956
+  },
+  "swap": {
+   "pick_swaps": 216,
+   "pick_follow": 0.44907407407407407,
+   "pick_stay": 0.4722222222222222,
+   "rel_swaps": 157,
+   "rel_follow": 1.0,
+   "rel_stay": 0.0
+  }
+ },
+ {
+  "step": 15000,
+  "all": {
+   "n": 300,
+   "pick_obj_acc": 1.0,
+   "pick_obj_acc_multi": 1.0,
+   "goal_err_cm_median": 0.7441528374329209,
+   "goal_within_2cm": 0.9933333333333333,
+   "both_obj_ok": 0.9933333333333333
+  },
+  "held_out": {
+   "n": 47,
+   "pick_obj_acc": 1.0,
+   "pick_obj_acc_multi": 1.0,
+   "goal_err_cm_median": 0.7207143120467663,
+   "goal_within_2cm": 1.0,
+   "both_obj_ok": 1.0
+  },
+  "swap": {
+   "pick_swaps": 216,
+   "pick_follow": 1.0,
+   "pick_stay": 0.0,
+   "rel_swaps": 157,
+   "rel_follow": 1.0,
+   "rel_stay": 0.0
+  }
+ },
+ {
+  "step": 20000,
+  "all": {
+   "n": 300,
+   "pick_obj_acc": 1.0,
+   "pick_obj_acc_multi": 1.0,
+   "goal_err_cm_median": 0.7129311095923185,
+   "goal_within_2cm": 0.9666666666666667,
+   "both_obj_ok": 0.9666666666666667
+  },
+  "held_out": {
+   "n": 47,
+   "pick_obj_acc": 1.0,
+   "pick_obj_acc_multi": 1.0,
+   "goal_err_cm_median": 0.6786358542740345,
+   "goal_within_2cm": 1.0,
+   "both_obj_ok": 1.0
+  },
+  "swap": {
+   "pick_swaps": 216,
+   "pick_follow": 1.0,
+   "pick_stay": 0.0,
+   "rel_swaps": 157,
+   "rel_follow": 1.0,
+   "rel_stay": 0.0
+  }
+ }
+]

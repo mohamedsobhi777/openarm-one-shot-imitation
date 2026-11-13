@@ -1,0 +1,16 @@
+{
+ "train_dir": "../data/rel_train",
+ "val_dir": "../data/rel_val",
+ "out": "../runs/gate_m4_state_auxmoved_s0",
+ "steps": 8000,
+ "batch": 64,
+ "lr": 0.0003,
+ "seed": 0,
+ "eval_every": 1000,
+ "tokens_dir": "tokens_pool2",
+ "aux_moved": true,
+ "moved_flag": false,
+ "model": "state_oracle",
+ "n_train": 12881,
+ "params": 828676
+}

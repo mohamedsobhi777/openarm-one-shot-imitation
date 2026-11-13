@@ -1,0 +1,18 @@
+{
+ "train_dir": "../data/rel_train",
+ "val_dir": "../data/rel_val",
+ "out": "../runs/gate_m4_state_pickonly_s0",
+ "steps": 8000,
+ "batch": 64,
+ "lr": 0.0003,
+ "seed": 0,
+ "eval_every": 1000,
+ "tokens_dir": "tokens_pool2",
+ "aux_moved": false,
+ "moved_flag": false,
+ "match": false,
+ "goal_weight": 0.0,
+ "model": "state_oracle",
+ "n_train": 12881,
+ "params": 828676
+}

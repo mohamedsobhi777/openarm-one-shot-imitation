@@ -43,6 +43,28 @@ Goal follows a demonstration of another relation & 0.98 & 0.90 & \\
 \end{tabular}
 \end{table}
 
-\textbf{Giving the model a pathway for the demonstrated object.} The fixes under test target the missing step directly. (i) An auxiliary pointer finds the demonstrated cylinder in the demonstration's start and end frames, trained with labels the generator already records, so nothing privileged is used at test time; the appearance of the pointed-at cells forms a descriptor, and the pick adds a match score between that descriptor and every query patch. (ii) The mean colour of each token cell is appended to the frozen tokens, since DINOv2 is trained with colour-jitter augmentation and its features are partly colour-invariant. The swap tests are now computed at every evaluation, so a fix is accepted only if the pick follows a swapped demonstration. \todo{screening results: unchanged model at 20k steps; pointer; pointer with colour; colour only}
+\textbf{With exact states the rule is learnable, but it emerges late.} Is the failure one of perception or of learning? With the exact object states of the oracle (Section~\ref{sec:model}), the rule ``find the cylinder that moved in the demonstration, then pick the query cylinder of the same colour'' yields the correct label for 100\% of training and validation samples. Yet at the 8000 steps of the screening budget the oracle behaves exactly like the image model (Table~\ref{tab:oracle}): it learns the goal and picks at chance among the legal cylinders, and neither an auxiliary loss pointing at the moved object nor a privileged input flag marking it changes this. Three changes do. Down-weighting the goal loss twenty-fold lets the colour rule appear within 8000 steps, at the cost of the goal. Training longer lets both appear: with a 60k-step schedule the goal is learned by step 10k while the pick loss sits near $\ln 2$, then the pick loss falls abruptly from 0.5 to 0.01 between steps 10k and 14k, and from then on the pick follows every swapped demonstration. The pointer-and-match pathway removes the delay, with both pick and goal correct in 94\% of validation queries after 8000 steps. Learning the goal first and then switching abruptly to the object rule is a slow phase transition that the image model's earlier runs (at most 7000 steps) never reached; missing information is not the cause. Given good enough frozen tokens, an explicit match pathway or a longer schedule should therefore fix the image model too, which is what the screening runs test.
+
+\begin{table}[H]
+\centering\small
+\caption{State oracle: the same decision task from exact object positions and colours (validation pairs, seed 0, last evaluation). ``Pick, $\ge$2 legal'': per-object pick accuracy on the 176 queries where at least two cylinders can legally reach the goal (chance 0.46). ``Follows swap'': the pick moves to the cylinder whose colour a swapped demonstration shows (216 swaps; a colour-blind policy scores about 0.45).}
+\label{tab:oracle}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Oracle variant & Steps & Pick, $\ge$2 legal & Follows swap & Goal $\le$2~cm & Both \\
+\midrule
+Transformer & 8k & 0.45 & 0.46 & 0.97 & 0.66 \\
+\quad + auxiliary pointer to the moved object & 8k & 0.48 & 0.46 & 0.91 & 0.63 \\
+\quad + moved object flagged in the input (privileged) & 8k & 0.46 & 0.44 & 1.00 & 0.68 \\
+\quad goal loss weight 0.05 & 8k & 0.92 & 0.91 & 0.10 & 0.09 \\
+\quad pick loss only & 8k & 0.30 & 0.52 & -- & -- \\
+\quad 60k-step schedule (stopped at 20k) & 10k & 0.50 & 0.45 & 0.98 & 0.69 \\
+ & 20k & 1.00 & 1.00 & 0.97 & 0.97 \\
+Pointer + match pathway & 8k & 0.96 & 0.98 & 0.94 & 0.94 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Giving the image model a pathway for the demonstrated object.} The fixes under test target the missing step directly. (i) An auxiliary pointer finds the demonstrated cylinder in the demonstration's start and end frames, trained with labels the generator already records, so nothing privileged is used at test time; the appearance of the pointed-at cells forms a descriptor, and the pick adds a match score between that descriptor and every query patch. (ii) The mean colour of each token cell is appended to the frozen tokens, since DINOv2 is trained with colour-jitter augmentation and its features are partly colour-invariant. The swap tests are now computed at every evaluation, so a fix is accepted only if the pick follows a swapped demonstration. \todo{screening results: unchanged model at 20k steps; pointer; pointer with colour; colour only}
 
 \textbf{Sorting under physics.} The scripted sorting expert went through three revisions driven by the physics check: 10/12, then 9/12 after the first fixes exposed a second failure (the palm of the tilted hand hitting the rim of a 9~cm cylinder, and near-top grasps pivoting to $90^\circ$), then 7/7 with 7~cm tall cylinders, a grasp at 55\% of the object height, and the obstacle-aware approach. The third run stopped after seven episodes on a scene that needed three cylinders of one type when the environment pool held two; this is a configuration limit, now raised. \todo{complete sorting check, then dataset, training and closed-loop sorting evaluation}
