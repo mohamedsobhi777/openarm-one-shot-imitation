@@ -1,7 +1,7 @@
 \section{Remaining Experiments and Compute}
 \label{sec:plan}
 
-The runs in Table~\ref{tab:plan} are under way; none of their results is reported above. Done and reported: the demonstrated-object screening, the state oracle, three seeds and the ablations on the test split, the closed-loop evaluation of the main model with its controls and the executor's ceiling, the sorting check and datasets, and the plain sorting model (Section~\ref{sec:results}). Offline runs execute on rented Colab GPUs (A100 or L4, whichever is available) from the token caches, while the laptop runs the simulator stages one at a time (the simulator and a training job together exhaust its 31~GB of RAM, and GPU contention slowed physics episodes by up to ten times). The offline runs so far used 28 of the 237 Colab compute units we had.
+The runs in Table~\ref{tab:plan} are under way; none of their results is reported above. Done and reported: the demonstrated-object screening, the state oracle, three seeds and the ablations on the test split, the closed-loop evaluation of the main model with its controls, three training seeds and the executor's ceiling, the sorting check and datasets, the sorting models with the pathway, and closed-loop sorting for the best of them (Section~\ref{sec:results}). Offline runs execute on rented Colab GPUs (A100 or L4, whichever is available) from the token caches, while the laptop runs the simulator stages, at most two at a time: two simulator processes use 27 of its 31~GB of RAM and each runs about 1.4 times slower than alone, and a training job beside the simulator exhausts the RAM. The offline runs so far used 84 of the 237 Colab compute units we had, about 45 for training and evaluation and the rest for two runtimes that stayed allocated after their queues had ended.
 
 \begin{table}[H]
 \centering\small
@@ -11,15 +11,13 @@ The runs in Table~\ref{tab:plan} are under way; none of their results is reporte
 \toprule
 Run & Purpose & Where, time \\
 \midrule
-Sorting: pointer + match, goal given the pick, both (15k steps each) & does the pathway remove the sorting shortcut, and which part matters & Colab A100 and L4, about 1--2~h \\
-Closed-loop relational, main model seeds 1 and 2, 50 episodes each & seed variance in closed loop & laptop, 1.2~h \\
-Relation switch rerun, 50 pairs & the control with the fixed evaluator & laptop, 1.3~h \\
-Closed-loop sorting: informative and scripted ceiling (50), no demo / final image / other rule (30) & rule inference under physics & laptop, about 4~h \\
+Sorting: destination pointer, rule relabelling, both, and rule relabelling for the plain model (15k steps each) & does the bin follow the demonstration once the scene alone cannot predict it, and which change matters & Colab A100, about 4~h \\
+Closed-loop sorting with the best of these: informative (50), no demo / final image / other rule (30) & rule inference under physics & laptop, about 3~h \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Roughly one day of GPU time gives the core results at one evaluation seed and two days with three seeds. After the headline results, in order of value: physics demonstrations with the arm visible for the meaning-preserving control; flow-matching versus the pointer/regression heads at matched steps and three seeds~\cite{ding2026contextflow}; query-side fine-tuning of the encoder and the object-token arm; the pour extension only if a scripted expert succeeds under full physics first.
+After these, in order of value: a closed-loop rule switch for sorting (one scene executed under two demonstrations of different rules), the counterpart of the object and relation switches; two more training seeds of the sorting models; physics demonstrations with the arm visible for the meaning-preserving control; flow-matching versus the pointer/regression heads at matched steps and three seeds~\cite{ding2026contextflow}; query-side fine-tuning of the encoder and the object-token arm; the pour extension only if a scripted expert succeeds under full physics first.
 
 \textbf{Roles.} \todo{who did what, agreed by the team}
 
