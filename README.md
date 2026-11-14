@@ -56,10 +56,12 @@ $P -m icl.cache_rgb ../data/rel_train --tokens-dir tokens_pool2       # cell col
 $P -m icl.train ../data/rel_train ../data/rel_val --out ../runs/main_m1_s0 --tokens-dir tokens_pool2 --seed 0 --steps 8000 --demo-pointer
 $P -m icl.eval_ckpt ../runs/main_m1_s0/best.pt ../data/rel_test --name test   # per-object metrics and swap tests
 $P -m icl.state_oracle ../data/rel_train ../data/rel_val --out ../runs/oracle_s0 [--match]   # exact-state diagnostic
+$P -m icl.train_sort ../data/sort_train ../data/sort_val --out ../runs/sort_m0_s0 --steps 20000 --seed 0   # sorting (token cache: tokens/)
+$P -m icl.eval_sort_ckpt ../runs/sort_m0_s0/best.pt ../data/sort_test --name test   # sorting: no-demo and swapped-demo controls
 ```
 
 Closed-loop evaluation of a checkpoint in the simulator (modes: informative, no_demo, final_only, wrong_demo, switch,
-switch_obj):
+switch_obj, scripted = the expert executes the true decision):
 
 ```bash
 openarm_isaac/run_isaac.sh openarm_isaac/scripts/eval_policy.py openarm_isaac/runs/main_s0/best.pt 100 0
