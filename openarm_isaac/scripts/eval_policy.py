@@ -111,11 +111,13 @@ def run_execution(exec_task, frames, judge_task, scripted=False):
 
 
 def with_relation(task, relation, rng, max_tries=200):
-    """Copy of task with another relation (same reference position): goal = ref + relation offset, must stay in a box."""
+    """Copy of task with another relation (same reference position): goal = ref + relation offset. As in the task
+    generator, the goal must lie in the box of the arm that holds the target (task.side), so one arm does the whole
+    task; before 2026-11-14 any box was accepted and a goal across the centre line made the placement abort."""
     d = np.array(T.RELATIONS[relation])
     for _ in range(max_tries):
         goal = task.objects[task.ref].xy + d * rng.uniform(*T.OFFSET_RANGE)
-        if T.in_any_box(goal) and np.linalg.norm(goal - task.objects[task.target].xy) >= T.MIN_MOVE \
+        if T.in_box(goal, task.side) and np.linalg.norm(goal - task.objects[task.target].xy) >= T.MIN_MOVE \
                 and all(np.linalg.norm(goal - o.xy) >= T.MIN_SEP for n, o in task.objects.items() if n not in (task.target, task.ref)):
             return T.RelationalTask(relation, task.target, task.ref, task.objects, goal, list(task.distractors))
     return None
