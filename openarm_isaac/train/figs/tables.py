@@ -223,6 +223,109 @@ def sorterrors(split="test", *runs):
               f"wrong first picks {sum(wrong.values())}: {wrong}")
 
 
+def sortpicks(split="test", *runs):
+    """What the model picks where it errs, from the decisions dumped by `icl.dump_sort_pointers <ckpt> <data> <run>/
+    pointers_<split>.json all` (recorded frames, pair's own demonstration) and the recorded instance masks: the object
+    nearest to the pick (mask centroid in that frame) is an object still to sort, one already in its bin, or one the
+    rule leaves. Reported for the frames where the right decision is to stop and for those where it is to pick."""
+    from PIL import Image
+    pairs = [json.loads(l) for l in open(DATA / f"sort_{split}" / "index.jsonl")]
+
+    def nearest(ex, frame, px):
+        mask = np.asarray(Image.open(DATA / f"sort_{split}" / frame["overhead_mask"]))
+        best = (None, 1e9)
+        for n, o in ex["objects"].items():
+            ids = [int(k) for k, v in frame["mask_labels"].items() if f"/World/Objects/{o['prim']}/" in v]
+            vv, uu = np.nonzero(np.isin(mask, ids))
+            if len(uu) >= 5:
+                d = float(np.hypot(uu.mean() - px[0], vv.mean() - px[1]))
+                if d < best[1]: best = (n, d)
+        return best
+
+    for run in runs or ("sort_m2_s0",):
+        d = load(R / run / f"pointers_{split}.json")
+        if d is None:
+            print(f"% {run}: no pointers_{split}.json"); continue
+        rows = load(R / run / f"eval_{split}_rows.json"); agree = [0, 0]
+        ref = {(r["pair"], r["j"]): r["stop_pred"] for r in rows["rows"]} if rows else {}
+        at_end, before, far = {}, {}, 0
+        for i, rec in d["pairs"].items():
+            ex = pairs[int(i)]["execution"]; order = ex["order"]
+            sorted_types = {(o["colour"], o["kind"]) for o in ex["objects"].values() if o["outcome"] != "leave"}
+            for fr in rec["frames"]:
+                j = fr["j"]; end = j == len(order)
+                if (int(i), j) in ref:
+                    agree[0] += fr["stop"] == ref[(int(i), j)]; agree[1] += 1
+                tab = at_end if end else before
+                if fr["stop"]:
+                    kind = "stops"
+                else:
+                    n, dist = nearest(ex, ex["frames"][j], fr["pick_px"]); far += dist > 2 * d["patch_px"]
+                    o = ex["objects"][n]
+                    if n in order[:j]: kind = "an object already in its bin"
+                    elif o["outcome"] != "leave": kind = "an object still to sort"
+                    else:
+                        col = any(c == o["colour"] for c, _ in sorted_types); size = any(k == o["kind"] for _, k in sorted_types)
+                        kind = "a left object: " + ("colour of a sorted type" if col else "other colour") + ", " + ("size of a sorted type" if size else "other size")
+                tab[kind] = tab.get(kind, 0) + 1
+        fmt = lambda t: ", ".join(f"{k} {v}" for k, v in sorted(t.items(), key=lambda kv: -kv[1]))
+        print(f"% {run} ({split}, {len(d['pairs'])} episodes, fp32 on the CPU; stop decision agrees with eval_{split}_rows in {agree[0]}/{agree[1]} frames)")
+        print(f"%   right decision is to pick ({sum(before.values())} frames): {fmt(before)}")
+        print(f"%   right decision is to stop ({sum(at_end.values())} frames): {fmt(at_end)}")
+        print(f"%   picks farther than two patches from every object: {far}")
+
+
+def sortstoprule(*runs):
+    """Could the stop decision be read from the pick evidence? From the decision dumps of the validation and test
+    splits (<run>/pointers_{val,test}.json, written by icl.dump_sort_pointers ... all): how well the evidence (the
+    log-sum-exp of the pick logits, or their maximum) separates the frames where an object is still to sort from the
+    frames where the episode is over (AUC), and the test episodes that are right when the model's stop head is
+    replaced by a threshold on the evidence (threshold chosen on validation), next to the model's own stop head and
+    to a perfect stop decision. Steps are scored as in train_sort.evaluate (valid pick, goal within 2 cm, right stop)."""
+    def frames(d):
+        out = []
+        for i, rec in d["pairs"].items():
+            K = len(rec["exec_order"])
+            for fr in rec["frames"]:
+                out.append((int(i), fr["j"] == K, fr, rec["held_out"]))
+        return out
+
+    def auc(fs, key):
+        a = np.array([fr[key] for _, end, fr, _ in fs if not end]); b = np.array([fr[key] for _, end, fr, _ in fs if end])
+        return float(((a[:, None] > b[None, :]).sum() + 0.5 * (a[:, None] == b[None, :]).sum()) / (len(a) * len(b)))
+
+    def episodes(fs, stop_fn, held=None):
+        ok = {}
+        for i, end, fr, h in fs:
+            if held is not None and h != held: continue
+            st = stop_fn(end, fr)
+            good = st if end else (not st and fr["pick_valid"] and fr["goal_err_set_m"] < 0.02)
+            ok[i] = ok.get(i, True) and good
+        return sum(ok.values()), len(ok)
+
+    for run in runs or ("sort_m2_s0",):
+        dv, dt = load(R / run / "pointers_val.json"), load(R / run / "pointers_test.json")
+        if dv is None or dt is None or "pick_lse" not in next(iter(dt["pairs"].values()))["frames"][0]:
+            print(f"% {run}: decision dumps with the pick evidence missing"); continue
+        fv, ft = frames(dv), frames(dt)
+        print(f"% {run}: frames val {len(fv)} ({sum(e for _, e, _, _ in fv)} final), test {len(ft)} ({sum(e for _, e, _, _ in ft)} final)")
+        own = lambda end, fr: fr["stop"]
+        k, n = episodes(ft, own); kp, _ = episodes(ft, lambda end, fr: end)
+        kh, nh = episodes(ft, own, held=True); kph, _ = episodes(ft, lambda end, fr: end, held=True)
+        acc = lambda fs, fn: float(np.mean([fn(end, fr) == end for _, end, fr, _ in fs]))
+        print(f"%   own stop head: stop decision right in {acc(ft, own):.3f} of test frames, episodes right {k}/{n} ({k / n:.2f}), held-out {kh}/{nh} ({kh / nh:.2f})")
+        print(f"%   perfect stop decision: episodes right {kp}/{n} ({kp / n:.2f}), held-out {kph}/{nh} ({kph / nh:.2f})")
+        for key in ("pick_lse", "pick_max"):
+            vals = np.sort(np.unique([fr[key] for _, _, fr, _ in fv])); cands = (vals[1:] + vals[:-1]) / 2
+            accs = [acc(fv, lambda end, fr, t=t: fr[key] < t) for t in cands]
+            best = float(cands[int(np.argmax(accs))])
+            rule = lambda end, fr: fr[key] < best
+            kt, _ = episodes(ft, rule); kth, _ = episodes(ft, rule, held=True)
+            lo, hi = wilson(kt, n)
+            print(f"%   threshold on {key}: AUC val {auc(fv, key):.3f}, test {auc(ft, key):.3f}; threshold {best:.2f} (val stop accuracy {max(accs):.3f}); "
+                  f"test: stop decision right {acc(ft, rule):.3f}, episodes right {kt}/{n} ({kt / n:.2f}, {lo:.2f}--{hi:.2f}), held-out {kth}/{nh} ({kth / nh:.2f})")
+
+
 def sortclosed(run="sort_m0_s0"):
     """Closed-loop sorting (scripts/eval_sort.py): success with Wilson interval and the share of episodes that moved
     exactly the right set of objects; comment lines give the failure reasons, success by number of objects to sort
@@ -245,6 +348,42 @@ def sortclosed(run="sort_m0_s0"):
         print(f"% {m}: {sm['success']}/{sm['n']}, reasons {sm['reasons']}, success by objects to sort "
               + ", ".join(f"{k}: {sum(v)}/{len(v)}" for k, v in sorted(by_n.items()))
               + (f", followed the other rule {f(sm.get('followed_wrong_demo'))}" if m == "wrong_demo" else ""))
+
+
+def sortclosedcmp(*runs):
+    """Closed-loop sorting for several models side by side: per control, episodes, then success (Wilson interval) and
+    the share of episodes that moved exactly the right set of objects for every run; the rule switch counts pairs
+    (both executions succeed; right set in both). The scripted ceiling is the first run's (same episodes for all)."""
+    runs = runs or ("sort_m1_s0", "sort_m2_s0")
+    names = {"informative": "Informative demonstration", "switch": "Rule switch (pairs)", "final_only": "Final image only",
+             "no_demo": "No demonstration", "wrong_demo": "Demonstration of another rule"}
+    found = {}
+    for run in runs:
+        found[run] = {}
+        for fn in ("eval_sort_main_seed100.json", "eval_sort_switch_seed400.json", "eval_sort_controls_seed200.json"):
+            d = load(R / run / fn)
+            if d:
+                found[run].update(d["summary"])
+    for m, name in names.items():
+        ns = {found[r][m]["n"] for r in runs if m in found[r]}
+        cells = [name, "/".join(str(n) for n in sorted(ns)) if ns else "--"]
+        for r in runs:
+            if m not in found[r]:
+                cells += ["--", "--"]; continue
+            sm = found[r][m]; lo, hi = sm["wilson95"]
+            cells += [f"{sm['rate']:.2f} ({lo:.2f}--{hi:.2f})", f(sm["correct_object_set"])]
+        print(" & ".join(cells) + r" \\")
+    sc = next((found[r]["scripted"] for r in runs if "scripted" in found[r]), None)
+    if sc:
+        lo, hi = sc["wilson95"]
+        print(f"Scripted ceiling (true decisions) & {sc['n']} & \\multicolumn{{{2 * len(runs)}}}{{c}}{{{sc['rate']:.2f} ({lo:.2f}--{hi:.2f})}} \\\\")
+    for r in runs:
+        for m in names:
+            if m in found[r]:
+                sm = found[r][m]
+                print(f"% {r} {m}: {sm['success']}/{sm['n']}, reasons {sm['reasons']}"
+                      + (f", own demonstration {sm.get('half_a_success'):.2f}, other rule {sm.get('half_b_success'):.2f}, right set under the other rule {sm.get('half_b_correct_set'):.2f}" if m == "switch" else "")
+                      + (f", followed the other rule {f(sm.get('followed_wrong_demo'))}" if m == "wrong_demo" else ""))
 
 
 def wilson(k, n, z=1.96):
@@ -275,4 +414,4 @@ def sortswitch(*runs, fn="eval_sort_switch_seed400.json"):
 if __name__ == "__main__":
     {"screen": screen, "oracle": oracle, "closed": lambda: closed(*sys.argv[2:3]), "closedseeds": closedseeds, "main": lambda: main(sys.argv[2] if len(sys.argv) > 2 else "test"),
      "sort": lambda: sort(sys.argv[2] if len(sys.argv) > 2 else "test"), "sortclosed": lambda: sortclosed(*sys.argv[2:3]),
-     "sortswitch": lambda: sortswitch(*sys.argv[2:]), "sorterrors": lambda: sorterrors(*sys.argv[2:])}[sys.argv[1]]()
+     "sortswitch": lambda: sortswitch(*sys.argv[2:]), "sorterrors": lambda: sorterrors(*sys.argv[2:]), "sortpicks": lambda: sortpicks(*sys.argv[2:]), "sortclosedcmp": lambda: sortclosedcmp(*sys.argv[2:]), "sortstoprule": lambda: sortstoprule(*sys.argv[2:])}[sys.argv[1]]()
