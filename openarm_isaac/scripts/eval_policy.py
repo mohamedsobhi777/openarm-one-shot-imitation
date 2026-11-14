@@ -10,7 +10,9 @@ Controls (--modes): informative (normal demo), no_demo (demo frames replaced by 
 records which goal the policy went for), switch (paired: the same execution scene run with two demos of
 different relations; the scene passes only if both goals are achieved), switch_obj (paired: one demo scene shown with
 two different cylinders moved to the same goal, then the same execution scene run with each demo; passes only if
-the policy moves the demonstrated cylinder both times, the closed-loop version of the offline pick swap test).
+the policy moves the demonstrated cylinder both times, the closed-loop version of the offline pick swap test),
+scripted (ceiling: the expert executes the true decision, the true target to the true goal, on the same task
+distribution; separates decision errors from execution errors).
 
 Usage: run_isaac.sh scripts/eval_policy.py <checkpoint> <n_episodes> [seed] [--modes informative,no_demo,...] [--out file.json]
 """
@@ -87,11 +89,15 @@ def demo_frames(task):
     return start, end
 
 
-def run_execution(exec_task, frames, judge_task):
-    """Load exec_task, predict from frames (demo_start, demo_end, query encoded after loading), execute, judge."""
+def run_execution(exec_task, frames, judge_task, scripted=False):
+    """Load exec_task, predict from frames (demo_start, demo_end, query encoded after loading), execute, judge.
+    scripted=True replaces the prediction by the true target position and goal (the execution ceiling)."""
     env.load_task(exec_task)
-    query = encode_frame(scene.render())
-    pick_xy, goal_xy = predict([frames[0], frames[1], query])
+    if scripted:
+        pick_xy, goal_xy = exec_task.objects[exec_task.target].xy.copy(), exec_task.goal_xy.copy()
+    else:
+        query = encode_frame(scene.render())
+        pick_xy, goal_xy = predict([frames[0], frames[1], query])
     cyls = {n: o.xy for n, o in exec_task.objects.items() if o.kind == "cylinder"}
     picked = min(cyls, key=lambda n: np.linalg.norm(cyls[n] - pick_xy))
     info = env.ctrl[exec_task.side if True else None].pick_and_place(cyls[picked], goal_xy, object_pose=lambda: env.object_pose(exec_task, picked))
@@ -156,10 +162,12 @@ while ep < N:
     execution = T.execution_variant(demo, rng)
     ds = de = None
     for mode in MODES:
-        if mode != "switch" and ds is None:
+        if mode not in ("switch", "switch_obj", "scripted") and ds is None:
             ds, de = demo_frames(demo)
         if mode == "informative":
             r = run_execution(execution, (ds, de), execution)
+        elif mode == "scripted":
+            r = run_execution(execution, None, execution, scripted=True)
         elif mode == "no_demo":
             env.load_task(execution); q = encode_frame(scene.render())
             r = run_execution(execution, (q, q), execution)

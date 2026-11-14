@@ -75,5 +75,33 @@ def oracle():
         print(" & ".join([name] + cells) + r" \\")
 
 
+def closed(run="gate_m1_ptr_s0"):
+    """Closed-loop table from eval_policy outputs: success with Wilson interval, decision accuracy (right cylinder and
+    goal within 2 cm, per execution) and success given a right decision (the executor's share)."""
+    files = [R / run / f for f in ("eval_main_seed100.json", "eval_controls_seed200.json", "eval_scripted_seed300.json")]
+    names = {"informative": "Informative demonstration", "switch_obj": "Object switch (pairs)", "switch": "Relation switch (pairs)",
+             "final_only": "Final image only", "no_demo": "No demonstration", "wrong_demo": "Demonstration of another task",
+             "scripted": "Scripted ceiling (true decision)"}
+    order = ["informative", "switch_obj", "switch", "final_only", "no_demo", "wrong_demo", "scripted"]
+    found = {}
+    for fp in files:
+        d = load(fp)
+        if d:
+            for m in d["summary"]:
+                found[m] = (d["summary"][m], d["episodes"][m])
+    for m in order:
+        if m not in found:
+            print(f"% {m}: not run yet"); continue
+        sm, eps = found[m]
+        halves = [h for r in eps for h in ((r["a"], r["b"]) if "a" in r else (r,))]
+        dec = [h["pick_correct"] and h["goal_err_cm"] < 2.0 for h in halves]
+        ok = [h["verdict"]["success"] for h, d_ in zip(halves, dec) if d_]
+        lo, hi = sm["wilson95"]
+        cells = [str(sm["n"]), f"{sm['rate']:.2f}", f"{lo:.2f}--{hi:.2f}",
+                 "--" if m in ("wrong_demo", "scripted") else f"{np.mean(dec):.2f}",
+                 "--" if (m == "wrong_demo" or not ok) else f"{np.mean(ok):.2f}"]
+        print(" & ".join([names[m]] + cells) + r" \\")
+
+
 if __name__ == "__main__":
-    {"screen": screen, "oracle": oracle, "main": lambda: main(sys.argv[2] if len(sys.argv) > 2 else "test")}[sys.argv[1]]()
+    {"screen": screen, "oracle": oracle, "closed": closed, "main": lambda: main(sys.argv[2] if len(sys.argv) > 2 else "test")}[sys.argv[1]]()

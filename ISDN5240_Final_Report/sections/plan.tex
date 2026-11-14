@@ -1,7 +1,7 @@
 \section{Remaining Experiments and Compute}
 \label{sec:plan}
 
-The runs in Table~\ref{tab:plan} are under way or planned; none of their results is reported above. The demonstrated-object screening and the state oracle are done (Section~\ref{sec:results}). The offline runs now execute on a rented Colab L4 GPU from the 3~GB token caches, three at a time, while the laptop runs the simulator stages one at a time (the simulator and a training job together exhaust its 31~GB of RAM, and GPU contention slowed physics episodes by up to ten times).
+The runs in Table~\ref{tab:plan} are under way or planned; none of their results is reported above. The demonstrated-object screening, the state oracle, the closed-loop evaluation of the main model and the sorting check and datasets are done (Section~\ref{sec:results}). The offline runs now execute on rented Colab A100 GPUs from the token caches, several at a time, while the laptop runs the simulator stages one at a time (the simulator and a training job together exhaust its 31~GB of RAM, and GPU contention slowed physics episodes by up to ten times).
 
 \begin{table}[H]
 \centering\small
@@ -15,9 +15,8 @@ Main model, seeds 1/2 (8k steps); unchanged model, seeds 1/2 (20k) & seed varian
 Fixed pairs; re-pairing without augmentation; external camera only & data-design ablations; wrist-camera dependence & Colab, running \\
 Data sweep, 250 / 500 / 1000 pairs & task-diversity threshold~\cite{patel2026behavior} & Colab, running \\
 Offline test evaluation & every run on the untouched test split & with each run \\
-Closed-loop relational, 6 controls & informative / no demo / final image / wrong demo; paired relation switch and object switch on fixed scenes & laptop, 4--5~h per seed \\
-Sorting physics check, data & expert with three objects per type; 1500/150/150 pairs & laptop, 2.5~h \\
-Sorting cache, training & decision model with set-valued step metrics & Colab, 1~h \\
+Closed-loop scripted ceiling; seeds 1 and 2 & the executor's limit on the task distribution; seed variance in closed loop & laptop, 1.5~h per run \\
+Sorting cache, training & decision model with set-valued step metrics; 20k and 40k-step schedules & Colab, running \\
 Closed-loop sorting, 5 modes $\times$ 50 & rule inference across families, decision-level script as the bar & laptop, 8--10~h \\
 \bottomrule
 \end{tabularx}

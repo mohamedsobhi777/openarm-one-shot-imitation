@@ -1,0 +1,7 @@
+02:14 sort_val: 150 pairs in 356s (2.37 s/pair, 841 frames)
+02:20 sort_test: 150 pairs in 331s (2.21 s/pair, 858 frames)
+03:15 sort_train: 1499 pairs in 3290s (2.19 s/pair, 8495 frames)
+06:49 closed loop (informative, switch_obj): SUMMARY {"informative": {"n": 100, "success": 84, "rate": 0.84, "wilson95": [0.7557955544110557, 0.8990479765052628], "pick_acc": 0.98, "goal_err_cm_median": 0.6957616721292603}, "switch_obj": {"n": 100, "success": 82, "rate": 0.82, "wilson95": [0.7333246397578691, 0.8829986834574896], "half_success": 0.9, "half_pick_acc": 0.995}}
+07:05 sort_check: success 12/12; reasons {np.str_('success'): np.int64(12)}; steps 22; mean wall 74.7 s
+10:20 closed loop (controls): SUMMARY {"no_demo": {"n": 50, "success": 10, "rate": 0.2, "wilson95": [0.11243629945973886, 0.3303737210448524], "pick_acc": 0.64, "goal_err_cm_median": 17.685811192170803}, "final_only": {"n": 50, "success": 25, "rate": 0.5, "wilson95": [0.36644286412332855, 0.6335571358766714], "pick_acc": 0.8, "goal_err_cm_median": 1.4015584549099487}, "wrong_demo": {"n": 50, "success": 0, "rate": 0.0, "wilson95": [0.0, 0.07135003417431873], "pick_acc": 0.4, "goal_err_cm_median": 18.596590261760475, "followed_wrong_demo": 0.24}, "switch": {"n": 50, "success": 31, "rate": 0.62, "wilson95": [0.481501950223935
+ISAAC_QUEUE_DONE
