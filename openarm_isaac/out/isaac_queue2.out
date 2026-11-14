@@ -1,0 +1,1 @@
+16:34 sorting smoke test: SUMMARY {"informative": {"n": 1, "success": 0, "rate": 0.0, "wilson95": [0.0, 0.7934567085261071], "correct_object_set": 0.0, "reasons": {"moved_leave": 1}}, "no_demo": {"n": 1, "success": 0, "rate": 0.0, "wilson95": [0.0, 0.7934567085261071], "correct_object_set": 0.0, "reasons": {"moved_leave": 1}

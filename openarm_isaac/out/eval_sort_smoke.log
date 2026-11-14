@@ -341,3 +341,7 @@ OpenArm loaded after 1 updates, 0.5s
 ep 0 informative: FAIL moved_leave sorted 0/1 moved ['obj1', 'obj2'] 112s
 ep 0 no_demo: FAIL moved_leave sorted 0/1 moved ['obj1'] 157s
 ep 0 final_only: FAIL wrong_bin sorted 0/1 moved ['obj1', 'obj0'] 254s
+ep 0 wrong_demo: FAIL moved_leave sorted 0/1 moved ['obj1', 'obj2'] 347s
+ep 0 scripted: OK success sorted 1/1 moved ['obj0'] 390s
+SUMMARY {"informative": {"n": 1, "success": 0, "rate": 0.0, "wilson95": [0.0, 0.7934567085261071], "correct_object_set": 0.0, "reasons": {"moved_leave": 1}}, "no_demo": {"n": 1, "success": 0, "rate": 0.0, "wilson95": [0.0, 0.7934567085261071], "correct_object_set": 0.0, "reasons": {"moved_leave": 1}}, "final_only": {"n": 1, "success": 0, "rate": 0.0, "wilson95": [0.0, 0.7934567085261071], "correct_object_set": 0.0, "reasons": {"wrong_bin": 1}}, "wrong_demo": {"n": 1, "success": 0, "rate": 0.0, "wilson95": [0.0, 0.7934567085261071], "correct_object_set": 0.0, "reasons": {"moved_leave": 1}, "followed_wrong_demo": 1.0}, "scripted": {"n": 1, "success": 1, "rate": 1.0, "wilson95": [0.20654329147389294, 1.0], "correct_object_set": 1.0, "reasons": {"success": 1}}}
+[426.189s] Simulation App Shutting Down
