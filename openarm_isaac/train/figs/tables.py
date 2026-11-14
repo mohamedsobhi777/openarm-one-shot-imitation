@@ -1,5 +1,6 @@
 """LaTeX table rows from run metrics (no hand transcription). Usage: python figs/tables.py <table> [split]
-Tables: screen (validation screening runs), main (seeds and ablations on a split: val or test)."""
+Tables: screen (validation screening runs), oracle (state oracle), closed (closed-loop relational), main (seeds and
+ablations on a split: val or test), sort [split] (offline sorting), sortclosed (closed-loop sorting)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -103,5 +104,40 @@ def closed(run="gate_m1_ptr_s0"):
         print(" & ".join([names[m]] + cells) + r" \\")
 
 
+def sort(run="sort_m0_s0", split="test"):
+    """Offline sorting (icl.eval_sort_ckpt): stop accuracy, valid next object, step and episode right (set-valued: any
+    object still to be sorted, placed within 2 cm of its slot) with the pair's own demonstration and with none; the
+    first-frame demo controls go to a comment line for the text."""
+    r = load(R / run / f"eval_{split}.json")
+    if r is None:
+        print(f"% missing {run}/eval_{split}.json"); return
+    for name, key in [("Own demonstration", "informative"), ("No demonstration", "no_demo")]:
+        a, h = r[key]["all"], r[key]["held_out"]
+        print(" & ".join([name, f(a["stop_acc"]), f(a["pick_valid"]), f(a["step_ok_set"]), f(a["episode_ok_set"]), f(h["episode_ok_set"])]) + r" \\")
+    ff, sw, sx = r["first_frame"], r["first_frame"]["swap"], r["first_frame"]["swap_exclusive"]
+    print(f"% step {r['step']}; first frame (n {ff['n']}): own {f(ff['informative'])}, held-out own {f(ff['informative_held_out'])}, "
+          f"none {f(ff['no_demo'])}; swap (n {sw['n']}) follow {f(sw['follow'])} keep {f(sw['keep'])} stop {f(sw['stop'])}; "
+          f"exclusive (n {sx['n']}) follow {f(sx['follow'])} keep {f(sx['keep'])}")
+
+
+def sortclosed(run="sort_m0_s0"):
+    """Closed-loop sorting (scripts/eval_sort.py): success with Wilson interval and the share of episodes that moved
+    exactly the right set of objects."""
+    found = {}
+    for fn in ("eval_sort_main_seed100.json", "eval_sort_controls_seed200.json"):
+        d = load(R / run / fn)
+        if d:
+            found.update(d["summary"])
+    names = {"informative": "Informative demonstration", "final_only": "Final image only", "no_demo": "No demonstration",
+             "wrong_demo": "Demonstration of another rule", "scripted": "Scripted ceiling (true decisions)"}
+    for m in names:
+        if m not in found:
+            print(f"% {m}: not run yet"); continue
+        sm = found[m]; lo, hi = sm["wilson95"]
+        print(" & ".join([names[m], str(sm["n"]), f"{sm['rate']:.2f}", f"{lo:.2f}--{hi:.2f}", f(sm["correct_object_set"]),
+                          f(sm.get("followed_wrong_demo")) if m == "wrong_demo" else "--"]) + r" \\")
+
+
 if __name__ == "__main__":
-    {"screen": screen, "oracle": oracle, "closed": closed, "main": lambda: main(sys.argv[2] if len(sys.argv) > 2 else "test")}[sys.argv[1]]()
+    {"screen": screen, "oracle": oracle, "closed": closed, "main": lambda: main(sys.argv[2] if len(sys.argv) > 2 else "test"),
+     "sort": lambda: sort(split=sys.argv[2] if len(sys.argv) > 2 else "test"), "sortclosed": sortclosed}[sys.argv[1]]()
