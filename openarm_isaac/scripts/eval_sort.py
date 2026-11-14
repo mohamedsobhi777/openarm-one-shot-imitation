@@ -119,6 +119,26 @@ def run_execution(task, demo, demo_ids, scripted=False):
 rng = np.random.default_rng(SEED)
 results = {m: [] for m in MODES}
 t0 = time.perf_counter()
+PARTIAL = OUT_FILE.with_name(OUT_FILE.stem + ".partial.json")   # rewritten after every episode; removed at the end
+
+
+def save(path, summary=None):
+    """Write the results so far (atomic). If the disk refuses, fall back to /dev/shm and say so; never stop the run."""
+    doc = json.dumps({"checkpoint": str(CKPT), "seed": SEED, "summary": summary, "episodes": results}, indent=1)
+    try:
+        tmp = path.with_name(path.name + ".tmp"); tmp.write_text(doc); tmp.replace(path)
+        return path
+    except OSError as e:
+        alt = Path("/dev/shm") / f"{CKPT.parent.name}_{path.name}"
+        try:
+            alt.write_text(doc)
+            print(f"could not write {path} ({e}); wrote {alt}", flush=True)
+            return alt
+        except OSError as e2:
+            print(f"could not write {path} ({e}) nor {alt} ({e2})", flush=True)
+            return None
+
+
 for ep in range(N):
     demo, execution = S.sample_sorting_pair(rng)
     frames = ids = None
@@ -168,6 +188,7 @@ for ep in range(N):
         v = r["verdict"]
         print(f"ep {ep} {mode}: {'OK' if v['success'] else 'FAIL'} {v['reason']} sorted {v['sorted']}/{v['n_sortable']} moved {r['moved']} "
               f"{time.perf_counter() - t0:.0f}s", flush=True)
+    save(PARTIAL)
 
 
 def wilson(k, n, z=1.96):
@@ -190,5 +211,6 @@ for mode, rs in results.items():
             summary[mode][f"half_{h}_correct_set"] = float(np.mean([r[h]["correct_set"] for r in rs]))
             summary[mode][f"half_{h}_reasons"] = {str(a): int(b) for a, b in zip(*np.unique([r[h]["verdict"]["reason"] for r in rs], return_counts=True))}
 print("SUMMARY", json.dumps(summary), flush=True)
-OUT_FILE.write_text(json.dumps({"checkpoint": str(CKPT), "seed": SEED, "summary": summary, "episodes": results}, indent=1))
+if save(OUT_FILE, summary) == OUT_FILE:
+    PARTIAL.unlink(missing_ok=True)
 app.close()
