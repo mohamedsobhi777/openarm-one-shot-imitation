@@ -154,7 +154,7 @@ class SortICLModel(nn.Module):
             dest = torch.einsum("bf,bft->bt", w, gp.float().softmax(-1))           # where the matching demo object was put
             summary = dest @ self.dest_feat                                        # (B, n_feat)
             goal_logits = goal_logits + (self.dest_q(self.dest_feat)[None] * self.dest_k(summary)[:, None]).sum(-1) * self.scale
-            out["gptr_logits"] = gp
+            out["gptr_logits"] = gp; out["step_weights"] = w                       # (B, Fd): how much the pick reads each demo step
         stop_logit = self.stop_head(q.mean(1)).squeeze(-1)
         if self.joint_stop:
             stop_logit = stop_logit.float() - torch.logsumexp(pick_logits.float(), -1)
