@@ -1,0 +1,2621 @@
+{
+ "checkpoint": "openarm_isaac/runs/gate_m1_ptr_s0/best.pt",
+ "seed": 300,
+ "summary": {
+  "scripted": {
+   "n": 100,
+   "success": 94,
+   "rate": 0.94,
+   "wilson95": [
+    0.8752303146877748,
+    0.9722142547333433
+   ],
+   "pick_acc": 1.0,
+   "goal_err_cm_median": 0.0
+  }
+ },
+ "episodes": {
+  "scripted": [
+   {
+    "ep": 0,
+    "demo": "put the orange cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3042066837909054,
+     -0.29386459160650524
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00044928535656657765,
+     "upright": 1.0,
+     "disturbed": 1.985074575288978e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 1,
+    "demo": "put the yellow cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.1804595914412248,
+     -0.1668607910089011
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 2.0092782175981973e-05,
+     "upright": 1.0,
+     "disturbed": 2.401703607294189e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      60
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 2,
+    "demo": "put the red cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3398505435944632,
+     -0.05364811626980348
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 6.701206422466617e-05,
+     "upright": 1.0,
+     "disturbed": 3.1687298185735803e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 3,
+    "demo": "put the red cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.2808659741073347,
+     -0.39494316680951586
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0006488485789588834,
+     "upright": 1.0,
+     "disturbed": 2.7330426886613933e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 4,
+    "demo": "put the green cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3119291631439308,
+     -0.2225456628688739
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": false,
+     "reason": "disturbed_scene",
+     "pos_err": 0.008367005837874149,
+     "upright": 1.0,
+     "disturbed": 0.17460909223923593
+    },
+    "expert": {
+     "azimuths": [
+      60,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 5,
+    "demo": "put the red cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3536765298374719,
+     -0.06172607205242925
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00684463723297333,
+     "upright": 1.0,
+     "disturbed": 2.6186453769198223e-07
+    },
+    "expert": {
+     "azimuths": [
+      30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 6,
+    "demo": "put the orange cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.2317568150058608,
+     0.1561454833804038
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0007439740308675543,
+     "upright": 1.0,
+     "disturbed": 2.6012115817472987e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      60
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 7,
+    "demo": "put the orange cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.27948117048064525,
+     0.39897013370878687
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": false,
+     "reason": "toppled",
+     "pos_err": 0.5629586564177872,
+     "upright": 3.546476364135742e-05,
+     "disturbed": 0.0022306858228931434
+    },
+    "expert": {
+     "azimuths": [
+      60,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 8,
+    "demo": "put the red cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.22845674537708383,
+     0.17221352625903635
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00017827142943913229,
+     "upright": 1.0,
+     "disturbed": 2.9300805109857163e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      60
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 9,
+    "demo": "put the yellow cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3063069505327569,
+     0.32777861891530713
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00013428871576381284,
+     "upright": 1.0,
+     "disturbed": 2.8220748297961124e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 10,
+    "demo": "put the blue cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.2735767554584618,
+     -0.3068758375343181
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": false,
+     "reason": "toppled",
+     "pos_err": 0.011094844975981124,
+     "upright": 5.662441253662109e-06,
+     "disturbed": 2.8897372952049703e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 11,
+    "demo": "put the orange cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.16609985431644017,
+     0.06769967390667667
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": false,
+     "reason": "placement_error",
+     "pos_err": 0.028335528595645067,
+     "upright": 1.0,
+     "disturbed": 2.635505297871845e-07
+    },
+    "expert": {
+     "azimuths": [
+      30,
+      -30
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 12,
+    "demo": "put the green cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.29648186847155444,
+     -0.16365354433998808
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0011949191908767274,
+     "upright": 1.0,
+     "disturbed": 2.9288298879666503e-07
+    },
+    "expert": {
+     "azimuths": [
+      -30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 13,
+    "demo": "put the yellow cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.20513437176798055,
+     -0.04419369413219432
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0004638213775587708,
+     "upright": 1.0,
+     "disturbed": 2.6815148539554736e-07
+    },
+    "expert": {
+     "azimuths": [
+      60,
+      -30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 14,
+    "demo": "put the red cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.2563897105045324,
+     -0.08264395580986672
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0004551147555084291,
+     "upright": 1.0,
+     "disturbed": 2.442041620243768e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      -30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 15,
+    "demo": "put the yellow cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.2224085548014183,
+     -0.1630645752518357
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00023469799815265346,
+     "upright": 1.0,
+     "disturbed": 2.8877395584486667e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      60
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 16,
+    "demo": "put the blue cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3141495717040208,
+     0.10701895946805817
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0001809595827725388,
+     "upright": 1.0,
+     "disturbed": 3.0145454917849703e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 17,
+    "demo": "put the blue cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.32557584245881466,
+     -0.11030579259138928
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00018539884550517635,
+     "upright": 1.0,
+     "disturbed": 2.2299734806178405e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 18,
+    "demo": "put the blue cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.20216445390298354,
+     -0.055979824259503985
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0003321564249731377,
+     "upright": 1.0,
+     "disturbed": 2.577622654551365e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      -30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 19,
+    "demo": "put the red cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.34297388069236745,
+     -0.1850377436575702
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.01550388935072165,
+     "upright": 1.0,
+     "disturbed": 2.743618417437143e-07
+    },
+    "expert": {
+     "azimuths": [
+      -30,
+      0
+     ],
+     "place_mode": "translate",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 20,
+    "demo": "put the green cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.16509929972261608,
+     -0.05719268162512295
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0001308973429154273,
+     "upright": 1.0,
+     "disturbed": 2.9142360327878543e-07
+    },
+    "expert": {
+     "azimuths": [
+      30,
+      -30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 21,
+    "demo": "put the orange cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.29922709134515285,
+     -0.31151634503088266
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0005675163552725156,
+     "upright": 1.0,
+     "disturbed": 2.6433036117074466e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 22,
+    "demo": "put the red cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.32018410305722267,
+     -0.18607618702134437
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00034197585812929175,
+     "upright": 1.0,
+     "disturbed": 2.6439702909938416e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 23,
+    "demo": "put the red cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.35701251609714335,
+     0.10498430433155892
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0010547434787442132,
+     "upright": 1.0,
+     "disturbed": 2.609836442658612e-07
+    },
+    "expert": {
+     "azimuths": [
+      60,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 24,
+    "demo": "put the red cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.1961562903643049,
+     0.08288144530135078
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00023281421031289077,
+     "upright": 1.0,
+     "disturbed": 2.3623183958632472e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      -30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 25,
+    "demo": "put the orange cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.33884448126519373,
+     -0.1419963253422968
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.002652476506867373,
+     "upright": 1.0,
+     "disturbed": 2.855159195953053e-07
+    },
+    "expert": {
+     "azimuths": [
+      30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 26,
+    "demo": "put the yellow cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.22380242550405077,
+     -0.3612755136245701
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 9.128174987196245e-05,
+     "upright": 1.0,
+     "disturbed": 2.878432448005857e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 27,
+    "demo": "put the purple cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.22073419390557633,
+     -0.21486651367509746
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 2.1101373740794545e-05,
+     "upright": 1.0,
+     "disturbed": 3.4098144959541635e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 28,
+    "demo": "put the yellow cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.27527665745693275,
+     -0.14683513631014944
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00011352322115785397,
+     "upright": 1.0,
+     "disturbed": 1.5528934405867814e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 29,
+    "demo": "put the purple cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3456438342435726,
+     0.24428617777881134
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0006338773972431143,
+     "upright": 1.0,
+     "disturbed": 2.5665809889715655e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 30,
+    "demo": "put the yellow cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.25356081757713617,
+     -0.22966137938637116
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00020889364279819752,
+     "upright": 1.0,
+     "disturbed": 1.897080422512375e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 31,
+    "demo": "put the green cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.1650037790093863,
+     -0.12798456887411608
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 1.2189998683291644e-05,
+     "upright": 1.0,
+     "disturbed": 2.2972391967278302e-07
+    },
+    "expert": {
+     "azimuths": [
+      -30,
+      -60
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 32,
+    "demo": "put the yellow cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.30042002817879343,
+     0.13470396683577535
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00018000626124812944,
+     "upright": 1.0,
+     "disturbed": 2.2801965139915615e-07
+    },
+    "expert": {
+     "azimuths": [
+      -30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 33,
+    "demo": "put the orange cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.16012398064018546,
+     0.36268446478149535
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 2.8196111639359343e-05,
+     "upright": 1.0,
+     "disturbed": 3.0055441515828325e-07
+    },
+    "expert": {
+     "azimuths": [
+      -30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 34,
+    "demo": "put the red cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3087375922923562,
+     -0.17802549623016609
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00034387878197260173,
+     "upright": 1.0,
+     "disturbed": 2.3727033868065324e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 35,
+    "demo": "put the orange cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3076595380855769,
+     0.2852803040516799
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0004997187151675352,
+     "upright": 1.0,
+     "disturbed": 2.5611088205265867e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 36,
+    "demo": "put the orange cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.27573059864251837,
+     0.3654598338177472
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0003875058059789499,
+     "upright": 1.0,
+     "disturbed": 0.0047861656040083375
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 37,
+    "demo": "put the yellow cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.2787536636269945,
+     0.20164798449307575
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 3.488963431043148e-05,
+     "upright": 1.0,
+     "disturbed": 2.1237358891956232e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 38,
+    "demo": "put the blue cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.30316717166700546,
+     0.3482098092949587
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00019619198619074123,
+     "upright": 1.0,
+     "disturbed": 2.710097685696446e-07
+    },
+    "expert": {
+     "azimuths": [
+      30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 39,
+    "demo": "put the orange cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.32046057996893873,
+     -0.34101649789807525
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0005447506342533559,
+     "upright": 1.0,
+     "disturbed": 2.976631809426032e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 40,
+    "demo": "put the yellow cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.2036142226692413,
+     0.08011849098973056
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0003707747680588971,
+     "upright": 1.0,
+     "disturbed": 2.2305637523143192e-07
+    },
+    "expert": {
+     "azimuths": [
+      30,
+      -30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 41,
+    "demo": "put the green cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3248683013687611,
+     -0.11217841698517217
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00013446563692580169,
+     "upright": 1.0,
+     "disturbed": 2.535796080092585e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 42,
+    "demo": "put the blue cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3580980567080183,
+     -0.14052397696872523
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.004649290889788029,
+     "upright": 1.0,
+     "disturbed": 2.724157173696239e-07
+    },
+    "expert": {
+     "azimuths": [
+      30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 43,
+    "demo": "put the purple cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.2076488529892563,
+     0.36046297003591166
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0002409471207971894,
+     "upright": 1.0,
+     "disturbed": 3.683944476737876e-07
+    },
+    "expert": {
+     "azimuths": [
+      -30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 44,
+    "demo": "put the yellow cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.28177264555864284,
+     0.12453481078870351
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 3.977250912400815e-05,
+     "upright": 1.0,
+     "disturbed": 2.7533783350508977e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 45,
+    "demo": "put the red cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.29234170352705174,
+     -0.20422238972348353
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0004455696751328774,
+     "upright": 1.0,
+     "disturbed": 2.410620374239008e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 46,
+    "demo": "put the blue cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.1986984930358905,
+     -0.1831450321019391
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 7.503502494577055e-05,
+     "upright": 1.0,
+     "disturbed": 2.6027686766619185e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      60
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 47,
+    "demo": "put the purple cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.29410775931352356,
+     0.2373393737551338
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0002603624721419988,
+     "upright": 1.0,
+     "disturbed": 2.9624782615580697e-07
+    },
+    "expert": {
+     "azimuths": [
+      -30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 48,
+    "demo": "put the yellow cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3475035480394717,
+     0.22552287652215086
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0005752596727407808,
+     "upright": 1.0,
+     "disturbed": 2.017737317304949e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 49,
+    "demo": "put the green cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.30300484384753973,
+     0.1429063209892057
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00011883071737668605,
+     "upright": 1.0,
+     "disturbed": 2.74983448647058e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 50,
+    "demo": "put the red cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.35409223118300026,
+     -0.36491430483411824
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0004594061919338531,
+     "upright": 1.0,
+     "disturbed": 2.4786216368491006e-07
+    },
+    "expert": {
+     "azimuths": [
+      -60,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 51,
+    "demo": "put the blue cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3286218244239174,
+     0.16430513877538988
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0006487174125864552,
+     "upright": 1.0,
+     "disturbed": 2.5411610795674305e-07
+    },
+    "expert": {
+     "azimuths": [
+      -30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 52,
+    "demo": "put the orange cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.33163149937481834,
+     -0.398686763687072
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0027897538720287585,
+     "upright": 1.0,
+     "disturbed": 2.6535491766695176e-07
+    },
+    "expert": {
+     "azimuths": [
+      -30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 53,
+    "demo": "put the red cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3074208276171487,
+     -0.27632447867239657
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00033667342260681815,
+     "upright": 1.0,
+     "disturbed": 3.0353481656810295e-07
+    },
+    "expert": {
+     "azimuths": [
+      -30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 54,
+    "demo": "put the purple cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.21429310856547865,
+     -0.29425857595513416
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 5.8965155823319744e-05,
+     "upright": 1.0,
+     "disturbed": 2.505207624859693e-07
+    },
+    "expert": {
+     "azimuths": [
+      60,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 55,
+    "demo": "put the red cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.34043759471625196,
+     0.16844369366992185
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0030251640041498704,
+     "upright": 1.0,
+     "disturbed": 3.034275456263542e-07
+    },
+    "expert": {
+     "azimuths": [
+      30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 56,
+    "demo": "put the blue cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.18244973504787101,
+     0.29481278638499886
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 6.221789491138224e-06,
+     "upright": 1.0,
+     "disturbed": 2.397075055728913e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 57,
+    "demo": "put the orange cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.18125767587236546,
+     0.24427160510900559
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": false,
+     "reason": "disturbed_scene",
+     "pos_err": 3.7062282078544244e-05,
+     "upright": 1.0,
+     "disturbed": 0.024896988358636372
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 58,
+    "demo": "put the red cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.33629771331182157,
+     -0.36484955387043344
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0010101823654830534,
+     "upright": 1.0,
+     "disturbed": 3.159794318406613e-07
+    },
+    "expert": {
+     "azimuths": [
+      -30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 59,
+    "demo": "put the orange cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.26036150789641166,
+     0.2596663665839588
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00015402244411821478,
+     "upright": 1.0,
+     "disturbed": 2.272748214383775e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 60,
+    "demo": "put the orange cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.16768658405121986,
+     0.322167923253905
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 3.7122520352078776e-05,
+     "upright": 1.0,
+     "disturbed": 2.659912803260237e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 61,
+    "demo": "put the blue cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3021968010350128,
+     -0.38283342277565136
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0005362569825245742,
+     "upright": 1.0,
+     "disturbed": 1.8572685908788e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 62,
+    "demo": "put the red cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.17218902491600005,
+     -0.36869004173606934
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 6.983070362438001e-05,
+     "upright": 1.0,
+     "disturbed": 2.558023581555858e-07
+    },
+    "expert": {
+     "azimuths": [
+      60,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 63,
+    "demo": "put the blue cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.30989413842529506,
+     -0.20064925902814723
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.000743061093632982,
+     "upright": 1.0,
+     "disturbed": 2.1403946976156447e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 64,
+    "demo": "put the blue cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.24840135538118133,
+     0.197719197424697
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00013405551605320134,
+     "upright": 1.0,
+     "disturbed": 2.5632381954108014e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 65,
+    "demo": "put the red cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.29384217507234656,
+     -0.04971681545147008
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0001739152527714636,
+     "upright": 1.0,
+     "disturbed": 3.0087576174629744e-07
+    },
+    "expert": {
+     "azimuths": [
+      -30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 66,
+    "demo": "put the red cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3550538992679033,
+     0.1017608376824285
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0002656616823896121,
+     "upright": 1.0,
+     "disturbed": 2.7971058187496375e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 67,
+    "demo": "put the orange cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3200023631534886,
+     0.2918358122842304
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0002496018812653833,
+     "upright": 1.0,
+     "disturbed": 3.04683919757185e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 68,
+    "demo": "put the blue cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.22438695209480158,
+     0.26231710785693163
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 1.4235217137454357e-05,
+     "upright": 1.0,
+     "disturbed": 2.691953295948609e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 69,
+    "demo": "put the yellow cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.29605523083529506,
+     -0.1992542768901655
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00018180693856184184,
+     "upright": 1.0,
+     "disturbed": 3.0814306080751117e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 70,
+    "demo": "put the green cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.24185378330149984,
+     -0.2783498743426529
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0001217773220274685,
+     "upright": 1.0,
+     "disturbed": 2.673701006517817e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 71,
+    "demo": "put the green cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.33841473027567265,
+     0.19264479546456548
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0005401070537974798,
+     "upright": 1.0,
+     "disturbed": 0.005785543574790233
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 72,
+    "demo": "put the red cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.31065532374882254,
+     -0.04413201252892779
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00017803094683255428,
+     "upright": 1.0,
+     "disturbed": 2.873038663625544e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 73,
+    "demo": "put the red cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.16196118193990813,
+     -0.1940171690339071
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 1.5315299668281327e-05,
+     "upright": 1.0,
+     "disturbed": 2.7219189895435775e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      60
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 74,
+    "demo": "put the red cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.29606051780028153,
+     0.3855126252509977
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": false,
+     "reason": "placement_error",
+     "pos_err": 0.020668762911932245,
+     "upright": 1.0,
+     "disturbed": 2.8254691925513177e-07
+    },
+    "expert": {
+     "azimuths": [
+      60,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 75,
+    "demo": "put the red cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.203531424777157,
+     0.18311939186391687
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 7.497981754053087e-05,
+     "upright": 1.0,
+     "disturbed": 2.8607248338728864e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      60
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 76,
+    "demo": "put the red cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.19337090778663177,
+     0.3189982839343186
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 9.788106194263729e-05,
+     "upright": 1.0,
+     "disturbed": 2.587774123492183e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 77,
+    "demo": "put the blue cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.16822109271574184,
+     -0.18455411632728816
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 6.386282224308202e-05,
+     "upright": 1.0,
+     "disturbed": 2.5877679713209057e-07
+    },
+    "expert": {
+     "azimuths": [
+      -30,
+      60
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 78,
+    "demo": "put the red cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.24982187258719113,
+     -0.07892896788924225
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 3.2743581222979246e-05,
+     "upright": 1.0,
+     "disturbed": 2.7599347776045897e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      -30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 79,
+    "demo": "put the red cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.35011669832367875,
+     -0.24899011620848077
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0008903485065055957,
+     "upright": 1.0,
+     "disturbed": 2.438059280750834e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 80,
+    "demo": "put the orange cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.30383080723881933,
+     -0.3787120137384687
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0002274784379103132,
+     "upright": 1.0,
+     "disturbed": 3.038644986235877e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 81,
+    "demo": "put the yellow cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.21576975403154205,
+     0.056901547661742324
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 9.788201690931163e-06,
+     "upright": 1.0,
+     "disturbed": 2.5862024837329e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      -30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 82,
+    "demo": "put the yellow cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.29453103182776114,
+     -0.22897958194028922
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00020389094957709683,
+     "upright": 1.0,
+     "disturbed": 3.0990421103777096e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 83,
+    "demo": "put the yellow cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3140915280675697,
+     0.06034252071164699
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.015640143982482837,
+     "upright": 1.0,
+     "disturbed": 0.00013183267378480304
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 84,
+    "demo": "put the green cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.2906068672275439,
+     0.3152833996299277
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 7.266234160550905e-05,
+     "upright": 1.0,
+     "disturbed": 2.6578936513528617e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 85,
+    "demo": "put the purple cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.27919295100502467,
+     -0.20630447708995886
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.000140571913293067,
+     "upright": 1.0,
+     "disturbed": 2.3285511461143864e-07
+    },
+    "expert": {
+     "azimuths": [
+      -60,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 86,
+    "demo": "put the yellow cylinder to the right of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.22674490987572649,
+     -0.13418149911889335
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0006578821169747416,
+     "upright": 1.0,
+     "disturbed": 2.931170465813989e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      60
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 87,
+    "demo": "put the green cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.26254116835907615,
+     -0.20866356611001038
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0002093262929170984,
+     "upright": 1.0,
+     "disturbed": 3.5285370216824893e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 88,
+    "demo": "put the purple cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.2590646548810447,
+     -0.29787802435853533
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00016240059726014641,
+     "upright": 1.0,
+     "disturbed": 2.763577266781063e-07
+    },
+    "expert": {
+     "azimuths": [
+      -60,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 89,
+    "demo": "put the blue cylinder to the left of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3069705803691135,
+     0.07389867899071473
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0144732272906297,
+     "upright": 1.0,
+     "disturbed": 2.3200107662529653e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 90,
+    "demo": "put the orange cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3565309731107384,
+     0.3188293880894779
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00047311065220325923,
+     "upright": 1.0,
+     "disturbed": 1.4992425713815464e-07
+    },
+    "expert": {
+     "azimuths": [
+      30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 91,
+    "demo": "put the yellow cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.2961777688525217,
+     0.22296952880895082
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00033042664566693586,
+     "upright": 1.0,
+     "disturbed": 2.763227407380977e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 92,
+    "demo": "put the blue cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.33532289902071,
+     0.1302378058160526
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00021086877611779922,
+     "upright": 1.0,
+     "disturbed": 2.23105321533361e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 93,
+    "demo": "put the orange cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.1613683554617184,
+     -0.06024446544182266
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0001722302527202611,
+     "upright": 1.0,
+     "disturbed": 2.6702422819931474e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      -30
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 94,
+    "demo": "put the blue cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.29914867663587014,
+     0.3749835873831038
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00040225289779465917,
+     "upright": 1.0,
+     "disturbed": 2.9368822378056907e-07
+    },
+    "expert": {
+     "azimuths": [
+      30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 95,
+    "demo": "put the red cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.35973420967215436,
+     -0.12792306502072864
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.003721809332602771,
+     "upright": 1.0,
+     "disturbed": 2.5581454700812536e-07
+    },
+    "expert": {
+     "azimuths": [
+      30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 96,
+    "demo": "put the red cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3194550623806214,
+     -0.05295698378424002
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0001519672926428476,
+     "upright": 1.0,
+     "disturbed": 2.480804971319033e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 97,
+    "demo": "put the yellow cylinder in front of the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3367991944849809,
+     0.3958502073479043
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.00048782557435525617,
+     "upright": 1.0,
+     "disturbed": 3.003668061113011e-07
+    },
+    "expert": {
+     "azimuths": [
+      30,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": true
+    }
+   },
+   {
+    "ep": 98,
+    "demo": "put the yellow cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.3399920841215973,
+     -0.2820358992713584
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.0006714364585340546,
+     "upright": 1.0,
+     "disturbed": 2.9858673388149717e-07
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   },
+   {
+    "ep": 99,
+    "demo": "put the purple cylinder behind the cup",
+    "picked": "cyl0",
+    "pick_correct": true,
+    "pred_goal": [
+     0.319096146948895,
+     0.09721437633144336
+    ],
+    "goal_err_cm": 0.0,
+    "verdict": {
+     "success": true,
+     "reason": "success",
+     "pos_err": 0.014304774621083993,
+     "upright": 1.0,
+     "disturbed": 0.004679292974644688
+    },
+    "expert": {
+     "azimuths": [
+      0,
+      0
+     ],
+     "place_mode": "upright",
+     "ik_ok": false
+    }
+   }
+  ]
+ }
+}

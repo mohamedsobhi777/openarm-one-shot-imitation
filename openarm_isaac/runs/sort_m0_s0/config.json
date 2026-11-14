@@ -1,0 +1,19 @@
+{
+ "train_dir": "/content/openarm_isaac/data/sort_train",
+ "val_dir": "/content/openarm_isaac/data/sort_val",
+ "out": "/content/openarm_isaac/runs/sort_m0_s0",
+ "steps": 20000,
+ "batch": 32,
+ "lr": 0.0003,
+ "max_pairs": null,
+ "seed": 0,
+ "cams": "overhead,wrist_left,wrist_right",
+ "eval_every": 1000,
+ "d": 256,
+ "n_cross": 4,
+ "n_spatial": 2,
+ "fixed_pairs": false,
+ "n_train_steps": 5937,
+ "n_val_steps": 410,
+ "params": 5005831
+}

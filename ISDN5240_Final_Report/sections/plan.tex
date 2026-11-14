@@ -1,23 +1,20 @@
 \section{Remaining Experiments and Compute}
 \label{sec:plan}
 
-The runs in Table~\ref{tab:plan} are under way or planned; none of their results is reported above. The demonstrated-object screening, the state oracle, the closed-loop evaluation of the main model and the sorting check and datasets are done (Section~\ref{sec:results}). The offline runs now execute on rented Colab A100 GPUs from the token caches, several at a time, while the laptop runs the simulator stages one at a time (the simulator and a training job together exhaust its 31~GB of RAM, and GPU contention slowed physics episodes by up to ten times).
+The runs in Table~\ref{tab:plan} are under way; none of their results is reported above. Done and reported: the demonstrated-object screening, the state oracle, three seeds and the ablations on the test split, the closed-loop evaluation of the main model with its controls and the executor's ceiling, the sorting check and datasets, and the plain sorting model (Section~\ref{sec:results}). Offline runs execute on rented Colab GPUs (A100 or L4, whichever is available) from the token caches, while the laptop runs the simulator stages one at a time (the simulator and a training job together exhaust its 31~GB of RAM, and GPU contention slowed physics episodes by up to ten times). The offline runs so far used 28 of the 237 Colab compute units we had.
 
 \begin{table}[H]
 \centering\small
-\caption{Remaining runs. Main model: pointer + match (Section~\ref{sec:model}). Each closed-loop control uses 100 episodes per seed with Wilson intervals, gaps under 2 points are reported as ties, and thresholds are fixed before the test split is touched.}
+\caption{Runs under way. Main model: pointer + match (Section~\ref{sec:model}). Closed-loop results are reported with 95\% Wilson intervals.}
 \label{tab:plan}
 \begin{tabularx}{\linewidth}{@{}L{0.30\linewidth}XL{0.16\linewidth}@{}}
 \toprule
 Run & Purpose & Where, time \\
 \midrule
-Main model, seeds 1/2 (8k steps); unchanged model, seeds 1/2 (20k) & seed variance; does the late transition recur & Colab, running \\
-Fixed pairs; re-pairing without augmentation; external camera only & data-design ablations; wrist-camera dependence & Colab, running \\
-Data sweep, 250 / 500 / 1000 pairs & task-diversity threshold~\cite{patel2026behavior} & Colab, running \\
-Offline test evaluation & every run on the untouched test split & with each run \\
-Closed-loop scripted ceiling; seeds 1 and 2 & the executor's limit on the task distribution; seed variance in closed loop & laptop, 1.5~h per run \\
-Sorting cache, training & decision model with set-valued step metrics; 20k and 40k-step schedules & Colab, running \\
-Closed-loop sorting, 5 modes $\times$ 50 & rule inference across families, decision-level script as the bar & laptop, 8--10~h \\
+Sorting: pointer + match, goal given the pick, both (15k steps each) & does the pathway remove the sorting shortcut, and which part matters & Colab A100 and L4, about 1--2~h \\
+Closed-loop relational, main model seeds 1 and 2, 50 episodes each & seed variance in closed loop & laptop, 1.2~h \\
+Relation switch rerun, 50 pairs & the control with the fixed evaluator & laptop, 1.3~h \\
+Closed-loop sorting: informative and scripted ceiling (50), no demo / final image / other rule (30) & rule inference under physics & laptop, about 4~h \\
 \bottomrule
 \end{tabularx}
 \end{table}

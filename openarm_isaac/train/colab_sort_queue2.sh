@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Sorting runs on a Colab GPU: cache frozen tokens from the uploaded images, compute the step labels once (parallel
+# jobs would race on writing the label cache), then run the jobs of a jobs file in parallel ("name flags..." per line),
+# each followed by the offline evaluation on val and test (icl.eval_sort_ckpt -> <run>/eval_{val,test}.json).
+# Usage on the VM: cd /content/openarm_isaac/train && bash colab_sort_queue2.sh <jobs file>
+set -u
+cd /content/openarm_isaac/train
+D=/content/openarm_isaac/data; R=/content/openarm_isaac/runs; mkdir -p "$R"
+python -c "import timm" 2>/dev/null || pip -q install timm
+for s in sort_val sort_test sort_train; do [ -f "$D/$s/tokens/meta.json" ] || python -m icl.cache_sort_tokens "$D/$s" 2>&1 | grep -v -i warn | tail -1; done
+python -c "
+from icl.sort_data import SortStepDataset
+for s in ('sort_train', 'sort_val', 'sort_test'):
+    SortStepDataset('$D/' + s)
+print('labels ready', flush=True)" 2>&1 | grep -v -i warn
+job() {
+  name=$1; shift
+  [ -f "$R/$name/last.pt" ] || python -m icl.train_sort "$D/sort_train" "$D/sort_val" --out "$R/$name" "$@" 2>&1 | grep -v -i --line-buffered warning > "$R/$name.log"
+  for s in val test; do python -m icl.eval_sort_ckpt "$R/$name/best.pt" "$D/sort_$s" --name $s 2>&1 | grep -v -i warning | tail -1 > /dev/null; done
+  echo "done $name $(date +%H:%M)"
+}
+export -f job; export D R
+grep -v '^#' "$1" | grep . | xargs -P 4 -I{} bash -c 'job {}'
+echo SORT_QUEUE_DONE

@@ -90,7 +90,8 @@ def main():
     cfg = ck["config"]; cams = cfg["cams"].split(",")
     ds = SortStepDataset(a.data_dir, split="all", cams=cams)
     model = SortICLModel(in_dim=ds.meta["dim"], d=cfg["d"], grids={c: ck["grids"][c] for c in cams}, n_cross=cfg["n_cross"],
-                         n_spatial=cfg["n_spatial"]).to(dev)
+                         n_spatial=cfg["n_spatial"],
+                     demo_pointer=cfg.get("demo_pointer", False), goal_given_pick=cfg.get("goal_given_pick", False)).to(dev)
     model.load_state_dict(ck["model"])
     res = {"ckpt": str(a.ckpt), "step": ck["step"], "data": a.data_dir}
     res["informative"], rows = evaluate(model, ds, dev)

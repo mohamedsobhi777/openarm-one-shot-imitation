@@ -1,0 +1,2 @@
+sort_ptr_s0 --steps 15000 --seed 0 --demo-pointer
+sort_gp_s0 --steps 15000 --seed 0 --goal-given-pick

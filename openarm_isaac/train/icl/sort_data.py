@@ -149,7 +149,11 @@ class SortStepDataset(torch.utils.data.Dataset):
             pick_idx, pick_off = self.px_to_label(pick_px); goal_idx, goal_off = self.px_to_label(goal_px)
             obj = ex["order"][j]
             goal_xy = np.array(ex["goals"][obj], np.float32); h = HEIGHTS[ex["objects"][obj]["kind"]]
-        return {"tokens": tokens, "frame_ids": ids, "valid": valid, "stop": float(stop),
+        # demo pointer labels: in demo frame f, the object moved at step f (frames 0..K-1, and f+1 must be a demo frame)
+        dptr = np.full(MAX_DEMO_FRAMES, -100, dtype=np.int64)
+        for f in range(min(len(self.pairs[d]["demo"]["order"]), MAX_DEMO_FRAMES - 1)):
+            dptr[f] = self.px_to_label(self.pick_px[self.rows[d]["demo"][f]])[0]
+        return {"tokens": tokens, "frame_ids": ids, "valid": valid, "stop": float(stop), "dptr_idx": torch.from_numpy(dptr),
                 "pick_idx": pick_idx, "pick_off": torch.from_numpy(pick_off), "goal_idx": goal_idx, "goal_off": torch.from_numpy(goal_off),
                 "pick_px": torch.from_numpy(np.asarray(pick_px, np.float32)), "goal_px": torch.from_numpy(np.asarray(goal_px, np.float32)),
                 "goal_xy": torch.from_numpy(goal_xy), "obj_h": float(h), "pair": i, "j": j, "demo_pair": d, "is_demo_scene": half == "demo",

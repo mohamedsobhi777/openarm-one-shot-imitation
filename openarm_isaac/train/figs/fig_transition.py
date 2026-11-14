@@ -38,8 +38,10 @@ def smooth(y, k):
 
 plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False})
 fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.4))
-for name, lab, col in [("gate_m0_linear_s0", "unchanged model (20k schedule)", "#c0392b"), ("gate_m1_ptr_s0", "pointer + match (8k schedule)", "#2471a3")]:
-    s, l = image_loss(name); ax[0].plot(s / 1000, smooth(l, 5), color=col, lw=1.2, label=lab)
+for runs, lab, cols in [(["gate_m0_linear_s0", "main_m0_s1", "main_m0_s2"], "unchanged model, seeds 0/1/2 (20k)", ["#c0392b", "#e74c3c", "#f1948a"]),
+                        (["gate_m1_ptr_s0", "main_m1_s1", "main_m1_s2"], "pointer + match, seeds 0/1/2 (8k)", ["#1f4e79", "#2471a3", "#7fb3d5"])]:
+    for k, (name, col) in enumerate(zip(runs, cols)):
+        s, l = image_loss(name); ax[0].plot(s / 1000, smooth(l, 5), color=col, lw=1.0, label=lab if k == 0 else None)
 ax[0].set_title("Image model: training pick loss", fontsize=8)
 for name, lab, col in [("gate_m4_state_long60k_s0", "Transformer (60k schedule, stopped near 23k)", "#c0392b"), ("gate_m4_state_s0", "Transformer (8k schedule)", "#e59866"),
                        ("gate_m4_state_match_s0", "pointer + match (8k schedule)", "#2471a3")]:
