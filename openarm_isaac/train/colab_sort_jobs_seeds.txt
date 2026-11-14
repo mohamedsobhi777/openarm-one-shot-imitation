@@ -1,0 +1,2 @@
+sort_m1_s1 --steps 15000 --seed 1 --demo-pointer --goal-given-pick
+sort_m1_s2 --steps 15000 --seed 2 --demo-pointer --goal-given-pick

@@ -104,20 +104,25 @@ def closed(run="gate_m1_ptr_s0"):
         print(" & ".join([names[m]] + cells) + r" \\")
 
 
-def sort(run="sort_m0_s0", split="test"):
-    """Offline sorting (icl.eval_sort_ckpt): stop accuracy, valid next object, step and episode right (set-valued: any
-    object still to be sorted, placed within 2 cm of its slot) with the pair's own demonstration and with none; the
-    first-frame demo controls go to a comment line for the text."""
-    r = load(R / run / f"eval_{split}.json")
-    if r is None:
-        print(f"% missing {run}/eval_{split}.json"); return
-    for name, key in [("Own demonstration", "informative"), ("No demonstration", "no_demo")]:
-        a, h = r[key]["all"], r[key]["held_out"]
-        print(" & ".join([name, f(a["stop_acc"]), f(a["pick_valid"]), f(a["step_ok_set"]), f(a["episode_ok_set"]), f(h["episode_ok_set"])]) + r" \\")
-    ff, sw, sx = r["first_frame"], r["first_frame"]["swap"], r["first_frame"]["swap_exclusive"]
-    print(f"% step {r['step']}; first frame (n {ff['n']}): own {f(ff['informative'])}, held-out own {f(ff['informative_held_out'])}, "
-          f"none {f(ff['no_demo'])}; swap (n {sw['n']}) follow {f(sw['follow'])} keep {f(sw['keep'])} stop {f(sw['stop'])}; "
-          f"exclusive (n {sx['n']}) follow {f(sx['follow'])} keep {f(sx['keep'])}")
+SORT_RUNS = [("Plain model, 20k", "sort_m0_s0"), ("\\quad + goal given the pick, 15k", "sort_gp_s0"),
+             ("\\quad + pointer and match, 15k", "sort_ptr_s0"), ("\\quad + both, 15k", "sort_m1_s0")]
+
+
+def sort(split="test"):
+    """Offline sorting (icl.eval_sort_ckpt), one row per model: valid next object, step and episode right (set-valued:
+    any object still to be sorted, placed within 2 cm of its slot) with the pair's own demonstration, episode right
+    on held-out rules and with no demonstration, then first-frame decisions (bin level) with the own, no and a
+    swapped demonstration (exclusive swaps: no decision is right under both rules)."""
+    for name, run in SORT_RUNS:
+        r = load(R / run / f"eval_{split}.json")
+        if r is None:
+            print(f"% {name}: missing {run}/eval_{split}.json"); continue
+        a, h, n, ff = r["informative"]["all"], r["informative"]["held_out"], r["no_demo"]["all"], r["first_frame"]
+        sx = ff["swap_exclusive"]
+        print(" & ".join([name, f(a["pick_valid"]), f(a["step_ok_set"]), f(a["episode_ok_set"]), f(h["episode_ok_set"]), f(n["episode_ok_set"]),
+                          f(ff["informative"]), f(ff["no_demo"]), f(sx["follow"]), f(sx["keep"])]) + r" \\")
+        print(f"% {run}: step {r['step']}, n pairs {a['n_pairs']}, held-out pairs {h.get('n_pairs')}, stop acc {f(a['stop_acc'])}, "
+              f"no-demo valid next {f(n['pick_valid'])}, swaps {ff['swap']['n']} (follow {f(ff['swap']['follow'])}, keep {f(ff['swap']['keep'])}), exclusive {sx['n']}")
 
 
 def sortclosed(run="sort_m0_s0"):
@@ -140,4 +145,4 @@ def sortclosed(run="sort_m0_s0"):
 
 if __name__ == "__main__":
     {"screen": screen, "oracle": oracle, "closed": closed, "main": lambda: main(sys.argv[2] if len(sys.argv) > 2 else "test"),
-     "sort": lambda: sort(split=sys.argv[2] if len(sys.argv) > 2 else "test"), "sortclosed": sortclosed}[sys.argv[1]]()
+     "sort": lambda: sort(sys.argv[2] if len(sys.argv) > 2 else "test"), "sortclosed": lambda: sortclosed(*sys.argv[2:3])}[sys.argv[1]]()
