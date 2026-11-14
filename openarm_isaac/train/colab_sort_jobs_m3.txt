@@ -1,0 +1,2 @@
+sort_m3_s0 --steps 15000 --seed 0 --demo-pointer --goal-given-pick --dest-pointer --rule-aug 0.5 --joint-stop
+sort_m4_s0 --steps 15000 --seed 0 --demo-pointer --goal-given-pick --dest-pointer --rule-aug 0.5 --joint-stop --app-context

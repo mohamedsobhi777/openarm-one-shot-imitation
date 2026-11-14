@@ -1,7 +1,8 @@
 """LaTeX table rows from run metrics (no hand transcription). Usage: python figs/tables.py <table> [split]
 Tables: screen (validation screening runs), oracle (state oracle), closed [run] (closed-loop relational), closedseeds
 (closed loop with an informative demonstration, one row per training seed), main (seeds and ablations on a split:
-val or test), sort [split] (offline sorting), sortclosed [run] (closed-loop sorting)."""
+val or test), sort [split] (offline sorting), sortclosed [run] (closed-loop sorting), sortswitch [runs] (closed-loop
+rule switch for sorting), sorterrors [split] [runs] (where the sorting episodes fail)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -125,10 +126,12 @@ def closed(run="gate_m1_ptr_s0"):
         print(" & ".join([names[m]] + closed_cells(sm, eps, m)) + r" \\")
 
 
-SORT_RUNS = [("Plain model", "sort_m0_s0"), ("\\quad + goal given the pick", "sort_gp_s0"),
-             ("\\quad + pointer and match", "sort_ptr_s0"), ("\\quad + both", "sort_m1_s0"),
-             ("\\quad + both + destination pointer", "sort_dst_s0"), ("\\quad + both + rule relabelling", "sort_aug_s0"),
-             ("\\quad + both + destination pointer + rule relabelling", "sort_m2_s0"), ("Plain model + rule relabelling", "sort_m0aug_s0")]
+# P: pointer and match; G: goal given the pick; D: destination pointer; R: rule relabelling; S: joint stop decision;
+# N: neighbourhood appearance embedding
+SORT_RUNS = [("Plain model", "sort_m0_s0"), ("\\quad + G", "sort_gp_s0"), ("\\quad + P", "sort_ptr_s0"), ("\\quad + P + G", "sort_m1_s0"),
+             ("\\quad + P + G + D", "sort_dst_s0"), ("\\quad + P + G + R", "sort_aug_s0"), ("\\quad + P + G + D + R", "sort_m2_s0"),
+             ("\\quad + P + G + D + R + S", "sort_m3_s0"), ("\\quad + P + G + D + R + S + N", "sort_m4_s0"),
+             ("Plain model + R", "sort_m0aug_s0")]
 DATA = Path(__file__).resolve().parents[2] / "data"
 
 
@@ -181,6 +184,45 @@ def sort(split="test"):
               f"sorts nothing in {fs['swap']['n_empty']}: stops in {fs['swap']['stop_empty']}")
 
 
+def sorterrors(split="test", *runs):
+    """Where the sorting episodes fail, from the per-step rows of icl.eval_sort_ckpt (pair's own demonstration): the
+    first wrong step of every episode by kind, the goal error of valid picks, and what the wrong first picks are."""
+    pairs = [json.loads(l) for l in open(DATA / f"sort_{split}" / "index.jsonl")]
+    for run in runs or ("sort_m1_s0", "sort_m2_s0"):
+        d = load(R / run / f"eval_{split}_rows.json")
+        if d is None:
+            print(f"% {run}: missing"); continue
+        by = {}
+        for r in d["rows"]:
+            by.setdefault(r["pair"], []).append(r)
+        first, by_k = {}, {}
+        for rs in by.values():
+            err = "right"
+            for r in sorted(rs, key=lambda r: r["j"]):
+                if r["stop"]:
+                    if not r["stop_pred"]: err = "no stop at the end"
+                elif r["stop_pred"]: err = "early stop"
+                elif not r["pick_valid"]: err = "wrong object"
+                elif r["goal_err_set_m"] >= 0.02: err = "goal off by 2 cm or more"
+                if err != "right": break
+            first[err] = first.get(err, 0) + 1
+            k = len(rs) - 1; by_k.setdefault(k, []).append(err == "right")
+        ge = np.array([r["goal_err_set_m"] for r in d["rows"] if not r["stop"] and not r["stop_pred"] and r["pick_valid"]]) * 100
+        wrong = {}
+        for i, p in enumerate(pairs):
+            pr = d["pred"][str(i)]["own"]; objs = p["execution"]["objects"]
+            if pr is None or objs[pr[0]]["outcome"] != "leave":
+                continue
+            o = objs[pr[0]]; st = {(q["colour"], q["kind"]) for q in objs.values() if q["outcome"] != "leave"}
+            col = any(c == o["colour"] for c, _ in st); size = any(k == o["kind"] for _, k in st)
+            key = ("colour of a sorted type" if col else "other colour") + ", " + ("size of a sorted type" if size else "other size")
+            wrong[key] = wrong.get(key, 0) + 1
+        print(f"% {run} ({split}): episodes {len(by)}, first error {dict(sorted(first.items(), key=lambda kv: -kv[1]))}; "
+              f"right by objects to sort {', '.join(f'{k}: {sum(v)}/{len(v)}' for k, v in sorted(by_k.items()))}; "
+              f"goal error of valid picks: median {np.median(ge):.2f} cm, 2 cm or more in {int((ge >= 2).sum())}/{len(ge)}; "
+              f"wrong first picks {sum(wrong.values())}: {wrong}")
+
+
 def sortclosed(run="sort_m0_s0"):
     """Closed-loop sorting (scripts/eval_sort.py): success with Wilson interval and the share of episodes that moved
     exactly the right set of objects; comment lines give the failure reasons, success by number of objects to sort
@@ -205,6 +247,32 @@ def sortclosed(run="sort_m0_s0"):
               + (f", followed the other rule {f(sm.get('followed_wrong_demo'))}" if m == "wrong_demo" else ""))
 
 
+def wilson(k, n, z=1.96):
+    ph = k / n; den = 1 + z * z / n; c = (ph + z * z / (2 * n)) / den
+    hw = z * np.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / den
+    return c - hw, c + hw
+
+
+def sortswitch(*runs, fn="eval_sort_switch_seed400.json"):
+    """Closed-loop rule switch for sorting (scripts/eval_sort.py --modes switch), one row per model: pairs, pairs
+    where both executions succeed (Wilson interval), success of the execution shown the pair's own demonstration and
+    of the one shown the other rule's demonstration, and the share of executions under the other rule that moved
+    exactly the objects that rule sorts. Comment line: failure reasons of each half."""
+    names = dict((r, n.replace("\\quad ", "")) for n, r in SORT_RUNS)
+    for run in runs or ("sort_m1_s0", "sort_m2_s0"):
+        d = load(R / run / fn)
+        if d is None or "switch" not in d["summary"]:
+            print(f"% {run}: no rule switch run"); continue
+        sm, eps = d["summary"]["switch"], d["episodes"]["switch"]
+        n = len(eps); k = sum(r["verdict"]["success"] for r in eps); lo, hi = wilson(k, n)
+        ka = sum(r["a"]["verdict"]["success"] for r in eps); kb = sum(r["b"]["verdict"]["success"] for r in eps)
+        print(" & ".join([names.get(run, run), str(n), f"{k / n:.2f}", f"{lo:.2f}--{hi:.2f}", f"{ka / n:.2f}", f"{kb / n:.2f}",
+                          f(float(np.mean([r["b"]["correct_set"] for r in eps])))]) + r" \\")
+        print(f"% {run}: both {k}/{n}, own demonstration {ka}/{n} {sm.get('half_a_reasons')}, other rule {kb}/{n} {sm.get('half_b_reasons')}, "
+              f"pairs with no decision shared by the two rules {sum(r['shared_decisions'] == 0 for r in eps)}")
+
+
 if __name__ == "__main__":
     {"screen": screen, "oracle": oracle, "closed": lambda: closed(*sys.argv[2:3]), "closedseeds": closedseeds, "main": lambda: main(sys.argv[2] if len(sys.argv) > 2 else "test"),
-     "sort": lambda: sort(sys.argv[2] if len(sys.argv) > 2 else "test"), "sortclosed": lambda: sortclosed(*sys.argv[2:3])}[sys.argv[1]]()
+     "sort": lambda: sort(sys.argv[2] if len(sys.argv) > 2 else "test"), "sortclosed": lambda: sortclosed(*sys.argv[2:3]),
+     "sortswitch": lambda: sortswitch(*sys.argv[2:]), "sorterrors": lambda: sorterrors(*sys.argv[2:])}[sys.argv[1]]()

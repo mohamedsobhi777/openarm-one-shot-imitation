@@ -112,7 +112,9 @@ def main():
     ap.add_argument("--goal-given-pick", action="store_true", help="condition the goal on the picked patch (label in training)")
     ap.add_argument("--ptr-weight", type=float, default=1.0)
     ap.add_argument("--dest-pointer", action="store_true", help="pointer to where each demo step put its object; the goal reads the matching step's destination")
-    ap.add_argument("--rule-aug", type=float, default=0.0, help="probability of relabelling a first frame under another demonstrated rule")
+    ap.add_argument("--rule-aug", type=float, default=0.0, help="probability of relabelling a frame under another demonstrated rule")
+    ap.add_argument("--joint-stop", action="store_true", help="stop competes with the pick evidence (one softmax over patches + stop)")
+    ap.add_argument("--app-context", action="store_true", help="appearance embedding sees the 3x3 neighbourhood of a patch")
     a = ap.parse_args()
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     dev = "cuda"
@@ -122,7 +124,8 @@ def main():
     va = SortStepDataset(a.val_dir, split="all", cams=cams)
     grids = {c: tr.meta["cams"][c]["grid"] for c in cams}
     model = SortICLModel(in_dim=tr.meta["dim"], d=a.d, grids=grids, n_cross=a.n_cross, n_spatial=a.n_spatial,
-                         demo_pointer=a.demo_pointer, goal_given_pick=a.goal_given_pick, dest_pointer=a.dest_pointer).to(dev)
+                         demo_pointer=a.demo_pointer, goal_given_pick=a.goal_given_pick, dest_pointer=a.dest_pointer,
+                         joint_stop=a.joint_stop, app_context=a.app_context).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.05)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=a.steps, pct_start=0.05)
     dl = torch.utils.data.DataLoader(tr, batch_size=a.batch, shuffle=True, collate_fn=collate, num_workers=4, drop_last=True, persistent_workers=True)

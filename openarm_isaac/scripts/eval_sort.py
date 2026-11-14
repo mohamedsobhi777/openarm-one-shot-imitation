@@ -7,7 +7,10 @@ pick-and-place by the arm on the object's side. Success = sorting.judge on the f
 
 Modes: informative (full demo), no_demo (demo = the query frame), final_only (demo = its last frame only),
 wrong_demo (demo of an unrelated pair with a different rule; records whether the wrong rule was followed),
-scripted (rule-inference script with privileged types: the decision-level ceiling).
+scripted (rule-inference script with privileged types: the decision-level ceiling),
+switch (not in the default list: the same execution scene run twice, with the pair's own demonstration and with the
+demonstration of another rule that shows every type in the scene and sorts it differently; each half is judged
+under the rule it was shown, and a pair succeeds if both halves do).
 
 Usage: run_isaac.sh scripts/eval_sort.py <checkpoint> <n_episodes> [seed] [--modes a,b] [--out file.json]
 """
@@ -41,7 +44,8 @@ ck = torch.load(CKPT, map_location="cuda", weights_only=False)
 cfg = ck["config"]; cams = cfg["cams"].split(",")
 enc = FrozenEncoder(grids=ck["grids"])   # same pooling as the training cache
 model = SortICLModel(in_dim=enc.dim, d=cfg["d"], grids={c: ck["grids"][c] for c in cams}, n_cross=cfg["n_cross"], n_spatial=cfg["n_spatial"],
-                     demo_pointer=cfg.get("demo_pointer", False), goal_given_pick=cfg.get("goal_given_pick", False), dest_pointer=cfg.get("dest_pointer", False)).cuda()
+                     demo_pointer=cfg.get("demo_pointer", False), goal_given_pick=cfg.get("goal_given_pick", False), dest_pointer=cfg.get("dest_pointer", False),
+                     joint_stop=cfg.get("joint_stop", False), app_context=cfg.get("app_context", False)).cuda()
 model.load_state_dict(ck["model"]); model.eval()
 grid = ck["grids"]["overhead"]; ppx = CAM.res / grid
 
@@ -140,6 +144,26 @@ for ep in range(N):
             r["wrong_rule_differs_here"] = wrong_moves != set(execution.sortable)
         elif mode == "scripted":
             r = run_execution(execution, None, None, scripted=True)
+        elif mode == "switch":
+            for _ in range(5000):
+                other, _ex = S.sample_sorting_pair(rng)
+                execution_b = S.under_rule(execution, other, rng)
+                if execution_b is not None:
+                    break
+            else:
+                print(f"ep {ep} switch: no second rule found, skipped", flush=True); continue
+            if frames is None:
+                frames = demo_frames(demo); ids = list(range(len(frames)))
+            ra = run_execution(execution, frames, ids)
+            of = demo_frames(other)
+            rb = run_execution(execution_b, of, list(range(len(of))))
+            va, vb = ra["verdict"], rb["verdict"]
+            shared = {(n, execution.outcome(n)) for n in execution.sortable} & {(n, execution_b.outcome(n)) for n in execution_b.sortable}
+            r = {"a": ra, "b": rb, "instruction_b": other.instruction(), "family_b": other.family, "shared_decisions": len(shared),
+                 "verdict": {"success": bool(va["success"] and vb["success"]), "reason": f"{va['reason']}/{vb['reason']}",
+                             "sorted": va["sorted"] + vb["sorted"], "n_sortable": va["n_sortable"] + vb["n_sortable"]},
+                 "moved": [ra["moved"], rb["moved"]], "correct_set": bool(ra["correct_set"] and rb["correct_set"]),
+                 "n_sortable": ra["n_sortable"], "n_objects": ra["n_objects"]}
         results[mode].append({"ep": ep, "family": demo.family, "instruction": demo.instruction(), **r})
         v = r["verdict"]
         print(f"ep {ep} {mode}: {'OK' if v['success'] else 'FAIL'} {v['reason']} sorted {v['sorted']}/{v['n_sortable']} moved {r['moved']} "
@@ -160,6 +184,11 @@ for mode, rs in results.items():
                      "reasons": {str(a): int(b) for a, b in zip(*np.unique([r["verdict"]["reason"] for r in rs], return_counts=True))} if rs else {}}
     if mode == "wrong_demo" and rs:
         summary[mode]["followed_wrong_demo"] = float(np.mean([r["followed_wrong_demo"] for r in rs]))
+    if mode == "switch" and rs:
+        for h in ("a", "b"):   # a: the pair's own demonstration, b: the demonstration of the other rule
+            summary[mode][f"half_{h}_success"] = float(np.mean([r[h]["verdict"]["success"] for r in rs]))
+            summary[mode][f"half_{h}_correct_set"] = float(np.mean([r[h]["correct_set"] for r in rs]))
+            summary[mode][f"half_{h}_reasons"] = {str(a): int(b) for a, b in zip(*np.unique([r[h]["verdict"]["reason"] for r in rs], return_counts=True))}
 print("SUMMARY", json.dumps(summary), flush=True)
 OUT_FILE.write_text(json.dumps({"checkpoint": str(CKPT), "seed": SEED, "summary": summary, "episodes": results}, indent=1))
 app.close()

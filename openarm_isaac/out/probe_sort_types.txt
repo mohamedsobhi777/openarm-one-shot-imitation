@@ -1,0 +1,4 @@
+objects: train 11457 val 1141 | tall share 0.49 | colours ['blue', 'green', 'orange', 'purple', 'red', 'yellow']
+centre patch token: size train 0.963 val 0.960 | colour val 0.992 | type (colour, size) val 0.942
+mean of the 3x3 patches around it: size train 0.953 val 0.939 | colour val 0.950 | type (colour, size) val 0.876
+patch above + centre + below, concatenated: size train 0.995 val 0.987 | colour val 0.995 | type (colour, size) val 0.961

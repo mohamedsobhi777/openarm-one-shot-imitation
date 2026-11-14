@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Simulator stages for the sorting rule switch and for a new sorting model; each call is one stream with one Isaac
+# process at a time, and two streams fit side by side on the laptop when nothing else uses it.
+#   isaac_queue4.sh switch <sorting checkpoint>   rule switch only (scripts/eval_sort.py --modes switch, N_SWITCH
+#                                                 pairs, seed 400): the baseline for the switch test;
+#   isaac_queue4.sh full <sorting checkpoint>     informative demonstration (N_SORT episodes, seed 100: the same
+#                                                 episodes as the earlier model's run and its scripted ceiling),
+#                                                 then the rule switch on the same pairs (seed 400), then the
+#                                                 controls (no demo, final image only, demo of another rule;
+#                                                 N_CTRL episodes, seed 200).
+# A stage whose output file exists is skipped, so a stopped stream can be restarted.
+# (env: N_SWITCH=50 N_SORT=50 N_CTRL=30)
+set -u
+cd "$(dirname "$0")/.."
+R=openarm_isaac/run_isaac.sh; WHAT=$1; CK=$2; D=$(dirname "$CK")
+N_SWITCH=${N_SWITCH:-50}; N_SORT=${N_SORT:-50}; N_CTRL=${N_CTRL:-30}
+filt() { grep --line-buffered -v -a "Warning\|WARNING\|warn\|^\s*$\|descriptor_database\|GeneratedMessageFactory\|absl::" ; }
+summ() { grep -a SUMMARY "$1" | cut -c1-900; }
+run() {   # run <episodes> <seed> <modes> <output stem>
+  [ -f "$4.json" ] && { echo "$(date +%H:%M) $4.json exists, skipped"; return; }
+  $R openarm_isaac/scripts/eval_sort.py "$CK" "$1" "$2" --modes "$3" --out "$4.json" 2>&1 | filt > "$4.log"
+  echo "$(date +%H:%M) $(basename "$D") $3: $(summ "$4.log")"
+}
+[ -f "$CK" ] || { echo "missing $CK"; exit 1; }
+if [ "$WHAT" = full ]; then
+  run "$N_SORT" 100 informative "$D/eval_sort_main_seed100"
+  run "$N_SWITCH" 400 switch "$D/eval_sort_switch_seed400"
+  run "$N_CTRL" 200 no_demo,final_only,wrong_demo "$D/eval_sort_controls_seed200"
+else
+  run "$N_SWITCH" 400 switch "$D/eval_sort_switch_seed400"
+fi
+echo "ISAAC_QUEUE4_DONE $WHAT $(basename "$D")"

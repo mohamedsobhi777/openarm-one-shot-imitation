@@ -1,7 +1,7 @@
 \section{Remaining Experiments and Compute}
 \label{sec:plan}
 
-The runs in Table~\ref{tab:plan} are under way; none of their results is reported above. Done and reported: the demonstrated-object screening, the state oracle, three seeds and the ablations on the test split, the closed-loop evaluation of the main model with its controls, three training seeds and the executor's ceiling, the sorting check and datasets, the sorting models with the pathway, and closed-loop sorting for the best of them (Section~\ref{sec:results}). Offline runs execute on rented Colab GPUs (A100 or L4, whichever is available) from the token caches, while the laptop runs the simulator stages, at most two at a time: two simulator processes use 27 of its 31~GB of RAM and each runs about 1.4 times slower than alone, and a training job beside the simulator exhausts the RAM. The offline runs so far used 84 of the 237 Colab compute units we had, about 45 for training and evaluation and the rest for two runtimes that stayed allocated after their queues had ended.
+The runs in Table~\ref{tab:plan} are under way; none of their results is reported above. Done and reported: the demonstrated-object screening, the state oracle, three seeds and the ablations on the test split, the closed-loop evaluation of the main model with its controls, three training seeds and the executor's ceiling, the sorting check and datasets, eight sorting models offline, and closed-loop sorting for the first model with the pathway (Section~\ref{sec:results}). Offline runs execute on rented Colab GPUs (A100 or L4, whichever is available) from the token caches, while the laptop runs the simulator stages, at most two at a time: two simulator processes use 27 of its 31~GB of RAM and each runs about 1.4 times slower than alone, and a training job beside the simulator exhausts the RAM. The offline runs so far used 110 of the 237 Colab compute units we had, about 71 for training and evaluation and the rest for two runtimes that stayed allocated after their queues had ended.
 
 \begin{table}[H]
 \centering\small
@@ -11,8 +11,8 @@ The runs in Table~\ref{tab:plan} are under way; none of their results is reporte
 \toprule
 Run & Purpose & Where, time \\
 \midrule
-Sorting: destination pointer, rule relabelling, both, and rule relabelling for the plain model (15k steps each) & does the bin follow the demonstration once the scene alone cannot predict it, and which change matters & Colab A100, about 4~h \\
-Closed-loop sorting with the best of these: informative (50), no demo / final image / other rule (30) & rule inference under physics & laptop, about 3~h \\
+Sorting: stop decision that competes with the pick evidence; the same with a neighbourhood appearance embedding (15k steps each) & do the stop and size errors go & Colab A100, about 2~h \\
+Closed-loop sorting, model with all four changes: informative (50), rule switch (50 pairs, also for the earlier model), no demo / final image / other rule (30) & rule inference under physics; does the robot follow a changed rule & laptop, about 6~h \\
 \bottomrule
 \end{tabularx}
 \end{table}

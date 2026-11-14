@@ -16,6 +16,13 @@ Options (added after the plain model stalled at picking any unsorted object, as 
   scores, the weighted destination distribution is summarised by fixed 2-D position features, and a bilinear term
   between that summary and every query patch's position features is added to the goal logits: the goal is read from
   where the matching demonstrated object went (the camera is fixed, so a patch is the same place in every frame).
+- joint_stop: the stop logit becomes the log-odds of "nothing to pick" against all patches together:
+  stop_head(mean query token) - logsumexp(pick logits). With the usual losses (binary cross-entropy on stop, softmax
+  cross-entropy on the pick) this is exactly one softmax over the 256 patches plus a stop class, so stopping competes
+  with the pick evidence, including the match scores, instead of being read from the mean token alone.
+- app_context (needs demo_pointer): the appearance embedding of a patch also sees its 3x3 neighbourhood (a
+  convolution over the token grid, added to the per-token embedding). Size is read with 96% accuracy by a linear
+  probe on one token and with 99% when the patches above and below are added.
 """
 from __future__ import annotations
 
@@ -50,10 +57,12 @@ class MaskedBlock(nn.Module):
 
 class SortICLModel(nn.Module):
     def __init__(self, in_dim=384, d=256, heads=8, n_spatial=2, n_cross=4, grids=None, n_frame_types=6, drop=0.1,
-                 demo_pointer=False, goal_given_pick=False, dest_pointer=False):
+                 demo_pointer=False, goal_given_pick=False, dest_pointer=False, joint_stop=False, app_context=False):
         super().__init__()
         assert demo_pointer or not dest_pointer, "dest_pointer uses the match scores of demo_pointer"
+        assert demo_pointer or not app_context, "app_context changes the appearance embedding of demo_pointer"
         self.demo_pointer, self.goal_given_pick, self.dest_pointer, self.scale = demo_pointer, goal_given_pick, dest_pointer, d ** -0.5
+        self.joint_stop, self.app_context = joint_stop, app_context
         grids = grids or {"overhead": 16, "wrist_left": 8, "wrist_right": 8}
         self.cams = list(grids); self.grids = grids
         self.proj = nn.Linear(in_dim, d)
@@ -73,6 +82,8 @@ class SortICLModel(nn.Module):
             self.dptr = nn.Linear(d, 1)
             self.app = nn.Sequential(nn.LayerNorm(in_dim), nn.Linear(in_dim, d))
             self.match_q = nn.Linear(d, d); self.match_k = nn.Linear(d, d)
+            if app_context:
+                self.app_ctx = nn.Conv2d(in_dim, d, 3, padding=1)
         if goal_given_pick:
             self.goal_q = nn.Linear(d, d); self.goal_k = nn.Linear(d, d)
         if dest_pointer:
@@ -80,6 +91,15 @@ class SortICLModel(nn.Module):
             feat = position_features(grids["overhead"])
             self.register_buffer("dest_feat", feat, persistent=False)
             self.dest_q = nn.Linear(feat.shape[1], d); self.dest_k = nn.Linear(feat.shape[1], d)
+
+    def appearance(self, raw):
+        """Position-free appearance embedding of the external patches. raw: (..., n_ext, D) frozen tokens."""
+        x = self.app(raw)
+        if self.app_context:
+            g = self.grids["overhead"]; lead = raw.shape[:-2]
+            y = self.app[0](raw).reshape(-1, g, g, raw.shape[-1]).permute(0, 3, 1, 2)     # (N, D, g, g), row-major grid
+            x = x + self.app_ctx(y).permute(0, 2, 3, 1).reshape(*lead, g * g, -1)
+        return x
 
     def embed(self, tokens: dict, f: int, frame_ids):
         parts = []
@@ -113,9 +133,9 @@ class SortICLModel(nn.Module):
             demo_n = self.norm(demo).view(B, Fd, T, -1)[:, :, :n_ext]             # external patches of each demo frame
             ptr = self.dptr(demo_n).squeeze(-1)                                    # (B, Fd, n_ext)
             raw = tokens["overhead"]                                               # (B, Fn, n_ext, D)
-            app_demo = self.app(raw[:, :Fd])
+            app_demo = self.appearance(raw[:, :Fd])
             desc = torch.einsum("bft,bftd->bfd", ptr.float().softmax(-1).to(app_demo.dtype), app_demo)
-            m = torch.einsum("btd,bfd->btf", self.match_q(self.app(raw[:, -1])), self.match_k(desc)).float() * self.scale
+            m = torch.einsum("btd,bfd->btf", self.match_q(self.appearance(raw[:, -1])), self.match_k(desc)).float() * self.scale
             has_step = torch.cat([valid[:, 1:Fd], torch.zeros_like(valid[:, :1])], 1)   # frame f precedes a step iff frame f+1 is a demo frame
             m = m.masked_fill(~has_step[:, None, :], -1e4)
             match = torch.where(has_step.any(-1, keepdim=True), torch.logsumexp(m, -1), torch.zeros_like(m[..., 0]))
@@ -135,9 +155,12 @@ class SortICLModel(nn.Module):
             summary = dest @ self.dest_feat                                        # (B, n_feat)
             goal_logits = goal_logits + (self.dest_q(self.dest_feat)[None] * self.dest_k(summary)[:, None]).sum(-1) * self.scale
             out["gptr_logits"] = gp
+        stop_logit = self.stop_head(q.mean(1)).squeeze(-1)
+        if self.joint_stop:
+            stop_logit = stop_logit.float() - torch.logsumexp(pick_logits.float(), -1)
         out.update(pick_logits=pick_logits, goal_logits=goal_logits,
                    pick_off=torch.sigmoid(self.pick_off(ext)), goal_off=torch.sigmoid(self.goal_off(ext)),
-                   stop_logit=self.stop_head(q.mean(1)).squeeze(-1))
+                   stop_logit=stop_logit)
         return out
 
 

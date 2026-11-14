@@ -254,6 +254,24 @@ def sample_sorting_pair(rng: np.random.Generator, family: str | None = None, col
     raise RuntimeError(f"could not sample a sorting pair (family {family})")
 
 
+def under_rule(task: SortingTask, other: SortingTask, rng: np.random.Generator) -> SortingTask | None:
+    """The scene of `task` under the rule that the demonstration `other` shows (for the rule switch control), or None
+    if that demonstration does not show every type in the scene, prescribes the same outcome for every object,
+    sorts nothing, or needs one (bin, side) slot twice. Every type of the scene appears in the demonstration, so its
+    outcome is forced for every rule family."""
+    types = {obj_type(p) for p in task.objects.values()}
+    if not types <= {obj_type(p) for p in other.objects.values()}:
+        return None
+    new = SortingTask({t: other.rule[t] for t in types}, other.family, task.objects, [], list(other.consistent_families))
+    if all(new.outcome(n) == task.outcome(n) for n in task.objects) or not new.sortable:
+        return None
+    slots = [(new.outcome(n), new.side_of(n)) for n in new.sortable]
+    if len(set(slots)) != len(slots):
+        return None
+    new.order = [new.sortable[i] for i in rng.permutation(len(new.sortable))]
+    return new
+
+
 # ---------------------------------------------------------------- judge
 
 def judge(task: SortingTask, final_pos: dict[str, np.ndarray], final_up: dict[str, float], start_xy: dict[str, np.ndarray],
