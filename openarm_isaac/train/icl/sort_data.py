@@ -7,7 +7,7 @@ slot (pixel of the slot at the object's mid height).
 """
 from __future__ import annotations
 
-import json
+import json, os
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +21,8 @@ QUERY_ID = MAX_DEMO_FRAMES   # frame-type id of the query frame
 N_FRAME_TYPES = MAX_DEMO_FRAMES + 1
 HEIGHTS = {"short": 0.05, "tall": 0.07, "cylinder": 0.05}   # layout.CYL_HEIGHT, CYL_TALL_HEIGHT (tall became 7 cm)
 PLACE_DZ = 0.006             # tray floor thickness (task_env.TaskEnv.place_dz with bins)
+BIN_XY = {"A": (0.20, 0.0), "B": (0.34, 0.0)}   # layout.SORT_BIN_XY
+SLOT_DY = 0.06               # layout.SORT_SLOT_DY: a bin's slot for the left / right arm side is at y = +- SLOT_DY
 # Held-out (type -> bin) assignments: a pair is held out if its rule contains any of them.
 HELD_OUT_SORT = {("red", "short", "A"), ("blue", "tall", "B"), ("green", "tall", "A"), ("yellow", "short", "B")}
 
@@ -34,6 +36,40 @@ def mask_centroid(root: Path, frame: dict, prim: str):
         return None
     vv, uu = np.nonzero(m)
     return np.array([uu.mean(), vv.mean()])
+
+
+def mask_centroids(root: Path, frame: dict, prims: dict) -> dict:
+    """name -> mask centroid (or None) for several objects of one frame, reading the mask once."""
+    mask = np.asarray(Image.open(root / frame["overhead_mask"]))
+    labels = {int(k): v for k, v in frame["mask_labels"].items()}
+    out = {}
+    for name, prim in prims.items():
+        ids = [k for k, v in labels.items() if f"/World/Objects/{prim}/" in v or v.endswith(f"/World/Objects/{prim}")]
+        m = np.isin(mask, ids)
+        if m.sum() < 5:
+            out[name] = None
+        else:
+            vv, uu = np.nonzero(m); out[name] = np.array([uu.mean(), vv.mean()])
+    return out
+
+
+def slot_xy(bin_name: str, side: str) -> np.ndarray:
+    bx, by = BIN_XY[bin_name]
+    return np.array([bx, by + (SLOT_DY if side == "left" else -SLOT_DY)])
+
+
+def relabel(half: dict, demo_assign: dict):
+    """Outcome of every object of a scene under the rule another demonstration shows, or None if that demonstration
+    does not show every type in the scene or sends two objects to the same (bin, side) slot. A rule that sorts
+    nothing in the scene is kept: the right first decision is then to stop."""
+    out = {}
+    for n, o in half["objects"].items():
+        t = (o["colour"], o["kind"])
+        if t not in demo_assign:
+            return None
+        out[n] = demo_assign[t]
+    slots = [(b, half["objects"][n]["side"]) for n, b in out.items() if b != "leave"]
+    return out if len(set(slots)) == len(slots) else None
 
 
 def is_held_out(pair: dict) -> bool:
@@ -52,10 +88,15 @@ def compatible(demo_assign: dict, exec_assign: dict) -> bool:
 class SortStepDataset(torch.utils.data.Dataset):
     """repair=True: the demo is drawn from any pair whose demo is compatible with the query scene (same outcome for
     every type in the scene); demo_scenes=True: demo scenes (with their own step labels) also serve as query scenes.
-    Both off for validation/test (fixed generated pairs)."""
+    Both off for validation/test (fixed generated pairs).
+    rule_aug=p: with probability p a frame is relabelled under the rule of another demonstration that shows every
+    type in the scene, agrees with the steps already taken in the frame (so the frame is also a state of that rule)
+    and differs on what remains: any remaining object that rule sorts is the pick (drawn at random), its slot in
+    that rule's bin is the goal, and if that rule sorts nothing more the label is to stop. The same frame then
+    carries different labels under different demonstrations, so the scene alone cannot predict the decision."""
 
     def __init__(self, root: str | Path, split: str = "all", cams=("overhead", "wrist_left", "wrist_right"), max_pairs: int | None = None,
-                 repair: bool = False, demo_scenes: bool = False):
+                 repair: bool = False, demo_scenes: bool = False, rule_aug: float = 0.0):
         self.root = Path(root)
         self.pairs = [json.loads(l) for l in open(self.root / "index.jsonl")]
         self.meta = json.loads((self.root / "tokens" / "meta.json").read_text())
@@ -86,6 +127,36 @@ class SortStepDataset(torch.utils.data.Dataset):
                 for h in halves:
                     ex = assignment(self.pairs[i][h])
                     self.pool[(int(i), h)] = [int(j) for j in pidx if compatible(self.demo_assign[j], ex)]
+        self.rule_aug, self.aug_pool, self.obj_px = rule_aug, {}, {}
+        if rule_aug > 0:
+            for i in pidx:
+                for h in halves:
+                    half = self.pairs[i][h]; order = half["order"]
+                    own = {n: o["outcome"] for n, o in half["objects"].items()}
+                    pools = [[] for _ in range(len(order) + 1)]          # one pool per frame j (after j steps)
+                    for d in pidx:
+                        r = relabel(half, self.demo_assign[d])
+                        if r is None or r == own:
+                            continue
+                        for j in range(len(order) + 1):
+                            if j and r[order[j - 1]] != own[order[j - 1]]:
+                                break                                    # that rule would not have taken step j-1
+                            pools[j].append(int(d))                      # agrees on the moved objects, so differs on the rest
+                    for j, pool in enumerate(pools):
+                        self.aug_pool[(int(i), h, j)] = pool
+            # pixel of every object in the first frame of every scene (mask centroid, projected centre as fallback)
+            ocache = self.root / "tokens" / "labels_sort_objects.json"
+            if ocache.exists():
+                self.obj_px = {tuple(k.split("/")): v for k, v in json.loads(ocache.read_text()).items()}
+            else:
+                for i, p in enumerate(self.pairs):
+                    for h in ("execution", "demo"):
+                        ex = p[h]
+                        cen = mask_centroids(self.root, ex["frames"][0], {n: o["prim"] for n, o in ex["objects"].items()})
+                        self.obj_px[(str(i), h)] = {n: (cen[n] if cen[n] is not None else CAM.project([o["xy"][0], o["xy"][1], TABLE_Z + HEIGHTS[o["kind"]] / 2])).tolist()
+                                                    for n, o in ex["objects"].items()}
+                tmp = ocache.with_name(f"{ocache.name}.{os.getpid()}.tmp")   # atomic: parallel runs may build it at once
+                tmp.write_text(json.dumps({"/".join(k): v for k, v in self.obj_px.items()})); tmp.replace(ocache)
         cache = self.root / "tokens" / "labels_sort.npz"
         if cache.exists():
             z = np.load(cache); self.pick_px, self.goal_px = z["pick_px"], z["goal_px"]
@@ -138,9 +209,22 @@ class SortStepDataset(torch.utils.data.Dataset):
         if self.repair:
             pool = self.pool[(i, half)]
             d = pool[int(torch.randint(len(pool), (1,)))]
+        aug = None
+        if self.rule_aug > 0 and self.aug_pool[(i, half, j)] and float(torch.rand(())) < self.rule_aug:
+            pool = self.aug_pool[(i, half, j)]
+            d = pool[int(torch.randint(len(pool), (1,)))]
+            aug = relabel(ex, self.demo_assign[d])
         tokens, ids, valid = self.frames_for(i, j, half=half, demo_pair=d)
-        stop = j == len(ex["order"])
-        if stop:
+        cands = [n for n, b in aug.items() if b != "leave" and n not in ex["order"][:j]] if aug is not None else []
+        stop = j == len(ex["order"]) if aug is None else not cands
+        if cands:   # frame under another demonstrated rule: any remaining object that rule sorts, to its slot in that rule's bin
+                    # (objects not yet moved are where they were in the first frame)
+            obj = cands[int(torch.randint(len(cands), (1,)))]; o = ex["objects"][obj]; h = HEIGHTS[o["kind"]]
+            pick_px = np.asarray(self.obj_px[(str(i), half)][obj])
+            goal_xy = slot_xy(aug[obj], o["side"]).astype(np.float32)
+            goal_px = CAM.project([goal_xy[0], goal_xy[1], TABLE_Z + PLACE_DZ + h / 2])
+            pick_idx, pick_off = self.px_to_label(pick_px); goal_idx, goal_off = self.px_to_label(goal_px)
+        elif stop:
             pick_idx, pick_off, goal_idx, goal_off = 0, np.zeros(2, np.float32), 0, np.zeros(2, np.float32)
             pick_px = goal_px = np.zeros(2, np.float32); goal_xy = np.zeros(2, np.float32); h = 0.0
         else:
@@ -149,11 +233,14 @@ class SortStepDataset(torch.utils.data.Dataset):
             pick_idx, pick_off = self.px_to_label(pick_px); goal_idx, goal_off = self.px_to_label(goal_px)
             obj = ex["order"][j]
             goal_xy = np.array(ex["goals"][obj], np.float32); h = HEIGHTS[ex["objects"][obj]["kind"]]
-        # demo pointer labels: in demo frame f, the object moved at step f (frames 0..K-1, and f+1 must be a demo frame)
-        dptr = np.full(MAX_DEMO_FRAMES, -100, dtype=np.int64)
+        # demo pointer labels for step f (frames 0..K-1, and f+1 must be a demo frame): the object moved, in frame f,
+        # and where it was put, in frame f+1
+        dptr = np.full(MAX_DEMO_FRAMES, -100, dtype=np.int64); gdst = dptr.copy()
         for f in range(min(len(self.pairs[d]["demo"]["order"]), MAX_DEMO_FRAMES - 1)):
-            dptr[f] = self.px_to_label(self.pick_px[self.rows[d]["demo"][f]])[0]
+            r = self.rows[d]["demo"][f]
+            dptr[f] = self.px_to_label(self.pick_px[r])[0]; gdst[f] = self.px_to_label(self.goal_px[r])[0]
         return {"tokens": tokens, "frame_ids": ids, "valid": valid, "stop": float(stop), "dptr_idx": torch.from_numpy(dptr),
+                "gdst_idx": torch.from_numpy(gdst), "aug": aug is not None,
                 "pick_idx": pick_idx, "pick_off": torch.from_numpy(pick_off), "goal_idx": goal_idx, "goal_off": torch.from_numpy(goal_off),
                 "pick_px": torch.from_numpy(np.asarray(pick_px, np.float32)), "goal_px": torch.from_numpy(np.asarray(goal_px, np.float32)),
                 "goal_xy": torch.from_numpy(goal_xy), "obj_h": float(h), "pair": i, "j": j, "demo_pair": d, "is_demo_scene": half == "demo",

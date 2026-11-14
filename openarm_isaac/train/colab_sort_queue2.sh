@@ -12,6 +12,7 @@ python -c "
 from icl.sort_data import SortStepDataset
 for s in ('sort_train', 'sort_val', 'sort_test'):
     SortStepDataset('$D/' + s)
+SortStepDataset('$D/sort_train', split='seen', repair=True, demo_scenes=True, rule_aug=0.5)   # first-frame object pixels for --rule-aug
 print('labels ready', flush=True)" 2>&1 | grep -v -i warn
 job() {
   name=$1; shift

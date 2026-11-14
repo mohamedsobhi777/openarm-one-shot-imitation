@@ -11,6 +11,11 @@ Options (added after the plain model stalled at picking any unsorted object, as 
 - goal_given_pick: the goal logits add a bilinear term with the query token at the picked patch (the label during
   training, the argmax at test), so the goal is the slot of the object that is picked. The sorting order is random,
   so with independent heads the pick and the goal can belong to two different valid objects.
+- dest_pointer (needs demo_pointer): a second pointer finds, in the frame after each demo step, where the moved object
+  was put (supervised with the demo's goal labels). The picked query patch weights the demo steps by its match
+  scores, the weighted destination distribution is summarised by fixed 2-D position features, and a bilinear term
+  between that summary and every query patch's position features is added to the goal logits: the goal is read from
+  where the matching demonstrated object went (the camera is fixed, so a patch is the same place in every frame).
 """
 from __future__ import annotations
 
@@ -19,6 +24,15 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .model import decode  # noqa: F401  (same decoding of pointer + offset)
+
+
+def position_features(grid: int, n_freq: int = 5) -> torch.Tensor:
+    """(grid*grid, 2 + 4*n_freq) fixed features of each patch centre: x, y in (0, 1) and sin/cos at octave frequencies."""
+    c = (torch.arange(grid, dtype=torch.float32) + 0.5) / grid
+    y, x = torch.meshgrid(c, c, indexing="ij")
+    xy = torch.stack([x.reshape(-1), y.reshape(-1)], -1)                      # row-major: index = v * grid + u
+    ang = xy[:, None, :] * (torch.pi * 2 ** torch.arange(n_freq, dtype=torch.float32))[None, :, None]
+    return torch.cat([xy, ang.sin().flatten(1), ang.cos().flatten(1)], -1)
 
 
 class MaskedBlock(nn.Module):
@@ -36,9 +50,10 @@ class MaskedBlock(nn.Module):
 
 class SortICLModel(nn.Module):
     def __init__(self, in_dim=384, d=256, heads=8, n_spatial=2, n_cross=4, grids=None, n_frame_types=6, drop=0.1,
-                 demo_pointer=False, goal_given_pick=False):
+                 demo_pointer=False, goal_given_pick=False, dest_pointer=False):
         super().__init__()
-        self.demo_pointer, self.goal_given_pick, self.scale = demo_pointer, goal_given_pick, d ** -0.5
+        assert demo_pointer or not dest_pointer, "dest_pointer uses the match scores of demo_pointer"
+        self.demo_pointer, self.goal_given_pick, self.dest_pointer, self.scale = demo_pointer, goal_given_pick, dest_pointer, d ** -0.5
         grids = grids or {"overhead": 16, "wrist_left": 8, "wrist_right": 8}
         self.cams = list(grids); self.grids = grids
         self.proj = nn.Linear(in_dim, d)
@@ -60,6 +75,11 @@ class SortICLModel(nn.Module):
             self.match_q = nn.Linear(d, d); self.match_k = nn.Linear(d, d)
         if goal_given_pick:
             self.goal_q = nn.Linear(d, d); self.goal_k = nn.Linear(d, d)
+        if dest_pointer:
+            self.gptr = nn.Linear(d, 1)
+            feat = position_features(grids["overhead"])
+            self.register_buffer("dest_feat", feat, persistent=False)
+            self.dest_q = nn.Linear(feat.shape[1], d); self.dest_k = nn.Linear(feat.shape[1], d)
 
     def embed(self, tokens: dict, f: int, frame_ids):
         parts = []
@@ -102,10 +122,19 @@ class SortICLModel(nn.Module):
             pick_logits = pick_logits + match.to(pick_logits.dtype)
             out["dptr_logits"] = ptr
         goal_logits = self.goal_logit(ext).squeeze(-1)
+        idx = pick_logits.argmax(-1) if pick_idx is None else pick_idx
+        rows = torch.arange(B, device=ext.device)
         if self.goal_given_pick:
-            idx = pick_logits.argmax(-1) if pick_idx is None else pick_idx
-            qp = ext[torch.arange(B, device=ext.device), idx]                      # query token at the picked patch
+            qp = ext[rows, idx]                                                    # query token at the picked patch
             goal_logits = goal_logits + (self.goal_q(ext) * self.goal_k(qp)[:, None]).sum(-1) * self.scale
+        if self.dest_pointer:
+            gp = self.gptr(demo_n).squeeze(-1)                                     # (B, Fd, n_ext)
+            gp = torch.cat([gp[:, 1:], gp[:, :1]], 1)                              # step f is read in frame f+1 (the last entry is masked)
+            w = torch.where(has_step.any(-1, keepdim=True), m[rows, idx].softmax(-1), torch.zeros_like(m[:, 0]))   # (B, Fd)
+            dest = torch.einsum("bf,bft->bt", w, gp.float().softmax(-1))           # where the matching demo object was put
+            summary = dest @ self.dest_feat                                        # (B, n_feat)
+            goal_logits = goal_logits + (self.dest_q(self.dest_feat)[None] * self.dest_k(summary)[:, None]).sum(-1) * self.scale
+            out["gptr_logits"] = gp
         out.update(pick_logits=pick_logits, goal_logits=goal_logits,
                    pick_off=torch.sigmoid(self.pick_off(ext)), goal_off=torch.sigmoid(self.goal_off(ext)),
                    stop_logit=self.stop_head(q.mean(1)).squeeze(-1))
@@ -129,4 +158,7 @@ def loss_fn(out, batch, ptr_weight: float = 1.0):
     if "dptr_logits" in out and "dptr_idx" in batch and (batch["dptr_idx"] >= 0).any():   # auxiliary: the object moved at each demo step
         l_ptr = F.cross_entropy(out["dptr_logits"].flatten(0, 1), batch["dptr_idx"].flatten(), ignore_index=-100)
         loss = loss + ptr_weight * l_ptr; parts["demo_ptr"] = l_ptr.item()
+    if "gptr_logits" in out and "gdst_idx" in batch and (batch["gdst_idx"] >= 0).any():   # auxiliary: where each demo step put it
+        l_dst = F.cross_entropy(out["gptr_logits"].flatten(0, 1), batch["gdst_idx"].flatten(), ignore_index=-100)
+        loss = loss + ptr_weight * l_dst; parts["demo_dst"] = l_dst.item()
     return loss, parts

@@ -7,10 +7,10 @@ from pathlib import Path
 import numpy as np
 import torch
 from .camera import CAM, TABLE_Z
-from .sort_data import HEIGHTS, PLACE_DZ, SortStepDataset
+from .sort_data import BIN_XY, HEIGHTS, PLACE_DZ, SortStepDataset
 from .sort_model import SortICLModel, decode, loss_fn
 
-BIN_XY = {"A": (0.20, 0.0), "B": (0.34, 0.0)}; BIN_SIZE = (0.12, 0.24)   # layout.SORT_BIN_XY / SORT_BIN_SIZE
+BIN_SIZE = (0.12, 0.24)   # layout.SORT_BIN_SIZE
 
 
 def in_bin(xy, b, margin=0.02):
@@ -111,15 +111,18 @@ def main():
     ap.add_argument("--demo-pointer", action="store_true", help="pointer to the object moved at each demo step + appearance match on the pick")
     ap.add_argument("--goal-given-pick", action="store_true", help="condition the goal on the picked patch (label in training)")
     ap.add_argument("--ptr-weight", type=float, default=1.0)
+    ap.add_argument("--dest-pointer", action="store_true", help="pointer to where each demo step put its object; the goal reads the matching step's destination")
+    ap.add_argument("--rule-aug", type=float, default=0.0, help="probability of relabelling a first frame under another demonstrated rule")
     a = ap.parse_args()
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     dev = "cuda"
     cams = a.cams.split(",")
-    tr = SortStepDataset(a.train_dir, split="seen", cams=cams, max_pairs=a.max_pairs, repair=not a.fixed_pairs, demo_scenes=not a.fixed_pairs)
+    tr = SortStepDataset(a.train_dir, split="seen", cams=cams, max_pairs=a.max_pairs, repair=not a.fixed_pairs, demo_scenes=not a.fixed_pairs,
+                         rule_aug=a.rule_aug)
     va = SortStepDataset(a.val_dir, split="all", cams=cams)
     grids = {c: tr.meta["cams"][c]["grid"] for c in cams}
     model = SortICLModel(in_dim=tr.meta["dim"], d=a.d, grids=grids, n_cross=a.n_cross, n_spatial=a.n_spatial,
-                         demo_pointer=a.demo_pointer, goal_given_pick=a.goal_given_pick).to(dev)
+                         demo_pointer=a.demo_pointer, goal_given_pick=a.goal_given_pick, dest_pointer=a.dest_pointer).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.05)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=a.steps, pct_start=0.05)
     dl = torch.utils.data.DataLoader(tr, batch_size=a.batch, shuffle=True, collate_fn=collate, num_workers=4, drop_last=True, persistent_workers=True)
@@ -131,9 +134,9 @@ def main():
     while step < a.steps:
         for b in dl:
             tokens = {c: t.to(dev, non_blocking=True) for c, t in b["tokens"].items()}
-            tgt = {k: b[k].to(dev) for k in ("pick_idx", "goal_idx", "pick_off", "goal_off", "stop", "dptr_idx")}
+            tgt = {k: b[k].to(dev) for k in ("pick_idx", "goal_idx", "pick_off", "goal_off", "stop", "dptr_idx", "gdst_idx")}
             with torch.autocast("cuda", dtype=torch.bfloat16):
-                o = model(tokens, b["frame_ids"].to(dev), b["valid"].to(dev), pick_idx=tgt["pick_idx"] if a.goal_given_pick else None)
+                o = model(tokens, b["frame_ids"].to(dev), b["valid"].to(dev), pick_idx=tgt["pick_idx"] if (a.goal_given_pick or a.dest_pointer) else None)
             loss, parts = loss_fn({k: v.float() for k, v in o.items()}, tgt, ptr_weight=a.ptr_weight)
             opt.zero_grad(set_to_none=True); loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)

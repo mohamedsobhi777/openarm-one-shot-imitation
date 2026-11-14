@@ -41,7 +41,7 @@ ck = torch.load(CKPT, map_location="cuda", weights_only=False)
 cfg = ck["config"]; cams = cfg["cams"].split(",")
 enc = FrozenEncoder(grids=ck["grids"])   # same pooling as the training cache
 model = SortICLModel(in_dim=enc.dim, d=cfg["d"], grids={c: ck["grids"][c] for c in cams}, n_cross=cfg["n_cross"], n_spatial=cfg["n_spatial"],
-                     demo_pointer=cfg.get("demo_pointer", False), goal_given_pick=cfg.get("goal_given_pick", False)).cuda()
+                     demo_pointer=cfg.get("demo_pointer", False), goal_given_pick=cfg.get("goal_given_pick", False), dest_pointer=cfg.get("dest_pointer", False)).cuda()
 model.load_state_dict(ck["model"]); model.eval()
 grid = ck["grids"]["overhead"]; ppx = CAM.res / grid
 

@@ -1,0 +1,3 @@
+sort_aug_s0 --steps 15000 --seed 0 --demo-pointer --goal-given-pick --rule-aug 0.5
+sort_dst_s0 --steps 15000 --seed 0 --demo-pointer --goal-given-pick --dest-pointer
+sort_m0aug_s0 --steps 15000 --seed 0 --rule-aug 0.5
