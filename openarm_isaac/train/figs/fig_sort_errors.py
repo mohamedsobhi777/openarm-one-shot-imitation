@@ -54,7 +54,7 @@ def main():
     n = len(bars); total = max(b[2] for b in bars)
     fig_w, bar_in, band_in = 6.6, 0.15, 0.25
     fig, ax = plt.subplots(figsize=(fig_w, n * band_in + 0.92), dpi=300)
-    fig.subplots_adjust(left=0.195, right=0.985, top=1 - 0.40 / (n * band_in + 0.92), bottom=0.40 / (n * band_in + 0.92))
+    fig.subplots_adjust(left=0.245, right=0.985, top=1 - 0.40 / (n * band_in + 0.92), bottom=0.40 / (n * band_in + 0.92))
     ax.set_xlim(0, total); ax.set_ylim(n - 0.5, -0.5)
     fig.canvas.draw()
     px_per_x = ax.transData.transform((1, 0))[0] - ax.transData.transform((0, 0))[0]

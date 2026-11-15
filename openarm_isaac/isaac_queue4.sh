@@ -18,7 +18,15 @@ filt() { grep --line-buffered -v -a "Warning\|WARNING\|warn\|^\s*$\|descriptor_d
 summ() { grep -a SUMMARY "$1" | cut -c1-900; }
 run() {   # run <episodes> <seed> <modes> <output stem>
   [ -f "$4.json" ] && { echo "$(date +%H:%M) $4.json exists, skipped"; return; }
-  $R openarm_isaac/scripts/eval_sort.py "$CK" "$1" "$2" --modes "$3" --out "$4.json" 2>&1 | filt > "$4.log"
+  # The GPU is shared with other jobs: a stage that ends without its output file and without a single finished
+  # episode (CUDA out of memory while the models load) is started again, up to three times, five minutes apart.
+  for try in 1 2 3; do
+    $R openarm_isaac/scripts/eval_sort.py "$CK" "$1" "$2" --modes "$3" --out "$4.json" 2>&1 | filt > "$4.log"
+    [ -f "$4.json" ] && break
+    grep -a -q "^ep " "$4.log" && break
+    echo "$(date +%H:%M) $(basename "$D") $3: no output and no episode (try $try): $(grep -a -o "torch.OutOfMemoryError[^.]*\.[^.]*\." "$4.log" | head -1 | cut -c1-160)"
+    [ $try = 3 ] || sleep 300
+  done
   echo "$(date +%H:%M) $(basename "$D") $3: $(summ "$4.log")"
 }
 [ -f "$CK" ] || { echo "missing $CK"; exit 1; }

@@ -2,7 +2,8 @@
 Tables: screen (validation screening runs), oracle (state oracle), closed [run] (closed-loop relational), closedseeds
 (closed loop with an informative demonstration, one row per training seed), main (seeds and ablations on a split:
 val or test), sort [split] (offline sorting), sortclosed [run] (closed-loop sorting), sortswitch [runs] (closed-loop
-rule switch for sorting), sorterrors [split] [runs] (where the sorting episodes fail)."""
+rule switch for sorting), sorterrors [split] [runs] (where the sorting episodes fail), sortseeds <split> <runs> (offline
+sorting, mean over training seeds), sortpaired [run_a run_b] (paired closed-loop comparison of two sorting models)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -162,6 +163,32 @@ def sort_first(run, split):
     return res
 
 
+def sort_cols(run, split):
+    """The nine columns of the offline sorting table for one run."""
+    r = load(R / run / f"eval_{split}.json")
+    a, h, n, ff = r["informative"]["all"], r["informative"]["held_out"], r["no_demo"]["all"], r["first_frame"]
+    sx = ff["swap_exclusive"]; fs = sort_first(run, split)
+    return [a["pick_valid"], a["episode_ok_set"], h["episode_ok_set"], n["episode_ok_set"], fs["own"]["object"], fs["own"]["bin"],
+            ff["no_demo"], sx["follow"], sx["keep"]]
+
+
+def sortseeds(split="test", *runs):
+    """Offline sorting over training seeds of one model: the columns of `sort` as mean over the given runs, with the
+    sample standard deviation, the range and the per-seed values as comments. Runs without an evaluation are skipped."""
+    have = [run for run in runs if load(R / run / f"eval_{split}.json") is not None]
+    cols = np.array([sort_cols(run, split) for run in have])
+    print(" & ".join([f"{len(have)} seeds"] + [f(float(x)) for x in cols.mean(0)]) + r" \\")
+    if len(have) > 1:
+        print("% sd:    " + " & ".join(f"{x:.3f}" for x in cols.std(0, ddof=1)))
+        print("% range: " + " & ".join(f"{lo:.2f}-{hi:.2f}" for lo, hi in zip(cols.min(0), cols.max(0))))
+    for run, c in zip(have, cols):
+        r = load(R / run / f"eval_{split}.json"); by = {}
+        for row_ in load(R / run / f"eval_{split}_rows.json")["rows"]:
+            by.setdefault(row_["pair"], []).append(row_)
+        errs = [first_error(rs) for rs in by.values()]
+        print(f"% {run} (best step {r['step']}): " + " & ".join(f"{x:.3f}" for x in c) + f"; first errors { {k: errs.count(k) for k in sorted(set(errs))} }")
+
+
 def sort(split="test"):
     """Offline sorting (icl.eval_sort_ckpt), one row per model. With the pair's own demonstration: share of steps whose
     pick is an object still to be sorted, episodes with every step right (set-valued: any object still to be sorted,
@@ -174,8 +201,7 @@ def sort(split="test"):
             print(f"% {name}: missing {run}/eval_{split}.json"); continue
         a, h, n, ff = r["informative"]["all"], r["informative"]["held_out"], r["no_demo"]["all"], r["first_frame"]
         sx = ff["swap_exclusive"]; fs = sort_first(run, split)
-        print(" & ".join([name, f(a["pick_valid"]), f(a["episode_ok_set"]), f(h["episode_ok_set"]), f(n["episode_ok_set"]),
-                          f(fs["own"]["object"]), f(fs["own"]["bin"]), f(ff["no_demo"]), f(sx["follow"]), f(sx["keep"])]) + r" \\")
+        print(" & ".join([name] + [f(x) for x in sort_cols(run, split)]) + r" \\")
         cfg = load(R / run / "config.json") or {}
         print(f"% {run}: best step {r['step']} of {cfg.get('steps')}, n pairs {a['n_pairs']}, held-out pairs {h.get('n_pairs')}, step right {f(a['step_ok_set'])}, "
               f"stop acc {f(a['stop_acc'])}, first decision right {f(ff['informative'])} (held out {f(ff['informative_held_out'])}), no-demo valid next {f(n['pick_valid'])}, "
@@ -409,13 +435,57 @@ def sortswitch(*runs, fn="eval_sort_switch_seed400.json"):
         sm, eps = d["summary"]["switch"], d["episodes"]["switch"]
         n = len(eps); k = sum(r["verdict"]["success"] for r in eps); lo, hi = wilson(k, n)
         ka = sum(r["a"]["verdict"]["success"] for r in eps); kb = sum(r["b"]["verdict"]["success"] for r in eps)
+        wb = sum(r[h]["verdict"]["wrong_bin"] > 0 for r in eps for h in "ab")
         print(" & ".join([names.get(run, run), str(n), f"{k / n:.2f}", f"{lo:.2f}--{hi:.2f}", f"{ka / n:.2f}", f"{kb / n:.2f}",
-                          f(float(np.mean([r["b"]["correct_set"] for r in eps])))]) + r" \\")
+                          f(float(np.mean([r["b"]["correct_set"] for r in eps]))), str(wb)]) + r" \\")
         print(f"% {run}: both {k}/{n}, own demonstration {ka}/{n} {sm.get('half_a_reasons')}, other rule {kb}/{n} {sm.get('half_b_reasons')}, "
-              f"pairs with no decision shared by the two rules {sum(r['shared_decisions'] == 0 for r in eps)}")
+              f"pairs with no decision shared by the two rules {sum(r['shared_decisions'] == 0 for r in eps)}, "
+              f"executions with an object in the wrong bin {wb}/{2 * n} (as the reason of failure: {sum(r[h]['verdict']['reason'] == 'wrong_bin' for r in eps for h in 'ab')})")
+
+
+def mcnemar(b, c):
+    """Exact two-sided McNemar test from the two discordant counts."""
+    from math import comb
+    n = b + c
+    return 1.0 if n == 0 else min(1.0, 2 * sum(comb(n, i) for i in range(min(b, c) + 1)) / 2 ** n)
+
+
+def sortpaired(run_a="sort_m1_s0", run_b="sort_m2_s0"):
+    """Paired comparison of two sorting models in closed loop (same seeds, hence the same episodes): for the
+    informative stage and for the three outcomes of the rule switch, successes of each, episodes only one of them
+    solves, and the exact McNemar p-value. Also success by the number of objects to sort and the failure reasons of
+    run_a's episodes under run_b."""
+    from collections import Counter
+    def paired(label, xa, xb):
+        b = sum(1 for x, y in zip(xa, xb) if x and not y); c = sum(1 for x, y in zip(xa, xb) if y and not x)
+        print(f"% {label}: {run_a} {sum(xa)}/{len(xa)}, {run_b} {sum(xb)}/{len(xb)}, only {run_a} {b}, only {run_b} {c}, exact McNemar p = {mcnemar(b, c):.3f}")
+    for mode, fn in (("informative", "eval_sort_main_seed100.json"), ("no_demo", "eval_sort_controls_seed200.json"),
+                     ("final_only", "eval_sort_controls_seed200.json"), ("wrong_demo", "eval_sort_controls_seed200.json")):
+        da, db = load(R / run_a / fn), load(R / run_b / fn)
+        if not da or not db or mode not in da["episodes"] or mode not in db["episodes"]:
+            print(f"% {mode}: missing for one of the runs"); continue
+        ea, eb = da["episodes"][mode], db["episodes"][mode]
+        assert len(ea) == len(eb) and all(x["instruction"] == y["instruction"] for x, y in zip(ea, eb)), "not the same episodes"
+        paired(mode, [x["verdict"]["success"] for x in ea], [x["verdict"]["success"] for x in eb])
+        if mode == "informative":
+            for run, e in ((run_a, ea), (run_b, eb)):
+                by = {}
+                for x in e:
+                    by.setdefault(min(x["n_sortable"], 3), []).append(x["verdict"]["success"])
+                print(f"%   {run} by objects to sort (3 = three or four): " + ", ".join(f"{k}: {sum(v)}/{len(v)}" for k, v in sorted(by.items()))
+                      + f"; with an object in the wrong bin {sum(x['verdict']['wrong_bin'] > 0 for x in e)}; reasons {dict(Counter(x['verdict']['reason'] for x in e))}")
+            print(f"%   reasons ({run_a}, {run_b}): {Counter((x['verdict']['reason'], y['verdict']['reason']) for x, y in zip(ea, eb)).most_common()}")
+    da, db = load(R / run_a / "eval_sort_switch_seed400.json"), load(R / run_b / "eval_sort_switch_seed400.json")
+    if da and db:
+        ea, eb = da["episodes"]["switch"], db["episodes"]["switch"]
+        assert len(ea) == len(eb) and all(x["instruction"] == y["instruction"] and x["instruction_b"] == y["instruction_b"] for x, y in zip(ea, eb)), "not the same pairs"
+        for label, get in (("switch, both executions", lambda x: x["verdict"]["success"]), ("switch, own demonstration", lambda x: x["a"]["verdict"]["success"]),
+                           ("switch, other rule", lambda x: x["b"]["verdict"]["success"])):
+            paired(label, [get(x) for x in ea], [get(x) for x in eb])
 
 
 if __name__ == "__main__":
     {"screen": screen, "oracle": oracle, "closed": lambda: closed(*sys.argv[2:3]), "closedseeds": closedseeds, "main": lambda: main(sys.argv[2] if len(sys.argv) > 2 else "test"),
      "sort": lambda: sort(sys.argv[2] if len(sys.argv) > 2 else "test"), "sortclosed": lambda: sortclosed(*sys.argv[2:3]),
-     "sortswitch": lambda: sortswitch(*sys.argv[2:]), "sorterrors": lambda: sorterrors(*sys.argv[2:]), "sortpicks": lambda: sortpicks(*sys.argv[2:]), "sortclosedcmp": lambda: sortclosedcmp(*sys.argv[2:]), "sortstoprule": lambda: sortstoprule(*sys.argv[2:])}[sys.argv[1]]()
+     "sortswitch": lambda: sortswitch(*sys.argv[2:]), "sorterrors": lambda: sorterrors(*sys.argv[2:]), "sortpicks": lambda: sortpicks(*sys.argv[2:]), "sortclosedcmp": lambda: sortclosedcmp(*sys.argv[2:]), "sortstoprule": lambda: sortstoprule(*sys.argv[2:]),
+     "sortseeds": lambda: sortseeds(*sys.argv[2:]), "sortpaired": lambda: sortpaired(*sys.argv[2:])}[sys.argv[1]]()

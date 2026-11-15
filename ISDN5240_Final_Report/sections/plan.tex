@@ -1,7 +1,7 @@
 \section{Remaining Experiments and Compute}
 \label{sec:plan}
 
-The runs in Table~\ref{tab:plan} are under way; none of their results is reported above. Done and reported: the demonstrated-object screening, the state oracle, three seeds and the ablations on the test split, the closed-loop evaluation of the main model with its controls, three training seeds and the executor's ceiling, the sorting check and datasets, eight sorting models offline, and closed-loop sorting for the first model with the pathway (Section~\ref{sec:results}). Offline runs execute on rented Colab GPUs (A100 or L4, whichever is available) from the token caches, while the laptop runs the simulator stages, at most two at a time: two simulator processes use 27 of its 31~GB of RAM and each runs about 1.4 times slower than alone, and a training job beside the simulator exhausts the RAM. The offline runs so far used 110 of the 237 Colab compute units we had, about 71 for training and evaluation and the rest for two runtimes that stayed allocated after their queues had ended.
+The runs in Table~\ref{tab:plan} are under way; none of their results is reported above. Done and reported: the demonstrated-object screening, the state oracle, three seeds and the ablations on the test split, the closed-loop evaluation of the main model with its controls, three training seeds and the executor's ceiling, the sorting check and datasets, ten sorting models offline (one of them with three seeds), and closed-loop sorting with the rule switch for two of them (Section~\ref{sec:results}). Offline runs execute on rented Colab GPUs (A100 or L4, whichever is available) from the token caches, while the laptop runs the simulator stages, at most two at a time: two simulator processes use 27 of its 31~GB of RAM and each runs about 1.4 times slower than alone, and a training job beside the simulator exhausts the RAM. The offline runs so far used 136 of the 237 Colab compute units we had, about 97 for training and evaluation and the rest for two runtimes that stayed allocated after their queues had ended.
 
 \begin{table}[H]
 \centering\small
@@ -11,13 +11,14 @@ The runs in Table~\ref{tab:plan} are under way; none of their results is reporte
 \toprule
 Run & Purpose & Where, time \\
 \midrule
-Sorting: stop decision that competes with the pick evidence; the same with a neighbourhood appearance embedding (15k steps each) & do the stop and size errors go & Colab A100, about 2~h \\
-Closed-loop sorting, model with all four changes: informative (50), rule switch (50 pairs, also for the earlier model), no demo / final image / other rule (30) & rule inference under physics; does the robot follow a changed rule & laptop, about 6~h \\
+Sorting: two more seeds of the last model (P, G, D, R, S, N), and the same model without S (15k steps each) & is the result stable; which of S and N does what & Colab A100, about 2~h \\
+Closed-loop sorting, last model: informative (50), rule switch (50 pairs), no demo / final image / other rule (30); the three controls also for the model with P, G, D, R & do the offline gains hold under physics & laptop, about 8~h \\
+New sorting test split (150 pairs) and evaluation of the last models on it & test numbers from a split that no design choice has seen & laptop and Colab, under 1~h \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-After these, in order of value: two more training seeds of the sorting models; physics demonstrations with the arm visible for the meaning-preserving control; flow-matching versus the pointer/regression heads at matched steps and three seeds~\cite{ding2026contextflow}; query-side fine-tuning of the encoder and the object-token arm; the pour extension only if a scripted expert succeeds under full physics first.
+After these, in order of value: demonstrations executed under physics with the arm visible, for the meaning-preserving control (the evaluator mode is written, not yet run); flow-matching versus the pointer/regression heads at matched steps and three seeds~\cite{ding2026contextflow}; query-side fine-tuning of the encoder and the object-token arm; the pour extension only if a scripted expert succeeds under full physics first.
 
 \textbf{Roles.} \todo{who did what, agreed by the team}
 
