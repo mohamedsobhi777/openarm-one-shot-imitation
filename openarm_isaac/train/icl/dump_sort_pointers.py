@@ -23,7 +23,8 @@ def main():
     ds = SortStepDataset(data_dir, split="all", cams=cams)
     model = SortICLModel(in_dim=ds.meta["dim"], d=cfg["d"], grids={c: ck["grids"][c] for c in cams}, n_cross=cfg["n_cross"], n_spatial=cfg["n_spatial"],
                          demo_pointer=cfg.get("demo_pointer", False), goal_given_pick=cfg.get("goal_given_pick", False), dest_pointer=cfg.get("dest_pointer", False),
-                         joint_stop=cfg.get("joint_stop", False), app_context=cfg.get("app_context", False))
+                         joint_stop=cfg.get("joint_stop", False), app_context=cfg.get("app_context", False),
+                         local_pick=cfg.get("local_pick", False))
     model.load_state_dict(ck["model"]); model.eval()
     g = ds.grid
     pairs = list(range(len(ds.pairs))) if pairs == ["all"] else [int(x) for x in pairs]

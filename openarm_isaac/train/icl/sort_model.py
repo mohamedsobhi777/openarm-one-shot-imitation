@@ -23,6 +23,14 @@ Options (added after the plain model stalled at picking any unsorted object, as 
 - app_context (needs demo_pointer): the appearance embedding of a patch also sees its 3x3 neighbourhood (a
   convolution over the token grid, added to the per-token embedding). Size is read with 96% accuracy by a linear
   probe on one token and with 99% when the patches above and below are added.
+- local_pick (needs demo_pointer and joint_stop): the pick logit of a patch is the match with the demonstrated
+  objects plus a term that sees only that patch (a linear read of its frozen token and a learned bias per patch
+  position: the camera and the bins are fixed), and the stop logit is a learned constant minus the log-sum-exp of
+  the pick logits. Neither reads the query tokens after cross-attention. With them the model keeps a tally of the
+  demonstration's steps: it stops before a second object of a demonstrated type (0.12 of such frames against 0.03)
+  and goes on when a demonstrated type has no object in the scene (0.22 and 0.42 of the final frames with one and
+  two such types, against 0.07). Without them a patch is picked for what it is and matches, whatever else the
+  demonstration contains, so that the rule is applied to every object and not once per demonstrated step.
 """
 from __future__ import annotations
 
@@ -57,12 +65,14 @@ class MaskedBlock(nn.Module):
 
 class SortICLModel(nn.Module):
     def __init__(self, in_dim=384, d=256, heads=8, n_spatial=2, n_cross=4, grids=None, n_frame_types=6, drop=0.1,
-                 demo_pointer=False, goal_given_pick=False, dest_pointer=False, joint_stop=False, app_context=False):
+                 demo_pointer=False, goal_given_pick=False, dest_pointer=False, joint_stop=False, app_context=False,
+                 local_pick=False):
         super().__init__()
         assert demo_pointer or not dest_pointer, "dest_pointer uses the match scores of demo_pointer"
         assert demo_pointer or not app_context, "app_context changes the appearance embedding of demo_pointer"
+        assert (demo_pointer and joint_stop) or not local_pick, "local_pick reads the pick and the stop from the match scores"
         self.demo_pointer, self.goal_given_pick, self.dest_pointer, self.scale = demo_pointer, goal_given_pick, dest_pointer, d ** -0.5
-        self.joint_stop, self.app_context = joint_stop, app_context
+        self.joint_stop, self.app_context, self.local_pick = joint_stop, app_context, local_pick
         grids = grids or {"overhead": 16, "wrist_left": 8, "wrist_right": 8}
         self.cams = list(grids); self.grids = grids
         self.proj = nn.Linear(in_dim, d)
@@ -84,6 +94,10 @@ class SortICLModel(nn.Module):
             self.match_q = nn.Linear(d, d); self.match_k = nn.Linear(d, d)
             if app_context:
                 self.app_ctx = nn.Conv2d(in_dim, d, 3, padding=1)
+        if local_pick:
+            self.pick_local = nn.Sequential(nn.LayerNorm(in_dim), nn.Linear(in_dim, 1))   # what the patch itself shows
+            self.pick_pos = nn.Parameter(torch.zeros(grids["overhead"] ** 2))               # where it is (fixed camera, fixed bins)
+            self.stop_bias = nn.Parameter(torch.zeros(()))
         if goal_given_pick:
             self.goal_q = nn.Linear(d, d); self.goal_k = nn.Linear(d, d)
         if dest_pointer:
@@ -127,7 +141,10 @@ class SortICLModel(nn.Module):
         n_ext = self.grids["overhead"] ** 2
         ext = q[:, :n_ext]
         out = {}
-        pick_logits = self.pick_logit(ext).squeeze(-1)
+        if self.local_pick:
+            pick_logits = self.pick_local(tokens["overhead"][:, -1]).squeeze(-1) + self.pick_pos[None].to(ext.dtype)
+        else:
+            pick_logits = self.pick_logit(ext).squeeze(-1)
         if self.demo_pointer:
             Fd = Fn - 1
             demo_n = self.norm(demo).view(B, Fd, T, -1)[:, :, :n_ext]             # external patches of each demo frame
@@ -155,9 +172,12 @@ class SortICLModel(nn.Module):
             summary = dest @ self.dest_feat                                        # (B, n_feat)
             goal_logits = goal_logits + (self.dest_q(self.dest_feat)[None] * self.dest_k(summary)[:, None]).sum(-1) * self.scale
             out["gptr_logits"] = gp; out["step_weights"] = w                       # (B, Fd): how much the pick reads each demo step
-        stop_logit = self.stop_head(q.mean(1)).squeeze(-1)
-        if self.joint_stop:
-            stop_logit = stop_logit.float() - torch.logsumexp(pick_logits.float(), -1)
+        if self.local_pick:
+            stop_logit = self.stop_bias.float() - torch.logsumexp(pick_logits.float(), -1)
+        else:
+            stop_logit = self.stop_head(q.mean(1)).squeeze(-1)
+            if self.joint_stop:
+                stop_logit = stop_logit.float() - torch.logsumexp(pick_logits.float(), -1)
         out.update(pick_logits=pick_logits, goal_logits=goal_logits,
                    pick_off=torch.sigmoid(self.pick_off(ext)), goal_off=torch.sigmoid(self.goal_off(ext)),
                    stop_logit=stop_logit)
