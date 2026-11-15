@@ -131,7 +131,8 @@ def closed(run="gate_m1_ptr_s0"):
 # N: neighbourhood appearance embedding
 SORT_RUNS = [("Plain model", "sort_m0_s0"), ("\\quad + G", "sort_gp_s0"), ("\\quad + P", "sort_ptr_s0"), ("\\quad + P + G", "sort_m1_s0"),
              ("\\quad + P + G + D", "sort_dst_s0"), ("\\quad + P + G + R", "sort_aug_s0"), ("\\quad + P + G + D + R", "sort_m2_s0"),
-             ("\\quad + P + G + D + R + S", "sort_m3_s0"), ("\\quad + P + G + D + R + S + N", "sort_m4_s0"),
+             ("\\quad + P + G + D + R + S", "sort_m3_s0"), ("\\quad + P + G + D + R + N", "sort_m5_s0"),
+             ("\\quad + P + G + D + R + S + N", "sort_m4_s0"),
              ("Plain model + R", "sort_m0aug_s0")]
 DATA = Path(__file__).resolve().parents[2] / "data"
 
@@ -401,7 +402,7 @@ def sortclosedcmp(*runs):
             if m not in found[r]:
                 cells += ["--", "--"]; continue
             sm = found[r][m]; lo, hi = sm["wilson95"]
-            cells += [f"{sm['rate']:.2f} ({lo:.2f}--{hi:.2f})", f(sm["correct_object_set"])]
+            cells += [f"{sm['rate']:.2f} ({max(lo, 0.0):.2f}--{hi:.2f})", f(sm["correct_object_set"])]
         print(" & ".join(cells) + r" \\")
     sc = next((found[r]["scripted"] for r in runs if "scripted" in found[r]), None)
     if sc:
