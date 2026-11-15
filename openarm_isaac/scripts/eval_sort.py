@@ -10,7 +10,11 @@ wrong_demo (demo of an unrelated pair with a different rule; records whether the
 scripted (rule-inference script with privileged types: the decision-level ceiling),
 switch (not in the default list: the same execution scene run twice, with the pair's own demonstration and with the
 demonstration of another rule that shows every type in the scene and sorts it differently; each half is judged
-under the rule it was shown, and a pair succeeds if both halves do).
+under the rule it was shown, and a pair succeeds if both halves do),
+physics_demo (not in the default list: the demonstration is executed by the scripted expert under physics and its
+key frames are rendered with the arm back home after every step, instead of teleporting the objects into their
+slots; the verdict of the demonstration itself is recorded. Run it together with informative: the two modes then
+use the same demonstration and execution tasks, so the pairs differ only in how the demonstration was produced).
 
 Usage: run_isaac.sh scripts/eval_sort.py <checkpoint> <n_episodes> [seed] [--modes a,b] [--out file.json]
 """
@@ -80,6 +84,18 @@ def demo_frames(task):
         env.teleport(task, obj, goal, place_dz=env.place_dz); scene.step(10)
         frames.append(encode_frame(scene.render()))
     return frames
+
+
+def demo_frames_physics(task):
+    """Encoded key frames of a demonstration that the scripted expert executes under physics (the arm is home in
+    every frame, as in the rendered demonstrations), and the verdict of that demonstration under its own rule."""
+    env.load_task(task)
+    frames, moved = [encode_frame(scene.render())], []
+    for obj, goal in task.steps():
+        env.move_object(task, obj, goal)
+        moved.append(obj)
+        frames.append(encode_frame(scene.render()))
+    return frames, env.judge_sort(task, status="done", moved_order=moved)
 
 
 def run_execution(task, demo, demo_ids, scripted=False):
@@ -164,6 +180,10 @@ for ep in range(N):
             r["wrong_rule_differs_here"] = wrong_moves != set(execution.sortable)
         elif mode == "scripted":
             r = run_execution(execution, None, None, scripted=True)
+        elif mode == "physics_demo":
+            pf, dv = demo_frames_physics(demo)
+            r = run_execution(execution, pf, list(range(len(pf))))
+            r["demo_verdict"] = dv
         elif mode == "switch":
             for _ in range(5000):
                 other, _ex = S.sample_sorting_pair(rng)
@@ -205,6 +225,11 @@ for mode, rs in results.items():
                      "reasons": {str(a): int(b) for a, b in zip(*np.unique([r["verdict"]["reason"] for r in rs], return_counts=True))} if rs else {}}
     if mode == "wrong_demo" and rs:
         summary[mode]["followed_wrong_demo"] = float(np.mean([r["followed_wrong_demo"] for r in rs]))
+    if mode == "physics_demo" and rs:   # the executed demonstration can itself fail (a toppled cylinder)
+        good = [r for r in rs if r["demo_verdict"]["success"]]
+        summary[mode]["demo_success"] = len(good)
+        summary[mode]["success_given_demo_success"] = float(np.mean([r["verdict"]["success"] for r in good])) if good else None
+        summary[mode]["correct_set_given_demo_success"] = float(np.mean([r["correct_set"] for r in good])) if good else None
     if mode == "switch" and rs:
         for h in ("a", "b"):   # a: the pair's own demonstration, b: the demonstration of the other rule
             summary[mode][f"half_{h}_success"] = float(np.mean([r[h]["verdict"]["success"] for r in rs]))

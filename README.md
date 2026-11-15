@@ -60,11 +60,34 @@ $P -m icl.train_sort ../data/sort_train ../data/sort_val --out ../runs/sort_m0_s
 $P -m icl.eval_sort_ckpt ../runs/sort_m0_s0/best.pt ../data/sort_test --name test   # sorting: no-demo and swapped-demo controls
 ```
 
+Options of the sorting model (`icl.train_sort`), with the letters used in the report: `--demo-pointer` (P, pointer
+to each demonstrated object and appearance match), `--goal-given-pick` (G), `--dest-pointer` (D, pointer to where
+each demonstrated object was put), `--rule-aug 0.5` (R, frames relabelled under other demonstrated rules),
+`--joint-stop` (S, stopping is one more class in the softmax over the patches), `--app-context` (N, the appearance
+embedding reads the neighbouring patches). The last model of the report uses all six for 15000 steps.
+The training runs of the report were executed on Colab GPUs: `train/colab_sort_queue2.sh <jobs file>` on the VM,
+`colab_sync.sh` on the laptop to copy the outputs and release the runtime when the queue has ended.
+
 Closed-loop evaluation of a checkpoint in the simulator (modes: informative, no_demo, final_only, wrong_demo, switch,
 switch_obj, scripted = the expert executes the true decision):
 
 ```bash
 openarm_isaac/run_isaac.sh openarm_isaac/scripts/eval_policy.py openarm_isaac/runs/main_s0/best.pt 100 0
+openarm_isaac/run_isaac.sh openarm_isaac/scripts/eval_sort.py openarm_isaac/runs/sort_m4_s0/best.pt 50 100 --modes informative
+openarm_isaac/isaac_queue4.sh full openarm_isaac/runs/sort_m4_s0/best.pt   # sorting: informative, rule switch, controls
+```
+
+`eval_sort.py` has the same controls for sorting plus `switch` (the same scene executed under two demonstrated
+rules) and `physics_demo` (the demonstration is executed by the scripted expert instead of rendered by teleporting;
+`eval_policy.py` has the same mode for the relational task).
+
+Tables and figures of the report are generated from the run files (system Python with numpy and matplotlib):
+
+```bash
+cd openarm_isaac/train
+python3 figs/tables.py sort test                 # offline sorting table; also: main, closed, sortclosedcmp, sortswitch,
+python3 figs/tables.py sortpaired sort_m2_s0 sort_m4_s0   # sortseeds, sorterrors, sortpicks (see the docstring)
+python3 figs/fig_sort_errors.py /tmp/sort_errors.png test
 ```
 
 ## Status
@@ -83,4 +106,19 @@ Every number below is traceable to a log or metrics file in this repository; the
   (pick loss 0.5 -> 0.01 between 10k and 14k steps), while an explicit pointer-and-match pathway learns it within 2000.
 - Image model, validation (seed 0): the unchanged model at 20k steps also makes the late transition (both pick and
   goal right 0.95, follows a swapped demonstration 0.90); the pointer-and-match model (`--demo-pointer`) reaches 0.99
-  in 8000 steps (follows 0.99, held-out combinations 0.98). Seeds, ablations, test split and closed-loop runs follow.
+  in 8000 steps (follows 0.99, held-out combinations 0.98).
+- Relational task, test split: three seeds of the pointer-and-match model are right in 99% of the queries (97% on
+  held-out combinations). Closed loop under physics (`scripts/eval_policy.py`): 84 of 100 tasks completed with an
+  informative demonstration, the decision right in 96; the scripted executor given the true decision completes 94;
+  20% without a demonstration, none with the demonstration of another task; shown one scene with two different
+  cylinders moved, the robot moves the demonstrated one in 199 of 200 executions.
+- Sorting (several objects, a rule to infer, a stop decision), test split of 150 pairs, episodes with every step
+  right: plain model 0.30; with the pathway for the object (P + G) 0.53 in each of three seeds, but the bin is still
+  chosen from the scene; with a second pointer to where each demonstrated object was put and rule relabelling
+  (D + R) 0.63; with a stop decision that competes with the pick evidence and an appearance embedding that reads the
+  neighbouring patches (S + N) 0.78 over three seeds (0.80 on held-out rules). What is left is the stop decision,
+  and its errors look like a per-object matching error of about 7%.
+- Closed-loop sorting (`scripts/eval_sort.py`, 50 episodes, scripted ceiling 46): 22 completed with P + G (13 with an
+  object in the wrong bin), 29 with D + R (no wrong bin). Rule switch, the same scene executed under two demonstrated
+  rules: both executions right in 7, 12 and 24 of 50 pairs for the three models; the last model completes nothing
+  without a demonstration (0 of 30).

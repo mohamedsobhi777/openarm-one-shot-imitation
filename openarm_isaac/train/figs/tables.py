@@ -3,7 +3,8 @@ Tables: screen (validation screening runs), oracle (state oracle), closed [run] 
 (closed loop with an informative demonstration, one row per training seed), main (seeds and ablations on a split:
 val or test), sort [split] (offline sorting), sortclosed [run] (closed-loop sorting), sortswitch [runs] (closed-loop
 rule switch for sorting), sorterrors [split] [runs] (where the sorting episodes fail), sortseeds <split> <runs> (offline
-sorting, mean over training seeds), sortpaired [run_a run_b] (paired closed-loop comparison of two sorting models)."""
+sorting, mean over training seeds), sortpaired [run_a run_b] (paired closed-loop comparison of two sorting models), sortstops <split> <runs> (where the
+stop decision errs), sort2 [split_a split_b seed groups] (the sorting models on two test splits)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -209,6 +210,29 @@ def sort(split="test"):
               f"swaps {ff['swap']['n']} (follow {f(ff['swap']['follow'])}, keep {f(ff['swap']['keep'])}), exclusive {sx['n']}; "
               f"swapped rule sorts something in {fs['swap']['n']}: object {f(fs['swap']['object'])}, bin given object {f(fs['swap']['bin'])}; "
               f"sorts nothing in {fs['swap']['n_empty']}: stops in {fs['swap']['stop_empty']}")
+
+
+def sort2(split_a="test", split_b="test2", *seed_groups):
+    """The sorting models on two test splits side by side: episodes right and episodes right with held-out rules on
+    both, then for split_b the first-decision object and bin and the swapped-demonstration columns. split_b is the
+    split generated after the last model change (sort_test2). Extra arguments are comma-separated runs of one model
+    (training seeds), printed as a mean row after the table."""
+    def cells(run):
+        a, b = sort_cols(run, split_a), sort_cols(run, split_b)
+        return [a[1], b[1], a[2], b[2], b[4], b[5], b[7], b[8]]
+    for name, run in SORT_RUNS:
+        if load(R / run / f"eval_{split_b}.json") is None or load(R / run / f"eval_{split_a}.json") is None:
+            print(f"% {name}: missing an evaluation of {run}"); continue
+        rb = load(R / run / f"eval_{split_b}.json")
+        print(" & ".join([name] + [f(x) for x in cells(run)]) + r" \\")
+        print(f"% {run}: {split_b} pairs {rb['informative']['all']['n_pairs']}, held-out pairs {rb['informative']['held_out'].get('n_pairs')}, step {rb['step']}")
+    for group in seed_groups:
+        runs = [r for r in group.split(",") if load(R / r / f"eval_{split_b}.json") is not None]
+        c = np.array([cells(r) for r in runs])
+        print(" & ".join([f"{len(runs)} seeds ({group})"] + [f(float(x)) for x in c.mean(0)]) + r" \\")
+        print("% range: " + " & ".join(f"{lo:.2f}-{hi:.2f}" for lo, hi in zip(c.min(0), c.max(0))))
+        for r, row_ in zip(runs, c):
+            print(f"% {r}: " + " & ".join(f"{x:.3f}" for x in row_))
 
 
 def first_error(rs):
@@ -444,6 +468,32 @@ def sortswitch(*runs, fn="eval_sort_switch_seed400.json"):
               f"executions with an object in the wrong bin {wb}/{2 * n} (as the reason of failure: {sum(r[h]['verdict']['reason'] == 'wrong_bin' for r in eps for h in 'ab')})")
 
 
+def sortstops(split="test", *runs):
+    """Where the stop decision errs (per-step rows of icl.eval_sort_ckpt, recorded frames, own demonstration): early
+    stops by the number of objects still to sort in that frame, and final frames without a stop by the number of
+    objects that the rule leaves in the scene and by rule family."""
+    from collections import Counter
+    pairs = [json.loads(l) for l in open(DATA / f"sort_{split}" / "index.jsonl")]
+    for run in runs or ("sort_m4_s0",):
+        d = load(R / run / f"eval_{split}_rows.json")
+        if d is None:
+            print(f"% {run}: no rows for {split}"); continue
+        by = {}
+        for r in d["rows"]:
+            by.setdefault(r["pair"], []).append(r)
+        early, frames, miss, fam, leave_n, leave_tot = Counter(), Counter(), 0, Counter(), Counter(), Counter()
+        for pid, rs in by.items():
+            rs = sorted(rs, key=lambda r: r["j"]); k = len(rs) - 1
+            nl = sum(o["outcome"] == "leave" for o in pairs[pid]["execution"]["objects"].values()); leave_tot[nl] += 1
+            for r in rs[:-1]:
+                frames[k - r["j"]] += 1; early[k - r["j"]] += bool(r["stop_pred"])
+            if not rs[-1]["stop_pred"]:
+                miss += 1; fam[pairs[pid]["family"]] += 1; leave_n[nl] += 1
+        print(f"% {run} ({split}): early stops by objects still to sort " + ", ".join(f"{n}: {early[n]}/{frames[n]}" for n in sorted(frames))
+              + f"; final frames without a stop {miss}/{len(by)}, by objects the rule leaves " + ", ".join(f"{n}: {leave_n[n]}/{leave_tot[n]}" for n in sorted(leave_tot))
+              + f", by family {dict(fam)} of {dict(Counter(pairs[pid]['family'] for pid in by))}")
+
+
 def mcnemar(b, c):
     """Exact two-sided McNemar test from the two discordant counts."""
     from math import comb
@@ -489,4 +539,5 @@ if __name__ == "__main__":
     {"screen": screen, "oracle": oracle, "closed": lambda: closed(*sys.argv[2:3]), "closedseeds": closedseeds, "main": lambda: main(sys.argv[2] if len(sys.argv) > 2 else "test"),
      "sort": lambda: sort(sys.argv[2] if len(sys.argv) > 2 else "test"), "sortclosed": lambda: sortclosed(*sys.argv[2:3]),
      "sortswitch": lambda: sortswitch(*sys.argv[2:]), "sorterrors": lambda: sorterrors(*sys.argv[2:]), "sortpicks": lambda: sortpicks(*sys.argv[2:]), "sortclosedcmp": lambda: sortclosedcmp(*sys.argv[2:]), "sortstoprule": lambda: sortstoprule(*sys.argv[2:]),
-     "sortseeds": lambda: sortseeds(*sys.argv[2:]), "sortpaired": lambda: sortpaired(*sys.argv[2:])}[sys.argv[1]]()
+     "sortseeds": lambda: sortseeds(*sys.argv[2:]), "sortpaired": lambda: sortpaired(*sys.argv[2:]),
+     "sortstops": lambda: sortstops(*sys.argv[2:]), "sort2": lambda: sort2(*sys.argv[2:])}[sys.argv[1]]()

@@ -1,0 +1,2 @@
+sort_m4_n270 --steps 15000 --seed 0 --max-pairs 270 --demo-pointer --goal-given-pick --dest-pointer --rule-aug 0.5 --joint-stop --app-context
+sort_m4_n541 --steps 15000 --seed 0 --max-pairs 541 --demo-pointer --goal-given-pick --dest-pointer --rule-aug 0.5 --joint-stop --app-context
