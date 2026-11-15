@@ -184,6 +184,17 @@ def sort(split="test"):
               f"sorts nothing in {fs['swap']['n_empty']}: stops in {fs['swap']['stop_empty']}")
 
 
+def first_error(rs):
+    """First wrong step of one episode (its rows from icl.eval_sort_ckpt), or "right"."""
+    for r in sorted(rs, key=lambda r: r["j"]):
+        if r["stop"]:
+            if not r["stop_pred"]: return "no stop at the end"
+        elif r["stop_pred"]: return "early stop"
+        elif not r["pick_valid"]: return "wrong object"
+        elif r["goal_err_set_m"] >= 0.02: return "goal off by 2 cm or more"
+    return "right"
+
+
 def sorterrors(split="test", *runs):
     """Where the sorting episodes fail, from the per-step rows of icl.eval_sort_ckpt (pair's own demonstration): the
     first wrong step of every episode by kind, the goal error of valid picks, and what the wrong first picks are."""
@@ -197,14 +208,7 @@ def sorterrors(split="test", *runs):
             by.setdefault(r["pair"], []).append(r)
         first, by_k = {}, {}
         for rs in by.values():
-            err = "right"
-            for r in sorted(rs, key=lambda r: r["j"]):
-                if r["stop"]:
-                    if not r["stop_pred"]: err = "no stop at the end"
-                elif r["stop_pred"]: err = "early stop"
-                elif not r["pick_valid"]: err = "wrong object"
-                elif r["goal_err_set_m"] >= 0.02: err = "goal off by 2 cm or more"
-                if err != "right": break
+            err = first_error(rs)
             first[err] = first.get(err, 0) + 1
             k = len(rs) - 1; by_k.setdefault(k, []).append(err == "right")
         ge = np.array([r["goal_err_set_m"] for r in d["rows"] if not r["stop"] and not r["stop_pred"] and r["pick_valid"]]) * 100
