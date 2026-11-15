@@ -177,8 +177,8 @@ class SortICLModel(nn.Module):
                 sp = self.sptr(demo_n[rows, last]).squeeze(-1)                     # (B, n_ext): an object the demonstration left is here
                 ms = torch.einsum("btd,bud->btu", qm, self.match_k(app_demo[rows, last])).float() * self.scale
                 stay = torch.logsumexp(ms + F.logsigmoid(sp.float())[:, None, :], -1)   # best match with an object that stayed
+                out["sptr_logits"] = sp; out["stay_match"] = stay; out["move_match"] = match   # both matches, before the gate
                 match = match + torch.where(any_step, F.logsigmoid(match - stay), torch.zeros_like(match))
-                out["sptr_logits"] = sp; out["stay_match"] = stay
             pick_logits = pick_logits + match.to(pick_logits.dtype)
             out["dptr_logits"] = ptr
         goal_logits = self.goal_logit(ext).squeeze(-1)
