@@ -101,7 +101,7 @@ for first in artifacts/baseline-v1/*.tar.gz.part-000; do
   [ -f "$first" ] || continue
   prefix="${first%.part-000}"
   cat "$prefix".part-* | tar -xz
- done
+done
 ```
 
 All archives extract relative to the repository root. Split archives must have all
@@ -142,7 +142,8 @@ metrics remain in Git. See `ARTIFACTS.json` for asset sizes and checksums.
 ## Verification scope
 
 Release archives are checked for integrity and the two checkpoints are validated
-against their model definitions. A fresh-environment Isaac Sim installation and
+against their model definitions. Both models also passed CPU forward inference using
+a fresh source clone and test samples extracted from the release archives. A fresh-environment Isaac Sim installation and
 full GPU rollout have not been rerun as part of packaging; ongoing experiments
 occupy the current machine. Report any installation failure with the command,
 GPU/driver details, and log so the setup can be corrected for your machine.
