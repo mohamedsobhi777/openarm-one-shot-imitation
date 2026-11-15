@@ -122,13 +122,23 @@ Every number below is traceable to a log or metrics file in this repository; the
   (D + R) 0.63; with a stop decision that competes with the pick evidence and an appearance embedding that reads the
   neighbouring patches (S + N) 0.78 over three seeds. What is left is the stop decision: early stops occur only when
   one object is left to sort, and missing stops mostly where the rule leaves three objects.
-- A second sorting test split (`data/sort_test2`, seed 4), rendered after the last model was trained, keeps the
-  order of the models and the level of the last one (0.76 over three seeds; 0.46 for P + G). Episodes with held-out
-  rules are lower there (0.54 against 0.80 on the first split), mostly because held-out rules sort more types and
-  every model gets worse with the number of sorted types (0.92, 0.72 and 0.63 of the episodes with one, two and
-  three types); at an equal number of types an unseen assignment costs between 7 points and none
-  (`figs/tables.py sortheld test,test2 <runs>`).
+- Three more sorting splits, rendered after the last model was trained (`data/sort_test2`, `sort_test3`, and
+  `sort_held` with held-out rules only), keep the order of the models and the level of the last one: 0.78, 0.76 and
+  0.81 on the three ordinary splits over three seeds, 0.72 with held-out rules only
+  (`figs/tables.py sortsplits <seed groups>`). Held-out rules are lower (0.72 of 268 episodes against 0.81 of 332),
+  mostly because they sort more types; at an equal number of types an unseen assignment costs 2 to 7 points
+  (`figs/tables.py sortheld test,test2,test3,held <runs>`).
+- The stop errors that remain follow two counts, the steps of the demonstration and the objects already sorted. In
+  the training samples this pair of numbers alone gives the stop label of 0.85 of the samples
+  (`python -m icl.sort_label_prior`), and the model's early and missing stops follow those shares cell by cell
+  (`figs/tables.py sortprior`). A model whose pick and stop read single patches (`--local-pick`) makes the same
+  errors, because one frozen patch token already tells how many objects are in the bins (`figs/probe_context.py`:
+  0.82 against 0.35 for the majority class). `train_sort --balance-stop` weights the counts out of the loss.
+- The last sorting model needs its data: 0.56, 0.69 and 0.80 of 450 test episodes with 270, 541 and 1082 training
+  pairs (`figs/tables.py sortsize`).
 - Closed-loop sorting (`scripts/eval_sort.py`, 50 episodes, scripted ceiling 46): 22 completed with P + G (13 with an
   object in the wrong bin), 29 with D + R (no wrong bin), and 35 with all six changes. Rule switch, the same scene executed under two demonstrated
   rules: both executions right in 7, 12 and 24 of 50 pairs for the three models; the last model completes nothing
   without a demonstration (0 of 30).
+- A demonstration that the scripted expert really executed under physics serves as well as a rendered one: 46
+  against 45 of 50 relational tasks, 16 against 13 of 20 sorting episodes (`figs/tables.py physdemo`, `sortphysdemo`).

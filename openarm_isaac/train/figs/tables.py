@@ -597,21 +597,28 @@ def sortsteps(split="test,test2", *runs):
             show("together", t)
 
 
-def sortphysdemo(run="sort_m4_s0", fn="eval_sort_physdemo_seed500.json"):
+def sortphysdemo(run="sort_m4_s0", *fns):
     """Sorting with a demonstration that the scripted expert executed under physics, against the rendered one, on the
-    same episodes (scripts/eval_sort.py --modes informative,physics_demo)."""
-    d = load(R / run / fn)
-    if d is None:
-        print(f"% {run}: no {fn}"); return
-    a, b = d["episodes"]["informative"], d["episodes"]["physics_demo"]
-    assert [e["ep"] for e in a] == [e["ep"] for e in b]
+    same episodes (scripts/eval_sort.py --modes informative,physics_demo). Several result files (episode seeds) are
+    pooled; default: every eval_sort_physdemo_seed*.json of the run with 10 or more episodes."""
+    files = [R / run / fn for fn in fns] or sorted(R.glob(f"{run}/eval_sort_physdemo_seed*.json"))
+    a, b, used = [], [], []
+    for fp in files:
+        d = load(fp)
+        if d is None or "physics_demo" not in d.get("episodes", {}) or len(d["episodes"]["physics_demo"]) < 10: continue
+        x, y = d["episodes"]["informative"], d["episodes"]["physics_demo"]
+        assert [e["ep"] for e in x] == [e["ep"] for e in y]
+        a += x; b += y; used.append(f"{fp.name} ({len(x)})")
+    if not a:
+        print(f"% {run}: no executed-demonstration results"); return
     sa = [e["verdict"]["success"] for e in a]; sb = [e["verdict"]["success"] for e in b]; dv = [e["demo_verdict"]["success"] for e in b]
     oa = sum(x and not y for x, y in zip(sa, sb)); ob = sum(y and not x for x, y in zip(sa, sb))
     from collections import Counter
     for name, eps, ok in (("Rendered demonstration", a, sa), ("Demonstration executed under physics", b, sb)):
         lo, hi = wilson(sum(ok), len(ok))
         print(f"{name} & {len(ok)} & {f(sum(ok) / len(ok))} ({f(lo)}--{f(hi)}) & {f(float(np.mean([e['correct_set'] for e in eps])))} \\\\   % {sum(ok)}/{len(ok)}, reasons {dict(Counter(e['verdict']['reason'] for e in eps))}")
-    print(f"% {run}: only rendered {oa}, only executed {ob}, exact McNemar p = {mcnemar(oa, ob):.3f}; the expert's own demonstration succeeds in {sum(dv)}/{len(dv)}")
+    print(f"% {run}: {', '.join(used)}; only rendered {oa}, only executed {ob}, exact McNemar p = {mcnemar(oa, ob):.3f}; the expert's own demonstration succeeds in {sum(dv)}/{len(dv)}"
+          f"; after a successful demonstration {sum(y for y, v in zip(sb, dv) if v)}/{sum(dv)}")
 
 
 def sortevidence(split="test,test2", *runs):
@@ -812,17 +819,22 @@ def physdemo(run="gate_m1_ptr_s0", fn="eval_physdemo_seed500.json"):
 
 def sortsize(*runs):
     """Training-set size for the last sorting model: episodes right on the validation and test splits for runs trained
-    on the first N training pairs with seen rules (--max-pairs; the full set has 1082), with the number of step samples."""
-    runs = runs or ("sort_m4_n270", "sort_m4_n541", "sort_m4_s0")
+    on the first N training pairs with seen rules (--max-pairs of sort_train, which has 1082, or all 2146 of
+    sort_train3k), with the number of step samples."""
+    runs = runs or ("sort_m4_n270", "sort_m4_n541", "sort_m4_s0", "sort_m4_3k_s0")
+    runs = [r for r in runs if load(R / r / "eval_test.json") is not None]
     splits = [sp for sp in ("val", "test", "test2", "test3", "held") if all(load(R / r / f"eval_{sp}.json") is not None for r in runs)]
     for r in runs:
         cfg = load(R / r / "config.json")
+        seen = sum(not any(tuple(t) in HELD_OUT_SORT for t in json.loads(l)["rule"]) for l in open(DATA / Path(cfg["train_dir"]).name / "index.jsonl"))
         cells = []
         for sp in splits:
             e = load(R / r / f"eval_{sp}.json")
             cells += [f(e["informative"]["all"]["episode_ok_set"])]
         e = load(R / r / "eval_test.json")
-        print(f"{cfg.get('max_pairs') or 'all'} & {cfg['n_train_steps']} & " + " & ".join(cells) + f" & {f(e['informative']['all']['pick_valid'])} \\\\   % {r}, best step {e['step']}, splits {splits} then valid next on test")
+        k3 = [round(load(R / r / f"eval_{sp}.json")["informative"]["all"]["episode_ok_set"] * 150) for sp in ("test", "test2", "test3") if sp in splits]
+        print(f"{min(seen, cfg.get('max_pairs') or seen)} & {cfg['n_train_steps']} & " + " & ".join(cells) + f" & {f(e['informative']['all']['pick_valid'])} \\\\   % {r}, best step {e['step']}, splits {splits} then valid next on test"
+              + (f"; three ordinary splits {sum(k3)}/450" if len(k3) == 3 else ""))
 
 
 def mcnemar(b, c):
