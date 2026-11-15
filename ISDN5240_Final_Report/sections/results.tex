@@ -235,27 +235,6 @@ The training samples explain the pattern. Table~\ref{tab:sortprior} groups the f
 
 Two checks show where the counts enter. The first is a model whose pick and stop read single patches only (L, Section~\ref{sec:model}), so that neither sees the query tokens after cross-attention. It makes the same errors (Table~\ref{tab:sortprior}) and gets 0.74 of the 450 episodes of the three ordinary splits right, against 0.80 for the same seed without L. The second is a linear probe of the frozen encoder. From the token at one object that never moves, a ridge classifier reads how many objects are already in the bins (none, one, two, three or more) with accuracy 0.82 on the test split, against 0.35 for the majority class and 0.41 when the labels are permuted within each scene; it tells none from some with 0.96. A patch token of a vision transformer depends on the whole image, so every token carries the progress of the episode, and no restriction on what the heads read can hide it. In the last model the stop head itself is flat: on the final frames of the first two test splits its output stays between 6.2 and 6.4 whatever the counts, while the pick evidence, the log-sum-exp of the pick logits, rises from $-3.2$ where two more objects were sorted than demonstrated to $5.5$ where two fewer were. The object picked in such a frame is a near match: in 27 of the 34 frames it has the size or the colour of the demonstrated object it matches. As with the earlier shortcuts, a regularity of the training samples stands in for reading the demonstration, and the remedy lies in the samples. \todo{the last model trained with a loss that weights stopping and going on equally for every pair of counts (B, Section~\ref{sec:model}): training}
 
-The counts are not the whole account. An object that must stay can share its colour or its size with an object that the demonstration moved; we call it a half match. The model goes on after the last object almost only where the scene holds a half match: in 0.02 of the final frames without one, 0.09 with one and 0.24 with two or more (Table~\ref{tab:sorthalf}). The two effects combine. With two or more half matches the model goes on in 0.02 of the frames whose demonstration has fewer steps than the scene has objects to sort, in 0.22 with as many, and in 0.38 with more; the two splits rendered last give 0.01, 0.17 and 0.42. So the counts decide where the evidence is ambiguous, and they hardly matter where it is not. The early stops do not depend on the type of the object that is left: at equal counts the model abandons an object whose type it has not sorted yet as often as the second object of a type (0.22 of 69 frames against 0.18 of 93, in the two cells of Table~\ref{tab:sortprior} where both occur). The model does not tick off the demonstrated steps one by one. An object of exactly the type of a half match is always among those the demonstration left on the table, but the pick never compares the two: it matches a patch with the moved objects only. \todo{the last model with a third pointer, to the objects the demonstration left (K, Section~\ref{sec:model}): training}
-
-\begin{table}[H]
-\centering\small
-\caption{Final frames in which the last model goes on instead of stopping (four evaluation splits, three seeds; share and frames), by the number of demonstration steps against the number of objects to sort, and by the number of half matches: objects that must stay and share exactly one feature, colour or size, with an object the demonstration moved.}
-\label{tab:sorthalf}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
- & \multicolumn{3}{c}{Half matches in the scene} \\
-\cmidrule(l){2-4}
-Demonstration steps & None & One & Two or more \\
-\midrule
-Fewer than objects to sort & 0.00 (0/192) & 0.02 (4/171) & 0.02 (3/183) \\
-As many & 0.02 (5/222) & 0.04 (11/249) & 0.22 (51/228) \\
-More than objects to sort & 0.06 (3/54) & 0.19 (38/195) & 0.38 (115/306) \\
-\midrule
-All final frames & 0.02 (8/468) & 0.09 (53/615) & 0.24 (169/717) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \begin{table}[H]
 \centering\small
 \caption{Stop decisions by the number of steps of the demonstration and the number of objects already sorted in the frame. Training: share of the training samples of the cell whose label is to stop (re-paired demonstrations, demonstration scenes as queries, relabelling). Then the four evaluation splits (600 pairs): the frames where an object is left and the share in which the model stops, and the final frames and the share in which it goes on, for the last model (three seeds) and the model with a local pick and stop (L, seed 0).}
@@ -282,6 +261,27 @@ Demo steps & Sorted & Stop in training & Frames & Last model & L & Frames & Last
 3 & 4 & 1.00 & 0 & -- & -- & 26 & 0.00 & 0.00 \\
 \midrule
 \multicolumn{3}{@{}l}{All frames} & 1122 & 0.03 & 0.07 & 600 & 0.13 & 0.11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The counts are not the whole account. An object that must stay can share its colour or its size with an object that the demonstration moved; we call it a half match. The model goes on after the last object almost only where the scene holds a half match: in 0.02 of the final frames without one, 0.09 with one and 0.24 with two or more (Table~\ref{tab:sorthalf}). The two effects combine. With two or more half matches the model goes on in 0.02 of the frames whose demonstration has fewer steps than the scene has objects to sort, in 0.22 with as many, and in 0.38 with more; the two splits rendered last give 0.01, 0.17 and 0.42. So the counts decide where the evidence is ambiguous, and they hardly matter where it is not. The early stops do not depend on the type of the object that is left: at equal counts the model abandons an object whose type it has not sorted yet as often as the second object of a type (0.22 of 69 frames against 0.18 of 93, in the two cells of Table~\ref{tab:sortprior} where both occur). The model does not tick off the demonstrated steps one by one. An object of exactly the type of a half match is always among those the demonstration left on the table, but the pick never compares the two: it matches a patch with the moved objects only. \todo{the last model with a third pointer, to the objects the demonstration left (K, Section~\ref{sec:model}): training}
+
+\begin{table}[H]
+\centering\small
+\caption{Final frames in which the last model goes on instead of stopping (four evaluation splits, three seeds; share and frames), by the number of demonstration steps against the number of objects to sort, and by the number of half matches: objects that must stay and share exactly one feature, colour or size, with an object the demonstration moved.}
+\label{tab:sorthalf}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Half matches in the scene} \\
+\cmidrule(l){2-4}
+Demonstration steps & None & One & Two or more \\
+\midrule
+Fewer than objects to sort & 0.00 (0/192) & 0.02 (4/171) & 0.02 (3/183) \\
+As many & 0.02 (5/222) & 0.04 (11/249) & 0.22 (51/228) \\
+More than objects to sort & 0.06 (3/54) & 0.19 (38/195) & 0.38 (115/306) \\
+\midrule
+All final frames & 0.02 (8/468) & 0.09 (53/615) & 0.24 (169/717) \\
 \bottomrule
 \end{tabular}
 \end{table}
