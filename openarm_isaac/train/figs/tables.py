@@ -7,7 +7,8 @@ sorting, mean over training seeds), sortpaired [run_a run_b] (paired closed-loop
 stop decision errs), sort2 [split_a split_b seed groups] (the sorting models on two test splits),
 sortheld <split,split> <runs> (seen against held-out rules, per split and pooled),
 sortsteps <split,split> <runs> (is the rule applied to every object, or each demonstrated step done once),
-physdemo [run] (rendered against physically executed demonstration, relational task), sortsize [runs] (training-set size)."""
+physdemo [run] (rendered against physically executed demonstration, relational task), sortsize [runs] (training-set size),
+sortsplits [seed groups] (episodes right on every evaluation split)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -236,6 +237,40 @@ def sort2(split_a="test", split_b="test2", *seed_groups):
         print("% range: " + " & ".join(f"{lo:.2f}-{hi:.2f}" for lo, hi in zip(c.min(0), c.max(0))))
         for r, row_ in zip(runs, c):
             print(f"% {r}: " + " & ".join(f"{x:.3f}" for x in row_))
+
+
+def sortsplits(*seed_groups, splits=("test", "test2", "test3", "held")):
+    """Episodes right for every sorting model on every evaluation split: the first test split (used for the error
+    analysis behind S and N), the second and third (rendered later: seeds 4 and 6) and the split with held-out rules
+    only (seed 5); then the three ordinary splits together (95% Wilson interval as a comment) and, on the second split,
+    the first decision (object, bin given the object) and the swapped demonstration (follows, keeps). Extra arguments
+    are comma-separated runs of one model (training seeds), printed as mean rows with the per-seed values as comments."""
+    def counts(run):
+        out = []
+        for sp in splits:
+            e = load(R / run / f"eval_{sp}.json")
+            if e is None: return None
+            a = e["informative"]["all"]; out.append((round(a["episode_ok_set"] * a["n_pairs"]), a["n_pairs"]))
+        return out
+    def row(name, cs, runs):   # cs: list over runs of the per-split counts
+        k = np.array([[c[0] for c in run] for run in cs], float); n = np.array([c[1] for c in cs[0]], float)
+        rate = (k / n).mean(0)
+        ord_k, ord_n = k[:, :3].sum(1), n[:3].sum()
+        cell = f(float((ord_k / ord_n).mean()))
+        extra = np.array([[sort_cols(r, "test2")[i] for i in (4, 5, 7, 8)] for r in runs]).mean(0)   # first decision and swap, second split
+        print(" & ".join([name] + [f(float(x)) for x in rate] + [cell] + [f(float(x)) for x in extra]) + r" \\")
+        if len(cs) == 1:
+            lo, hi = wilson(int(ord_k[0]), int(ord_n)); print(f"%   ordinary splits together {int(ord_k[0])}/{int(ord_n)}, Wilson {lo:.2f}-{hi:.2f}")
+    for name, run in SORT_RUNS:
+        c = counts(run)
+        if c is None:
+            print(f"% {name}: missing an evaluation of {run}"); continue
+        row(name, [c], [run]); print(f"% {run}: " + ", ".join(f"{sp} {k}/{n}" for sp, (k, n) in zip(splits, c)))
+    for group in seed_groups:
+        cs = [(r, counts(r)) for r in group.split(",")]; cs = [(r, c) for r, c in cs if c is not None]
+        row(f"{len(cs)} seeds ({group})", [c for _, c in cs], [r for r, _ in cs])
+        for r, c in cs:
+            print(f"% {r}: " + ", ".join(f"{sp} {k}/{n}" for sp, (k, n) in zip(splits, c)) + f"; ordinary splits {sum(k for k, _ in c[:3])}/{sum(n for _, n in c[:3])}")
 
 
 def first_error(rs):
@@ -738,4 +773,5 @@ if __name__ == "__main__":
      "sortseeds": lambda: sortseeds(*sys.argv[2:]), "sortpaired": lambda: sortpaired(*sys.argv[2:]),
      "sortstops": lambda: sortstops(*sys.argv[2:]), "sort2": lambda: sort2(*sys.argv[2:]),
      "sortheld": lambda: sortheld(*sys.argv[2:]), "sortsteps": lambda: sortsteps(*sys.argv[2:]),
-     "physdemo": lambda: physdemo(*sys.argv[2:]), "sortsize": lambda: sortsize(*sys.argv[2:])}[sys.argv[1]]()
+     "physdemo": lambda: physdemo(*sys.argv[2:]), "sortsize": lambda: sortsize(*sys.argv[2:]),
+     "sortsplits": lambda: sortsplits(*sys.argv[2:])}[sys.argv[1]]()

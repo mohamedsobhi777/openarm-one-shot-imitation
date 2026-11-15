@@ -1,0 +1,89 @@
+{
+ "ckpt": "/content/openarm_isaac/runs/sort_m3_s0/best.pt",
+ "step": 8000,
+ "data": "/content/openarm_isaac/data/sort_held",
+ "informative": {
+  "all": {
+   "n_steps": 432,
+   "n_pairs": 150,
+   "stop_acc": 0.9212962962962963,
+   "pick_patch_acc": 0.599290780141844,
+   "pick_within_2cm": 0.648936170212766,
+   "goal_err_cm_median": 0.24868006948134724,
+   "goal_within_2cm": 0.6914893617021277,
+   "goal_in_bin": 0.8191489361702128,
+   "step_ok": 0.6620370370370371,
+   "episode_ok": 0.38,
+   "pick_valid": 0.9042553191489362,
+   "step_ok_set": 0.8587962962962963,
+   "episode_ok_set": 0.6866666666666666
+  },
+  "seen": {},
+  "held_out": {
+   "n_steps": 432,
+   "n_pairs": 150,
+   "stop_acc": 0.9212962962962963,
+   "pick_patch_acc": 0.599290780141844,
+   "pick_within_2cm": 0.648936170212766,
+   "goal_err_cm_median": 0.24868006948134724,
+   "goal_within_2cm": 0.6914893617021277,
+   "goal_in_bin": 0.8191489361702128,
+   "step_ok": 0.6620370370370371,
+   "episode_ok": 0.38,
+   "pick_valid": 0.9042553191489362,
+   "step_ok_set": 0.8587962962962963,
+   "episode_ok_set": 0.6866666666666666
+  }
+ },
+ "no_demo": {
+  "all": {
+   "n_steps": 432,
+   "n_pairs": 150,
+   "stop_acc": 0.6018518518518519,
+   "pick_patch_acc": 0.2907801418439716,
+   "pick_within_2cm": 0.3120567375886525,
+   "goal_err_cm_median": 11.977331847694728,
+   "goal_within_2cm": 0.41134751773049644,
+   "goal_in_bin": 0.574468085106383,
+   "step_ok": 0.38425925925925924,
+   "episode_ok": 0.03333333333333333,
+   "pick_valid": 0.49645390070921985,
+   "step_ok_set": 0.4166666666666667,
+   "episode_ok_set": 0.04666666666666667
+  },
+  "seen": {},
+  "held_out": {
+   "n_steps": 432,
+   "n_pairs": 150,
+   "stop_acc": 0.6018518518518519,
+   "pick_patch_acc": 0.2907801418439716,
+   "pick_within_2cm": 0.3120567375886525,
+   "goal_err_cm_median": 11.977331847694728,
+   "goal_within_2cm": 0.41134751773049644,
+   "goal_in_bin": 0.574468085106383,
+   "step_ok": 0.38425925925925924,
+   "episode_ok": 0.03333333333333333,
+   "pick_valid": 0.49645390070921985,
+   "step_ok_set": 0.4166666666666667,
+   "episode_ok_set": 0.04666666666666667
+  }
+ },
+ "first_frame": {
+  "n": 150,
+  "informative": 0.9133333333333333,
+  "informative_held_out": 0.9133333333333333,
+  "no_demo": 0.19333333333333333,
+  "swap": {
+   "n": 126,
+   "follow": 0.8015873015873016,
+   "keep": 0.06349206349206349,
+   "stop": 0.05555555555555555
+  },
+  "swap_exclusive": {
+   "n": 114,
+   "follow": 0.8157894736842105,
+   "keep": 0.017543859649122806,
+   "stop": 0.06140350877192982
+  }
+ }
+}
