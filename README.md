@@ -8,6 +8,10 @@ scripted expert, demonstration/execution pair generators, frozen-encoder in-cont
 diagnostics and closed-loop evaluation in the simulator. The report is written on Overleaf; its LaTeX source is
 mirrored in `ISDN5240_Final_Report/`.
 
+Start with [the fresh-clone setup and release download guide](openarm_isaac/SETUP.md).
+Trained checkpoints, datasets and optional feature caches are distributed through the private
+[`baseline-v1` release](https://github.com/mohamedsobhi777/openarm-one-shot-imitation/releases/tag/baseline-v1).
+
 ## Layout
 
 | Path | Contents |
@@ -72,7 +76,7 @@ Closed-loop evaluation of a checkpoint in the simulator (modes: informative, no_
 switch_obj, scripted = the expert executes the true decision):
 
 ```bash
-openarm_isaac/run_isaac.sh openarm_isaac/scripts/eval_policy.py openarm_isaac/runs/main_s0/best.pt 100 0
+openarm_isaac/run_isaac.sh openarm_isaac/scripts/eval_policy.py openarm_isaac/runs/gate_m1_ptr_s0/best.pt 100 0
 openarm_isaac/run_isaac.sh openarm_isaac/scripts/eval_sort.py openarm_isaac/runs/sort_m4_s0/best.pt 50 100 --modes informative
 openarm_isaac/isaac_queue4.sh full openarm_isaac/runs/sort_m4_s0/best.pt   # sorting: informative, rule switch, controls
 ```
@@ -125,6 +129,6 @@ Every number below is traceable to a log or metrics file in this repository; the
   three types); at an equal number of types an unseen assignment costs between 7 points and none
   (`figs/tables.py sortheld test,test2 <runs>`).
 - Closed-loop sorting (`scripts/eval_sort.py`, 50 episodes, scripted ceiling 46): 22 completed with P + G (13 with an
-  object in the wrong bin), 29 with D + R (no wrong bin). Rule switch, the same scene executed under two demonstrated
+  object in the wrong bin), 29 with D + R (no wrong bin), and 35 with all six changes. Rule switch, the same scene executed under two demonstrated
   rules: both executions right in 7, 12 and 24 of 50 pairs for the three models; the last model completes nothing
   without a demonstration (0 of 30).
