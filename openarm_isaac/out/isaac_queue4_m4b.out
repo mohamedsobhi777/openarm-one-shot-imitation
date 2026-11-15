@@ -1,0 +1,4 @@
+20:30 sort_m4_s0 informative: SUMMARY {"informative": {"n": 50, "success": 35, "rate": 0.7, "wilson95": [0.562493877226366, 0.8089661091039063], "correct_object_set": 0.72, "reasons": {"missed_object": 4, "moved_leave": 7, "repeat": 1, "success": 35, "toppled": 2, "wrong_bin": 1}}}
+20:30 openarm_isaac/runs/sort_m4_s0/eval_sort_switch_seed400.json exists, skipped
+20:30 openarm_isaac/runs/sort_m4_s0/eval_sort_controls_seed200.json exists, skipped
+ISAAC_QUEUE4_DONE full sort_m4_s0

@@ -5,7 +5,9 @@ val or test), sort [split] (offline sorting), sortclosed [run] (closed-loop sort
 rule switch for sorting), sorterrors [split] [runs] (where the sorting episodes fail), sortseeds <split> <runs> (offline
 sorting, mean over training seeds), sortpaired [run_a run_b] (paired closed-loop comparison of two sorting models), sortstops <split> <runs> (where the
 stop decision errs), sort2 [split_a split_b seed groups] (the sorting models on two test splits),
-sortheld <split,split> <runs> (seen against held-out rules, per split and pooled)."""
+sortheld <split,split> <runs> (seen against held-out rules, per split and pooled),
+sortsteps <split,split> <runs> (is the rule applied to every object, or each demonstrated step done once),
+physdemo [run] (rendered against physically executed demonstration, relational task), sortsize [runs] (training-set size)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -497,6 +499,65 @@ def sortstops(split="test", *runs):
               + f", by family {dict(fam)} of {dict(famtot)}")
 
 
+def sortsteps(split="test,test2", *runs):
+    """Does the model apply the rule to every object, or do each demonstrated step once? (rows of icl.eval_sort_ckpt,
+    recorded frames, own demonstration; comma-separated splits are pooled, and all runs are added up at the end.)
+    A demonstration shows one object per sorted type. Two kinds of scene separate the two readings:
+    - a demonstrated type has no object in the execution scene: the right decision on the final frame is still to
+      stop ("no stop" = the model goes on), tabulated by the number of demonstrated types and of those missing;
+    - the scene holds a second object of a demonstrated type: with one object left to sort the right decision is to
+      pick it ("early stop" = the model stops), tabulated by whether that last object is a second one of its type.
+    Also the share of episodes right by whether the scene has one object for every demonstrated type, no more."""
+    splits = split.split(",")
+    info = {}
+    for sp in splits:
+        for i, l in enumerate(open(DATA / f"sort_{sp}" / "index.jsonl")):
+            pr = json.loads(l); ex = pr["execution"]; ob = ex["objects"]; order = ex["order"]
+            typ = lambda n: (ob[n]["colour"], ob[n]["kind"])
+            demo = sum(o != "leave" for _, _, o in pr["rule"]); here = len({typ(n) for n in order})
+            info[(sp, i)] = dict(demo=demo, missing=demo - here, extra=len(order) - here, last_second=typ(order[-1]) in {typ(n) for n in order[:-1]},
+                                 k=len(order), leave=len(ob) - len(order))
+    tot = {}
+    def add(tab, key, hit):
+        for t in (tab, tot.setdefault(tab["_name"], {"_name": tab["_name"]})):
+            c = t.setdefault(key, [0, 0]); c[0] += 1; c[1] += bool(hit)
+    def show(label, t):
+        groups = {}
+        for (g, v), c in ((k, c) for k, c in t.items() if k != "_name"):
+            groups.setdefault(g, []).append((v, c))
+        for g in sorted(groups):
+            print(f"%   {label} | {t['_name']} by {g}: " + ", ".join(f"{v}: {c[1]}/{c[0]} ({c[1] / c[0]:.2f})" for v, c in sorted(groups[g], key=lambda x: x[0])))
+    for run in runs or ("sort_m4_s0",):
+        miss, early, right = {"_name": "no stop on the final frame"}, {"_name": "early stop with one object left"}, {"_name": "episode right"}
+        for sp in splits:
+            d = load(R / run / f"eval_{sp}_rows.json")
+            if d is None:
+                print(f"% {run}: no rows for {sp}"); continue
+            by = {}
+            for r in d["rows"]:
+                by.setdefault(r["pair"], []).append(r)
+            for pid, rs in by.items():
+                v = info[(sp, pid)]; rs = sorted(rs, key=lambda r: r["j"])
+                add(miss, ("demonstration steps minus objects to sort", v["demo"] - v["k"]), not rs[-1]["stop_pred"])
+                add(early, ("demonstration steps minus objects to sort", v["demo"] - v["k"]), rs[-2]["stop_pred"])
+                add(right, ("demonstration steps minus objects to sort", v["demo"] - v["k"]), first_error(rs) == "right")
+                add(miss, ("demonstrated types missing in the scene", v["missing"]), not rs[-1]["stop_pred"])
+                add(miss, ("(demonstrated types, missing)", (v["demo"], v["missing"])), not rs[-1]["stop_pred"])
+                add(miss, ("(missing, objects the rule leaves)", (v["missing"], v["leave"])), not rs[-1]["stop_pred"])
+                add(early, ("last object is a second one of its type", v["last_second"]), rs[-2]["stop_pred"])
+                add(early, ("(second of its type, objects to sort)", (v["last_second"], v["k"])), rs[-2]["stop_pred"])
+                plain = v["missing"] == 0 and v["extra"] == 0
+                add(right, ("one object for every demonstrated type and no more", plain), first_error(rs) == "right")
+                add(right, ("(missing types > 0, second objects > 0)", (v["missing"] > 0, v["extra"] > 0)), first_error(rs) == "right")
+        print(f"% {run} ({'+'.join(splits)})")
+        for t in (miss, early, right):
+            show(run, t)
+    if len(runs) > 1:
+        print(f"% all {len(runs)} runs together ({'+'.join(splits)})")
+        for t in tot.values():
+            show("together", t)
+
+
 HELD_OUT_SORT = {("red", "short", "A"), ("blue", "tall", "B"), ("green", "tall", "A"), ("yellow", "short", "B")}   # = icl.sort_data.HELD_OUT_SORT
 
 
@@ -592,6 +653,43 @@ def sortheld(splits="test,test2", *runs):
               f"held-out {pooled[(t, 'held')][0]}/{pooled[(t, 'held')][1]} ({pooled[(t, 'held')][0] / max(pooled[(t, 'held')][1], 1):.2f})" for t in ts))
 
 
+def physdemo(run="gate_m1_ptr_s0", fn="eval_physdemo_seed500.json"):
+    """Meaning-preserving control of the relational task (scripts/eval_policy.py --modes informative,physics_demo):
+    every task once with the rendered demonstration (start and end frame of a teleported object) and once with a
+    demonstration that the scripted expert executes under physics before its end frame is rendered."""
+    d = load(R / run / fn)
+    if d is None:
+        print(f"% {run}: no {fn}"); return
+    a, b = d["episodes"]["informative"], d["episodes"]["physics_demo"]
+    assert [e["ep"] for e in a] == [e["ep"] for e in b]
+    sa = [e["verdict"]["success"] for e in a]; sb = [e["verdict"]["success"] for e in b]
+    dv = [e["demo_verdict"]["success"] for e in b]
+    only_a = sum(x and not y for x, y in zip(sa, sb)); only_b = sum(y and not x for x, y in zip(sa, sb))
+    for name, eps, ok in (("Rendered demonstration", a, sa), ("Demonstration executed under physics", b, sb)):
+        lo, hi = wilson(sum(ok), len(ok))
+        print(f"{name} & {len(ok)} & {f(sum(ok) / len(ok))} ({f(lo)}--{f(hi)}) & {f(float(np.mean([e['pick_correct'] for e in eps])))} & {float(np.median([e['goal_err_cm'] for e in eps])):.1f} \\\\")
+    from collections import Counter
+    print(f"% {run}: rendered {sum(sa)}/{len(sa)}, executed {sum(sb)}/{len(sb)}; only rendered {only_a}, only executed {only_b}, exact McNemar p = {mcnemar(only_a, only_b):.3f}")
+    print(f"%   the expert's own demonstration succeeds in {sum(dv)}/{len(dv)} (reasons of the others: {dict(Counter(e['demo_verdict']['reason'] for e in b if not e['demo_verdict']['success']))}); "
+          f"execution after a failed demonstration succeeds in {sum(y for y, v in zip(sb, dv) if not v)}/{sum(not v for v in dv)}, after a successful one in {sum(y for y, v in zip(sb, dv) if v)}/{sum(dv)}")
+    print(f"%   failure reasons: rendered {dict(Counter(e['verdict']['reason'] for e in a if not e['verdict']['success']))}, executed {dict(Counter(e['verdict']['reason'] for e in b if not e['verdict']['success']))}")
+
+
+def sortsize(*runs):
+    """Training-set size for the last sorting model: episodes right on the validation and test splits for runs trained
+    on the first N training pairs with seen rules (--max-pairs; the full set has 1082), with the number of step samples."""
+    runs = runs or ("sort_m4_n270", "sort_m4_n541", "sort_m4_s0")
+    splits = [sp for sp in ("val", "test", "test2", "test3", "held") if all(load(R / r / f"eval_{sp}.json") is not None for r in runs)]
+    for r in runs:
+        cfg = load(R / r / "config.json")
+        cells = []
+        for sp in splits:
+            e = load(R / r / f"eval_{sp}.json")
+            cells += [f(e["informative"]["all"]["episode_ok_set"])]
+        e = load(R / r / "eval_test.json")
+        print(f"{cfg.get('max_pairs') or 'all'} & {cfg['n_train_steps']} & " + " & ".join(cells) + f" & {f(e['informative']['all']['pick_valid'])} \\\\   % {r}, best step {e['step']}, splits {splits} then valid next on test")
+
+
 def mcnemar(b, c):
     """Exact two-sided McNemar test from the two discordant counts."""
     from math import comb
@@ -639,4 +737,5 @@ if __name__ == "__main__":
      "sortswitch": lambda: sortswitch(*sys.argv[2:]), "sorterrors": lambda: sorterrors(*sys.argv[2:]), "sortpicks": lambda: sortpicks(*sys.argv[2:]), "sortclosedcmp": lambda: sortclosedcmp(*sys.argv[2:]), "sortstoprule": lambda: sortstoprule(*sys.argv[2:]),
      "sortseeds": lambda: sortseeds(*sys.argv[2:]), "sortpaired": lambda: sortpaired(*sys.argv[2:]),
      "sortstops": lambda: sortstops(*sys.argv[2:]), "sort2": lambda: sort2(*sys.argv[2:]),
-     "sortheld": lambda: sortheld(*sys.argv[2:])}[sys.argv[1]]()
+     "sortheld": lambda: sortheld(*sys.argv[2:]), "sortsteps": lambda: sortsteps(*sys.argv[2:]),
+     "physdemo": lambda: physdemo(*sys.argv[2:]), "sortsize": lambda: sortsize(*sys.argv[2:])}[sys.argv[1]]()

@@ -1,0 +1,1 @@
+sort_m6_s0 --steps 15000 --seed 0 --demo-pointer --goal-given-pick --dest-pointer --rule-aug 0.5 --joint-stop --app-context --local-pick

@@ -1,7 +1,7 @@
 \section{Remaining Experiments and Compute}
 \label{sec:plan}
 
-The runs in Table~\ref{tab:plan} are under way; none of their results is reported above. Done and reported: the demonstrated-object screening, the state oracle, three seeds and the ablations on the test split, the closed-loop evaluation of the main model with its controls, three training seeds and the executor's ceiling, the sorting check and datasets, eleven sorting models offline on two test splits (two of them with three seeds), and closed-loop sorting with the rule switch for three of them (Section~\ref{sec:results}). Offline runs execute on rented Colab GPUs (A100 or L4, whichever is available) from the token caches, while the laptop runs the simulator stages, at most two at a time: two simulator processes use 27 of its 31~GB of RAM and each runs about 1.4 times slower than alone, and a training job beside the simulator exhausts the RAM. The offline runs so far used 159 of the 237 Colab compute units we had, about 120 for training and evaluation and the rest for two runtimes that stayed allocated after their queues had ended.
+The runs in Table~\ref{tab:plan} are under way; none of their results is reported above. Done and reported: the demonstrated-object screening, the state oracle, three seeds and the ablations on the test split, the closed-loop evaluation of the main model with its controls, three training seeds, the executor's ceiling and the executed demonstration, the sorting check and datasets, eleven sorting models offline on two test splits (two of them with three seeds), the training-set size for the last one, and closed-loop sorting with the rule switch for three of them (Section~\ref{sec:results}). Offline runs execute on rented Colab GPUs (A100 or L4, whichever is available) from the token caches, while the laptop runs the simulator stages, at most two at a time: two simulator processes use 27 of its 31~GB of RAM and each runs about 1.4 times slower than alone, and a training job beside the simulator exhausts the RAM. The offline runs so far used 174 of the 237 Colab compute units we had, about 135 for training and evaluation and the rest for two runtimes that stayed allocated after their queues had ended.
 
 \begin{table}[H]
 \centering\small
@@ -11,10 +11,10 @@ The runs in Table~\ref{tab:plan} are under way; none of their results is reporte
 \toprule
 Run & Purpose & Where, time \\
 \midrule
-Closed-loop sorting, last model (P, G, D, R, S, N): informative demonstration, 50 episodes & do the offline gains hold under physics & laptop, about 2~h \\
-Sorting test split with held-out rules only (150 pairs), all checkpoints & what an assignment never seen in training costs, at an equal number of sorted types & laptop and Colab, under 1~h \\
-Relational task: demonstration executed by the expert under physics, against the rendered one, on the same 50 tasks & does a demonstration that was really executed work as well as a rendered one & laptop, about 2~h \\
-Sorting, last model trained on a quarter, half and twice the training pairs & is the remaining per-object error a matter of data & Colab A100 and laptop, about 5~h \\
+Sorting model whose pick and stop see only the patch and its match with the demonstrated objects (all six changes plus this one) & does the step tally disappear when the decision cannot see it & Colab A100, about 1.5~h \\
+Two more sorting test splits (150 pairs each): one with held-out rules only, one ordinary; all checkpoints & what an unseen assignment costs at an equal number of sorted types; an untouched split for the new model & laptop and Colab, about 1~h \\
+Sorting training set of 3000 pairs (twice the size), last model and the new one & does the data-size curve continue & laptop 1.5~h, Colab A100 2~h \\
+Closed-loop sorting of the best new model: informative demonstration and rule switch, same episodes & do the offline gains hold under physics & laptop, about 4~h \\
 \bottomrule
 \end{tabularx}
 \end{table}
