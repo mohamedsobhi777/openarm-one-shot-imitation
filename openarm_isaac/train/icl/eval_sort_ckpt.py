@@ -93,7 +93,7 @@ def main():
                          n_spatial=cfg["n_spatial"],
                      demo_pointer=cfg.get("demo_pointer", False), goal_given_pick=cfg.get("goal_given_pick", False), dest_pointer=cfg.get("dest_pointer", False),
                      joint_stop=cfg.get("joint_stop", False), app_context=cfg.get("app_context", False),
-                     local_pick=cfg.get("local_pick", False)).to(dev)
+                     local_pick=cfg.get("local_pick", False), stay_pointer=cfg.get("stay_pointer", False)).to(dev)
     model.load_state_dict(ck["model"])
     res = {"ckpt": str(a.ckpt), "step": ck["step"], "data": a.data_dir}
     res["informative"], rows = evaluate(model, ds, dev)

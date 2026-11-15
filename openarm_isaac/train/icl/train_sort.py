@@ -116,6 +116,9 @@ def main():
     ap.add_argument("--joint-stop", action="store_true", help="stop competes with the pick evidence (one softmax over patches + stop)")
     ap.add_argument("--app-context", action="store_true", help="appearance embedding sees the 3x3 neighbourhood of a patch")
     ap.add_argument("--local-pick", action="store_true", help="pick and stop read the match and the patch itself only (no cross-attended query tokens)")
+    ap.add_argument("--stay-pointer", action="store_true",
+                    help="pointer to the objects the demonstration left on the table; a query patch that matches one of them better "
+                         "than any moved object loses pick evidence")
     ap.add_argument("--balance-stop", action="store_true",
                     help="weight the stop and pick losses so that, for every (steps of the demonstration, objects already sorted), stopping "
                          "and going on weigh the same: the two counts then say nothing about the decision (in the generated data they do)")
@@ -124,12 +127,12 @@ def main():
     dev = "cuda"
     cams = a.cams.split(",")
     tr = SortStepDataset(a.train_dir, split="seen", cams=cams, max_pairs=a.max_pairs, repair=not a.fixed_pairs, demo_scenes=not a.fixed_pairs,
-                         rule_aug=a.rule_aug)
+                         rule_aug=a.rule_aug, stay_labels=a.stay_pointer)
     va = SortStepDataset(a.val_dir, split="all", cams=cams)
     grids = {c: tr.meta["cams"][c]["grid"] for c in cams}
     model = SortICLModel(in_dim=tr.meta["dim"], d=a.d, grids=grids, n_cross=a.n_cross, n_spatial=a.n_spatial,
                          demo_pointer=a.demo_pointer, goal_given_pick=a.goal_given_pick, dest_pointer=a.dest_pointer,
-                         joint_stop=a.joint_stop, app_context=a.app_context, local_pick=a.local_pick).to(dev)
+                         joint_stop=a.joint_stop, app_context=a.app_context, local_pick=a.local_pick, stay_pointer=a.stay_pointer).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.05)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=a.steps, pct_start=0.05)
     dl = torch.utils.data.DataLoader(tr, batch_size=a.batch, shuffle=True, collate_fn=collate, num_workers=4, drop_last=True, persistent_workers=True)
@@ -142,7 +145,7 @@ def main():
     while step < a.steps:
         for b in dl:
             tokens = {c: t.to(dev, non_blocking=True) for c, t in b["tokens"].items()}
-            tgt = {k: b[k].to(dev) for k in ("pick_idx", "goal_idx", "pick_off", "goal_off", "stop", "dptr_idx", "gdst_idx")}
+            tgt = {k: b[k].to(dev) for k in ("pick_idx", "goal_idx", "pick_off", "goal_off", "stop", "dptr_idx", "gdst_idx", "stay_mask", "has_stay")}
             if a.balance_stop:   # weight 1 / (2 P(label | cell)): both labels of a cell weigh the same, a cell keeps its weight
                 cell = (b["n_demo"].clamp(max=7), b["j"].clamp(max=7)); lab = b["stop"].long()
                 seen.index_put_((*cell, lab), torch.ones(len(lab)), accumulate=True)

@@ -10,7 +10,9 @@ sortsteps <split,split> <runs> (is the rule applied to every object, or each dem
 physdemo [run] (rendered against physically executed demonstration, relational task), sortsize [runs] (training-set size),
 sortsplits [seed groups] (episodes right on every evaluation split),
 sortprior <split,split> <runs> (stop errors beside the share of stop labels per (demo steps, objects sorted) in training),
-sortphysdemo [run] (sorting: rendered against executed demonstration), sortevidence <split,split> <runs> (stop head against pick evidence)."""
+sortphysdemo [run] (sorting: rendered against executed demonstration), sortevidence <split,split> <runs> (stop head against pick evidence),
+sortclosedcount [runs] (closed-loop sorting failures by demonstration steps against objects to sort),
+sortstopwhy <split,split> <runs> (missing stops by half-matching objects, early stops by second object of a type)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -662,6 +664,30 @@ def sortevidence(split="test,test2", *runs):
                   f"matched step shows a type with no object in the scene in {int(inf[:, 2].sum())}/{len(inf)} (by chance {inf[:, 3].sum():.1f})")
 
 
+def sortclosedcount(*runs, fn="eval_sort_main_seed100.json"):
+    """Closed-loop sorting failures by the number of demonstration steps minus the number of objects to sort. The
+    result files do not record the demonstration, so the episodes are regenerated from the seed (the task generator
+    needs no simulator) and checked against the stored instruction and object counts."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from openarm_isaac import sorting as S
+    from collections import Counter
+    for run in runs or ("sort_m1_s0", "sort_m2_s0", "sort_m4_s0"):
+        d = load(R / run / fn)
+        if d is None:
+            print(f"% {run}: no {fn}"); continue
+        es = d["episodes"]["informative"]; rng = np.random.default_rng(d["seed"]); tab = {}; same = 0
+        for e in es:
+            demo, ex = S.sample_sorting_pair(rng)
+            same += e["instruction"] == ex.instruction() and e["n_sortable"] == len(ex.order) and e["n_objects"] == len(ex.objects)
+            g = int(np.sign(len(demo.order) - len(ex.order)))
+            c = tab.setdefault(g, Counter()); c["n"] += 1; c[e["verdict"]["reason"]] += 1
+        assert same == len(es), f"{run}: only {same}/{len(es)} episodes regenerated identically (the run drew more than one task per episode?)"
+        name = {-1: "more objects to sort than demonstration steps", 0: "as many", 1: "more demonstration steps than objects to sort"}
+        print(f"% {run} ({fn}, {len(es)} episodes regenerated identically): " + "; ".join(
+            f"{name[g]}: {c['n']} episodes, {c['success']} complete, {c['missed_object']} leave an object unsorted, {c['moved_leave']} move an object that should stay, "
+            f"{c['n'] - c['success'] - c['missed_object'] - c['moved_leave']} other" for g, c in sorted(tab.items())))
+
+
 def sortprior(split="test,test2,test3,held", *runs):
     """The stop errors beside what the two counts say in the training samples. Cell = (steps of the demonstration,
     objects already sorted in the frame). From runs/sort_label_prior_train.json (icl.sort_label_prior: labels only)
@@ -698,6 +724,55 @@ def sortprior(split="test,test2,test3,held", *runs):
           f"with the missing stops {spearman([b[0] for b in both], [b[2] for b in both]):.2f}")
     tot = np.array(list(cells.values())).sum(0)
     print(f"% all cells: wrong stops {tot[1]}/{tot[0]} ({tot[1] / tot[0]:.3f}), missing stops {tot[3]}/{tot[2]} ({tot[3] / tot[2]:.3f})")
+
+
+def sortstopwhy(split="test,test2,test3,held", *runs):
+    """Two checks on the stop errors that the counts of sortprior leave open (rows of icl.eval_sort_ckpt and the
+    index of the split; splits pooled, runs added up).
+    (a) Final frames, where the right decision is to stop: share in which the model goes on, by the number of
+        demonstration steps against the number of objects to sort, and by the number of objects that must stay and
+        share exactly one feature (colour or size) with an object the demonstration moved (a half match).
+    (b) Frames with one object left: share in which the model stops, by (demonstration steps, objects already
+        sorted) and by whether an object of the remaining object's type is already in a bin. If the model did each
+        demonstrated step once, the second object of a type would be abandoned more often than a first one at
+        equal counts."""
+    from collections import defaultdict
+    splits = split.split(","); typ = lambda o: (o["colour"], o["kind"])
+    go = defaultdict(lambda: [0, 0]); early = defaultdict(lambda: [0, 0]); share = defaultdict(lambda: [0, 0])
+    for sp in splits:
+        pairs = [json.loads(l) for l in open(DATA / f"sort_{sp}" / "index.jsonl")]
+        for run in runs or ("sort_m4_s0",):
+            d = load(R / run / f"eval_{sp}_rows.json")
+            if d is None:
+                print(f"% {run}: no rows for {sp}"); continue
+            by = defaultdict(list)
+            for r in d["rows"]: by[r["pair"]].append(r)
+            for pid, rs in by.items():
+                pr = pairs[pid]; ex = pr["execution"]; ob = ex["objects"]; order = ex["order"]; dob = pr["demo"]["objects"]
+                D, k = len(pr["demo"]["order"]), len(order); rs = sorted(rs, key=lambda r: r["j"])
+                assert [r["j"] for r in rs] == list(range(k + 1)) and rs[-1]["stop"] and not any(r["stop"] for r in rs[:-1])
+                moved = [typ(dob[n]) for n in pr["demo"]["order"]]
+                half = sum(any((t[0] == m[0]) != (t[1] == m[1]) for m in moved) for t in (typ(o) for o in ob.values() if o["outcome"] == "leave"))
+                g = int(np.sign(D - k))
+                c = go[(g, min(half, 2))]; c[0] += 1; c[1] += not rs[-1]["stop_pred"]
+                c = share[g]; c[0] += 1; c[1] += half > 0
+                if k:
+                    second = typ(ob[order[-1]]) in [typ(ob[n]) for n in order[:-1]]
+                    c = early[(D, k - 1, second)]; c[0] += 1; c[1] += bool(rs[k - 1]["stop_pred"])
+    cell = lambda c: "--" if c[0] == 0 else f"{f(c[1] / c[0])} ({c[1]}/{c[0]})"
+    name = {-1: "Fewer steps than objects to sort", 0: "As many", 1: "More steps than objects to sort"}
+    print(f"% runs {' '.join(runs)} on {'+'.join(splits)}. (a) final frames: the model goes on; columns: 0, 1, 2 or more objects that stay and half-match a moved demonstration object")
+    for g in (-1, 0, 1):
+        print(f"{name[g]} & " + " & ".join(cell(go[(g, n)]) for n in (0, 1, 2)) + f" \\\\   % scenes with a half match: {share[g][1]}/{share[g][0]}")
+    tot = [np.sum([go[(g, n)] for g in (-1, 0, 1)], 0) for n in (0, 1, 2)]
+    print("All & " + " & ".join(cell(t) for t in tot) + " \\\\")
+    print("% (b) frames with one object left: the model stops; (demo steps, sorted): the remaining object is the first of its type | an object of its type is already in a bin")
+    both = [0, 0, 0, 0]
+    for D, j in sorted({(D, j) for D, j, _ in early}):
+        a, b = early[(D, j, False)], early[(D, j, True)]
+        print(f"%   ({D}, {j}): {cell(a)} | {cell(b)}")
+        if a[0] and b[0]: both = [both[0] + a[0], both[1] + a[1], both[2] + b[0], both[3] + b[1]]
+    print(f"% cells with both kinds: first of its type {cell(both[:2])}, second of its type {cell(both[2:])}")
 
 
 HELD_OUT_SORT = {("red", "short", "A"), ("blue", "tall", "B"), ("green", "tall", "A"), ("yellow", "short", "B")}   # = icl.sort_data.HELD_OUT_SORT
@@ -887,4 +962,5 @@ if __name__ == "__main__":
      "sortheld": lambda: sortheld(*sys.argv[2:]), "sortsteps": lambda: sortsteps(*sys.argv[2:]),
      "physdemo": lambda: physdemo(*sys.argv[2:]), "sortsize": lambda: sortsize(*sys.argv[2:]),
      "sortsplits": lambda: sortsplits(*sys.argv[2:]), "sortprior": lambda: sortprior(*sys.argv[2:]),
-     "sortphysdemo": lambda: sortphysdemo(*sys.argv[2:]), "sortevidence": lambda: sortevidence(*sys.argv[2:])}[sys.argv[1]]()
+     "sortphysdemo": lambda: sortphysdemo(*sys.argv[2:]), "sortevidence": lambda: sortevidence(*sys.argv[2:]),
+     "sortclosedcount": lambda: sortclosedcount(*sys.argv[2:]), "sortstopwhy": lambda: sortstopwhy(*sys.argv[2:])}[sys.argv[1]]()
