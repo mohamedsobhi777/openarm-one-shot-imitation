@@ -5,7 +5,10 @@ next sortable object into its bin slot, upright; no robot motion) and the execut
 Every frame has the overhead 448 px JPEG, both wrist 224 px JPEGs and the overhead instance mask. Labels are
 decision-level: at execution frame j < J the next object to move (order[j]) and its slot; at frame J: stop.
 
-Usage: run_isaac.sh scripts/gen_sort_dataset.py <out_dir> <n_pairs> [seed] [--cont]
+Usage: run_isaac.sh scripts/gen_sort_dataset.py <out_dir> <n_pairs> [seed] [--cont] [--held-out]
+--held-out keeps only pairs whose rule has an assignment that training never shows (HELD_OUT below): sampled pairs
+without one are dropped before anything is rendered, so the kept pairs are distributed as the held-out pairs of
+an ordinary split.
 """
 import json, sys, time
 from pathlib import Path
@@ -61,16 +64,27 @@ def render_steps(task: S.SortingTask, prefix: str) -> list[dict]:
 
 
 rng = np.random.default_rng(SEED)
+HELD_ONLY = "--held-out" in sys.argv
+HELD_OUT = {("red", "short", "A"), ("blue", "tall", "B"), ("green", "tall", "A"), ("yellow", "short", "B")}   # = icl.sort_data.HELD_OUT_SORT
+
+
+def sample_pair():
+    while True:
+        demo, execution = S.sample_sorting_pair(rng)
+        if not HELD_ONLY or any((c, s, o) in HELD_OUT for (c, s), o in demo.rule.items()):
+            return demo, execution
+
+
 index_path = OUT / "index.jsonl"
 done = sum(1 for _ in open(index_path)) if index_path.exists() and "--cont" in sys.argv else 0
 if done:
     for _ in range(done):   # advance the RNG deterministically
-        S.sample_sorting_pair(rng)
+        sample_pair()
 t_start = time.perf_counter()
 n_frames = 0
 with open(index_path, "a" if done else "w") as index:
     for k in range(done, N_PAIRS):
-        demo, execution = S.sample_sorting_pair(rng)
+        demo, execution = sample_pair()
         pair = {"pair": k, "seed": SEED, "family": demo.family, "consistent_families": demo.consistent_families,
                 "rule": [[c, s, o] for (c, s), o in sorted(demo.rule.items())],
                 "demo": task_record(demo), "execution": task_record(execution)}

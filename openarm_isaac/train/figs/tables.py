@@ -4,7 +4,8 @@ Tables: screen (validation screening runs), oracle (state oracle), closed [run] 
 val or test), sort [split] (offline sorting), sortclosed [run] (closed-loop sorting), sortswitch [runs] (closed-loop
 rule switch for sorting), sorterrors [split] [runs] (where the sorting episodes fail), sortseeds <split> <runs> (offline
 sorting, mean over training seeds), sortpaired [run_a run_b] (paired closed-loop comparison of two sorting models), sortstops <split> <runs> (where the
-stop decision errs), sort2 [split_a split_b seed groups] (the sorting models on two test splits)."""
+stop decision errs), sort2 [split_a split_b seed groups] (the sorting models on two test splits),
+sortheld <split,split> <runs> (seen against held-out rules, per split and pooled)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -471,27 +472,124 @@ def sortswitch(*runs, fn="eval_sort_switch_seed400.json"):
 def sortstops(split="test", *runs):
     """Where the stop decision errs (per-step rows of icl.eval_sort_ckpt, recorded frames, own demonstration): early
     stops by the number of objects still to sort in that frame, and final frames without a stop by the number of
-    objects that the rule leaves in the scene and by rule family."""
+    objects that the rule leaves in the scene and by rule family. Several comma-separated splits are pooled."""
     from collections import Counter
-    pairs = [json.loads(l) for l in open(DATA / f"sort_{split}" / "index.jsonl")]
+    splits = split.split(",")
+    pairs = {sp: [json.loads(l) for l in open(DATA / f"sort_{sp}" / "index.jsonl")] for sp in splits}
     for run in runs or ("sort_m4_s0",):
-        d = load(R / run / f"eval_{split}_rows.json")
-        if d is None:
-            print(f"% {run}: no rows for {split}"); continue
-        by = {}
-        for r in d["rows"]:
-            by.setdefault(r["pair"], []).append(r)
-        early, frames, miss, fam, leave_n, leave_tot = Counter(), Counter(), 0, Counter(), Counter(), Counter()
-        for pid, rs in by.items():
-            rs = sorted(rs, key=lambda r: r["j"]); k = len(rs) - 1
-            nl = sum(o["outcome"] == "leave" for o in pairs[pid]["execution"]["objects"].values()); leave_tot[nl] += 1
-            for r in rs[:-1]:
-                frames[k - r["j"]] += 1; early[k - r["j"]] += bool(r["stop_pred"])
-            if not rs[-1]["stop_pred"]:
-                miss += 1; fam[pairs[pid]["family"]] += 1; leave_n[nl] += 1
-        print(f"% {run} ({split}): early stops by objects still to sort " + ", ".join(f"{n}: {early[n]}/{frames[n]}" for n in sorted(frames))
-              + f"; final frames without a stop {miss}/{len(by)}, by objects the rule leaves " + ", ".join(f"{n}: {leave_n[n]}/{leave_tot[n]}" for n in sorted(leave_tot))
-              + f", by family {dict(fam)} of {dict(Counter(pairs[pid]['family'] for pid in by))}")
+        early, frames, miss, fam, famtot, leave_n, leave_tot, n = Counter(), Counter(), 0, Counter(), Counter(), Counter(), Counter(), 0
+        for sp in splits:
+            d = load(R / run / f"eval_{sp}_rows.json")
+            if d is None:
+                print(f"% {run}: no rows for {sp}"); continue
+            by = {}
+            for r in d["rows"]:
+                by.setdefault(r["pair"], []).append(r)
+            for pid, rs in by.items():
+                rs = sorted(rs, key=lambda r: r["j"]); k = len(rs) - 1; n += 1; pr = pairs[sp][pid]
+                nl = sum(o["outcome"] == "leave" for o in pr["execution"]["objects"].values()); leave_tot[nl] += 1; famtot[pr["family"]] += 1
+                for r in rs[:-1]:
+                    frames[k - r["j"]] += 1; early[k - r["j"]] += bool(r["stop_pred"])
+                if not rs[-1]["stop_pred"]:
+                    miss += 1; fam[pr["family"]] += 1; leave_n[nl] += 1
+        print(f"% {run} ({'+'.join(splits)}): early stops by objects still to sort " + ", ".join(f"{m}: {early[m]}/{frames[m]}" for m in sorted(frames))
+              + f"; final frames without a stop {miss}/{n}, by objects the rule leaves " + ", ".join(f"{m}: {leave_n[m]}/{leave_tot[m]} ({leave_n[m] / leave_tot[m]:.2f})" for m in sorted(leave_tot))
+              + f", by family {dict(fam)} of {dict(famtot)}")
+
+
+HELD_OUT_SORT = {("red", "short", "A"), ("blue", "tall", "B"), ("green", "tall", "A"), ("yellow", "short", "B")}   # = icl.sort_data.HELD_OUT_SORT
+
+
+def cmh(strata):
+    """Cochran-Mantel-Haenszel test over 2x2 tables (a, b, c, d) = (seen right, seen wrong, held-out right, held-out
+    wrong): the common odds ratio of an episode being right with a seen rule against a held-out rule, and the
+    two-sided p-value of the chi-square statistic with continuity correction (one degree of freedom)."""
+    from math import erfc, sqrt
+    num = den = dev = var = 0.0
+    for a_, b_, c_, d_ in strata:
+        n = a_ + b_ + c_ + d_
+        if n < 2 or min(a_ + b_, c_ + d_) == 0:
+            continue
+        num += a_ * d_ / n; den += b_ * c_ / n
+        dev += a_ - (a_ + b_) * (a_ + c_) / n
+        var += (a_ + b_) * (c_ + d_) * (a_ + c_) * (b_ + d_) / (n * n * (n - 1))
+    chi = max(abs(dev) - 0.5, 0.0) ** 2 / var if var else 0.0
+    return (num / den if den else float("inf")), erfc(sqrt(chi / 2))
+
+
+def sortheld(splits="test,test2", *runs):
+    """Episodes right with seen and with held-out rules (rows of icl.eval_sort_ckpt, recorded frames, own
+    demonstration), per split and pooled over the comma-separated splits. A rule is held out when it has an
+    assignment (colour, size, bin) that no training rule has; the demonstration then always shows that assignment,
+    and the execution scene may or may not contain an object it applies to (reported separately). A rule that sorts
+    more types is more likely to hold such an assignment, so held-out rules sort more types than seen ones; the
+    pooled rates are therefore also given by the number of types the rule sorts, with the Cochran-Mantel-Haenszel
+    test of seen against held-out rules at an equal number of sorted types, and the share that the seen rules would
+    reach with the held-out rules' mix of sorted types (direct standardisation)."""
+    from collections import Counter
+    splits = splits.split(",")
+    info = {}
+    for sp in splits:
+        for i, l in enumerate(open(DATA / f"sort_{sp}" / "index.jsonl")):
+            pr = json.loads(l); ex = pr["execution"]["objects"].values()
+            info[(sp, i)] = dict(held=any(tuple(r) in HELD_OUT_SORT for r in pr["rule"]), k=len(pr["execution"]["order"]),
+                                 types=sum(o != "leave" for _, _, o in pr["rule"]),
+                                 nobj=sum((o["colour"], o["kind"], o["outcome"]) in HELD_OUT_SORT for o in ex),
+                                 last_held=[(lambda o: (o["colour"], o["kind"], o["outcome"]) in HELD_OUT_SORT)(pr["execution"]["objects"][n]) for n in pr["execution"]["order"]])
+    comp = lambda held: ", ".join(f"{t}: {sum(1 for v in info.values() if v['held'] == held and v['types'] == t)}" for t in sorted({v["types"] for v in info.values()}))
+    print(f"% pairs by the number of types the rule sorts ({'+'.join(splits)}): seen rules {comp(False)} | held-out rules {comp(True)}")
+    pooled = {}
+    for run in runs or ("sort_m4_s0",):
+        res, one = {}, {}
+        for sp in splits:
+            d = load(R / run / f"eval_{sp}_rows.json")
+            if d is None:
+                print(f"% {run}: no rows for {sp}"); continue
+            by = {}
+            for r in d["rows"]:
+                by.setdefault(r["pair"], []).append(r)
+            res.update({(sp, pid): first_error(rs) for pid, rs in by.items()})
+            assert all(rs[0]["held_out"] == info[(sp, pid)]["held"] for pid, rs in by.items()), "held-out flags disagree with the evaluation"
+            for pid, rs in by.items():          # the frame with exactly one object left to sort: only that object is a valid pick
+                v = info[(sp, pid)]
+                r = next(r for r in rs if r["j"] == v["k"] - 1)
+                key = "seen rule" if not v["held"] else ("object with the held-out assignment" if v["last_held"][-1] else "other object of a held-out rule")
+                c = one.setdefault(key, [0, 0, 0]); c[0] += 1; c[1] += bool(r["stop_pred"]); c[2] += (not r["stop_pred"]) and not r["pick_valid"]
+        ok = lambda ids: sum(res[i] == "right" for i in ids)
+        frac = lambda ids: f"{ok(ids)}/{len(ids)}" + (f" ({ok(ids) / len(ids):.2f})" if ids else "")
+        def line(label, ids):
+            held = [i for i in ids if info[i]["held"]]; seen = [i for i in ids if not info[i]["held"]]
+            w = [i for i in held if info[i]["nobj"]]; wo = [i for i in held if not info[i]["nobj"]]
+            err = Counter(res[i] for i in held if res[i] != "right"); lo, hi = wilson(ok(held), len(held))
+            print(f"% {run} {label}: all {frac(ids)}, seen rules {frac(seen)}, held-out rules {frac(held)} [Wilson {lo:.2f}-{hi:.2f}]"
+                  f"; held-out with an object of the held-out assignment in the execution scene {frac(w)}, without {frac(wo)}; first errors of held-out episodes {dict(err)}")
+            return held, seen
+        for sp in splits:
+            ids = [i for i in res if i[0] == sp]
+            if ids: line(sp, ids)
+        if len({i[0] for i in res}) > 1:
+            held, seen = line("pooled", list(res))
+            ts = sorted({info[i]["types"] for i in res})
+            cell = lambda ids, t: [i for i in ids if info[i]["types"] == t]
+            strata = [(ok(cell(seen, t)), len(cell(seen, t)) - ok(cell(seen, t)), ok(cell(held, t)), len(cell(held, t)) - ok(cell(held, t))) for t in ts]
+            odds, pv = cmh(strata)
+            a_, b_, c_, d_ = ok(seen), len(seen) - ok(seen), ok(held), len(held) - ok(held)
+            crude, pc = cmh([(a_, b_, c_, d_)])
+            std = sum(len(cell(held, t)) * ok(cell(seen, t)) / len(cell(seen, t)) for t in ts if cell(seen, t)) / len(held)
+            print(f"%   pooled by types the rule sorts: seen " + ", ".join(f"{t}: {frac(cell(seen, t))}" for t in ts) + " | held-out " + ", ".join(f"{t}: {frac(cell(held, t))}" for t in ts))
+            print(f"%   seen against held-out: crude odds ratio {crude:.2f} (p={pc:.3f}); at an equal number of sorted types (Mantel-Haenszel) {odds:.2f} (p={pv:.3f}); "
+                  f"seen rules with the held-out mix of sorted types would give {std:.2f}, held-out rules give {ok(held) / len(held):.2f}")
+            print("%   frames with one object left to sort, by that object: " + "; ".join(f"{k}: {c[0]} frames, early stop {c[1]}, wrong object {c[2]} ({(c[1] + c[2]) / c[0]:.2f} wrong)" for k, c in sorted(one.items())))
+            for t in ts:
+                for key, ids in (("seen", cell(seen, t)), ("held", cell(held, t))):
+                    c = pooled.setdefault((t, key), [0, 0]); c[0] += ok(ids); c[1] += len(ids)
+            for k, c in one.items():
+                q = pooled.setdefault(("one", k), [0, 0, 0]); q[0] += c[0]; q[1] += c[1]; q[2] += c[2]
+    if len(runs) > 1 and pooled:
+        ts = sorted({t for t, _ in pooled if t != "one"})
+        print(f"% all {len(runs)} runs together, frames with one object left to sort: " + "; ".join(f"{k[1]}: {c[0]} frames, {(c[1] + c[2]) / c[0]:.3f} wrong" for k, c in sorted(pooled.items(), key=str) if k[0] == "one"))
+        print(f"% all {len(runs)} runs together, by types the rule sorts: " + " | ".join(f"{t}: seen {pooled[(t, 'seen')][0]}/{pooled[(t, 'seen')][1]} ({pooled[(t, 'seen')][0] / max(pooled[(t, 'seen')][1], 1):.2f}), "
+              f"held-out {pooled[(t, 'held')][0]}/{pooled[(t, 'held')][1]} ({pooled[(t, 'held')][0] / max(pooled[(t, 'held')][1], 1):.2f})" for t in ts))
 
 
 def mcnemar(b, c):
@@ -540,4 +638,5 @@ if __name__ == "__main__":
      "sort": lambda: sort(sys.argv[2] if len(sys.argv) > 2 else "test"), "sortclosed": lambda: sortclosed(*sys.argv[2:3]),
      "sortswitch": lambda: sortswitch(*sys.argv[2:]), "sorterrors": lambda: sorterrors(*sys.argv[2:]), "sortpicks": lambda: sortpicks(*sys.argv[2:]), "sortclosedcmp": lambda: sortclosedcmp(*sys.argv[2:]), "sortstoprule": lambda: sortstoprule(*sys.argv[2:]),
      "sortseeds": lambda: sortseeds(*sys.argv[2:]), "sortpaired": lambda: sortpaired(*sys.argv[2:]),
-     "sortstops": lambda: sortstops(*sys.argv[2:]), "sort2": lambda: sort2(*sys.argv[2:])}[sys.argv[1]]()
+     "sortstops": lambda: sortstops(*sys.argv[2:]), "sort2": lambda: sort2(*sys.argv[2:]),
+     "sortheld": lambda: sortheld(*sys.argv[2:])}[sys.argv[1]]()

@@ -116,8 +116,14 @@ Every number below is traceable to a log or metrics file in this repository; the
   right: plain model 0.30; with the pathway for the object (P + G) 0.53 in each of three seeds, but the bin is still
   chosen from the scene; with a second pointer to where each demonstrated object was put and rule relabelling
   (D + R) 0.63; with a stop decision that competes with the pick evidence and an appearance embedding that reads the
-  neighbouring patches (S + N) 0.78 over three seeds (0.80 on held-out rules). What is left is the stop decision,
-  and its errors look like a per-object matching error of about 7%.
+  neighbouring patches (S + N) 0.78 over three seeds. What is left is the stop decision: early stops occur only when
+  one object is left to sort, and missing stops mostly where the rule leaves three objects.
+- A second sorting test split (`data/sort_test2`, seed 4), rendered after the last model was trained, keeps the
+  order of the models and the level of the last one (0.76 over three seeds; 0.46 for P + G). Episodes with held-out
+  rules are lower there (0.54 against 0.80 on the first split), mostly because held-out rules sort more types and
+  every model gets worse with the number of sorted types (0.92, 0.72 and 0.63 of the episodes with one, two and
+  three types); at an equal number of types an unseen assignment costs between 7 points and none
+  (`figs/tables.py sortheld test,test2 <runs>`).
 - Closed-loop sorting (`scripts/eval_sort.py`, 50 episodes, scripted ceiling 46): 22 completed with P + G (13 with an
   object in the wrong bin), 29 with D + R (no wrong bin). Rule switch, the same scene executed under two demonstrated
   rules: both executions right in 7, 12 and 24 of 50 pairs for the three models; the last model completes nothing
