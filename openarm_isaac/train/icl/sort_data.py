@@ -244,4 +244,5 @@ class SortStepDataset(torch.utils.data.Dataset):
                 "pick_idx": pick_idx, "pick_off": torch.from_numpy(pick_off), "goal_idx": goal_idx, "goal_off": torch.from_numpy(goal_off),
                 "pick_px": torch.from_numpy(np.asarray(pick_px, np.float32)), "goal_px": torch.from_numpy(np.asarray(goal_px, np.float32)),
                 "goal_xy": torch.from_numpy(goal_xy), "obj_h": float(h), "pair": i, "j": j, "demo_pair": d, "is_demo_scene": half == "demo",
+                "n_demo": len(self.pairs[d]["demo"]["order"]),   # steps of the demonstration shown with this frame
                 "held_out": bool(self.held[i])}

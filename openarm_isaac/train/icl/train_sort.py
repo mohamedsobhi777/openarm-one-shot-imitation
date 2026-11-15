@@ -116,6 +116,9 @@ def main():
     ap.add_argument("--joint-stop", action="store_true", help="stop competes with the pick evidence (one softmax over patches + stop)")
     ap.add_argument("--app-context", action="store_true", help="appearance embedding sees the 3x3 neighbourhood of a patch")
     ap.add_argument("--local-pick", action="store_true", help="pick and stop read the match and the patch itself only (no cross-attended query tokens)")
+    ap.add_argument("--balance-stop", action="store_true",
+                    help="weight the stop and pick losses so that, for every (steps of the demonstration, objects already sorted), stopping "
+                         "and going on weigh the same: the two counts then say nothing about the decision (in the generated data they do)")
     a = ap.parse_args()
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     dev = "cuda"
@@ -135,10 +138,15 @@ def main():
     (out / "config.json").write_text(json.dumps({**vars(a), "n_train_steps": len(tr), "n_val_steps": len(va), "params": n_par}, indent=1))
     print(f"train samples {len(tr)} (seen rules only), val samples {len(va)}, params {n_par / 1e6:.2f} M", flush=True)
     step, t0, log, best = 0, time.perf_counter(), [], -1.0
+    seen = torch.ones(8, 8, 2)   # --balance-stop: running counts of (demo steps, objects already sorted, stop label), one pseudo-count each
     while step < a.steps:
         for b in dl:
             tokens = {c: t.to(dev, non_blocking=True) for c, t in b["tokens"].items()}
             tgt = {k: b[k].to(dev) for k in ("pick_idx", "goal_idx", "pick_off", "goal_off", "stop", "dptr_idx", "gdst_idx")}
+            if a.balance_stop:   # weight 1 / (2 P(label | cell)): both labels of a cell weigh the same, a cell keeps its weight
+                cell = (b["n_demo"].clamp(max=7), b["j"].clamp(max=7)); lab = b["stop"].long()
+                seen.index_put_((*cell, lab), torch.ones(len(lab)), accumulate=True)
+                tgt["w"] = (seen[cell].sum(-1) / (2 * seen[(*cell, lab)])).clamp(max=5.0).to(dev)
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 o = model(tokens, b["frame_ids"].to(dev), b["valid"].to(dev), pick_idx=tgt["pick_idx"] if (a.goal_given_pick or a.dest_pointer) else None)
             loss, parts = loss_fn({k: v.float() for k, v in o.items()}, tgt, ptr_weight=a.ptr_weight)

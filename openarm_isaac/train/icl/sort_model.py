@@ -26,11 +26,11 @@ Options (added after the plain model stalled at picking any unsorted object, as 
 - local_pick (needs demo_pointer and joint_stop): the pick logit of a patch is the match with the demonstrated
   objects plus a term that sees only that patch (a linear read of its frozen token and a learned bias per patch
   position: the camera and the bins are fixed), and the stop logit is a learned constant minus the log-sum-exp of
-  the pick logits. Neither reads the query tokens after cross-attention. With them the model keeps a tally of the
-  demonstration's steps: it stops before a second object of a demonstrated type (0.12 of such frames against 0.03)
-  and goes on when a demonstrated type has no object in the scene (0.22 and 0.42 of the final frames with one and
-  two such types, against 0.07). Without them a patch is picked for what it is and matches, whatever else the
-  demonstration contains, so that the rule is applied to every object and not once per demonstrated step.
+  the pick logits. Neither reads the query tokens after cross-attention. A diagnostic for the stop errors, which
+  follow two counts (steps of the demonstration, objects already sorted; tables.py sortprior): this variant makes
+  the same errors (sort_m6_s0: 0.74 of 450 test episodes against 0.80 without it), because every frozen token
+  already tells how many objects are in the bins (figs/probe_context.py). The counts predict the stop label of
+  0.85 of the training samples (icl.sort_label_prior); train_sort --balance-stop weights that away.
 """
 from __future__ import annotations
 
@@ -185,15 +185,16 @@ class SortICLModel(nn.Module):
 
 
 def loss_fn(out, batch, ptr_weight: float = 1.0):
-    stop = batch["stop"]
-    l_stop = F.binary_cross_entropy_with_logits(out["stop_logit"], stop)
+    """batch["w"] (optional, (B,)): a weight per sample on the stop and the pick loss (train_sort --balance-stop)."""
+    stop = batch["stop"]; w = batch.get("w")
+    l_stop = F.binary_cross_entropy_with_logits(out["stop_logit"], stop, weight=w)
     act = stop < 0.5
     parts = {"stop": l_stop.item()}
     loss = l_stop
     if act.any():
         b = torch.arange(stop.shape[0], device=stop.device)[act]
         pi, gi = batch["pick_idx"][act], batch["goal_idx"][act]
-        l_pick = F.cross_entropy(out["pick_logits"][act], pi)
+        l_pick = F.cross_entropy(out["pick_logits"][act], pi) if w is None else (F.cross_entropy(out["pick_logits"][act], pi, reduction="none") * w[act]).mean()
         l_goal = F.cross_entropy(out["goal_logits"][act], gi)
         l_off = F.l1_loss(out["pick_off"][b, pi], batch["pick_off"][act]) + F.l1_loss(out["goal_off"][b, gi], batch["goal_off"][act])
         loss = loss + l_pick + l_goal + l_off
