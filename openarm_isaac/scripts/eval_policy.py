@@ -12,7 +12,12 @@ different relations; the scene passes only if both goals are achieved), switch_o
 two different cylinders moved to the same goal, then the same execution scene run with each demo; passes only if
 the policy moves the demonstrated cylinder both times, the closed-loop version of the offline pick swap test),
 scripted (ceiling: the expert executes the true decision, the true target to the true goal, on the same task
-distribution; separates decision errors from execution errors).
+distribution; separates decision errors from execution errors),
+physics_demo (not in the default list: the demonstration is executed by the scripted expert under physics, arm
+motion, grasp and release included, and its end frame is rendered after the arm has returned home; the same task
+as the informative mode with a demonstration produced by another process, i.e. a meaning-preserving change. The
+verdict of the demonstration itself is recorded, and the summary also gives the success among episodes whose
+demonstration succeeded).
 
 Usage: run_isaac.sh scripts/eval_policy.py <checkpoint> <n_episodes> [seed] [--modes informative,no_demo,...] [--out file.json]
 """
@@ -87,6 +92,19 @@ def demo_frames(task):
     teleport(task, task.target, task.goal_xy, CYL_HEIGHT); scene.step(10)
     end = encode_frame(scene.render())
     return start, end
+
+
+def demo_frames_physics(task):
+    """Demonstration executed under physics by the scripted expert: (start frame, end frame after the arm is home
+    again, verdict of the demonstration under the task's own judge)."""
+    env.load_task(task)
+    start = encode_frame(scene.render())
+    env.ctrl[task.side].pick_and_place(task.objects[task.target].xy, task.goal_xy, object_pose=lambda: env.object_pose(task, task.target))
+    env.ctrl[task.side].go_home()
+    pos, up = env.object_state(task)
+    verdict = T.judge(task, pos, up, {n: o.xy for n, o in task.objects.items()})
+    end = encode_frame(scene.render())
+    return start, end, verdict
 
 
 def run_execution(exec_task, frames, judge_task, scripted=False):
@@ -164,12 +182,16 @@ while ep < N:
     execution = T.execution_variant(demo, rng)
     ds = de = None
     for mode in MODES:
-        if mode not in ("switch", "switch_obj", "scripted") and ds is None:
+        if mode not in ("switch", "switch_obj", "scripted", "physics_demo") and ds is None:
             ds, de = demo_frames(demo)
         if mode == "informative":
             r = run_execution(execution, (ds, de), execution)
         elif mode == "scripted":
             r = run_execution(execution, None, execution, scripted=True)
+        elif mode == "physics_demo":
+            ps, pe, dv = demo_frames_physics(demo)
+            r = run_execution(execution, (ps, pe), execution)
+            r["demo_verdict"] = dv
         elif mode == "no_demo":
             env.load_task(execution); q = encode_frame(scene.render())
             r = run_execution(execution, (q, q), execution)
@@ -224,6 +246,11 @@ for mode, rs in results.items():
     if mode not in ("switch", "switch_obj"):
         summary[mode]["pick_acc"] = float(np.mean([r["pick_correct"] for r in rs])) if rs else None
         summary[mode]["goal_err_cm_median"] = float(np.median([r["goal_err_cm"] for r in rs])) if rs else None
+    if mode == "physics_demo" and rs:
+        good = [r for r in rs if r["demo_verdict"]["success"]]
+        summary[mode]["demo_success"] = len(good)
+        summary[mode]["success_given_demo_success"] = float(np.mean([r["verdict"]["success"] for r in good])) if good else None
+        summary[mode]["pick_acc_given_demo_success"] = float(np.mean([r["pick_correct"] for r in good])) if good else None
     if mode == "wrong_demo" and rs:
         summary[mode]["followed_wrong_demo"] = float(np.mean([r["alt_goal_err_cm"] is not None and r["alt_goal_err_cm"] < 2.0 for r in rs]))
 print("SUMMARY", json.dumps(summary), flush=True)
