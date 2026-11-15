@@ -727,6 +727,39 @@ def sortprior(split="test,test2,test3,held", *runs):
     print(f"% all cells: wrong stops {tot[1]}/{tot[0]} ({tot[1] / tot[0]:.3f}), missing stops {tot[3]}/{tot[2]} ({tot[3] / tot[2]:.3f})")
 
 
+def sortstaycheck(split="test", *runs):
+    """What the stay pointer and its gate do (decision dumps of icl.dump_sort_pointers for a model with
+    stay_pointer). Pointer: share of the objects the demonstration left that have a marked patch (probability above
+    0.5) within one and a half patches of their projected centre, and share of the marked patches that lie that close
+    to such an object. Gate: for every object of the scene that has not been moved, in every recorded frame, whether
+    its match with the moved demonstration objects exceeds its match with the left ones; objects to sort, objects
+    that stay and half-match a moved object (one feature in common), and the other objects that stay."""
+    typ = lambda o: (o["colour"], o["kind"])
+    for run in runs:
+        d = load(R / run / f"pointers_{split}.json")
+        if d is None or "stay_pointer_px" not in next(iter(d["pairs"].values()))["frames"][0]:
+            print(f"% {run}: no dump with the stay pointer for {split}"); continue
+        pairs = [json.loads(l) for l in open(DATA / f"sort_{split}" / "index.jsonl")]
+        tol = 1.5 * d["patch_px"]; found = [0, 0]; clean = [0, 0]; gate = {}
+        for i, rec in d["pairs"].items():
+            pr = pairs[int(i)]; fr0 = rec["frames"][0]
+            left = np.array(rec["demo_left_px"], float).reshape(-1, 2); marked = np.array(fr0["stay_pointer_px"], float).reshape(-1, 2)
+            dist = np.linalg.norm(left[:, None] - marked[None], axis=-1) if len(left) and len(marked) else np.zeros((len(left), len(marked)))
+            found[0] += len(left); found[1] += int((dist.min(1) <= tol).sum()) if len(marked) else 0
+            clean[0] += len(marked); clean[1] += int((dist.min(0) <= tol).sum()) if len(left) else 0
+            moved = [typ(pr["demo"]["objects"][n]) for n in pr["demo"]["order"]]; ob = pr["execution"]["objects"]
+            for fr in rec["frames"]:
+                for n, v in fr["objects"].items():
+                    t = typ(ob[n])
+                    kind = "to sort" if v["outcome"] != "leave" else ("stays, half match" if any((t[0] == m[0]) != (t[1] == m[1]) for m in moved) else "stays, no half match")
+                    g = gate.setdefault(kind, []); g.append(v["move_match"] - v["stay_match"])
+        print(f"% {run} on {split} ({len(d['pairs'])} pairs): left demonstration objects with a marked patch {found[1]}/{found[0]} ({found[1] / max(found[0], 1):.3f}); "
+              f"marked patches on a left object {clean[1]}/{clean[0]} ({clean[1] / max(clean[0], 1):.3f})")
+        for kind in ("to sort", "stays, half match", "stays, no half match"):
+            g = np.array(gate.get(kind, [0.0]))
+            print(f"%   {kind}: {len(g)} object frames, match with the moved objects above the match with the left ones in {f(float((g > 0).mean()))}, median difference {np.median(g):+.1f}")
+
+
 def _sort_eps(run, sp):
     """pair -> (every step right, an early stop, no stop after the last object, a wrong pick or goal) from the rows of one split."""
     d = load(R / run / f"eval_{sp}_rows.json")
@@ -1021,4 +1054,5 @@ if __name__ == "__main__":
      "sortsplits": lambda: sortsplits(*sys.argv[2:]), "sortprior": lambda: sortprior(*sys.argv[2:]),
      "sortphysdemo": lambda: sortphysdemo(*sys.argv[2:]), "sortevidence": lambda: sortevidence(*sys.argv[2:]),
      "sortclosedcount": lambda: sortclosedcount(*sys.argv[2:]), "sortstopwhy": lambda: sortstopwhy(*sys.argv[2:]),
-     "sortnew": lambda: sortnew(*sys.argv[2:]), "sortcompare": lambda: sortcompare(*sys.argv[2:])}[sys.argv[1]]()
+     "sortnew": lambda: sortnew(*sys.argv[2:]), "sortcompare": lambda: sortcompare(*sys.argv[2:]),
+     "sortstaycheck": lambda: sortstaycheck(*sys.argv[2:])}[sys.argv[1]]()
