@@ -12,7 +12,8 @@ sortsplits [seed groups] (episodes right on every evaluation split),
 sortprior <split,split> <runs> (stop errors beside the share of stop labels per (demo steps, objects sorted) in training),
 sortphysdemo [run] (sorting: rendered against executed demonstration), sortevidence <split,split> <runs> (stop head against pick evidence),
 sortclosedcount [runs] (closed-loop sorting failures by demonstration steps against objects to sort),
-sortstopwhy <split,split> <runs> (missing stops by half-matching objects, early stops by second object of a type)."""
+sortstopwhy <split,split> <runs> (missing stops by half-matching objects, early stops by second object of a type),
+sortnew <run[,run]> ... (later sorting variants on the four splits), sortcompare <run a> <run b> [split,split] (two runs on the same episodes)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -726,6 +727,62 @@ def sortprior(split="test,test2,test3,held", *runs):
     print(f"% all cells: wrong stops {tot[1]}/{tot[0]} ({tot[1] / tot[0]:.3f}), missing stops {tot[3]}/{tot[2]} ({tot[3] / tot[2]:.3f})")
 
 
+def _sort_eps(run, sp):
+    """pair -> (every step right, an early stop, no stop after the last object, a wrong pick or goal) from the rows of one split."""
+    d = load(R / run / f"eval_{sp}_rows.json")
+    if d is None: return None
+    by = {}
+    for r in d["rows"]: by.setdefault(r["pair"], []).append(r)
+    return {i: (all(r["step_ok_set"] for r in rs), any((not r["stop"]) and r["stop_pred"] for r in rs), any(r["stop"] and not r["stop_pred"] for r in rs),
+                any((not r["stop"]) and (not r["stop_pred"]) and not r["step_ok_set"] for r in rs)) for i, rs in by.items()}
+
+
+def sortnew(*runs, splits=("test", "test2", "test3", "held")):
+    """One row per run for the table of the later sorting variants: training pairs with seen rules, episodes right on
+    the first, second and third test split, on the split with held-out rules only and on the three ordinary splits
+    together, then the share of all 600 episodes with an early stop and with no stop after the last object. A
+    comma-separated group of runs (training seeds) gives a mean row with the per-run counts as comments."""
+    for group in runs:
+        rs = [r for r in group.split(",") if all(load(R / r / f"eval_{sp}_rows.json") is not None for sp in splits)]
+        if not rs:
+            print(f"% {group}: evaluations missing"); continue
+        rows, notes = [], []
+        for r in rs:
+            eps = [_sort_eps(r, sp) for sp in splits]
+            ok = [sum(v[0] for v in e.values()) for e in eps]; n = [len(e) for e in eps]
+            early = sum(v[1] for e in eps for v in e.values()); miss = sum(v[2] for e in eps for v in e.values()); wrong = sum(v[3] for e in eps for v in e.values())
+            rows.append([ok[i] / n[i] for i in range(4)] + [sum(ok[:3]) / sum(n[:3]), early / sum(n), miss / sum(n), wrong / sum(n)])
+            lo, hi = wilson(sum(ok[:3]), sum(n[:3]))
+            notes.append(f"% {r}: " + ", ".join(f"{sp} {k}/{m}" for sp, k, m in zip(splits, ok, n)) + f"; ordinary splits {sum(ok[:3])}/{sum(n[:3])} (Wilson {lo:.2f}-{hi:.2f}); "
+                         f"episodes with an early stop {early}, without the last stop {miss}, with a wrong pick or goal {wrong} of {sum(n)}; best step {load(R / r / 'eval_test.json')['step']}")
+        cfg = load(R / rs[0] / "config.json")
+        seen = sum(not any(tuple(t) in HELD_OUT_SORT for t in json.loads(l)["rule"]) for l in open(DATA / Path(cfg["train_dir"]).name / "index.jsonl"))
+        m = np.array(rows).mean(0)
+        print(f"{group} & {min(seen, cfg.get('max_pairs') or seen)} & " + " & ".join(f(float(x)) for x in m[:7]) + f" \\\\   % wrong pick or goal {f(float(m[7]))}")
+        print("\n".join(notes))
+
+
+def sortcompare(run_a, run_b, split="test,test2,test3,held"):
+    """Two sorting runs on the same evaluation episodes: episodes right for each, episodes only one of them gets
+    right and the exact McNemar test, per split, over the ordinary splits and over all; then the episodes with an
+    early stop, without the last stop and with a wrong pick or goal."""
+    splits = split.split(","); tot = {}
+    for sp in splits:
+        ea, eb = _sort_eps(run_a, sp), _sort_eps(run_b, sp)
+        if ea is None or eb is None:
+            print(f"% {sp}: rows missing"); continue
+        assert set(ea) == set(eb)
+        for key in ([sp, "all splits"] + (["ordinary splits"] if sp != "held" else [])):
+            t = tot.setdefault(key, np.zeros(10, int))
+            for i in ea:
+                a, b = ea[i], eb[i]
+                t += np.array([1, a[0], b[0], a[0] and not b[0], b[0] and not a[0], a[1], b[1], a[2], b[2], 0])
+                t[9] += 0
+    for key, t in tot.items():
+        print(f"% {key}: {run_a} {t[1]}/{t[0]} ({t[1] / t[0]:.3f}), {run_b} {t[2]}/{t[0]} ({t[2] / t[0]:.3f}); only {run_a} {t[3]}, only {run_b} {t[4]}, exact McNemar p = {mcnemar(int(t[3]), int(t[4])):.4f}; "
+              f"early stops {t[5]} -> {t[6]}, missing stops {t[7]} -> {t[8]}")
+
+
 def sortstopwhy(split="test,test2,test3,held", *runs):
     """Two checks on the stop errors that the counts of sortprior leave open (rows of icl.eval_sort_ckpt and the
     index of the split; splits pooled, runs added up).
@@ -963,4 +1020,5 @@ if __name__ == "__main__":
      "physdemo": lambda: physdemo(*sys.argv[2:]), "sortsize": lambda: sortsize(*sys.argv[2:]),
      "sortsplits": lambda: sortsplits(*sys.argv[2:]), "sortprior": lambda: sortprior(*sys.argv[2:]),
      "sortphysdemo": lambda: sortphysdemo(*sys.argv[2:]), "sortevidence": lambda: sortevidence(*sys.argv[2:]),
-     "sortclosedcount": lambda: sortclosedcount(*sys.argv[2:]), "sortstopwhy": lambda: sortstopwhy(*sys.argv[2:])}[sys.argv[1]]()
+     "sortclosedcount": lambda: sortclosedcount(*sys.argv[2:]), "sortstopwhy": lambda: sortstopwhy(*sys.argv[2:]),
+     "sortnew": lambda: sortnew(*sys.argv[2:]), "sortcompare": lambda: sortcompare(*sys.argv[2:])}[sys.argv[1]]()
