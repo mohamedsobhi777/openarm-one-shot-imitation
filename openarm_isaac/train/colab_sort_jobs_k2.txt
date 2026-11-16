@@ -1,0 +1,10 @@
+# Follow-up to the stay pointer (K), on the 3000-pair set (TRAIN=sort_train3k, 2146 pairs with seen rules).
+# sort_m7_3k_s1: a second seed of sort_m7_3k_s0 (K gave 410 of the 450 episodes of the three ordinary splits against
+# 383 and 382 for the two seeds without it).
+# sort_m7bal_3k_s0: K with --balance-stop (B), same seed as sort_m7_3k_s0. Reason: in the final frames where the K
+# model still goes on, the gate is right (the picked object matches a left demonstration object better than a moved
+# one in 9 of the 10 such frames of the test split) but the stop logit is negative, and these frames lie in the
+# cells with more demonstration steps than objects sorted, where stopping is rare in training. B alone moved errors
+# from missing to early stops without a gain; the question is whether it helps once the evidence is sharper.
+sort_m7_3k_s1 --steps 15000 --seed 1 --demo-pointer --goal-given-pick --dest-pointer --rule-aug 0.5 --joint-stop --app-context --stay-pointer
+sort_m7bal_3k_s0 --steps 15000 --seed 0 --demo-pointer --goal-given-pick --dest-pointer --rule-aug 0.5 --joint-stop --app-context --stay-pointer --balance-stop
