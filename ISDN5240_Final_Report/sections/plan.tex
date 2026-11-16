@@ -1,7 +1,7 @@
 \section{Remaining Experiments and Compute}
 \label{sec:plan}
 
-The runs in Table~\ref{tab:plan} are under way; none of their results is reported above. Done and reported: the demonstrated-object screening, the state oracle, three seeds and the ablations on the test split, the closed-loop evaluation of the main model with its controls, three training seeds, the executor's ceiling and the executed demonstration, the sorting check and datasets, eleven sorting models offline on four evaluation splits (two of them with three seeds), the training-set size for the last one, a model with a local pick and stop, a probe of the frozen tokens and an analysis of half-matching objects for the stop errors, closed-loop sorting with the rule switch for three models, and the executed demonstration for sorting (Section~\ref{sec:results}). Offline runs execute on rented Colab GPUs (A100 or L4, whichever is available) from the token caches, while the laptop runs the simulator stages, at most two at a time: two simulator processes use 27 of its 31~GB of RAM and each runs about 1.4 times slower than alone, and a training job beside the simulator exhausts the RAM. The offline runs so far used 183 of the 237 Colab compute units we had, about 144 for training and evaluation and the rest for two runtimes that stayed allocated after their queues had ended.
+The runs in Table~\ref{tab:plan} are under way; none of their results is reported above. Done and reported: the demonstrated-object screening, the state oracle, three seeds and the ablations on the test split, the closed-loop evaluation of the main model with its controls, three training seeds, the executor's ceiling and the executed demonstration, the sorting check and datasets, eleven sorting models offline on four evaluation splits (two of them with three seeds), the training-set size for the last one up to 2146 pairs, a model with a local pick and stop, a probe of the frozen tokens and an analysis of half-matching objects for the stop errors, a balanced stop loss and a pointer to the objects the demonstration left, closed-loop sorting with the rule switch for three models, and the executed demonstration for sorting on two seeds (Section~\ref{sec:results}). Offline runs execute on rented Colab GPUs (A100 or L4, whichever is available) from the token caches, while the laptop runs the simulator stages one at a time: two simulator processes use 27 of its 31~GB of RAM and each runs about 1.4 times slower than alone, and any further job beside them exhausts the RAM. The offline runs so far used 215 of the 237 Colab compute units we had, about 176 for training and evaluation and the rest for two runtimes that stayed allocated after their queues had ended; the two runs under way take about 14 more.
 
 \begin{table}[H]
 \centering\small
@@ -11,10 +11,10 @@ The runs in Table~\ref{tab:plan} are under way; none of their results is reporte
 \toprule
 Run & Purpose & Where, time \\
 \midrule
-Last sorting model with a pointer to the objects the demonstration left (K), 1082 and 2146 training pairs & do the missing stops go when the pick compares an object with what the demonstration moved and with what it left & Colab A100, about 4~h \\
-Last sorting model with the balanced stop loss (B), 3000 training pairs & do the stop errors leave the two counts when the counts no longer predict the label & Colab A100, about 2.5~h \\
-Last sorting model on 3000 training pairs (twice the size), two seeds & does the data-size curve continue & Colab A100, about 2.5~h \\
-Closed-loop sorting of the best new model: informative demonstration and rule switch, same episodes & do the offline gains hold under physics & laptop, about 4~h \\
+Sorting model with K on the 2146 training pairs, second seed & is the gain of the pointer to the left objects stable across seeds & Colab A100, about 2~h \\
+Sorting model with K and the balanced stop loss (B), 2146 training pairs & do the remaining missing stops go when the evidence is sharp and the counts no longer predict the label & Colab A100, about 2~h \\
+Closed-loop sorting of the model with K (2146 pairs): informative demonstration and rule switch, on the episodes of the earlier models & do the offline gains hold under physics & laptop, about 6~h \\
+Closed-loop sorting with the informative demonstration: K on the 1082 pairs, and the last model on the 2146 & which part of a closed-loop gain is the pointer and which the data & laptop, about 4~h \\
 \bottomrule
 \end{tabularx}
 \end{table}

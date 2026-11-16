@@ -758,6 +758,46 @@ def sortstaycheck(split="test", *runs):
         for kind in ("to sort", "stays, half match", "stays, no half match"):
             g = np.array(gate.get(kind, [0.0]))
             print(f"%   {kind}: {len(g)} object frames, match with the moved objects above the match with the left ones in {f(float((g > 0).mean()))}, median difference {np.median(g):+.1f}")
+        # final frames in which the model goes on: what it picks, what the gate says about it, and the stop logit
+        go = []; stops = []
+        for i, rec in d["pairs"].items():
+            pr = pairs[int(i)]; ob = pr["execution"]["objects"]; dm = pr["demo"]["objects"]; fr = rec["frames"][-1]
+            if any(v["outcome"] != "leave" for v in fr["objects"].values()): continue   # not a final frame
+            if fr["stop"]: stops.append(fr["stop_logit"]); continue
+            moved = [typ(dm[n]) for n in pr["demo"]["order"]]; left = [typ(o) for n, o in dm.items() if n not in pr["demo"]["order"]]
+            v = fr["objects"].get(fr["pick_obj"]); t = typ(ob[fr["pick_obj"]]) if fr["pick_obj"] in ob else None
+            go.append(dict(half=t is not None and any((t[0] == m[0]) != (t[1] == m[1]) for m in moved), left=t in left,
+                           gate=None if v is None else v["move_match"] - v["stay_match"], stop=fr["stop_logit"],
+                           more=len(pr["demo"]["order"]) > len(rec["exec_order"])))
+        gs = [g["gate"] for g in go if g["gate"] is not None]
+        print(f"%   final frames: the model stops in {len(stops)} (stop logit median {np.median(stops):+.1f}, negative in {sum(x < 0 for x in stops)}) and goes on in {len(go)}: "
+              f"the picked object is a half match in {sum(g['half'] for g in go)}, its type is among the left demonstration objects in {sum(g['left'] for g in go)}, "
+              f"it matches the left objects better than the moved ones in {sum(x < 0 for x in gs)} of {len(gs)} (median difference {np.median(gs) if gs else float('nan'):+.1f}), "
+              f"the stop logit is negative in {sum(g['stop'] < 0 for g in go)} (median {np.median([g['stop'] for g in go]) if go else float('nan'):+.1f}), "
+              f"the demonstration has more steps than the scene has objects to sort in {sum(g['more'] for g in go)}")
+        # the same final frames, decomposed: the pick logit of an object is its match with the moved objects, plus the
+        # gate log sigmoid(match with moved - match with left), plus the rest (the read of the query token after
+        # cross-attention); the stop head's output is the recorded stop logit plus the log-sum-exp of the pick logits
+        lsig = lambda x: -float(np.log1p(np.exp(-x))); rows = []
+        for i, rec in d["pairs"].items():
+            pr = pairs[int(i)]; ob = pr["execution"]["objects"]; dm = pr["demo"]["objects"]; fr = rec["frames"][-1]
+            if not fr["objects"] or any(v["outcome"] != "leave" for v in fr["objects"].values()): continue
+            moved = [typ(dm[n]) for n in pr["demo"]["order"]]
+            n, v = max(fr["objects"].items(), key=lambda kv: kv[1]["pick_logit"]); t = typ(ob[n])
+            g = lsig(v["move_match"] - v["stay_match"])
+            rows.append(dict(go=not fr["stop"], half=any((t[0] == m[0]) != (t[1] == m[1]) for m in moved), m=v["move_match"], s=v["stay_match"], g=g,
+                             b=v["pick_logit"] - v["move_match"] - g, h=fr["stop_logit"] + fr["pick_lse"], pl=v["pick_logit"],
+                             cell=int(np.sign(len(pr["demo"]["order"]) - len(rec["exec_order"])))))
+        hs = [x["h"] for x in rows]
+        print(f"%   stop head over the {len(rows)} final frames: median {np.median(hs):+.1f}, from {min(hs):+.1f} to {max(hs):+.1f}; object with the highest pick logit among those left (medians):")
+        for name, sel in (("the model goes on", lambda x: x["go"]), ("the model stops, half match", lambda x: not x["go"] and x["half"]),
+                          ("the model stops, no half match", lambda x: not x["go"] and not x["half"]),
+                          ("half match, fewer steps than objects to sort", lambda x: x["half"] and x["cell"] < 0),
+                          ("half match, as many", lambda x: x["half"] and x["cell"] == 0), ("half match, more steps", lambda x: x["half"] and x["cell"] > 0)):
+            r = [x for x in rows if sel(x)]
+            if r:
+                md = lambda key: float(np.median([x[key] for x in r]))
+                print(f"%     {name} ({len(r)}): pick logit {md('pl'):+.1f} = match with moved {md('m'):+.1f}, gate {md('g'):+.1f}, rest {md('b'):+.1f}; match with left {md('s'):+.1f}")
 
 
 def _sort_eps(run, sp):
@@ -998,8 +1038,9 @@ def sortsize(*runs):
             cells += [f(e["informative"]["all"]["episode_ok_set"])]
         e = load(R / r / "eval_test.json")
         k3 = [round(load(R / r / f"eval_{sp}.json")["informative"]["all"]["episode_ok_set"] * 150) for sp in ("test", "test2", "test3") if sp in splits]
-        print(f"{min(seen, cfg.get('max_pairs') or seen)} & {cfg['n_train_steps']} & " + " & ".join(cells) + f" & {f(e['informative']['all']['pick_valid'])} \\\\   % {r}, best step {e['step']}, splits {splits} then valid next on test"
-              + (f"; three ordinary splits {sum(k3)}/450" if len(k3) == 3 else ""))
+        print(f"{min(seen, cfg.get('max_pairs') or seen)} & {cfg['n_train_steps']} & " + " & ".join(cells) + (f" & {f(sum(k3) / 450)}" if len(k3) == 3 else "")
+              + f" & {f(e['informative']['all']['pick_valid'])} \\\\   % {r}, best step {e['step']}, splits {splits}, the three test splits together, then valid next on test"
+              + (f"; three test splits {sum(k3)}/450" if len(k3) == 3 else ""))
 
 
 def mcnemar(b, c):
