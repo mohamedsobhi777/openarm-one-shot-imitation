@@ -1,4 +1,5 @@
-"""Figure: the first error of every test episode, per sorting model (one stacked bar of 150 episodes per model).
+"""Figure: the first error of every test episode, per sorting model (one stacked bar of 150 episodes per model): the
+models of tables.py SORT_RUNS and, after the model with all six changes, its later variants with K and with K and T.
 
 Segments in the order of the decision: right episodes, then first error = wrong object, wrong place (goal 2 cm or
 more from the object's slot: wrong bin or wrong slot), early stop, no stop at the end. Input: the per-step rows of
@@ -26,6 +27,7 @@ KINDS = [("right", "right", "#2a78d6", "#ffffff"),
          ("early stop", "stops early", "#eda100", "#0b0b0b"),
          ("no stop at the end", "does not stop", "#e87ba4", "#ffffff")]
 INK, INK2, GRID, AXIS = "#0b0b0b", "#52514e", "#e1e0d9", "#c3c2b7"
+LATER = [("all six + K", "sort_m7_s0"), ("all six + K + T", "sort_m8_s0")]   # pointer to the left objects; loss on the match
 
 
 def segment(ax, x0, x1, y, h, color, round_end, rx, ry):
@@ -42,7 +44,12 @@ def segment(ax, x0, x1, y, h, color, round_end, rx, ry):
 def main():
     out = sys.argv[1]; split = sys.argv[2] if len(sys.argv) > 2 else "test"
     bars = []
-    for name, run in SORT_RUNS:
+    runs = []
+    for name, run in SORT_RUNS:   # the rows of the report's table, and after the model with all six changes its two later variants
+        runs.append((name, run))
+        if run == "sort_m4_s0":
+            runs += LATER
+    for name, run in runs:
         d = load(R / run / f"eval_{split}_rows.json")
         if d is None:
             continue
