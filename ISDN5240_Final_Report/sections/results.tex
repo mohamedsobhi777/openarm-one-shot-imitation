@@ -388,7 +388,7 @@ Last model & 2146 & 0.959 & 0.951 & 0.859 & 0.976 & 0.807 & 0.997 \\
 \end{tabular}
 \end{table}
 
-\textbf{Closed-loop sorting.} Table~\ref{tab:sortclosed} reports four sorting models in closed loop under physics, on the same episodes: the model with P and G, the model with P, G, D and R, the model with all six changes, and that model with K. With an informative demonstration the first completes 22 of 50 sorting episodes; the scripted executor, given the true decisions for the same 50 episodes, completes 46 and topples a cylinder in the other 4. Unlike in the relational task, the gap is in the decisions: 13 episodes put an object into the wrong bin, 8 move an object that should stay, 3 leave one unsorted, 1 picks an object twice, and 3 topple a cylinder. Success falls with the number of objects to sort, since every step must be right: 13 of 21 episodes with one object, 9 of 19 with two, and none of the 10 with three or four (scripted executor: 21, 18 and 7). The controls order as in the relational task: 6 of 30 episodes succeed with only the final image of the demonstration, 3 of 30 without a demonstration and 2 of 30 with the demonstration of another rule.
+\textbf{Closed-loop sorting.} Table~\ref{tab:sortclosed} reports the sorting models in closed loop under physics, on the same episodes: the model with P and G, the model with P, G, D and R, the model with all six changes, and that model with K and with K and T. With an informative demonstration the first completes 22 of 50 sorting episodes; the scripted executor, given the true decisions for the same 50 episodes, completes 46 and topples a cylinder in the other 4. Unlike in the relational task, the gap is in the decisions: 13 episodes put an object into the wrong bin, 8 move an object that should stay, 3 leave one unsorted, 1 picks an object twice, and 3 topple a cylinder. Success falls with the number of objects to sort, since every step must be right: 13 of 21 episodes with one object, 9 of 19 with two, and none of the 10 with three or four (scripted executor: 21, 18 and 7). The controls order as in the relational task: 6 of 30 episodes succeed with only the final image of the demonstration, 3 of 30 without a demonstration and 2 of 30 with the demonstration of another rule.
 
 With the destination pointer and relabelling, no episode ends with an object in the wrong bin, and 29 of the 50 episodes succeed. Ten episodes that failed before now succeed and three that succeeded now fail (exact McNemar test, $p=0.09$). The gain is in the longer episodes: 12 of 19 with two objects and 4 of 10 with three or four. The failures that remain are those of the offline analysis, a wrong object or a wrong stop: 12 episodes move an object that should stay and 5 leave one unsorted. Four topple a cylinder. The controls of this model are as low as before (4, 1 and 2 of 30).
 
@@ -402,20 +402,27 @@ Shown another rule for the same scene, the model with K (2146 pairs) gets both e
 
 Its controls differ from those of the last model in one respect (Table~\ref{tab:sortclosed}). With only the final image of the demonstration it completes 2 of 30 episodes, and with the demonstration of another rule 3. Without a demonstration it completes 5 (0.17, 0.07--0.34), where the last model completes none. The last model then moves nothing in 19 of the 30 episodes. The model with K moves one object in 27 of them and two in the other 3, and the 5 episodes it completes all have a single object to sort. The offline evaluation shows the same: without a demonstration the three models with K get 42, 40 and 28 of the 600 episodes right, the models without it between 1 and 3, and K with B 2 (Table~\ref{tab:sortlater}). With a demonstration that has no step, neither the match nor the comparison with the left objects enters the pick. What the pick is left with mostly stays below the stop in the last model, and in the model with K it rises above it for one object. The pointer raises what the robot does with a demonstration, and it also makes the robot act without one. A rule removes this. The match of a patch is a log-sum-exp over the steps of the demonstration, and for a demonstration without a step we had set it to 0; set to what a log-sum-exp over no steps is, minus infinity, it lets no patch be picked. Offline the three models with K then stop in every frame without a demonstration, so none of the 600 episodes is right any more, and no decision with a demonstration changes. In closed loop the model trained on the 2146 pairs then moves nothing in any of the 30 episodes without a demonstration. This is a rule added at evaluation, not something the model learned: training has no demonstration without a step.
 
+The model with T needs this rule more. Its controls are low, 0, 1 and 1 of the 30 episodes (Table~\ref{tab:sortclosed}), but not because the robot holds still. Without a demonstration it moves 100 of the 115 objects of the 30 scenes, and every object in 16 of them, where the model with K moves 33 objects and the last model 11. Of the 54 objects that the rules sort, 20 end in the right bin and 28 in the other, and 51 of the 61 objects that should stay are moved. With only the final image it moves 97 objects (K 54, the last model 28). Shown the demonstration of another rule it behaves like the other models: it moves 43 objects (K 45, the last model 41), and exactly the objects which that rule sorts in 13 of the 30 episodes (11 and 10). Offline it is the same: without a demonstration the model picks an object in every one of the 600 first frames, and with the rule it stops in all of them, while none of its decisions with a demonstration changes. We have not yet run the rule in closed loop for this model.
+
 \begin{table}[H]
 \centering\small
-\caption{Closed-loop sorting in Isaac Sim for four sorting models (seed 0) on the same episodes: success (every object the rule sorts is in its bin, the others are untouched, nothing toppled) with 95\% Wilson interval. The last model is P + G + D + R + S + N; the model with K is trained on the 2146 pairs, the others on the 1082. The scripted executor is given the true decisions for the 50 episodes of the first row.}
+\caption{Closed-loop sorting in Isaac Sim, one seed per model, on the same episodes: success (every object the rule sorts is in its bin, the others are untouched, nothing toppled) with 95\% Wilson interval, with an informative demonstration (50 episodes) and in three controls (30 episodes each; -- not run). The last model is P + G + D + R + S + N. The scripted executor is given the true decisions for the 50 episodes of the first column.}
 \label{tab:sortclosed}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Control & Episodes & P + G & P + G + D + R & Last model & Last model + K \\
+ & & Informative & Final image & No & Demonstration \\
+Model & Pairs & demonstration & only & demonstration & of another rule \\
 \midrule
-Informative demonstration & 50 & 0.44 (0.31--0.58) & 0.58 (0.44--0.71) & 0.70 (0.56--0.81) & 0.76 (0.63--0.86) \\
-Final image only & 30 & 0.20 (0.10--0.37) & 0.13 (0.05--0.30) & 0.00 (0.00--0.11) & 0.07 (0.02--0.21) \\
-No demonstration & 30 & 0.10 (0.03--0.26) & 0.03 (0.01--0.17) & 0.00 (0.00--0.11) & 0.17 (0.07--0.34) \\
-Demonstration of another rule & 30 & 0.07 (0.02--0.21) & 0.07 (0.02--0.21) & 0.07 (0.02--0.21) & 0.10 (0.03--0.26) \\
-Scripted ceiling (true decisions) & 50 & \multicolumn{4}{c}{0.92 (0.81--0.97)} \\
+P + G & 1082 & 0.44 (0.31--0.58) & 0.20 (0.10--0.37) & 0.10 (0.03--0.26) & 0.07 (0.02--0.21) \\
+P + G + D + R & 1082 & 0.58 (0.44--0.71) & 0.13 (0.05--0.30) & 0.03 (0.01--0.17) & 0.07 (0.02--0.21) \\
+Last model & 1082 & 0.70 (0.56--0.81) & 0.00 (0.00--0.11) & 0.00 (0.00--0.11) & 0.07 (0.02--0.21) \\
+Last model & 2146 & 0.58 (0.44--0.71) & -- & -- & -- \\
+\quad + K & 1082 & 0.74 (0.60--0.84) & -- & -- & -- \\
+\quad + K & 2146 & 0.76 (0.63--0.86) & 0.07 (0.02--0.21) & 0.17 (0.07--0.34) & 0.10 (0.03--0.26) \\
+\quad + K + T & 1082 & 0.84 (0.71--0.92) & 0.00 (0.00--0.11) & 0.03 (0.01--0.17) & 0.03 (0.01--0.17) \\
+\midrule
+Scripted executor & & 0.92 (0.81--0.97) & & & \\
 \bottomrule
 \end{tabular}
 \end{table}
