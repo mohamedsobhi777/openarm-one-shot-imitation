@@ -195,9 +195,10 @@ Every number below is traceable to a log or metrics file in this repository; the
   object in the wrong bin), 29 with D + R (no wrong bin), 35 with all six changes. With the pointer to the left
   objects as well: 37 (1082 pairs) and 38 (2146 pairs), against 35 and 29 without it at the two sizes (75 against 64
   of 100; 16 episodes gained, 5 lost, p = 0.03). Rule switch, the same scene executed under two demonstrated rules:
-  both executions right in 7, 12, 24 and 31 of 50 pairs for the four models. Without a demonstration the last model
-  completes nothing (0 of 30, it moves nothing in 19); the model with the pointer to the left objects moves one object
-  and completes 5 of 30.
+  both executions right in 7, 12, 24 and 31 of 50 pairs for the four models, and in 35 with the loss on the match as
+  well (1082 pairs; 82 of the 100 executions against 68 for the last model, p = 0.02). Without a demonstration the
+  last model completes nothing (0 of 30, it moves nothing in 19); the model with the pointer to the left objects
+  moves one object and completes 5 of 30.
 - A demonstration that the scripted expert really executed under physics serves at least as well as a rendered
   one: 46 against 45 of 50 relational tasks, 38 against 31 of 50 sorting episodes over two seeds
   (`figs/tables.py physdemo`, `sortphysdemo`).
