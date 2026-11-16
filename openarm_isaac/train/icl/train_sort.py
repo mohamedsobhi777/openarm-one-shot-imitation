@@ -124,12 +124,14 @@ def main():
                          "and going on weigh the same: the two counts then say nothing about the decision (in the generated data they do)")
     ap.add_argument("--type-match", action="store_true",
                     help="also train the match projections on pairs of objects (query frame, first demo frame) labelled same type or not")
+    ap.add_argument("--nodemo-aug", type=float, default=0.0,
+                    help="probability of showing a training sample a demonstration without a step (one frame) with the label stop")
     a = ap.parse_args()
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     dev = "cuda"
     cams = a.cams.split(",")
     tr = SortStepDataset(a.train_dir, split="seen", cams=cams, max_pairs=a.max_pairs, repair=not a.fixed_pairs, demo_scenes=not a.fixed_pairs,
-                         rule_aug=a.rule_aug, stay_labels=a.stay_pointer, type_labels=a.type_match)
+                         rule_aug=a.rule_aug, stay_labels=a.stay_pointer, type_labels=a.type_match, nodemo_aug=a.nodemo_aug)
     va = SortStepDataset(a.val_dir, split="all", cams=cams)
     grids = {c: tr.meta["cams"][c]["grid"] for c in cams}
     model = SortICLModel(in_dim=tr.meta["dim"], d=a.d, grids=grids, n_cross=a.n_cross, n_spatial=a.n_spatial,

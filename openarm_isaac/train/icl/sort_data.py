@@ -100,12 +100,17 @@ class SortStepDataset(torch.utils.data.Dataset):
     type_labels=True: every sample also carries the patch of every object still on the table in the query frame, the
     patch of every object in the first frame of its demonstration, and for every such pair whether the two have the
     same colour and size (tm_q, tm_d, tm_qmask, tm_dmask, tm_same; for SortICLModel(type_match=True)). Without it the
-    masks are empty."""
+    masks are empty.
+    nodemo_aug=p: with probability p a sample is shown a demonstration without a step, one frame only (the query frame
+    itself, or the first or the last frame of its demonstration, drawn at random), and its label is to stop. Without
+    it no training sample has such a demonstration, so what a model does with one (the controls without a
+    demonstration and with the final image only) is not trained. Such a sample carries no pointer or match labels."""
 
     def __init__(self, root: str | Path, split: str = "all", cams=("overhead", "wrist_left", "wrist_right"), max_pairs: int | None = None,
                  repair: bool = False, demo_scenes: bool = False, rule_aug: float = 0.0, stay_labels: bool = False,
-                 type_labels: bool = False):
+                 type_labels: bool = False, nodemo_aug: float = 0.0):
         self.root = Path(root)
+        self.nodemo_aug = nodemo_aug
         self.pairs = [json.loads(l) for l in open(self.root / "index.jsonl")]
         self.meta = json.loads((self.root / "tokens" / "meta.json").read_text())
         self.rows = {int(k): v for k, v in self.meta["rows"].items()}
@@ -225,9 +230,16 @@ class SortStepDataset(torch.utils.data.Dataset):
             pool = self.aug_pool[(i, half, j)]
             d = pool[int(torch.randint(len(pool), (1,)))]
             aug = relabel(ex, self.demo_assign[d])
-        tokens, ids, valid = self.frames_for(i, j, half=half, demo_pair=d)
+        nostep = self.nodemo_aug > 0 and float(torch.rand(())) < self.nodemo_aug
+        if nostep:   # a demonstration without a step: one frame, and the label is to stop
+            k = int(torch.randint(3, (1,)))
+            one = self.rows[i][half][j] if k == 0 else self.rows[d]["demo"][0 if k == 1 else -1]
+            tokens, ids, valid = self.frames_for(i, j, demo_rows=[one], half=half)
+            aug = None
+        else:
+            tokens, ids, valid = self.frames_for(i, j, half=half, demo_pair=d)
         cands = [n for n, b in aug.items() if b != "leave" and n not in ex["order"][:j]] if aug is not None else []
-        stop = j == len(ex["order"]) if aug is None else not cands
+        stop = nostep or (j == len(ex["order"]) if aug is None else not cands)
         if cands:   # frame under another demonstrated rule: any remaining object that rule sorts, to its slot in that rule's bin
                     # (objects not yet moved are where they were in the first frame)
             obj = cands[int(torch.randint(len(cands), (1,)))]; o = ex["objects"][obj]; h = HEIGHTS[o["kind"]]
@@ -247,12 +259,12 @@ class SortStepDataset(torch.utils.data.Dataset):
         # demo pointer labels for step f (frames 0..K-1, and f+1 must be a demo frame): the object moved, in frame f,
         # and where it was put, in frame f+1
         dptr = np.full(MAX_DEMO_FRAMES, -100, dtype=np.int64); gdst = dptr.copy()
-        for f in range(min(len(self.pairs[d]["demo"]["order"]), MAX_DEMO_FRAMES - 1)):
+        for f in range(0 if nostep else min(len(self.pairs[d]["demo"]["order"]), MAX_DEMO_FRAMES - 1)):
             r = self.rows[d]["demo"][f]
             dptr[f] = self.px_to_label(self.pick_px[r])[0]; gdst[f] = self.px_to_label(self.goal_px[r])[0]
         # the objects the demonstration leaves on the table: they do not move, so their patch is the same in every demo frame
         stay = np.zeros(self.grid * self.grid, dtype=np.float32)
-        if self.stay_labels:
+        if self.stay_labels and not nostep:
             dpx = self.obj_px[(str(d), "demo")]
             for nm, o in self.pairs[d]["demo"]["objects"].items():
                 if o["outcome"] == "leave":
@@ -261,7 +273,7 @@ class SortStepDataset(torch.utils.data.Dataset):
         # were in the first frame) against the first frame of the demonstration
         tq = np.zeros(MAX_OBJECTS, np.int64); td = np.zeros(MAX_OBJECTS, np.int64)
         tqm = np.zeros(MAX_OBJECTS, bool); tdm = np.zeros(MAX_OBJECTS, bool); same = np.zeros((MAX_OBJECTS, MAX_OBJECTS), np.float32)
-        if self.type_labels:
+        if self.type_labels and not nostep:
             qpx = self.obj_px[(str(i), half)]; dpx = self.obj_px[(str(d), "demo")]; dob = self.pairs[d]["demo"]["objects"]
             qn = [nm for nm in ex["objects"] if nm not in ex["order"][:j]][:MAX_OBJECTS]; dn = list(dob)[:MAX_OBJECTS]
             for a_, nm in enumerate(qn):
@@ -275,9 +287,10 @@ class SortStepDataset(torch.utils.data.Dataset):
         return {"tokens": tokens, "frame_ids": ids, "valid": valid, "stop": float(stop), "dptr_idx": torch.from_numpy(dptr),
                 "tm_q": torch.from_numpy(tq), "tm_d": torch.from_numpy(td), "tm_qmask": torch.from_numpy(tqm), "tm_dmask": torch.from_numpy(tdm),
                 "tm_same": torch.from_numpy(same),
-                "gdst_idx": torch.from_numpy(gdst), "aug": aug is not None, "stay_mask": torch.from_numpy(stay), "has_stay": self.stay_labels,
+                "gdst_idx": torch.from_numpy(gdst), "aug": aug is not None, "nostep": bool(nostep), "stay_mask": torch.from_numpy(stay),
+                "has_stay": self.stay_labels and not nostep,
                 "pick_idx": pick_idx, "pick_off": torch.from_numpy(pick_off), "goal_idx": goal_idx, "goal_off": torch.from_numpy(goal_off),
                 "pick_px": torch.from_numpy(np.asarray(pick_px, np.float32)), "goal_px": torch.from_numpy(np.asarray(goal_px, np.float32)),
                 "goal_xy": torch.from_numpy(goal_xy), "obj_h": float(h), "pair": i, "j": j, "demo_pair": d, "is_demo_scene": half == "demo",
-                "n_demo": len(self.pairs[d]["demo"]["order"]),   # steps of the demonstration shown with this frame
+                "n_demo": 0 if nostep else len(self.pairs[d]["demo"]["order"]),   # steps of the demonstration shown with this frame
                 "held_out": bool(self.held[i])}

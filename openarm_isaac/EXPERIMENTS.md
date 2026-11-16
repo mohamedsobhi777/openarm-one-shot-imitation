@@ -42,8 +42,9 @@ embedding reads the neighbouring patches). The last model of the report uses all
 variants: `--stay-pointer` (K, a third pointer to the objects the demonstration left on the table; a patch that
 matches one of them better than any moved object loses pick evidence), `--balance-stop` (B, loss weights that make
 stopping and going on weigh the same for every pair of counts), `--type-match` (T, a loss that trains the match
-directly on pairs of objects labelled same type or not; the forward pass that decides is unchanged), `--local-pick`
-(L, a diagnostic), and `--max-pairs N` for the data-size runs. `data/sort_train3k` is the training set extended to 3000 pairs (2146 with seen rules).
+directly on pairs of objects labelled same type or not; the forward pass that decides is unchanged), `--nodemo-aug p`
+(with probability p a training sample is shown a demonstration without a step, one frame only, and the label is to
+stop), `--local-pick` (L, a diagnostic), and `--max-pairs N` for the data-size runs. `data/sort_train3k` is the training set extended to 3000 pairs (2146 with seen rules).
 The training runs of the report were executed on Colab GPUs: `[TRAIN=sort_train3k] train/colab_sort_queue3.sh
 <jobs file>` on the VM (the job files `train/colab_sort_jobs_*.txt` hold the exact options of every run),
 `colab_sync.sh` on the laptop to copy the outputs and release the runtime when the queue has ended. The runs with
