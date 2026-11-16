@@ -68,8 +68,13 @@ Options of the sorting model (`icl.train_sort`), with the letters used in the re
 to each demonstrated object and appearance match), `--goal-given-pick` (G), `--dest-pointer` (D, pointer to where
 each demonstrated object was put), `--rule-aug 0.5` (R, frames relabelled under other demonstrated rules),
 `--joint-stop` (S, stopping is one more class in the softmax over the patches), `--app-context` (N, the appearance
-embedding reads the neighbouring patches). The last model of the report uses all six for 15000 steps.
-The training runs of the report were executed on Colab GPUs: `train/colab_sort_queue2.sh <jobs file>` on the VM,
+embedding reads the neighbouring patches). The last model of the report uses all six for 15000 steps. Later
+variants: `--stay-pointer` (K, a third pointer to the objects the demonstration left on the table; a patch that
+matches one of them better than any moved object loses pick evidence), `--balance-stop` (B, loss weights that make
+stopping and going on weigh the same for every pair of counts), `--local-pick` (L, a diagnostic), and `--max-pairs N`
+for the data-size runs. `data/sort_train3k` is the training set extended to 3000 pairs (2146 with seen rules).
+The training runs of the report were executed on Colab GPUs: `[TRAIN=sort_train3k] train/colab_sort_queue3.sh
+<jobs file>` on the VM (the job files `train/colab_sort_jobs_*.txt` hold the exact options of every run),
 `colab_sync.sh` on the laptop to copy the outputs and release the runtime when the queue has ended.
 
 Closed-loop evaluation of a checkpoint in the simulator (modes: informative, no_demo, final_only, wrong_demo, switch,
@@ -133,12 +138,21 @@ Every number below is traceable to a log or metrics file in this repository; the
   (`python -m icl.sort_label_prior`), and the model's early and missing stops follow those shares cell by cell
   (`figs/tables.py sortprior`). A model whose pick and stop read single patches (`--local-pick`) makes the same
   errors, because one frozen patch token already tells how many objects are in the bins (`figs/probe_context.py`:
-  0.82 against 0.35 for the majority class). `train_sort --balance-stop` weights the counts out of the loss.
-- The last sorting model needs its data: 0.56, 0.69 and 0.80 of 450 test episodes with 270, 541 and 1082 training
-  pairs (`figs/tables.py sortsize`).
+  0.82 against 0.35 for the majority class). The counts are not the whole account: the model goes on after the last
+  object almost only where an object that must stay shares its colour or its size with a moved demonstration object
+  (a half match; 0.02, 0.09 and 0.24 of the final frames with none, one, two or more; `figs/tables.py sortstopwhy`).
+- The last sorting model needs its data: 0.56, 0.69, 0.80 and 0.85 of 450 test episodes with 270, 541, 1082 and 2146
+  training pairs (383 and 382 episodes for two seeds on the 2146; `figs/tables.py sortsize`).
+- Two remedies for the stop errors (`figs/tables.py sortnew`, `sortcompare`, `sortprior`, `sortstaycheck`).
+  Balancing the counts out of the loss (`--balance-stop`) makes the errors follow the counts less but not fewer
+  (503 against 504 of 600 episodes). A pointer to the objects the demonstration left (`--stay-pointer`) raises the
+  episodes right on the three ordinary splits from 361 to 395 of 450 with the 1082 pairs and from 383 to 410 with the
+  2146 (0.88 and 0.91; one seed each). It marks every left object and removes most wrong picks and early stops; the
+  model still goes on where a half match looks to the embedding almost as much like the moved type as like its own.
 - Closed-loop sorting (`scripts/eval_sort.py`, 50 episodes, scripted ceiling 46): 22 completed with P + G (13 with an
   object in the wrong bin), 29 with D + R (no wrong bin), and 35 with all six changes. Rule switch, the same scene executed under two demonstrated
   rules: both executions right in 7, 12 and 24 of 50 pairs for the three models; the last model completes nothing
   without a demonstration (0 of 30).
-- A demonstration that the scripted expert really executed under physics serves as well as a rendered one: 46
-  against 45 of 50 relational tasks, 16 against 13 of 20 sorting episodes (`figs/tables.py physdemo`, `sortphysdemo`).
+- A demonstration that the scripted expert really executed under physics serves at least as well as a rendered
+  one: 46 against 45 of 50 relational tasks, 38 against 31 of 50 sorting episodes over two seeds
+  (`figs/tables.py physdemo`, `sortphysdemo`).
