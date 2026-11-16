@@ -162,8 +162,9 @@ Every number below is traceable to a log or metrics file in this repository; the
   the model trained on the 1082 pairs completes 42 of the 50 episodes (37 without the loss, 7 episodes gained and 2
   lost, p = 0.18; scripted ceiling 46), and the robot moves exactly the objects the rule sorts in 45 of 50. A second
   seed on the 1082 pairs (`sort_m8_s1`) gives the same 421 of 450 and 138 of 150 with held-out rules; the two seeds
-  differ in 24 of the 600 episodes. One seed on the 2146 pairs so far. Its closed-loop controls (30 episodes each,
-  `isaac_queue4.sh controls`) are low, 0, 1 and 1 completed with the final image only, without a demonstration and
+  differ in 24 of the 600 episodes, and a second seed on the 2146 pairs (`sort_m8_3k_s1`) 421 of 450 and 137 of 150
+  (558 of 600 against 542 and 544 without the loss, p = 0.03 for both). The closed-loop controls of `sort_m8_s0`
+  (30 episodes each, `isaac_queue4.sh controls`) are low, 0, 1 and 1 completed with the final image only, without a demonstration and
   with the demonstration of another rule, but without a demonstration the robot does not hold still: it moves 100
   of the 115 objects of the 30 scenes (33 with the stay pointer alone, 11 for the last model). With the rule
   `--abstain-no-step` it stops in every first frame without a demonstration offline; `isaac_abstain.sh <checkpoint>`
