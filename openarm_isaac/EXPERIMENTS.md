@@ -160,8 +160,9 @@ Every number below is traceable to a log or metrics file in this repository; the
   150 with held-out rules, against 410 and 413 and 132 and 131 for the two seeds without the loss (562 against 542
   and 544 of 600; p = 0.001 and 0.004); with the loss the doubled data adds little (562 against 557). In closed loop
   the model trained on the 1082 pairs completes 42 of the 50 episodes (37 without the loss, 7 episodes gained and 2
-  lost, p = 0.18; scripted ceiling 46), and the robot moves exactly the objects the rule sorts in 45 of 50. One seed
-  at each size so far.
+  lost, p = 0.18; scripted ceiling 46), and the robot moves exactly the objects the rule sorts in 45 of 50. A second
+  seed on the 1082 pairs (`sort_m8_s1`) gives the same 421 of 450 and 138 of 150 with held-out rules; the two seeds
+  differ in 24 of the 600 episodes. One seed on the 2146 pairs so far.
 - A demonstration without a step. Without a demonstration the models with the stay pointer act (they pick an object
   in 516 to 600 of the 600 first frames, the last model in 154 and 106). `--abstain-no-step` of `icl.eval_sort_ckpt` and
   `scripts/eval_sort.py` sets the match of a demonstration without a step to that of an empty set, so nothing is
