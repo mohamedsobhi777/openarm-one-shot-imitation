@@ -1,0 +1,4 @@
+# The last sorting model (all six changes) on the 3000-pair training set (2146 pairs with seen rules, twice the 1082
+# of sort_train); run with TRAIN=sort_train3k (colab_kernel_launch_sort_3k.py). Same steps as the data-size runs.
+sort_m4_3k_s0 --steps 15000 --seed 0 --demo-pointer --goal-given-pick --dest-pointer --rule-aug 0.5 --joint-stop --app-context
+sort_m4_3k_s1 --steps 15000 --seed 1 --demo-pointer --goal-given-pick --dest-pointer --rule-aug 0.5 --joint-stop --app-context

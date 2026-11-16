@@ -1,0 +1,6 @@
+# The last sorting model on the 3000-pair set with --balance-stop: for every (steps of the demonstration, objects
+# already sorted) the stop and the pick frames weigh the same in the loss. In the training samples "stop" is the
+# label in 0.78-0.91 of the frames with as many objects sorted as the demonstration has steps and in 0.17-0.30 of
+# those with fewer, and the model's stop errors follow these shares. Run with TRAIN=sort_train3k; compare with
+# sort_m4_3k_s0 (same data, same seed).
+sort_m4bal_3k_s0 --steps 15000 --seed 0 --demo-pointer --goal-given-pick --dest-pointer --rule-aug 0.5 --joint-stop --app-context --balance-stop

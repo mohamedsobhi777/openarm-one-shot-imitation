@@ -93,10 +93,12 @@ class SortStepDataset(torch.utils.data.Dataset):
     type in the scene, agrees with the steps already taken in the frame (so the frame is also a state of that rule)
     and differs on what remains: any remaining object that rule sorts is the pick (drawn at random), its slot in
     that rule's bin is the goal, and if that rule sorts nothing more the label is to stop. The same frame then
-    carries different labels under different demonstrations, so the scene alone cannot predict the decision."""
+    carries different labels under different demonstrations, so the scene alone cannot predict the decision.
+    stay_labels=True: every sample also carries the patches of the objects its demonstration leaves on the table
+    (stay_mask, for SortICLModel(stay_pointer=True)); without it the mask is empty and has_stay is False."""
 
     def __init__(self, root: str | Path, split: str = "all", cams=("overhead", "wrist_left", "wrist_right"), max_pairs: int | None = None,
-                 repair: bool = False, demo_scenes: bool = False, rule_aug: float = 0.0):
+                 repair: bool = False, demo_scenes: bool = False, rule_aug: float = 0.0, stay_labels: bool = False):
         self.root = Path(root)
         self.pairs = [json.loads(l) for l in open(self.root / "index.jsonl")]
         self.meta = json.loads((self.root / "tokens" / "meta.json").read_text())
@@ -144,6 +146,7 @@ class SortStepDataset(torch.utils.data.Dataset):
                             pools[j].append(int(d))                      # agrees on the moved objects, so differs on the rest
                     for j, pool in enumerate(pools):
                         self.aug_pool[(int(i), h, j)] = pool
+        if rule_aug > 0 or stay_labels:
             # pixel of every object in the first frame of every scene (mask centroid, projected centre as fallback)
             ocache = self.root / "tokens" / "labels_sort_objects.json"
             if ocache.exists():
@@ -157,6 +160,7 @@ class SortStepDataset(torch.utils.data.Dataset):
                                                     for n, o in ex["objects"].items()}
                 tmp = ocache.with_name(f"{ocache.name}.{os.getpid()}.tmp")   # atomic: parallel runs may build it at once
                 tmp.write_text(json.dumps({"/".join(k): v for k, v in self.obj_px.items()})); tmp.replace(ocache)
+        self.stay_labels = stay_labels
         cache = self.root / "tokens" / "labels_sort.npz"
         if cache.exists():
             z = np.load(cache); self.pick_px, self.goal_px = z["pick_px"], z["goal_px"]
@@ -239,9 +243,17 @@ class SortStepDataset(torch.utils.data.Dataset):
         for f in range(min(len(self.pairs[d]["demo"]["order"]), MAX_DEMO_FRAMES - 1)):
             r = self.rows[d]["demo"][f]
             dptr[f] = self.px_to_label(self.pick_px[r])[0]; gdst[f] = self.px_to_label(self.goal_px[r])[0]
+        # the objects the demonstration leaves on the table: they do not move, so their patch is the same in every demo frame
+        stay = np.zeros(self.grid * self.grid, dtype=np.float32)
+        if self.stay_labels:
+            dpx = self.obj_px[(str(d), "demo")]
+            for nm, o in self.pairs[d]["demo"]["objects"].items():
+                if o["outcome"] == "leave":
+                    stay[self.px_to_label(np.asarray(dpx[nm]))[0]] = 1.0
         return {"tokens": tokens, "frame_ids": ids, "valid": valid, "stop": float(stop), "dptr_idx": torch.from_numpy(dptr),
-                "gdst_idx": torch.from_numpy(gdst), "aug": aug is not None,
+                "gdst_idx": torch.from_numpy(gdst), "aug": aug is not None, "stay_mask": torch.from_numpy(stay), "has_stay": self.stay_labels,
                 "pick_idx": pick_idx, "pick_off": torch.from_numpy(pick_off), "goal_idx": goal_idx, "goal_off": torch.from_numpy(goal_off),
                 "pick_px": torch.from_numpy(np.asarray(pick_px, np.float32)), "goal_px": torch.from_numpy(np.asarray(goal_px, np.float32)),
                 "goal_xy": torch.from_numpy(goal_xy), "obj_h": float(h), "pair": i, "j": j, "demo_pair": d, "is_demo_scene": half == "demo",
+                "n_demo": len(self.pairs[d]["demo"]["order"]),   # steps of the demonstration shown with this frame
                 "held_out": bool(self.held[i])}

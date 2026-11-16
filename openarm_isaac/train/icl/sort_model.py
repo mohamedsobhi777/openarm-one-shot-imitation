@@ -26,11 +26,20 @@ Options (added after the plain model stalled at picking any unsorted object, as 
 - local_pick (needs demo_pointer and joint_stop): the pick logit of a patch is the match with the demonstrated
   objects plus a term that sees only that patch (a linear read of its frozen token and a learned bias per patch
   position: the camera and the bins are fixed), and the stop logit is a learned constant minus the log-sum-exp of
-  the pick logits. Neither reads the query tokens after cross-attention. With them the model keeps a tally of the
-  demonstration's steps: it stops before a second object of a demonstrated type (0.12 of such frames against 0.03)
-  and goes on when a demonstrated type has no object in the scene (0.22 and 0.42 of the final frames with one and
-  two such types, against 0.07). Without them a patch is picked for what it is and matches, whatever else the
-  demonstration contains, so that the rule is applied to every object and not once per demonstrated step.
+  the pick logits. Neither reads the query tokens after cross-attention. A diagnostic for the stop errors, which
+  follow two counts (steps of the demonstration, objects already sorted; tables.py sortprior): this variant makes
+  the same errors (sort_m6_s0: 0.74 of 450 test episodes against 0.80 without it), because every frozen token
+  already tells how many objects are in the bins (figs/probe_context.py). The counts predict the stop label of
+  0.85 of the training samples (icl.sort_label_prior); train_sort --balance-stop weights that away.
+- stay_pointer (needs demo_pointer): the demonstration also shows which objects stay. A third pointer marks, in the
+  demo frame after the last step, the patches of the objects still on the table (one sigmoid per patch, supervised
+  with the generator's labels), and every query patch is matched against those patches with the same two
+  projections as against the moved objects: stay = log-sum-exp over demo patches of (match + log sigmoid(pointer)).
+  The match of a query patch then adds log sigmoid(match - stay), the log-probability that the demonstrated object it
+  resembles most was moved and not left. Reason (tables.py sortstopwhy): the last model goes on after the last
+  object almost only where an object that must stay shares its colour or its size with a moved demonstration
+  object (0.02 of the final frames without such an object, 0.24 with two or more); an object of exactly that type
+  is always among those the demonstration left, and nothing in the pick compared the two.
 """
 from __future__ import annotations
 
@@ -66,13 +75,14 @@ class MaskedBlock(nn.Module):
 class SortICLModel(nn.Module):
     def __init__(self, in_dim=384, d=256, heads=8, n_spatial=2, n_cross=4, grids=None, n_frame_types=6, drop=0.1,
                  demo_pointer=False, goal_given_pick=False, dest_pointer=False, joint_stop=False, app_context=False,
-                 local_pick=False):
+                 local_pick=False, stay_pointer=False):
         super().__init__()
         assert demo_pointer or not dest_pointer, "dest_pointer uses the match scores of demo_pointer"
         assert demo_pointer or not app_context, "app_context changes the appearance embedding of demo_pointer"
         assert (demo_pointer and joint_stop) or not local_pick, "local_pick reads the pick and the stop from the match scores"
+        assert demo_pointer or not stay_pointer, "stay_pointer compares with the match scores of demo_pointer"
         self.demo_pointer, self.goal_given_pick, self.dest_pointer, self.scale = demo_pointer, goal_given_pick, dest_pointer, d ** -0.5
-        self.joint_stop, self.app_context, self.local_pick = joint_stop, app_context, local_pick
+        self.joint_stop, self.app_context, self.local_pick, self.stay_pointer = joint_stop, app_context, local_pick, stay_pointer
         grids = grids or {"overhead": 16, "wrist_left": 8, "wrist_right": 8}
         self.cams = list(grids); self.grids = grids
         self.proj = nn.Linear(in_dim, d)
@@ -94,6 +104,9 @@ class SortICLModel(nn.Module):
             self.match_q = nn.Linear(d, d); self.match_k = nn.Linear(d, d)
             if app_context:
                 self.app_ctx = nn.Conv2d(in_dim, d, 3, padding=1)
+            if stay_pointer:
+                self.sptr = nn.Linear(d, 1)
+                nn.init.constant_(self.sptr.bias, -5.0)   # few patches hold an object that stayed: the gate starts near log(1/2) everywhere
         if local_pick:
             self.pick_local = nn.Sequential(nn.LayerNorm(in_dim), nn.Linear(in_dim, 1))   # what the patch itself shows
             self.pick_pos = nn.Parameter(torch.zeros(grids["overhead"] ** 2))               # where it is (fixed camera, fixed bins)
@@ -140,6 +153,7 @@ class SortICLModel(nn.Module):
         q = self.norm(q)
         n_ext = self.grids["overhead"] ** 2
         ext = q[:, :n_ext]
+        rows = torch.arange(B, device=ext.device)
         out = {}
         if self.local_pick:
             pick_logits = self.pick_local(tokens["overhead"][:, -1]).squeeze(-1) + self.pick_pos[None].to(ext.dtype)
@@ -152,15 +166,23 @@ class SortICLModel(nn.Module):
             raw = tokens["overhead"]                                               # (B, Fn, n_ext, D)
             app_demo = self.appearance(raw[:, :Fd])
             desc = torch.einsum("bft,bftd->bfd", ptr.float().softmax(-1).to(app_demo.dtype), app_demo)
-            m = torch.einsum("btd,bfd->btf", self.match_q(self.appearance(raw[:, -1])), self.match_k(desc)).float() * self.scale
+            qm = self.match_q(self.appearance(raw[:, -1]))                         # (B, n_ext, d)
+            m = torch.einsum("btd,bfd->btf", qm, self.match_k(desc)).float() * self.scale
             has_step = torch.cat([valid[:, 1:Fd], torch.zeros_like(valid[:, :1])], 1)   # frame f precedes a step iff frame f+1 is a demo frame
             m = m.masked_fill(~has_step[:, None, :], -1e4)
-            match = torch.where(has_step.any(-1, keepdim=True), torch.logsumexp(m, -1), torch.zeros_like(m[..., 0]))
+            any_step = has_step.any(-1, keepdim=True)
+            match = torch.where(any_step, torch.logsumexp(m, -1), torch.zeros_like(m[..., 0]))
+            if self.stay_pointer:
+                last = valid[:, :Fd].long().sum(1).clamp(min=1) - 1                # the demo frame after the last step
+                sp = self.sptr(demo_n[rows, last]).squeeze(-1)                     # (B, n_ext): an object the demonstration left is here
+                ms = torch.einsum("btd,bud->btu", qm, self.match_k(app_demo[rows, last])).float() * self.scale
+                stay = torch.logsumexp(ms + F.logsigmoid(sp.float())[:, None, :], -1)   # best match with an object that stayed
+                out["sptr_logits"] = sp; out["stay_match"] = stay; out["move_match"] = match   # both matches, before the gate
+                match = match + torch.where(any_step, F.logsigmoid(match - stay), torch.zeros_like(match))
             pick_logits = pick_logits + match.to(pick_logits.dtype)
             out["dptr_logits"] = ptr
         goal_logits = self.goal_logit(ext).squeeze(-1)
         idx = pick_logits.argmax(-1) if pick_idx is None else pick_idx
-        rows = torch.arange(B, device=ext.device)
         if self.goal_given_pick:
             qp = ext[rows, idx]                                                    # query token at the picked patch
             goal_logits = goal_logits + (self.goal_q(ext) * self.goal_k(qp)[:, None]).sum(-1) * self.scale
@@ -184,16 +206,20 @@ class SortICLModel(nn.Module):
         return out
 
 
+STAY_POS_WEIGHT = 20.0   # one to three of 256 patches hold an object that stayed
+
+
 def loss_fn(out, batch, ptr_weight: float = 1.0):
-    stop = batch["stop"]
-    l_stop = F.binary_cross_entropy_with_logits(out["stop_logit"], stop)
+    """batch["w"] (optional, (B,)): a weight per sample on the stop and the pick loss (train_sort --balance-stop)."""
+    stop = batch["stop"]; w = batch.get("w")
+    l_stop = F.binary_cross_entropy_with_logits(out["stop_logit"], stop, weight=w)
     act = stop < 0.5
     parts = {"stop": l_stop.item()}
     loss = l_stop
     if act.any():
         b = torch.arange(stop.shape[0], device=stop.device)[act]
         pi, gi = batch["pick_idx"][act], batch["goal_idx"][act]
-        l_pick = F.cross_entropy(out["pick_logits"][act], pi)
+        l_pick = F.cross_entropy(out["pick_logits"][act], pi) if w is None else (F.cross_entropy(out["pick_logits"][act], pi, reduction="none") * w[act]).mean()
         l_goal = F.cross_entropy(out["goal_logits"][act], gi)
         l_off = F.l1_loss(out["pick_off"][b, pi], batch["pick_off"][act]) + F.l1_loss(out["goal_off"][b, gi], batch["goal_off"][act])
         loss = loss + l_pick + l_goal + l_off
@@ -204,4 +230,8 @@ def loss_fn(out, batch, ptr_weight: float = 1.0):
     if "gptr_logits" in out and "gdst_idx" in batch and (batch["gdst_idx"] >= 0).any():   # auxiliary: where each demo step put it
         l_dst = F.cross_entropy(out["gptr_logits"].flatten(0, 1), batch["gdst_idx"].flatten(), ignore_index=-100)
         loss = loss + ptr_weight * l_dst; parts["demo_dst"] = l_dst.item()
+    if "sptr_logits" in out and "stay_mask" in batch and batch["has_stay"].any():         # auxiliary: the objects the demo left
+        hs = batch["has_stay"]
+        l_stay = F.binary_cross_entropy_with_logits(out["sptr_logits"][hs], batch["stay_mask"][hs], pos_weight=out["sptr_logits"].new_tensor(STAY_POS_WEIGHT))
+        loss = loss + ptr_weight * l_stay; parts["demo_stay"] = l_stay.item()
     return loss, parts

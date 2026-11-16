@@ -2,7 +2,10 @@
 0..K own steps, as recorded): the pick pointer of each demonstration step (in the frame before the step), the
 destination pointer (in the frame after it), the weights the picked query patch gives to the steps, and the decoded
 pick and goal with the stop decision, the pick evidence (log-sum-exp and maximum of the pick logits) and the step
-scored as in train_sort.evaluate (snapped object, valid pick, goal error). Runs on the CPU, one sample at a time.
+scored as in train_sort.evaluate (snapped object, valid pick, goal error). With the stay pointer also the patches it
+marks in the last demo frame (probability above 0.5) and, for every object of the scene that has not been moved, its
+match with the moved and with the left demonstration objects at the patch of its centre.
+Runs on the CPU, one sample at a time.
 
 python -m icl.dump_sort_pointers <ckpt> <data_dir> <out.json> <pair> [<pair> ...] | all
 """
@@ -24,7 +27,7 @@ def main():
     model = SortICLModel(in_dim=ds.meta["dim"], d=cfg["d"], grids={c: ck["grids"][c] for c in cams}, n_cross=cfg["n_cross"], n_spatial=cfg["n_spatial"],
                          demo_pointer=cfg.get("demo_pointer", False), goal_given_pick=cfg.get("goal_given_pick", False), dest_pointer=cfg.get("dest_pointer", False),
                          joint_stop=cfg.get("joint_stop", False), app_context=cfg.get("app_context", False),
-                         local_pick=cfg.get("local_pick", False))
+                         local_pick=cfg.get("local_pick", False), stay_pointer=cfg.get("stay_pointer", False))
     model.load_state_dict(ck["model"]); model.eval()
     g = ds.grid
     pairs = list(range(len(ds.pairs))) if pairs == ["all"] else [int(x) for x in pairs]
@@ -57,10 +60,23 @@ def main():
                 fr["dest_pointer_px"] = [centre(int(o["gptr_logits"][0, f].argmax())) for f in range(K)]
                 fr["dest_pointer_prob"] = [float(o["gptr_logits"][0, f].softmax(-1).max()) for f in range(K)]
                 fr["step_weights"] = o["step_weights"][0, :K].tolist()
+            if "sptr_logits" in o:
+                pr = o["sptr_logits"][0].float().sigmoid()
+                fr["stay_pointer_px"] = [centre(int(t)) for t in torch.nonzero(pr > 0.5)[:, 0]]
+                fr["stay_pointer_prob"] = [float(pr[int(t)]) for t in torch.nonzero(pr > 0.5)[:, 0]]
+                fr["objects"] = {}
+                for n, ob in ex["objects"].items():     # objects not yet moved are where the first frame shows them
+                    if n in ex["order"][:j]:
+                        continue
+                    t = ds.px_to_label(CAM.project([ob["xy"][0], ob["xy"][1], TABLE_Z + HEIGHTS[ob["kind"]] / 2]))[0]
+                    fr["objects"][n] = {"outcome": ob["outcome"], "move_match": float(o["move_match"][0, t]), "stay_match": float(o["stay_match"][0, t]),
+                                        "pick_logit": float(pl[t])}
             frames.append(fr)
         res["pairs"][str(i)] = {"held_out": bool(ds.held[i]), "family": p["family"], "instruction": p["execution"]["instruction"], "demo_order": p["demo"]["order"],
                                 "demo_labels_px": [ds.pick_px[ds.rows[i]["demo"][f]].tolist() for f in range(K)],
                                 "demo_goal_labels_px": [ds.goal_px[ds.rows[i]["demo"][f]].tolist() for f in range(K)],
+                                "demo_left_px": [CAM.project([ob["xy"][0], ob["xy"][1], TABLE_Z + HEIGHTS[ob["kind"]] / 2]).tolist()
+                                                 for ob in p["demo"]["objects"].values() if ob["outcome"] == "leave"],   # projected centres
                                 "exec_order": p["execution"]["order"], "frames": frames,
                                 "exec_labels_px": [ds.pick_px[ds.rows[i]["execution"][j]].tolist() for j in range(len(p["execution"]["order"]))]}
     with open(out_file, "w") as fh:

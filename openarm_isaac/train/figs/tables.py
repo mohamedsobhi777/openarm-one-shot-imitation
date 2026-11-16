@@ -8,7 +8,12 @@ stop decision errs), sort2 [split_a split_b seed groups] (the sorting models on 
 sortheld <split,split> <runs> (seen against held-out rules, per split and pooled),
 sortsteps <split,split> <runs> (is the rule applied to every object, or each demonstrated step done once),
 physdemo [run] (rendered against physically executed demonstration, relational task), sortsize [runs] (training-set size),
-sortsplits [seed groups] (episodes right on every evaluation split)."""
+sortsplits [seed groups] (episodes right on every evaluation split),
+sortprior <split,split> <runs> (stop errors beside the share of stop labels per (demo steps, objects sorted) in training),
+sortphysdemo [run] (sorting: rendered against executed demonstration), sortevidence <split,split> <runs> (stop head against pick evidence),
+sortclosedcount [runs] (closed-loop sorting failures by demonstration steps against objects to sort),
+sortstopwhy <split,split> <runs> (missing stops by half-matching objects, early stops by second object of a type),
+sortnew <run[,run]> ... (later sorting variants on the four splits), sortcompare <run a> <run b> [split,split] (two runs on the same episodes)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -577,6 +582,8 @@ def sortsteps(split="test,test2", *runs):
                 add(early, ("demonstration steps minus objects to sort", v["demo"] - v["k"]), rs[-2]["stop_pred"])
                 add(right, ("demonstration steps minus objects to sort", v["demo"] - v["k"]), first_error(rs) == "right")
                 add(miss, ("demonstrated types missing in the scene", v["missing"]), not rs[-1]["stop_pred"])
+                add(miss, ("(demonstration steps, objects to sort)", (v["demo"], v["k"])), not rs[-1]["stop_pred"])
+                add(early, ("(demonstration steps, objects to sort)", (v["demo"], v["k"])), rs[-2]["stop_pred"])
                 add(miss, ("(demonstrated types, missing)", (v["demo"], v["missing"])), not rs[-1]["stop_pred"])
                 add(miss, ("(missing, objects the rule leaves)", (v["missing"], v["leave"])), not rs[-1]["stop_pred"])
                 add(early, ("last object is a second one of its type", v["last_second"]), rs[-2]["stop_pred"])
@@ -591,6 +598,360 @@ def sortsteps(split="test,test2", *runs):
         print(f"% all {len(runs)} runs together ({'+'.join(splits)})")
         for t in tot.values():
             show("together", t)
+
+
+def sortphysdemo(run="sort_m4_s0", *fns):
+    """Sorting with a demonstration that the scripted expert executed under physics, against the rendered one, on the
+    same episodes (scripts/eval_sort.py --modes informative,physics_demo). Several result files (episode seeds) are
+    pooled; default: every eval_sort_physdemo_seed*.json of the run with 10 or more episodes."""
+    files = [R / run / fn for fn in fns] or sorted(R.glob(f"{run}/eval_sort_physdemo_seed*.json"))
+    a, b, used = [], [], []
+    for fp in files:
+        d = load(fp)
+        if d is None or "physics_demo" not in d.get("episodes", {}) or len(d["episodes"]["physics_demo"]) < 10: continue
+        x, y = d["episodes"]["informative"], d["episodes"]["physics_demo"]
+        assert [e["ep"] for e in x] == [e["ep"] for e in y]
+        a += x; b += y; used.append(f"{fp.name} ({len(x)})")
+    if not a:
+        print(f"% {run}: no executed-demonstration results"); return
+    sa = [e["verdict"]["success"] for e in a]; sb = [e["verdict"]["success"] for e in b]; dv = [e["demo_verdict"]["success"] for e in b]
+    oa = sum(x and not y for x, y in zip(sa, sb)); ob = sum(y and not x for x, y in zip(sa, sb))
+    from collections import Counter
+    for name, eps, ok in (("Rendered demonstration", a, sa), ("Demonstration executed under physics", b, sb)):
+        lo, hi = wilson(sum(ok), len(ok))
+        print(f"{name} & {len(ok)} & {f(sum(ok) / len(ok))} ({f(lo)}--{f(hi)}) & {f(float(np.mean([e['correct_set'] for e in eps])))} \\\\   % {sum(ok)}/{len(ok)}, reasons {dict(Counter(e['verdict']['reason'] for e in eps))}")
+    print(f"% {run}: {', '.join(used)}; only rendered {oa}, only executed {ob}, exact McNemar p = {mcnemar(oa, ob):.3f}; the expert's own demonstration succeeds in {sum(dv)}/{len(dv)}"
+          f"; after a successful demonstration {sum(y for y, v in zip(sb, dv) if v)}/{sum(dv)}")
+
+
+def sortevidence(split="test,test2", *runs):
+    """Which part of the stop decision moves with the counts? From the decision dumps (icl.dump_sort_pointers). With
+    joint_stop the stop logit is head - logsumexp(pick logits): the head output and the pick evidence are tabulated on
+    the final frames by demonstration steps minus objects sorted, and on the frames where an object is left by objects
+    sorted minus demonstration steps. For the final frames where the model goes on: does the picked object share the
+    size or the colour of the demonstrated object it matches (largest step weight), and is that step one whose type
+    has no object in the scene more often than chance?"""
+    for run in runs or ("sort_m4_s0",):
+        fin, pick, wrong = {}, {}, []
+        for sp in split.split(","):
+            d = load(R / run / f"pointers_{sp}.json")
+            if d is None:
+                print(f"% {run}: no pointers_{sp}.json"); continue
+            pairs = [json.loads(l) for l in open(DATA / f"sort_{sp}" / "index.jsonl")]
+            typ = lambda o: (o["colour"], o["kind"])
+            for i, rec in d["pairs"].items():
+                pr = pairs[int(i)]; ex = pr["execution"]; ob = ex["objects"]; k = len(ex["order"]); dob = pr["demo"]["objects"]; dord = pr["demo"]["order"]; D = len(dord)
+                here = {typ(o) for o in ob.values()}
+                for fr in rec["frames"]:
+                    j = fr["j"]; head = fr["stop_logit"] + fr["pick_lse"]
+                    if j < k:
+                        pick.setdefault(j - D, []).append((fr["stop"], fr["pick_lse"], head))
+                        continue
+                    fin.setdefault(D - k, []).append((not fr["stop"], fr["pick_lse"], head))
+                    if not fr["stop"] and fr.get("step_weights") and fr.get("pick_obj") in ob:
+                        w = fr["step_weights"]; st = int(np.argmax(w)); t = typ(dob[dord[st]]); o = ob[fr["pick_obj"]]
+                        miss = [typ(dob[n]) not in here for n in dord]
+                        wrong.append((o["kind"] == t[1], o["colour"] == t[0], miss[st], sum(miss) / D, fr["pick_obj"] in ex["order"]))
+        print(f"% {run} ({split}): final frames by demonstration steps minus objects sorted")
+        for kx in sorted(fin):
+            v = np.array(fin[kx], float); print(f"%   {kx:+d}: {len(v)} frames, goes on {v[:, 0].mean():.2f}, pick evidence {v[:, 1].mean():.2f}, stop head {v[:, 2].mean():.2f}")
+        print(f"% {run}: frames with an object left by objects sorted minus demonstration steps")
+        for kx in sorted(pick):
+            v = np.array(pick[kx], float); print(f"%   {kx:+d}: {len(v)} frames, stops {v[:, 0].mean():.2f}, pick evidence {v[:, 1].mean():.2f}, stop head {v[:, 2].mean():.2f}")
+        if wrong:
+            wv = np.array(wrong, float); inf = wv[(wv[:, 3] > 0) & (wv[:, 3] < 1)]
+            print(f"% {run}: {len(wv)} final frames where the model goes on; the picked object has the size of the matched demonstrated object in {int(wv[:, 0].sum())}, "
+                  f"its colour in {int(wv[:, 1].sum())}, either in {int(((wv[:, 0] + wv[:, 1]) > 0).sum())}; already in a bin {int(wv[:, 4].sum())}; "
+                  f"matched step shows a type with no object in the scene in {int(inf[:, 2].sum())}/{len(inf)} (by chance {inf[:, 3].sum():.1f})")
+
+
+def sortclosedcount(*runs, fn="eval_sort_main_seed100.json"):
+    """Closed-loop sorting failures by the number of demonstration steps minus the number of objects to sort. The
+    result files do not record the demonstration, so the episodes are regenerated from the seed (the task generator
+    needs no simulator) and checked against the stored instruction and object counts."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from openarm_isaac import sorting as S
+    from collections import Counter
+    for run in runs or ("sort_m1_s0", "sort_m2_s0", "sort_m4_s0"):
+        d = load(R / run / fn)
+        if d is None:
+            print(f"% {run}: no {fn}"); continue
+        es = d["episodes"]["informative"]; rng = np.random.default_rng(d["seed"]); tab = {}; same = 0
+        for e in es:
+            demo, ex = S.sample_sorting_pair(rng)
+            same += e["instruction"] == ex.instruction() and e["n_sortable"] == len(ex.order) and e["n_objects"] == len(ex.objects)
+            g = int(np.sign(len(demo.order) - len(ex.order)))
+            c = tab.setdefault(g, Counter()); c["n"] += 1; c[e["verdict"]["reason"]] += 1
+        assert same == len(es), f"{run}: only {same}/{len(es)} episodes regenerated identically (the run drew more than one task per episode?)"
+        name = {-1: "more objects to sort than demonstration steps", 0: "as many", 1: "more demonstration steps than objects to sort"}
+        print(f"% {run} ({fn}, {len(es)} episodes regenerated identically): " + "; ".join(
+            f"{name[g]}: {c['n']} episodes, {c['success']} complete, {c['missed_object']} leave an object unsorted, {c['moved_leave']} move an object that should stay, "
+            f"{c['n'] - c['success'] - c['missed_object'] - c['moved_leave']} other" for g, c in sorted(tab.items())))
+
+
+def sortprior(split="test,test2,test3,held", *runs):
+    """The stop errors beside what the two counts say in the training samples. Cell = (steps of the demonstration,
+    objects already sorted in the frame). From runs/sort_label_prior_train.json (icl.sort_label_prior: labels only)
+    the share of training samples of the cell whose label is stop; from the rows of icl.eval_sort_ckpt (recorded
+    frames, own demonstration; splits pooled, runs added up) the frames of the cell where the right decision is to
+    pick and the model stops, and those where it is to stop and the model goes on. Last lines: rank correlation of
+    the two error rates with the training share over the cells that have both kinds of frame."""
+    prior = load(R / "sort_label_prior_train.json")
+    if prior is None:
+        print("% no runs/sort_label_prior_train.json (python -m icl.sort_label_prior ../data/sort_train ../runs/sort_label_prior_train.json)"); return
+    pc = prior["training"]["cells"]; splits = split.split(",")
+    demo = {(sp, i): sum(o != "leave" for _, _, o in json.loads(l)["rule"]) for sp in splits for i, l in enumerate(open(DATA / f"sort_{sp}" / "index.jsonl"))}
+    cells = {}
+    for run in runs or ("sort_m4_s0",):
+        for sp in splits:
+            d = load(R / run / f"eval_{sp}_rows.json")
+            if d is None:
+                print(f"% {run}: no rows for {sp}"); continue
+            for r in d["rows"]:
+                c = cells.setdefault((demo[(sp, r["pair"])], r["j"]), [0, 0, 0, 0])   # pick frames, wrong stops, stop frames, missing stops
+                if r["stop"]: c[2] += 1; c[3] += not r["stop_pred"]
+                else: c[0] += 1; c[1] += bool(r["stop_pred"])
+    rate = lambda k, n: "--" if n == 0 else f(k / n)
+    for (D, j), c in sorted(cells.items()):
+        pr = pc.get(f"{D},{j}")
+        print(f"{D} & {j} & {f(pr[1]) if pr else '--'} & {c[0]} & {rate(c[1], c[0])} & {c[2]} & {rate(c[3], c[2])} \\\\")
+    def spearman(x, y):
+        rk = lambda v: np.argsort(np.argsort(v)).astype(float)
+        return float(np.corrcoef(rk(np.array(x)), rk(np.array(y)))[0, 1])
+    both = [(pc[f"{D},{j}"][1], c[1] / c[0], c[3] / c[2]) for (D, j), c in sorted(cells.items()) if c[0] >= 20 and c[2] >= 20 and f"{D},{j}" in pc]
+    print(f"% runs {' '.join(runs)} on {'+'.join(splits)}; training samples: stop is the label in {prior['training']['stop_share']:.3f}, the cell alone gives the label in {prior['training']['cell_only_accuracy']:.3f} "
+          f"({prior['execution_scenes_only']['cell_only_accuracy']:.3f} without the demonstration scenes as queries)")
+    print(f"% {len(both)} cells with 20 or more frames of both kinds: rank correlation of the training share of stop with the wrong stops {spearman([b[0] for b in both], [b[1] for b in both]):.2f}, "
+          f"with the missing stops {spearman([b[0] for b in both], [b[2] for b in both]):.2f}")
+    tot = np.array(list(cells.values())).sum(0)
+    print(f"% all cells: wrong stops {tot[1]}/{tot[0]} ({tot[1] / tot[0]:.3f}), missing stops {tot[3]}/{tot[2]} ({tot[3] / tot[2]:.3f})")
+
+
+def sortstaycheck(split="test", *runs):
+    """What the stay pointer and its gate do (decision dumps of icl.dump_sort_pointers for a model with
+    stay_pointer; several splits, separated by commas, are pooled). Pointer: share of the objects the demonstration
+    left that have a marked patch (probability above 0.5) within one and a half patches of their projected centre,
+    and share of the marked patches that lie that close to such an object. Gate: for every object of the scene that
+    has not been moved, in every recorded frame, whether its match with the moved demonstration objects exceeds its
+    match with the left ones; objects to sort, objects that stay and half-match a moved object (one feature in
+    common), and the other objects that stay. Final frames: where the model goes on, what it picks and what the gate
+    says about it; then the pick logit of the object with the highest one among those left, in its parts: match with
+    the moved objects, gate log sigmoid(match with moved - match with left), and the rest (the read of the query
+    token after cross-attention). The stop head's output is the recorded stop logit plus the log-sum-exp of the pick
+    logits."""
+    from collections import Counter
+    typ = lambda o: (o["colour"], o["kind"]); lsig = lambda x: -float(np.log1p(np.exp(-x)))
+    halves = lambda t, moved: [m for m in moved if (t[0] == m[0]) != (t[1] == m[1])]
+    for run in runs:
+        recs = []; missing = []
+        for sp in split.split(","):
+            d = load(R / run / f"pointers_{sp}.json")
+            if d is None or "stay_pointer_px" not in next(iter(d["pairs"].values()))["frames"][0]:
+                missing.append(sp); continue
+            pairs = [json.loads(l) for l in open(DATA / f"sort_{sp}" / "index.jsonl")]
+            recs += [(pairs[int(i)], rec, d["patch_px"]) for i, rec in d["pairs"].items()]
+        if missing: print(f"% {run}: no dump with the stay pointer for {','.join(missing)}")
+        if not recs: continue
+        found = [0, 0]; clean = [0, 0]; gate = {}; go = []; stops = []; rows = []; per = {}
+        shares = lambda t, hm: "none" if not hm else ("colour" if all(m[0] == t[0] for m in hm) else "size" if all(m[1] == t[1] for m in hm) else "colour and size")
+        for pr, rec, patch in recs:
+            tol = 1.5 * patch; fr0 = rec["frames"][0]; ob = pr["execution"]["objects"]; dm = pr["demo"]["objects"]
+            moved = [typ(dm[n]) for n in pr["demo"]["order"]]; left_t = [typ(o) for n, o in dm.items() if n not in pr["demo"]["order"]]
+            left = np.array(rec["demo_left_px"], float).reshape(-1, 2); marked = np.array(fr0["stay_pointer_px"], float).reshape(-1, 2)
+            dist = np.linalg.norm(left[:, None] - marked[None], axis=-1) if len(left) and len(marked) else np.zeros((len(left), len(marked)))
+            found[0] += len(left); found[1] += int((dist.min(1) <= tol).sum()) if len(marked) else 0
+            clean[0] += len(marked); clean[1] += int((dist.min(0) <= tol).sum()) if len(left) else 0
+            for fr in rec["frames"]:
+                for n, v in fr["objects"].items():
+                    kind = "to sort" if v["outcome"] != "leave" else ("stays, half match" if halves(typ(ob[n]), moved) else "stays, no half match")
+                    gate.setdefault(kind, []).append(v["move_match"] - v["stay_match"])
+            fr = rec["frames"][-1]
+            if any(v["outcome"] != "leave" for v in fr["objects"].values()): continue   # not a final frame
+            more = len(pr["demo"]["order"]) > len(rec["exec_order"])
+            for n, v in fr["objects"].items():   # every object left on the table in the final frame, by what it shares with moved objects
+                a = per.setdefault(shares(typ(ob[n]), halves(typ(ob[n]), moved)), dict(n=0, picked=0, m=[], dif=[]))
+                a["n"] += 1; a["picked"] += (not fr["stop"]) and fr["pick_obj"] == n; a["m"].append(v["move_match"]); a["dif"].append(v["move_match"] - v["stay_match"])
+            if fr["stop"]: stops.append(fr["stop_logit"])
+            else:
+                v = fr["objects"].get(fr["pick_obj"]); t = typ(ob[fr["pick_obj"]]) if fr["pick_obj"] in ob else None; hm = halves(t, moved) if t else []
+                share = shares(t, hm) if t else "none"
+                go.append(dict(half=bool(hm), left=t in left_t, gate=None if v is None else v["move_match"] - v["stay_match"], stop=fr["stop_logit"], more=more, share=share,
+                               hues=" / ".join(sorted((t[0], hm[0][0]))) if share == "size" and len(hm) == 1 else None))
+            if fr["objects"]:
+                n, v = max(fr["objects"].items(), key=lambda kv: kv[1]["pick_logit"]); g = lsig(v["move_match"] - v["stay_match"])
+                rows.append(dict(go=not fr["stop"], half=bool(halves(typ(ob[n]), moved)), m=v["move_match"], s=v["stay_match"], g=g, b=v["pick_logit"] - v["move_match"] - g,
+                                 h=fr["stop_logit"] + fr["pick_lse"], pl=v["pick_logit"], cell=int(np.sign(len(pr["demo"]["order"]) - len(rec["exec_order"])))))
+        print(f"% {run} on {split} ({len(recs)} pairs): left demonstration objects with a marked patch {found[1]}/{found[0]} ({found[1] / max(found[0], 1):.3f}); "
+              f"marked patches on a left object {clean[1]}/{clean[0]} ({clean[1] / max(clean[0], 1):.3f})")
+        for kind in ("to sort", "stays, half match", "stays, no half match"):
+            g = np.array(gate.get(kind, [0.0]))
+            print(f"%   {kind}: {len(g)} object frames, match with the moved objects above the match with the left ones in {f(float((g > 0).mean()))}, median difference {np.median(g):+.1f}")
+        gs = [g["gate"] for g in go if g["gate"] is not None]; sh = Counter(g["share"] for g in go)
+        print(f"%   final frames: the model stops in {len(stops)} and goes on in {len(go)}: the picked object is a half match in {sum(g['half'] for g in go)}, "
+              f"its type is among the left demonstration objects in {sum(g['left'] for g in go)}, it matches the left objects better than the moved ones in {sum(x < 0 for x in gs)} of {len(gs)} "
+              f"(median difference {np.median(gs) if gs else float('nan'):+.1f}), the demonstration has more steps than the scene has objects to sort in {sum(g['more'] for g in go)}")
+        print(f"%   the picked half match shares with moved objects: only the colour {sh['colour']}, only the size {sh['size']}, the colour with one and the size with another {sh['colour and size']}, nothing {sh['none']}; "
+              f"colour pairs where one moved object shares the size: {dict(Counter(g['hues'] for g in go if g['hues']).most_common(6))}")
+        print("%   objects left on the table in the final frames, by what they share with moved demonstration objects: " + "; ".join(
+            f"{name} {a['picked']}/{a['n']} picked ({a['picked'] / a['n']:.3f}), match with moved {np.median(a['m']):+.1f}, minus match with left {np.median(a['dif']):+.1f}"
+            for key, name in (("none", "nothing"), ("colour", "only the colour"), ("size", "only the size"), ("colour and size", "the colour with one and the size with another"))
+            for a in [per.get(key)] if a))
+        if rows:
+            hs = [x["h"] for x in rows]
+            print(f"%   stop head over the {len(rows)} final frames with an object left on the table: median {np.median(hs):+.1f}, from {min(hs):+.1f} to {max(hs):+.1f}; object with the highest pick logit (medians):")
+            for name, sel in (("the model goes on", lambda x: x["go"]), ("the model stops, half match", lambda x: not x["go"] and x["half"]),
+                              ("the model stops, no half match", lambda x: not x["go"] and not x["half"]),
+                              ("half match, fewer steps than objects to sort", lambda x: x["half"] and x["cell"] < 0),
+                              ("half match, as many", lambda x: x["half"] and x["cell"] == 0), ("half match, more steps", lambda x: x["half"] and x["cell"] > 0)):
+                r = [x for x in rows if sel(x)]
+                if r:
+                    md = lambda key: float(np.median([x[key] for x in r]))
+                    print(f"%     {name} ({len(r)}): pick logit {md('pl'):+.1f}; match with moved {md('m'):+.1f}, gate {md('g'):+.1f}, rest {md('b'):+.1f}; match with left {md('s'):+.1f}")
+
+
+
+def sorthalfpick(split="test", *runs):
+    """Which objects a model picks when it goes on after the last object (decision dumps of icl.dump_sort_pointers,
+    any sorting model; several splits, separated by commas, are pooled). Every object that is left on the table in a
+    final frame is classed by what its type shares with the types the demonstration moved: nothing, the colour with
+    a moved object of another size, the size with a moved object of another colour, or the colour with one moved
+    object and the size with another (a half match of both kinds). One row per run: for each class the share of
+    such objects that the model picks, with the counts; then the final frames in which the model goes on and picks
+    something else (an object already in a bin)."""
+    typ = lambda o: (o["colour"], o["kind"])
+    def share(t, moved):
+        hm = [m for m in moved if (t[0] == m[0]) != (t[1] == m[1])]
+        return "none" if not hm else ("colour" if all(m[0] == t[0] for m in hm) else "size" if all(m[1] == t[1] for m in hm) else "both")
+    for run in runs:
+        per = {k: [0, 0] for k in ("none", "colour", "size", "both")}; other = 0; finals = 0; go = 0; used = []; hue = {}
+        for sp in split.split(","):
+            d = load(R / run / f"pointers_{sp}.json")
+            if d is None: continue
+            used.append(sp); pairs = [json.loads(l) for l in open(DATA / f"sort_{sp}" / "index.jsonl")]
+            for i, rec in d["pairs"].items():
+                pr = pairs[int(i)]; ob = pr["execution"]["objects"]; dm = pr["demo"]["objects"]; fr = rec["frames"][-1]
+                assert fr["j"] == len(rec["exec_order"]), (run, sp, i)   # the last recorded frame is the final one
+                moved = [typ(dm[n]) for n in pr["demo"]["order"]]; left = [n for n in ob if n not in rec["exec_order"]]
+                finals += 1; go += not fr["stop"]
+                for n in left:
+                    t = typ(ob[n]); kind = share(t, moved); picked = (not fr["stop"]) and fr.get("pick_obj") == n
+                    a = per[kind]; a[0] += picked; a[1] += 1
+                    if kind == "size":   # same size as moved objects of other colours: one count per such moved object
+                        for m in moved:
+                            if m[1] == t[1]:
+                                h = hue.setdefault(" / ".join(sorted((t[0], m[0]))), [0, 0]); h[0] += picked; h[1] += 1
+                other += (not fr["stop"]) and fr.get("pick_obj") not in left
+        if not used: print(f"% {run}: no dump for {split}"); continue
+        print(f"{run} & " + " & ".join(f"{f(a[0] / a[1]) if a[1] else '--'} ({a[0]}/{a[1]})" for a in per.values())
+              + f" \\\\   % {'+'.join(used)}: goes on in {go} of {finals} final frames; picks an object already in a bin in {other}; columns: shares nothing, the colour only, the size only, the colour with one moved object and the size with another")
+        hs = sorted(hue.items(), key=lambda kv: -kv[1][0] / kv[1][1])
+        print("%   objects that share only the size, by their colour and the colour of the moved object of that size (picked/objects): " + ", ".join(f"{k} {a}/{b} ({f(a / b)})" for k, (a, b) in hs[:4])
+              + f"; lowest {hs[-1][0]} {hs[-1][1][0]}/{hs[-1][1][1]}")
+
+
+def _sort_eps(run, sp):
+    """pair -> (every step right, an early stop, no stop after the last object, a wrong pick or goal) from the rows of one split."""
+    d = load(R / run / f"eval_{sp}_rows.json")
+    if d is None: return None
+    by = {}
+    for r in d["rows"]: by.setdefault(r["pair"], []).append(r)
+    return {i: (all(r["step_ok_set"] for r in rs), any((not r["stop"]) and r["stop_pred"] for r in rs), any(r["stop"] and not r["stop_pred"] for r in rs),
+                any((not r["stop"]) and (not r["stop_pred"]) and not r["step_ok_set"] for r in rs)) for i, rs in by.items()}
+
+
+def sortnew(*runs, splits=("test", "test2", "test3", "held")):
+    """One row per run for the table of the later sorting variants: training pairs with seen rules, episodes right on
+    the first, second and third test split, on the split with held-out rules only and on the three ordinary splits
+    together, then the share of all 600 episodes with an early stop and with no stop after the last object. A
+    comma-separated group of runs (training seeds) gives a mean row with the per-run counts as comments."""
+    for group in runs:
+        rs = [r for r in group.split(",") if all(load(R / r / f"eval_{sp}_rows.json") is not None for sp in splits)]
+        if not rs:
+            print(f"% {group}: evaluations missing"); continue
+        rows, notes = [], []
+        for r in rs:
+            eps = [_sort_eps(r, sp) for sp in splits]
+            ok = [sum(v[0] for v in e.values()) for e in eps]; n = [len(e) for e in eps]
+            early = sum(v[1] for e in eps for v in e.values()); miss = sum(v[2] for e in eps for v in e.values()); wrong = sum(v[3] for e in eps for v in e.values())
+            rows.append([ok[i] / n[i] for i in range(4)] + [sum(ok[:3]) / sum(n[:3]), early / sum(n), miss / sum(n), wrong / sum(n)])
+            lo, hi = wilson(sum(ok[:3]), sum(n[:3]))
+            notes.append(f"% {r}: " + ", ".join(f"{sp} {k}/{m}" for sp, k, m in zip(splits, ok, n)) + f"; ordinary splits {sum(ok[:3])}/{sum(n[:3])} (Wilson {lo:.2f}-{hi:.2f}); "
+                         f"episodes with an early stop {early}, without the last stop {miss}, with a wrong pick or goal {wrong} of {sum(n)}; best step {load(R / r / 'eval_test.json')['step']}")
+        cfg = load(R / rs[0] / "config.json")
+        seen = sum(not any(tuple(t) in HELD_OUT_SORT for t in json.loads(l)["rule"]) for l in open(DATA / Path(cfg["train_dir"]).name / "index.jsonl"))
+        m = np.array(rows).mean(0)
+        print(f"{group} & {min(seen, cfg.get('max_pairs') or seen)} & " + " & ".join(f(float(x)) for x in m[:7]) + f" \\\\   % wrong pick or goal {f(float(m[7]))}")
+        print("\n".join(notes))
+
+
+def sortcompare(run_a, run_b, split="test,test2,test3,held"):
+    """Two sorting runs on the same evaluation episodes: episodes right for each, episodes only one of them gets
+    right and the exact McNemar test, per split, over the ordinary splits and over all; then the episodes with an
+    early stop, without the last stop and with a wrong pick or goal."""
+    splits = split.split(","); tot = {}
+    for sp in splits:
+        ea, eb = _sort_eps(run_a, sp), _sort_eps(run_b, sp)
+        if ea is None or eb is None:
+            print(f"% {sp}: rows missing"); continue
+        assert set(ea) == set(eb)
+        for key in ([sp, "all splits"] + (["ordinary splits"] if sp != "held" else [])):
+            t = tot.setdefault(key, np.zeros(10, int))
+            for i in ea:
+                a, b = ea[i], eb[i]
+                t += np.array([1, a[0], b[0], a[0] and not b[0], b[0] and not a[0], a[1], b[1], a[2], b[2], 0])
+                t[9] += 0
+    for key, t in tot.items():
+        print(f"% {key}: {run_a} {t[1]}/{t[0]} ({t[1] / t[0]:.3f}), {run_b} {t[2]}/{t[0]} ({t[2] / t[0]:.3f}); only {run_a} {t[3]}, only {run_b} {t[4]}, exact McNemar p = {mcnemar(int(t[3]), int(t[4])):.4f}; "
+              f"early stops {t[5]} -> {t[6]}, missing stops {t[7]} -> {t[8]}")
+
+
+def sortstopwhy(split="test,test2,test3,held", *runs):
+    """Two checks on the stop errors that the counts of sortprior leave open (rows of icl.eval_sort_ckpt and the
+    index of the split; splits pooled, runs added up).
+    (a) Final frames, where the right decision is to stop: share in which the model goes on, by the number of
+        demonstration steps against the number of objects to sort, and by the number of objects that must stay and
+        share exactly one feature (colour or size) with an object the demonstration moved (a half match).
+    (b) Frames with one object left: share in which the model stops, by (demonstration steps, objects already
+        sorted) and by whether an object of the remaining object's type is already in a bin. If the model did each
+        demonstrated step once, the second object of a type would be abandoned more often than a first one at
+        equal counts."""
+    from collections import defaultdict
+    splits = split.split(","); typ = lambda o: (o["colour"], o["kind"])
+    go = defaultdict(lambda: [0, 0]); early = defaultdict(lambda: [0, 0]); share = defaultdict(lambda: [0, 0])
+    for sp in splits:
+        pairs = [json.loads(l) for l in open(DATA / f"sort_{sp}" / "index.jsonl")]
+        for run in runs or ("sort_m4_s0",):
+            d = load(R / run / f"eval_{sp}_rows.json")
+            if d is None:
+                print(f"% {run}: no rows for {sp}"); continue
+            by = defaultdict(list)
+            for r in d["rows"]: by[r["pair"]].append(r)
+            for pid, rs in by.items():
+                pr = pairs[pid]; ex = pr["execution"]; ob = ex["objects"]; order = ex["order"]; dob = pr["demo"]["objects"]
+                D, k = len(pr["demo"]["order"]), len(order); rs = sorted(rs, key=lambda r: r["j"])
+                assert [r["j"] for r in rs] == list(range(k + 1)) and rs[-1]["stop"] and not any(r["stop"] for r in rs[:-1])
+                moved = [typ(dob[n]) for n in pr["demo"]["order"]]
+                half = sum(any((t[0] == m[0]) != (t[1] == m[1]) for m in moved) for t in (typ(o) for o in ob.values() if o["outcome"] == "leave"))
+                g = int(np.sign(D - k))
+                c = go[(g, min(half, 2))]; c[0] += 1; c[1] += not rs[-1]["stop_pred"]
+                c = share[g]; c[0] += 1; c[1] += half > 0
+                if k:
+                    second = typ(ob[order[-1]]) in [typ(ob[n]) for n in order[:-1]]
+                    c = early[(D, k - 1, second)]; c[0] += 1; c[1] += bool(rs[k - 1]["stop_pred"])
+    cell = lambda c: "--" if c[0] == 0 else f"{f(c[1] / c[0])} ({c[1]}/{c[0]})"
+    name = {-1: "Fewer steps than objects to sort", 0: "As many", 1: "More steps than objects to sort"}
+    print(f"% runs {' '.join(runs)} on {'+'.join(splits)}. (a) final frames: the model goes on; columns: 0, 1, 2 or more objects that stay and half-match a moved demonstration object")
+    for g in (-1, 0, 1):
+        print(f"{name[g]} & " + " & ".join(cell(go[(g, n)]) for n in (0, 1, 2)) + f" \\\\   % scenes with a half match: {share[g][1]}/{share[g][0]}")
+    tot = [np.sum([go[(g, n)] for g in (-1, 0, 1)], 0) for n in (0, 1, 2)]
+    print("All & " + " & ".join(cell(t) for t in tot) + " \\\\")
+    print("% (b) frames with one object left: the model stops; (demo steps, sorted): the remaining object is the first of its type | an object of its type is already in a bin")
+    both = [0, 0, 0, 0]
+    for D, j in sorted({(D, j) for D, j, _ in early}):
+        a, b = early[(D, j, False)], early[(D, j, True)]
+        print(f"%   ({D}, {j}): {cell(a)} | {cell(b)}")
+        if a[0] and b[0]: both = [both[0] + a[0], both[1] + a[1], both[2] + b[0], both[3] + b[1]]
+    print(f"% cells with both kinds: first of its type {cell(both[:2])}, second of its type {cell(both[2:])}")
 
 
 HELD_OUT_SORT = {("red", "short", "A"), ("blue", "tall", "B"), ("green", "tall", "A"), ("yellow", "short", "B")}   # = icl.sort_data.HELD_OUT_SORT
@@ -712,17 +1073,23 @@ def physdemo(run="gate_m1_ptr_s0", fn="eval_physdemo_seed500.json"):
 
 def sortsize(*runs):
     """Training-set size for the last sorting model: episodes right on the validation and test splits for runs trained
-    on the first N training pairs with seen rules (--max-pairs; the full set has 1082), with the number of step samples."""
-    runs = runs or ("sort_m4_n270", "sort_m4_n541", "sort_m4_s0")
+    on the first N training pairs with seen rules (--max-pairs of sort_train, which has 1082, or all 2146 of
+    sort_train3k), with the number of step samples."""
+    runs = runs or ("sort_m4_n270", "sort_m4_n541", "sort_m4_s0", "sort_m4_3k_s0")
+    runs = [r for r in runs if load(R / r / "eval_test.json") is not None]
     splits = [sp for sp in ("val", "test", "test2", "test3", "held") if all(load(R / r / f"eval_{sp}.json") is not None for r in runs)]
     for r in runs:
         cfg = load(R / r / "config.json")
+        seen = sum(not any(tuple(t) in HELD_OUT_SORT for t in json.loads(l)["rule"]) for l in open(DATA / Path(cfg["train_dir"]).name / "index.jsonl"))
         cells = []
         for sp in splits:
             e = load(R / r / f"eval_{sp}.json")
             cells += [f(e["informative"]["all"]["episode_ok_set"])]
         e = load(R / r / "eval_test.json")
-        print(f"{cfg.get('max_pairs') or 'all'} & {cfg['n_train_steps']} & " + " & ".join(cells) + f" & {f(e['informative']['all']['pick_valid'])} \\\\   % {r}, best step {e['step']}, splits {splits} then valid next on test")
+        k3 = [round(load(R / r / f"eval_{sp}.json")["informative"]["all"]["episode_ok_set"] * 150) for sp in ("test", "test2", "test3") if sp in splits]
+        print(f"{min(seen, cfg.get('max_pairs') or seen)} & {cfg['n_train_steps']} & " + " & ".join(cells) + (f" & {f(sum(k3) / 450)}" if len(k3) == 3 else "")
+              + f" & {f(e['informative']['all']['pick_valid'])} \\\\   % {r}, best step {e['step']}, splits {splits}, the three test splits together, then valid next on test"
+              + (f"; three test splits {sum(k3)}/450" if len(k3) == 3 else ""))
 
 
 def mcnemar(b, c):
@@ -774,4 +1141,8 @@ if __name__ == "__main__":
      "sortstops": lambda: sortstops(*sys.argv[2:]), "sort2": lambda: sort2(*sys.argv[2:]),
      "sortheld": lambda: sortheld(*sys.argv[2:]), "sortsteps": lambda: sortsteps(*sys.argv[2:]),
      "physdemo": lambda: physdemo(*sys.argv[2:]), "sortsize": lambda: sortsize(*sys.argv[2:]),
-     "sortsplits": lambda: sortsplits(*sys.argv[2:])}[sys.argv[1]]()
+     "sortsplits": lambda: sortsplits(*sys.argv[2:]), "sortprior": lambda: sortprior(*sys.argv[2:]),
+     "sortphysdemo": lambda: sortphysdemo(*sys.argv[2:]), "sortevidence": lambda: sortevidence(*sys.argv[2:]),
+     "sortclosedcount": lambda: sortclosedcount(*sys.argv[2:]), "sortstopwhy": lambda: sortstopwhy(*sys.argv[2:]),
+     "sortnew": lambda: sortnew(*sys.argv[2:]), "sortcompare": lambda: sortcompare(*sys.argv[2:]),
+     "sortstaycheck": lambda: sortstaycheck(*sys.argv[2:]), "sorthalfpick": lambda: sorthalfpick(*sys.argv[2:])}[sys.argv[1]]()

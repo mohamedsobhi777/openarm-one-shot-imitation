@@ -1,0 +1,25 @@
+% 11457 objects in the first frames of sort_train; colours ['blue', 'green', 'orange', 'purple', 'red', 'yellow'], sizes ['short', 'tall']
+%   fitted on the centre token: held-out fifth of the training pairs colour 0.996, size 0.963, type 0.885
+%   fitted on the centre token and its eight neighbours: held-out fifth of the training pairs colour 0.997, size 0.996, type 0.927
+% sort_test: 1156 objects
+%   centre token: colour 0.992, size 0.967, type 0.900 (ridge 100 / 10 / 1000; majority class 0.181 / 0.509)
+%     size right per colour: blue 0.969, green 0.962, orange 0.974, purple 0.970, red 0.966, yellow 0.963; per size: short 0.973, tall 0.961
+%     colour confusions (either way, of the objects of the two colours): orange / yellow 3/378, purple / red 1/375, orange / purple 1/391, green / yellow 1/396, blue / purple 1/394
+%     sorting with the read colour and size: every object gets its true outcome in 131 of 150 pairs (0.873; with the true types 150); 23 of 578 objects get a wrong outcome; 0 objects without a token
+%   centre token and its eight neighbours: colour 0.997, size 0.999, type 0.942 (ridge 100 / 100 / 10000; majority class 0.181 / 0.509)
+%     size right per colour: blue 1.000, green 1.000, orange 1.000, purple 1.000, red 0.994, yellow 1.000; per size: short 1.000, tall 0.998
+%     colour confusions (either way, of the objects of the two colours): orange / yellow 4/378, red / yellow 0/362, purple / yellow 0/387, purple / red 0/375, orange / red 0/366
+%     sorting with the read colour and size: every object gets its true outcome in 147 of 150 pairs (0.980; with the true types 150); 4 of 578 objects get a wrong outcome; 0 objects without a token
+%   cosine similarity of two objects in different scenes, centre token: same type +0.06, same colour other size +0.03, same size other colour -0.01, orange against yellow at the same size +0.05, nothing shared -0.03 (medians); area under the curve, same type against: same colour other size 0.517, same size other colour 0.547, orange against yellow at the same size 0.510, nothing shared 0.565 (55433, 55432, 277273, 17878, 277591 pairs)
+%   cosine similarity of two objects in different scenes, centre token and its eight neighbours: same type -0.02, same colour other size -0.02, same size other colour -0.02, orange against yellow at the same size -0.02, nothing shared -0.03 (medians); area under the curve, same type against: same colour other size 0.506, same size other colour 0.504, orange against yellow at the same size 0.499, nothing shared 0.512 (55433, 55432, 277273, 17878, 277591 pairs)
+% sort_val: 1141 objects
+%   centre token: colour 0.994, size 0.968, type 0.915 (ridge 100 / 10 / 1000; majority class 0.195 / 0.512)
+%     size right per colour: blue 0.978, green 0.964, orange 0.970, purple 0.951, red 0.984, yellow 0.956; per size: short 0.978, tall 0.957
+%     colour confusions (either way, of the objects of the two colours): orange / yellow 3/382, purple / yellow 1/347, green / purple 1/387, blue / purple 1/350, blue / orange 1/385
+%     sorting with the read colour and size: every object gets its true outcome in 133 of 150 pairs (0.887; with the true types 150); 23 of 556 objects get a wrong outcome; 0 objects without a token
+%   centre token and its eight neighbours: colour 0.996, size 0.996, type 0.930 (ridge 100 / 100 / 10000; majority class 0.195 / 0.512)
+%     size right per colour: blue 1.000, green 0.996, orange 1.000, purple 0.988, red 1.000, yellow 0.995; per size: short 0.993, tall 1.000
+%     colour confusions (either way, of the objects of the two colours): orange / yellow 3/382, blue / green 1/409, red / yellow 0/369, purple / yellow 0/347, purple / red 0/350
+%     sorting with the read colour and size: every object gets its true outcome in 149 of 150 pairs (0.993; with the true types 150); 4 of 556 objects get a wrong outcome; 0 objects without a token
+%   cosine similarity of two objects in different scenes, centre token: same type +0.05, same colour other size +0.03, same size other colour -0.01, orange against yellow at the same size +0.04, nothing shared -0.03 (medians); area under the curve, same type against: same colour other size 0.517, same size other colour 0.548, orange against yellow at the same size 0.516, nothing shared 0.563 (54760, 53896, 269462, 17871, 270470 pairs)
+%   cosine similarity of two objects in different scenes, centre token and its eight neighbours: same type -0.02, same colour other size -0.02, same size other colour -0.02, orange against yellow at the same size -0.02, nothing shared -0.03 (medians); area under the curve, same type against: same colour other size 0.509, same size other colour 0.506, orange against yellow at the same size 0.503, nothing shared 0.512 (54760, 53896, 269462, 17871, 270470 pairs)
