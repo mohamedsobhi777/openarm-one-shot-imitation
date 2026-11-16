@@ -135,7 +135,8 @@ Every number below is traceable to a log or metrics file in this repository; the
   Balancing the counts out of the loss (`--balance-stop`) makes the errors follow the counts less but not fewer
   (503 against 504 of 600 episodes). A pointer to the objects the demonstration left (`--stay-pointer`) raises the
   episodes right on the three ordinary splits from 361 to 395 of 450 with the 1082 pairs and from 383 to 410 and 413
-  with the 2146 (0.88; 0.91 and 0.92 in two seeds). It marks every left object and removes most wrong picks and early
+  with the 2146 (0.88; 0.91 and 0.92 in two seeds). A second seed on the 1082 pairs (`sort_m7_s1`) gives 398 of 450
+  against 340 for the last model with that seed; both seeds get 517 of the 600 episodes. It marks every left object and removes most wrong picks and early
   stops; the model still goes on where a half match looks to the embedding almost as much like the moved type as like
   its own. Both together (`sort_m7bal_3k_s0`) do not add up: the stop errors no longer follow the counts, but 401 of
   450 episodes are right. The pointer has a cost: without a demonstration the models with it get 42, 40 and 28 of 600
