@@ -116,9 +116,12 @@ Every number below is traceable to a log or metrics file in this repository; the
 - Two remedies for the stop errors (`figs/tables.py sortnew`, `sortcompare`, `sortprior`, `sortstaycheck`).
   Balancing the counts out of the loss (`--balance-stop`) makes the errors follow the counts less but not fewer
   (503 against 504 of 600 episodes). A pointer to the objects the demonstration left (`--stay-pointer`) raises the
-  episodes right on the three ordinary splits from 361 to 395 of 450 with the 1082 pairs and from 383 to 410 with the
-  2146 (0.88 and 0.91; one seed each). It marks every left object and removes most wrong picks and early stops; the
-  model still goes on where a half match looks to the embedding almost as much like the moved type as like its own.
+  episodes right on the three ordinary splits from 361 to 395 of 450 with the 1082 pairs and from 383 to 410 and 413
+  with the 2146 (0.88; 0.91 and 0.92 in two seeds). It marks every left object and removes most wrong picks and early
+  stops; the model still goes on where a half match looks to the embedding almost as much like the moved type as like
+  its own. Both together (`sort_m7bal_3k_s0`) do not add up: the stop errors no longer follow the counts, but 401 of
+  450 episodes are right. The pointer has a cost: without a demonstration the models with it get 42, 40 and 28 of 600
+  episodes right, the others 1 to 3 (last column of `sortnew`).
 - What is still picked after the last object (`figs/tables.py sorthalfpick test,test2,test3,held <runs>`, from the
   decision dumps `runs/<run>/pointers_<split>.json`): almost never an object that shares nothing with a moved one,
   0.04 to 0.06 of those of the same size and another colour (orange beside yellow: 0.20 to 0.25), 0.10 to 0.17 of
@@ -126,13 +129,15 @@ Every number below is traceable to a log or metrics file in this repository; the
   the size with another. The frozen tokens are not the limit (`figs/probe_appearance.py`, numpy on the cached
   tokens): a linear read of the token at an object's centre and its eight neighbours gets the colour of 0.997 and the
   size of 0.999 of the test objects, and a rule that gives every object the outcome of the moved demonstration object
-  of its read type is right for every object in 147 of 150 test pairs (the best model: 135 episodes).
+  of its read type is right for every object in 147 of 150 test pairs (the best model: 135 and 136 episodes in two
+  seeds).
 - Closed-loop sorting (`scripts/eval_sort.py`, 50 episodes, scripted ceiling 46): 22 completed with P + G (13 with an
-  object in the wrong bin), 29 with D + R (no wrong bin), 35 with all six changes, and 38 with the pointer to the
-  left objects as well (trained on the 2146 pairs; 5 episodes gained and 2 lost against the 35, which 50 episodes do
-  not tell apart). Rule switch, the same scene executed under two demonstrated
-  rules: both executions right in 7, 12 and 24 of 50 pairs for the three models; the last model completes nothing
-  without a demonstration (0 of 30).
+  object in the wrong bin), 29 with D + R (no wrong bin), 35 with all six changes. With the pointer to the left
+  objects as well: 37 (1082 pairs) and 38 (2146 pairs), against 35 and 29 without it at the two sizes (75 against 64
+  of 100; 16 episodes gained, 5 lost, p = 0.03). Rule switch, the same scene executed under two demonstrated rules:
+  both executions right in 7, 12, 24 and 31 of 50 pairs for the four models. Without a demonstration the last model
+  completes nothing (0 of 30, it moves nothing in 19); the model with the pointer to the left objects moves one object
+  and completes 5 of 30.
 - A demonstration that the scripted expert really executed under physics serves at least as well as a rendered
   one: 46 against 45 of 50 relational tasks, 38 against 31 of 50 sorting episodes over two seeds
   (`figs/tables.py physdemo`, `sortphysdemo`).

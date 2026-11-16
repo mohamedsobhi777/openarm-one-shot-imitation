@@ -862,7 +862,8 @@ def _sort_eps(run, sp):
 def sortnew(*runs, splits=("test", "test2", "test3", "held")):
     """One row per run for the table of the later sorting variants: training pairs with seen rules, episodes right on
     the first, second and third test split, on the split with held-out rules only and on the three ordinary splits
-    together, then the share of all 600 episodes with an early stop and with no stop after the last object. A
+    together, then the share of all 600 episodes with an early stop and with no stop after the last object, and the
+    share of them that the model gets right without a demonstration (the no_demo evaluation of icl.eval_sort_ckpt). A
     comma-separated group of runs (training seeds) gives a mean row with the per-run counts as comments."""
     for group in runs:
         rs = [r for r in group.split(",") if all(load(R / r / f"eval_{sp}_rows.json") is not None for sp in splits)]
@@ -873,14 +874,15 @@ def sortnew(*runs, splits=("test", "test2", "test3", "held")):
             eps = [_sort_eps(r, sp) for sp in splits]
             ok = [sum(v[0] for v in e.values()) for e in eps]; n = [len(e) for e in eps]
             early = sum(v[1] for e in eps for v in e.values()); miss = sum(v[2] for e in eps for v in e.values()); wrong = sum(v[3] for e in eps for v in e.values())
-            rows.append([ok[i] / n[i] for i in range(4)] + [sum(ok[:3]) / sum(n[:3]), early / sum(n), miss / sum(n), wrong / sum(n)])
+            nd = sum(round(e["no_demo"]["all"]["episode_ok_set"] * e["no_demo"]["all"]["n_pairs"]) for e in (load(R / r / f"eval_{sp}.json") for sp in splits))
+            rows.append([ok[i] / n[i] for i in range(4)] + [sum(ok[:3]) / sum(n[:3]), early / sum(n), miss / sum(n), wrong / sum(n), nd / sum(n)])
             lo, hi = wilson(sum(ok[:3]), sum(n[:3]))
             notes.append(f"% {r}: " + ", ".join(f"{sp} {k}/{m}" for sp, k, m in zip(splits, ok, n)) + f"; ordinary splits {sum(ok[:3])}/{sum(n[:3])} (Wilson {lo:.2f}-{hi:.2f}); "
-                         f"episodes with an early stop {early}, without the last stop {miss}, with a wrong pick or goal {wrong} of {sum(n)}; best step {load(R / r / 'eval_test.json')['step']}")
+                         f"episodes with an early stop {early}, without the last stop {miss}, with a wrong pick or goal {wrong}, right without a demonstration {nd} of {sum(n)}; best step {load(R / r / 'eval_test.json')['step']}")
         cfg = load(R / rs[0] / "config.json")
         seen = sum(not any(tuple(t) in HELD_OUT_SORT for t in json.loads(l)["rule"]) for l in open(DATA / Path(cfg["train_dir"]).name / "index.jsonl"))
         m = np.array(rows).mean(0)
-        print(f"{group} & {min(seen, cfg.get('max_pairs') or seen)} & " + " & ".join(f(float(x)) for x in m[:7]) + f" \\\\   % wrong pick or goal {f(float(m[7]))}")
+        print(f"{group} & {min(seen, cfg.get('max_pairs') or seen)} & " + " & ".join(f(float(x)) for x in list(m[:7]) + [m[8]]) + f" \\\\   % wrong pick or goal {f(float(m[7]))}")
         print("\n".join(notes))
 
 

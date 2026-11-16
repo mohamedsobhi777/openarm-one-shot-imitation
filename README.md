@@ -50,7 +50,7 @@ parts of the pipeline.
 | Placement: completed tasks under physics | **84 / 100** | Released seed-0 model; scripted executor with correct decisions: 94 / 100. |
 | Sorting: every decision correct offline | **76–81%** | Three ordinary test splits, averaged over three seeds of the baseline variant. |
 | Sorting: completed tasks under physics | **35 / 50** | Released seed-0 model; scripted executor with correct decisions: 46 / 50. |
-| Sorting: later model with a pointer to objects left untouched | **38 / 50** | Expanded training set, one seed; this small evaluation does not establish a clear improvement over 35 / 50. |
+| Sorting: later model with a pointer to objects left untouched | **37 / 50** and **38 / 50** | Original and expanded training set, one seed each; 35 and 29 without the pointer on the same sets (75 against 64 of 100 overall). Unlike the baseline, this model still moves one object when given no demonstration. |
 
 The main finding is that a model can learn placement patterns while initially
 ignoring which object was demonstrated. Explicit object and destination matching
