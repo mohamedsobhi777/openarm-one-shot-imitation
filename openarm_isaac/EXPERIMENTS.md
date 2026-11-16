@@ -176,8 +176,8 @@ Every number below is traceable to a log or metrics file in this repository; the
   `sortdiffrule`; `figs/probe_read_vs_runs.py`). The four runs fail much the same episodes: 527 of the 600 are right
   in all four and 18 wrong in all four; in 16 of these every run goes on after the last object and in 15 all pick
   the same object, a half match whose type the demonstration left on the table. The linear read of colour and size
-  gets 591 of the 600 pairs right and 17 of these 18. In about four of five final frames in which a run goes on, the
-  picked object matches a left demonstration object better than any moved one: the comparison is right and the
+  gets 591 of the 600 pairs right and 17 of these 18. In 20 to 27 of the 23 to 31 final frames in which a run goes on,
+  the picked object matches a left demonstration object better than any moved one: the comparison is right and the
   gate, which then subtracts only the difference of the two matches, leaves the pick above the stop. On the same
   weights, the gate multiplied by 2 at evaluation (`icl.eval_stay_gain`, gain chosen on validation over the four
   runs) gives 566, 570, 571 and 559 of 600 against 557, 559, 562 and 558 (models with the stay pointer alone: 545,
