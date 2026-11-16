@@ -14,7 +14,8 @@ sortphysdemo [run] (sorting: rendered against executed demonstration), sortevide
 sortclosedcount [runs] (closed-loop sorting failures by demonstration steps against objects to sort),
 sortstopwhy <split,split> <runs> (missing stops by half-matching objects, early stops by second object of a type),
 sortnew <run[,run]> ... (later sorting variants on the four splits), sortcompare <run a> <run b> [split,split] (two runs on the same episodes),
-sorttypematch <split,split> <runs> (does the match rank a demonstration object of the object's own type first)."""
+sorttypematch <split,split> <runs> (does the match rank a demonstration object of the object's own type first),
+sortabstain <runs> (offline effect of the switch that stops on a demonstration without a step)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -1122,6 +1123,29 @@ def sorttypematch(split="test,test2,test3,held", *runs):
               + ", ".join(f"{k} {len(sc[k])}" for k in kinds) + f"; trained with --type-match: {d[0]['trained_with_type_match']}")
 
 
+def sortabstain(*runs, splits=("test", "test2", "test3", "held")):
+    """The switch that makes a model stop on a demonstration without a step (SortICLModel.abstain_no_step;
+    icl.eval_sort_ckpt --abstain-no-step --name <split>_abstain): episodes right with a demonstration without and with
+    the switch (and how many episodes change), episodes right without a demonstration without and with it, and the
+    share of the frames without a demonstration in which the model with the switch stops."""
+    for r in runs:
+        t = np.zeros(7, int); stops = []
+        for sp in splits:
+            a, b = _sort_eps(r, sp), _sort_eps(r, f"{sp}_abstain")
+            ja, jb = load(R / r / f"eval_{sp}.json"), load(R / r / f"eval_{sp}_abstain.json")
+            if a is None or b is None or jb is None:
+                print(f"% {r} {sp}: evaluation missing"); break
+            assert jb["abstain_no_step"] is True and set(a) == set(b)
+            rows = load(R / r / f"eval_{sp}_abstain_rows.json")
+            nd = lambda j: round(j["no_demo"]["all"]["episode_ok_set"] * j["no_demo"]["all"]["n_pairs"])
+            t += np.array([len(a), sum(v[0] for v in a.values()), sum(v[0] for v in b.values()), sum(a[k][0] != b[k][0] for k in a), nd(ja), nd(jb), 0])
+            stops.append((jb["no_demo"]["all"]["stop_acc"], jb["no_demo"]["all"]["n_steps"], jb["informative"]["all"]["n_steps"]))
+        else:
+            print(f"% {r}: with a demonstration {t[1]}/{t[0]} episodes right, with the switch {t[2]}/{t[0]} ({t[3]} episodes change); "
+                  f"without a demonstration {t[4]}/{t[0]} right, with the switch {t[5]}/{t[0]}; frames without a demonstration: " +
+                  ", ".join(f"{sp} stop accuracy {x[0]:.3f} of {x[1]}" for sp, x in zip(splits, stops)))
+
+
 def mcnemar(b, c):
     """Exact two-sided McNemar test from the two discordant counts."""
     from math import comb
@@ -1176,4 +1200,4 @@ if __name__ == "__main__":
      "sortclosedcount": lambda: sortclosedcount(*sys.argv[2:]), "sortstopwhy": lambda: sortstopwhy(*sys.argv[2:]),
      "sortnew": lambda: sortnew(*sys.argv[2:]), "sortcompare": lambda: sortcompare(*sys.argv[2:]),
      "sortstaycheck": lambda: sortstaycheck(*sys.argv[2:]), "sorthalfpick": lambda: sorthalfpick(*sys.argv[2:]),
-     "sorttypematch": lambda: sorttypematch(*sys.argv[2:])}[sys.argv[1]]()
+     "sorttypematch": lambda: sorttypematch(*sys.argv[2:]), "sortabstain": lambda: sortabstain(*sys.argv[2:])}[sys.argv[1]]()

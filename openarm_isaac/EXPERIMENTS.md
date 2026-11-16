@@ -41,11 +41,27 @@ each demonstrated object was put), `--rule-aug 0.5` (R, frames relabelled under 
 embedding reads the neighbouring patches). The last model of the report uses all six for 15000 steps. Later
 variants: `--stay-pointer` (K, a third pointer to the objects the demonstration left on the table; a patch that
 matches one of them better than any moved object loses pick evidence), `--balance-stop` (B, loss weights that make
-stopping and going on weigh the same for every pair of counts), `--local-pick` (L, a diagnostic), and `--max-pairs N`
-for the data-size runs. `data/sort_train3k` is the training set extended to 3000 pairs (2146 with seen rules).
+stopping and going on weigh the same for every pair of counts), `--type-match` (T, a loss that trains the match
+directly on pairs of objects labelled same type or not; the forward pass that decides is unchanged), `--local-pick`
+(L, a diagnostic), and `--max-pairs N` for the data-size runs. `data/sort_train3k` is the training set extended to 3000 pairs (2146 with seen rules).
 The training runs of the report were executed on Colab GPUs: `[TRAIN=sort_train3k] train/colab_sort_queue3.sh
 <jobs file>` on the VM (the job files `train/colab_sort_jobs_*.txt` hold the exact options of every run),
-`colab_sync.sh` on the laptop to copy the outputs and release the runtime when the queue has ended.
+`colab_sync.sh` on the laptop to copy the outputs and release the runtime when the queue has ended. The runs with
+`--type-match` (`sort_m8_*`) were trained on the laptop GPU instead (2.5 steps/s, 100 minutes for 15000 steps):
+
+```bash
+cd openarm_isaac/train
+for s in sort_val sort_test sort_test2 sort_test3 sort_held sort_train; do env -u PYTHONPATH .venv/bin/python -m icl.cache_sort_tokens ../data/$s; done
+env -u PYTHONPATH .venv/bin/python -m icl.train_sort ../data/sort_train ../data/sort_val --out ../runs/sort_m8_s0 --steps 15000 --seed 0 \
+  --demo-pointer --goal-given-pick --dest-pointer --rule-aug 0.5 --joint-stop --app-context --stay-pointer --type-match --max-pairs 1082
+for s in test test2 test3 held; do
+  env -u PYTHONPATH .venv/bin/python -m icl.eval_sort_ckpt ../runs/sort_m8_s0/best.pt ../data/sort_$s --name $s          # decisions, controls
+  env -u PYTHONPATH .venv/bin/python -m icl.eval_type_match ../runs/sort_m8_s0/best.pt ../data/sort_$s --name $s         # type separation of the match
+  env -u PYTHONPATH .venv/bin/python -m icl.dump_sort_pointers ../runs/sort_m8_s0/best.pt ../data/sort_$s ../runs/sort_m8_s0/pointers_$s.json all
+done
+```
+
+Evaluated on the laptop, a checkpoint trained on Colab gives the same result to within 3 of 600 episodes.
 
 Closed-loop evaluation of a checkpoint in the simulator (modes: informative, no_demo, final_only, wrong_demo, switch,
 switch_obj, scripted = the expert executes the true decision):
@@ -129,8 +145,24 @@ Every number below is traceable to a log or metrics file in this repository; the
   the size with another. The frozen tokens are not the limit (`figs/probe_appearance.py`, numpy on the cached
   tokens): a linear read of the token at an object's centre and its eight neighbours gets the colour of 0.997 and the
   size of 0.999 of the test objects, and a rule that gives every object the outcome of the moved demonstration object
-  of its read type is right for every object in 147 of 150 test pairs (the best model: 135 and 136 episodes in two
-  seeds).
+  of its read type is right for every object in 147 of 150 test pairs (the models with the stay pointer on the 2146
+  pairs: 135 and 136 episodes in two seeds).
+- Training the match directly (`--type-match`, run `sort_m8_s0`; `figs/tables.py sorttypematch`, `sortnew`,
+  `sortcompare`). Measured with the model's own match (`icl.eval_type_match`), the best-scoring demonstration object
+  has the colour and size of the execution object for 0.94 of the 2308 objects of the four test splits in the last
+  model and with the stay pointer, 0.96 with the 2146 pairs; a same-type pair scores above a pair of the same colour
+  and the other size in only 0.81 to 0.86 of the cases, above orange beside yellow in 0.78 to 0.84. With the loss on
+  these scores (and the stay pointer, 1082 pairs, seed 0): 0.97, 0.92 and 0.91, and 421 of the 450 episodes of the
+  three ordinary splits right against 395 without it (held-out rules: 136 against 122 of 150; 48 episodes gained and 8
+  lost, p < 0.001), which is level with or above the stay pointer on twice the pairs (557 against 542 and 544 of 600).
+  Episodes without the last stop fall from 66 to 31, and the stop errors no longer follow the two counts (rank
+  correlations -0.49 and -0.26 against 0.89 and -0.83). One seed so far.
+- A demonstration without a step. Without a demonstration the models with the stay pointer act (they pick an object
+  in 516 to 600 of the 600 first frames, the last model in 154 and 106). `--abstain-no-step` of `icl.eval_sort_ckpt` and
+  `scripts/eval_sort.py` sets the match of a demonstration without a step to that of an empty set, so nothing is
+  picked: 0 of 600 episodes right without a demonstration, no decision with a demonstration changes
+  (`figs/tables.py sortabstain`), and in closed loop the robot moves nothing in 30 of 30 episodes
+  (`runs/sort_m7_3k_s0/eval_sort_nodemo_abstain_seed200.json`). A rule, not something learned.
 - Closed-loop sorting (`scripts/eval_sort.py`, 50 episodes, scripted ceiling 46): 22 completed with P + G (13 with an
   object in the wrong bin), 29 with D + R (no wrong bin), 35 with all six changes. With the pointer to the left
   objects as well: 37 (1082 pairs) and 38 (2146 pairs), against 35 and 29 without it at the two sizes (75 against 64

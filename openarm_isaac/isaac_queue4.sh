@@ -11,6 +11,8 @@
 #   isaac_queue4.sh physdemo <sorting checkpoint> meaning-preserving control: every episode once with the rendered
 #                                                 demonstration and once with a demonstration that the scripted
 #                                                 expert executes under physics (N_PHYS=30 episodes, seed 500).
+#   isaac_queue4.sh main <sorting checkpoint>     the informative stage of "full" only;
+#   isaac_queue4.sh controls <sorting checkpoint> the controls stage of "full" only.
 # A stage whose output file exists is skipped, so a stopped stream can be restarted.
 # (env: N_SWITCH=50 N_SORT=50 N_CTRL=30)
 set -u
@@ -35,6 +37,10 @@ run() {   # run <episodes> <seed> <modes> <output stem>
 [ -f "$CK" ] || { echo "missing $CK"; exit 1; }
 if [ "$WHAT" = physdemo ]; then   # demonstration executed under physics against the rendered one, same tasks (N_PHYS episodes, seed 500)
   run "${N_PHYS:-30}" 500 informative,physics_demo "$D/eval_sort_physdemo_seed500"
+elif [ "$WHAT" = main ]; then
+  run "$N_SORT" 100 informative "$D/eval_sort_main_seed100"
+elif [ "$WHAT" = controls ]; then
+  run "$N_CTRL" 200 no_demo,final_only,wrong_demo "$D/eval_sort_controls_seed200"
 elif [ "$WHAT" = full ]; then
   run "$N_SORT" 100 informative "$D/eval_sort_main_seed100"
   run "$N_SWITCH" 400 switch "$D/eval_sort_switch_seed400"
