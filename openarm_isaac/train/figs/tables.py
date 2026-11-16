@@ -1146,6 +1146,147 @@ def sortabstain(*runs, splits=("test", "test2", "test3", "held")):
                   ", ".join(f"{sp} stop accuracy {x[0]:.3f} of {x[1]}" for sp, x in zip(splits, stops)))
 
 
+def sortallfail(*runs, splits=("test", "test2", "test3", "held")):
+    """Episodes that every one of several runs fails (rows of icl.eval_sort_ckpt, decision dumps of
+    icl.dump_sort_pointers). The episodes by the number of runs that fail them; for those that all runs fail: in how
+    many every run goes on after the last object and whether all pick the same object, what the type of the picked
+    object shares with the moved types (classes of sorthalfpick), and which of its two matches is higher at its
+    centre patch: A the match with the moved objects; B the match with the left objects while its pick logit is
+    above zero; C the match with the left objects and its pick logit at or below zero. Last, for every run, the same
+    three classes over all final frames in which it goes on and picks an object left on the table."""
+    from collections import Counter
+    typ = lambda o: (o["colour"], o["kind"])
+    def share(t, moved):
+        hm = [m for m in moved if (t[0] == m[0]) != (t[1] == m[1])]
+        return "nothing" if not hm else ("the colour only" if all(m[0] == t[0] for m in hm) else "the size only" if all(m[1] == t[1] for m in hm) else "colour and size with two objects")
+    def klass(fr, n):
+        ob = fr["objects"][n]
+        return "A" if ob["move_match"] > ob["stay_match"] else "B" if ob["pick_logit"] > 0 else "C"
+    E = {r: {(sp, i): bool(v[0]) for sp in splits for i, v in _sort_eps(r, sp).items()} for r in runs}
+    keys = list(E[runs[0]]); nf = Counter(sum(not E[r][k] for r in runs) for k in keys)
+    allfail = [k for k in keys if all(not E[r][k] for r in runs)]
+    print(f"% {len(keys)} episodes of {'+'.join(splits)} by the number of the {len(runs)} runs ({', '.join(runs)}) that fail them: " + ", ".join(f"{a}: {b}" for a, b in sorted(nf.items())))
+    idx = {sp: [json.loads(l) for l in open(DATA / f"sort_{sp}" / "index.jsonl")] for sp in splits}
+    P = {r: {sp: load(R / r / f"pointers_{sp}.json") for sp in splits} for r in runs}
+    if any(P[r][sp] is None for r in runs for sp in splits):
+        print("% decision dumps missing for some run or split"); return
+    go_all = same = 0; kinds = Counter(); oy = 0; cls = Counter(); steps = Counter(); left_type = 0
+    for sp, i in allfail:
+        pr = idx[sp][int(i)]; ob = pr["execution"]["objects"]; dm = pr["demo"]["objects"]
+        moved = [typ(dm[n]) for n in pr["demo"]["order"]]; leftd = {typ(o) for n, o in dm.items() if n not in pr["demo"]["order"]}
+        frs = [P[r][sp]["pairs"][str(i)]["frames"][-1] for r in runs]
+        going = [fr for fr in frs if not fr["stop"] and fr.get("pick_obj") in fr["objects"]]
+        nd, ns = len(pr["demo"]["order"]), len(pr["execution"]["order"])
+        for fr in going:
+            cls[klass(fr, fr["pick_obj"])] += 1; steps["more" if nd > ns else "fewer" if nd < ns else "as many"] += 1
+        if len(going) == len(runs):
+            go_all += 1; picks = {fr["pick_obj"] for fr in going}; same += len(picks) == 1
+            if len(picks) == 1:
+                t = typ(ob[going[0]["pick_obj"]]); k = share(t, moved); kinds[k] += 1; left_type += t in leftd
+                oy += k == "the size only" and any(m[1] == t[1] and {m[0], t[0]} == {"orange", "yellow"} for m in moved)
+    print(f"% failed by all: {len(allfail)}; every run goes on after the last object in {go_all} of them and all pick the same object in {same}; that object shares with the moved types: "
+          + ", ".join(f"{k} {v}" for k, v in kinds.most_common()) + f" (orange beside yellow at equal size {oy}); its type is among the objects the demonstration left in {left_type}")
+    print(f"% the {sum(cls.values())} final frames of these episodes in which a run goes on: A (matches a moved object better) {cls['A']}, B (matches a left object better, pick logit above zero) {cls['B']}, "
+          f"C (matches a left object better, pick logit at or below zero) {cls['C']}; demonstration with more / as many / fewer steps than objects to sort: {steps['more']} / {steps['as many']} / {steps['fewer']}")
+    for r in runs:
+        t = Counter(); n = 0
+        for sp in splits:
+            for i, rec in P[r][sp]["pairs"].items():
+                fr = rec["frames"][-1]
+                if fr["stop"] or fr.get("pick_obj") not in fr["objects"]: continue
+                n += 1; t[klass(fr, fr["pick_obj"])] += 1
+        print(f"% {r}: goes on and picks an object left on the table in {n} of {sum(len(P[r][sp]['pairs']) for sp in splits)} final frames: A {t['A']}, B {t['B']}, C {t['C']}")
+
+
+def _diff_rule(run, sp, tau):
+    """pair -> (every frame right, an early stop, no stop after the last object, a pick of an object that stays) for the
+    rule 'pick the object with the largest (match with the moved objects - match with the left objects) if above tau'."""
+    d = load(R / run / f"pointers_{sp}.json")
+    if d is None: return None
+    out = {}
+    for i, rec in d["pairs"].items():
+        e = l = w = False
+        for fr in rec["frames"]:
+            obs = fr["objects"]
+            if not obs: continue
+            todo = any(o["outcome"] != "leave" for o in obs.values())
+            sc = {m: o["move_match"] - o["stay_match"] for m, o in obs.items()}; best = max(sc, key=sc.get)
+            if sc[best] > tau:
+                if not todo: l = True
+                elif obs[best]["outcome"] == "leave": w = True
+            elif todo: e = True
+        out[int(i)] = (not (e or l or w), e, l, w)
+    return out
+
+
+def sortdiffrule(*runs, splits=("test", "test2", "test3", "held"), val="val"):
+    """A decision that reads only the two matches of a model with the stay pointer (decision dumps): in every
+    recorded frame each object still on the table scores its match with the moved demonstration objects minus its
+    match with the left ones, at its centre patch; the best object is picked if its score is above a threshold,
+    otherwise the episode stops. The threshold is the one with the most validation episodes right (-3 to 3 in steps
+    of 0.5; ties: the one nearest to 0). An episode is right if every frame is (a pick of an object the rule sorts, a
+    stop when none is left); the bin is not judged, and the objects' patches come from the records. One row per
+    run: the threshold, the episodes right on the ordinary splits and with held-out rules against the model's own,
+    the exact McNemar test over all, and the episodes with an early stop, without the last stop, with a wrong pick."""
+    taus = [x / 2 for x in range(-6, 7)]
+    for run in runs:
+        v = {t: _diff_rule(run, val, t) for t in taus}
+        if v[0.0] is None: print(f"% {run}: no dump of {val}"); continue
+        nv = {t: sum(x[0] for x in v[t].values()) for t in taus}; tau = max(taus, key=lambda t: (nv[t], -abs(t)))
+        tot = np.zeros(9, int); per = {}
+        for sp in splits:
+            a, b = _diff_rule(run, sp, tau), _sort_eps(run, sp)
+            if a is None or b is None: print(f"% {run}: {sp} missing"); continue
+            for i in a:
+                x, y = a[i], b[i]; key = "held" if sp == "held" else "ordinary"
+                per.setdefault(key, [0, 0, 0]); per[key][0] += 1; per[key][1] += x[0]; per[key][2] += y[0]
+                tot += np.array([1, x[0], y[0], x[0] and not y[0], y[0] and not x[0], x[1], x[2], x[3], 0])
+        o, h = per.get("ordinary", [0, 0, 0]), per.get("held", [0, 0, 0])
+        print(f"{run} & {tau:g} & {o[1]} & {o[2]} & {h[1]} & {h[2]} & {tot[1]} & {tot[2]} \\\\   % validation {nv[tau]}/{len(v[tau])} at the chosen threshold ("
+              + ", ".join(f"{t:g}: {nv[t]}" for t in taus if abs(t) <= 2) + f"); ordinary {o[1]}/{o[0]} against the model's {o[2]}, held-out rules {h[1]}/{h[0]} against {h[2]}; "
+              f"all {tot[1]}/{tot[0]} against {tot[2]}: only the rule {tot[3]}, only the model {tot[4]}, exact McNemar p = {mcnemar(int(tot[3]), int(tot[4])):.4f}; "
+              f"the rule: early stop {tot[5]}, no last stop {tot[6]}, pick of an object that stays {tot[7]}")
+
+
+def sortstaygain(*runs, splits=("test", "test2", "test3", "held"), val="val"):
+    """The gate of the stay pointer multiplied by a gain at evaluation (<run>/staygain.json of icl.eval_stay_gain; 1 is
+    the model as trained). The gain is the one with the most validation episodes right (ties: the one nearest to 1).
+    One row per run: the gain, the episodes right on the ordinary splits and with held-out rules at gain 1 and at the
+    chosen gain, the exact McNemar test over all, the episodes with an early stop and without the last stop at both."""
+    for run in runs:
+        d = load(R / run / "staygain.json")
+        if d is None: print(f"% {run}: no staygain.json"); continue
+        gains = [f"{g:g}" for g in d["gains"]]; S = d["splits"]
+        nv = {g: sum(e[0] for e in S[val][g].values()) for g in gains}; g = max(gains, key=lambda x: (nv[x], -abs(float(x) - 1)))
+        def tally(gg):
+            t = {"ordinary": [0, 0], "held": [0, 0]}; e = l = 0
+            for sp in splits:
+                for i, x in S[sp][gg].items():
+                    k = "held" if sp == "held" else "ordinary"; t[k][0] += 1; t[k][1] += x[0]; e += x[1]; l += x[2]
+            return t, e, l
+        t1, e1, l1 = tally("1"); tg, eg, lg = tally(g)
+        b = sum(S[sp][g][i][0] and not S[sp]["1"][i][0] for sp in splits for i in S[sp][g]); c = sum(S[sp]["1"][i][0] and not S[sp][g][i][0] for sp in splits for i in S[sp][g])
+        n = t1["ordinary"][0] + t1["held"][0]
+        print(f"{run} & {g} & {t1['ordinary'][1]} & {tg['ordinary'][1]} & {t1['held'][1]} & {tg['held'][1]} & {t1['ordinary'][1] + t1['held'][1]} & {tg['ordinary'][1] + tg['held'][1]} \\\\   % validation by gain: "
+              + ", ".join(f"{x}: {nv[x]}/{len(S[val][x])}" for x in gains) + f"; evaluation splits by gain (ordinary + held-out rules): "
+              + ", ".join(f"{x}: {tally(x)[0]['ordinary'][1]} + {tally(x)[0]['held'][1]}" for x in gains)
+              + f"; gain {g} against 1 over the {n} episodes: gained {b}, lost {c}, exact McNemar p = {mcnemar(int(b), int(c)):.4f}; early stops {e1} -> {eg}, missing stops {l1} -> {lg}")
+    # one gain for all runs given: the most validation episodes right summed over the runs (ties: the one nearest to 1)
+    D = [(run, load(R / run / "staygain.json")) for run in runs]; D = [(run, d) for run, d in D if d is not None]
+    if len(D) > 1:
+        gains = [f"{g:g}" for g in D[0][1]["gains"]]
+        nv = {g: sum(sum(e[0] for e in d["splits"][val][g].values()) for _, d in D) for g in gains}; nval = sum(len(d["splits"][val]["1"]) for _, d in D)
+        g = max(gains, key=lambda x: (nv[x], -abs(float(x) - 1)))
+        print(f"% one gain for the {len(D)} runs: validation episodes right by gain " + ", ".join(f"{x}: {nv[x]}" for x in gains) + f" of {nval}; chosen {g}")
+        for run, d in D:
+            S = d["splits"]; a = [S[sp]["1"][i][0] for sp in splits for i in S[sp]["1"]]; b_ = [S[sp][g][i][0] for sp in splits for i in S[sp]["1"]]
+            ga, lo = sum(y and not x for x, y in zip(a, b_)), sum(x and not y for x, y in zip(a, b_))
+            held = (sum(S["held"]["1"][i][0] for i in S["held"]["1"]), sum(S["held"][g][i][0] for i in S["held"]["1"])) if "held" in splits else (0, 0)
+            print(f"%   {run}: {sum(a)} -> {sum(b_)} of {len(a)} (held-out rules {held[0]} -> {held[1]}); gained {ga}, lost {lo}, exact McNemar p = {mcnemar(int(ga), int(lo)):.4f}; "
+                  f"early stops {sum(S[sp]['1'][i][1] for sp in splits for i in S[sp]['1'])} -> {sum(S[sp][g][i][1] for sp in splits for i in S[sp][g])}, "
+                  f"missing stops {sum(S[sp]['1'][i][2] for sp in splits for i in S[sp]['1'])} -> {sum(S[sp][g][i][2] for sp in splits for i in S[sp][g])}")
+
+
 def mcnemar(b, c):
     """Exact two-sided McNemar test from the two discordant counts."""
     from math import comb
@@ -1200,4 +1341,5 @@ if __name__ == "__main__":
      "sortclosedcount": lambda: sortclosedcount(*sys.argv[2:]), "sortstopwhy": lambda: sortstopwhy(*sys.argv[2:]),
      "sortnew": lambda: sortnew(*sys.argv[2:]), "sortcompare": lambda: sortcompare(*sys.argv[2:]),
      "sortstaycheck": lambda: sortstaycheck(*sys.argv[2:]), "sorthalfpick": lambda: sorthalfpick(*sys.argv[2:]),
-     "sorttypematch": lambda: sorttypematch(*sys.argv[2:]), "sortabstain": lambda: sortabstain(*sys.argv[2:])}[sys.argv[1]]()
+     "sorttypematch": lambda: sorttypematch(*sys.argv[2:]), "sortabstain": lambda: sortabstain(*sys.argv[2:]),
+     "sortallfail": lambda: sortallfail(*sys.argv[2:]), "sortdiffrule": lambda: sortdiffrule(*sys.argv[2:]), "sortstaygain": lambda: sortstaygain(*sys.argv[2:])}[sys.argv[1]]()

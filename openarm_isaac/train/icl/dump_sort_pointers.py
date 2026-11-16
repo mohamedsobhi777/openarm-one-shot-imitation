@@ -28,7 +28,7 @@ def main():
                          demo_pointer=cfg.get("demo_pointer", False), goal_given_pick=cfg.get("goal_given_pick", False), dest_pointer=cfg.get("dest_pointer", False),
                          joint_stop=cfg.get("joint_stop", False), app_context=cfg.get("app_context", False),
                          local_pick=cfg.get("local_pick", False), stay_pointer=cfg.get("stay_pointer", False),
-                         type_match=cfg.get("type_match", False))
+                         type_match=cfg.get("type_match", False), stay_gain=cfg.get("stay_gain", 1.0))
     model.load_state_dict(ck["model"]); model.eval()
     g = ds.grid
     pairs = list(range(len(ds.pairs))) if pairs == ["all"] else [int(x) for x in pairs]

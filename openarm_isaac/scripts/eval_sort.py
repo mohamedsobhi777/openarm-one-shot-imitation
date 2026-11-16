@@ -16,7 +16,7 @@ key frames are rendered with the arm back home after every step, instead of tele
 slots; the verdict of the demonstration itself is recorded. Run it together with informative: the two modes then
 use the same demonstration and execution tasks, so the pairs differ only in how the demonstration was produced).
 
-Usage: run_isaac.sh scripts/eval_sort.py <checkpoint> <n_episodes> [seed] [--modes a,b] [--out file.json] [--abstain-no-step]
+Usage: run_isaac.sh scripts/eval_sort.py <checkpoint> <n_episodes> [seed] [--modes a,b] [--out file.json] [--abstain-no-step] [--stay-gain g]
 """
 import json, sys, time
 from pathlib import Path
@@ -51,9 +51,11 @@ model = SortICLModel(in_dim=enc.dim, d=cfg["d"], grids={c: ck["grids"][c] for c 
                      demo_pointer=cfg.get("demo_pointer", False), goal_given_pick=cfg.get("goal_given_pick", False), dest_pointer=cfg.get("dest_pointer", False),
                      joint_stop=cfg.get("joint_stop", False), app_context=cfg.get("app_context", False),
                      local_pick=cfg.get("local_pick", False), stay_pointer=cfg.get("stay_pointer", False),
-                     type_match=cfg.get("type_match", False)).cuda()
+                     type_match=cfg.get("type_match", False), stay_gain=cfg.get("stay_gain", 1.0)).cuda()
 model.load_state_dict(ck["model"]); model.eval()
 model.abstain_no_step = "--abstain-no-step" in sys.argv   # a demonstration without a step makes the model stop (a rule, see sort_model)
+if "--stay-gain" in sys.argv:   # gate of the stay pointer multiplied by this at evaluation (default: as trained)
+    model.stay_gain = float(sys.argv[sys.argv.index("--stay-gain") + 1])
 grid = ck["grids"]["overhead"]; ppx = CAM.res / grid
 
 
@@ -143,7 +145,7 @@ PARTIAL = OUT_FILE.with_name(OUT_FILE.stem + ".partial.json")   # rewritten afte
 
 def save(path, summary=None):
     """Write the results so far (atomic). If the disk refuses, fall back to /dev/shm and say so; never stop the run."""
-    doc = json.dumps({"checkpoint": str(CKPT), "seed": SEED, "abstain_no_step": bool(model.abstain_no_step), "summary": summary, "episodes": results}, indent=1)
+    doc = json.dumps({"checkpoint": str(CKPT), "seed": SEED, "abstain_no_step": bool(model.abstain_no_step), "stay_gain": float(model.stay_gain), "summary": summary, "episodes": results}, indent=1)
     try:
         tmp = path.with_name(path.name + ".tmp"); tmp.write_text(doc); tmp.replace(path)
         return path

@@ -53,7 +53,7 @@ def main():
     model = SortICLModel(in_dim=ds.meta["dim"], d=cfg["d"], grids={c: ck["grids"][c] for c in cams}, n_cross=cfg["n_cross"], n_spatial=cfg["n_spatial"],
                          demo_pointer=True, goal_given_pick=cfg.get("goal_given_pick", False), dest_pointer=cfg.get("dest_pointer", False),
                          joint_stop=cfg.get("joint_stop", False), app_context=cfg.get("app_context", False),
-                         local_pick=cfg.get("local_pick", False), stay_pointer=cfg.get("stay_pointer", False), type_match=True).to(dev)
+                         local_pick=cfg.get("local_pick", False), stay_pointer=cfg.get("stay_pointer", False), type_match=True, stay_gain=cfg.get("stay_gain", 1.0)).to(dev)
     missing = model.load_state_dict(ck["model"], strict=False)
     assert set(missing.missing_keys) <= {"tm_scale", "tm_bias"} and not missing.unexpected_keys, missing
     model.eval()

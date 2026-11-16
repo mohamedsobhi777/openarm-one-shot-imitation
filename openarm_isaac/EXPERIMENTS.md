@@ -44,7 +44,8 @@ matches one of them better than any moved object loses pick evidence), `--balanc
 stopping and going on weigh the same for every pair of counts), `--type-match` (T, a loss that trains the match
 directly on pairs of objects labelled same type or not; the forward pass that decides is unchanged), `--nodemo-aug p`
 (with probability p a training sample is shown a demonstration without a step, one frame only, and the label is to
-stop), `--local-pick` (L, a diagnostic), and `--max-pairs N` for the data-size runs. `data/sort_train3k` is the training set extended to 3000 pairs (2146 with seen rules).
+stop), `--stay-gain g` (the gate of the stay pointer multiplied by g; 1 in all runs of the report unless stated),
+`--local-pick` (L, a diagnostic), and `--max-pairs N` for the data-size runs. `data/sort_train3k` is the training set extended to 3000 pairs (2146 with seen rules).
 The training runs of the report were executed on Colab GPUs: `[TRAIN=sort_train3k] train/colab_sort_queue3.sh
 <jobs file>` on the VM (the job files `train/colab_sort_jobs_*.txt` hold the exact options of every run),
 `colab_sync.sh` on the laptop to copy the outputs and release the runtime when the queue has ended. The runs with
@@ -170,6 +171,19 @@ Every number below is traceable to a log or metrics file in this repository; the
   of the 115 objects of the 30 scenes (33 with the stay pointer alone, 11 for the last model). With the rule
   `--abstain-no-step` it stops in every first frame without a demonstration offline; `isaac_abstain.sh <checkpoint>`
   runs the two controls without a step with that rule in closed loop.
+- What the models with the loss on the match still get wrong (`figs/tables.py sortallfail`, `sortstaygain`,
+  `sortdiffrule`; `figs/probe_read_vs_runs.py`). The four runs fail much the same episodes: 527 of the 600 are right
+  in all four and 18 wrong in all four; in 16 of these every run goes on after the last object and in 15 all pick
+  the same object, a half match whose type the demonstration left on the table. The linear read of colour and size
+  gets 591 of the 600 pairs right and 17 of these 18. In about four of five final frames in which a run goes on, the
+  picked object matches a left demonstration object better than any moved one: the comparison is right and the
+  gate, which then subtracts only the difference of the two matches, leaves the pick above the stop. On the same
+  weights, the gate multiplied by 2 at evaluation (`icl.eval_stay_gain`, gain chosen on validation over the four
+  runs) gives 566, 570, 571 and 559 of 600 against 557, 559, 562 and 558 (models with the stay pointer alone: 545,
+  552 and 551 against 516, 542 and 544), and a decision on the difference of the two matches alone (objects'
+  patches from the records, threshold per run on validation, bin not judged) 569, 570, 573 and 574, with 144 or 145
+  of the 150 held-out-rule episodes against 136 to 138. `--stay-gain g` sets the factor in training
+  (`icl.train_sort`) or at evaluation (`icl.eval_sort_ckpt`, `scripts/eval_sort.py`).
 - A demonstration without a step. Without a demonstration the models with the stay pointer act (they pick an object
   in 516 to 600 of the 600 first frames, the last model in 154 and 106). `--abstain-no-step` of `icl.eval_sort_ckpt` and
   `scripts/eval_sort.py` sets the match of a demonstration without a step to that of an empty set, so nothing is

@@ -48,6 +48,12 @@ Options (added after the plain model stalled at picking any unsorted object, as 
   last object are objects of the other size, orange beside yellow and objects that share one feature with each of
   two moved objects, while a linear read of the frozen tokens tells all of them apart; the match was trained only
   through the pick and stop losses.
+- stay_gain (with stay_pointer; default 1): the gate of the stay pointer, log sigmoid(match with the moved objects
+  minus match with the left objects), is multiplied by this before it is added to the pick evidence. Reason
+  (decision dumps of the models with stay_pointer and type_match): in about four of five final frames in which
+  they go on, the picked object matches a left demonstration object better than any moved one, and the gate, which
+  for a left object then subtracts only the difference of the two matches, leaves the pick above the stop. A larger
+  gain can be set at evaluation (eval scripts: --stay-gain) or used in training (train_sort --stay-gain).
 - abstain_no_step (an attribute set after loading, not a training option; eval scripts: --abstain-no-step): with a
   demonstration that shows no step, the match is the log-sum-exp over no steps, minus infinity, instead of 0, so no
   patch is picked and the model stops. This is a rule, not something learned: training has no demonstration without
@@ -88,7 +94,7 @@ class MaskedBlock(nn.Module):
 class SortICLModel(nn.Module):
     def __init__(self, in_dim=384, d=256, heads=8, n_spatial=2, n_cross=4, grids=None, n_frame_types=6, drop=0.1,
                  demo_pointer=False, goal_given_pick=False, dest_pointer=False, joint_stop=False, app_context=False,
-                 local_pick=False, stay_pointer=False, type_match=False):
+                 local_pick=False, stay_pointer=False, type_match=False, stay_gain=1.0):
         super().__init__()
         assert demo_pointer or not dest_pointer, "dest_pointer uses the match scores of demo_pointer"
         assert demo_pointer or not app_context, "app_context changes the appearance embedding of demo_pointer"
@@ -96,6 +102,7 @@ class SortICLModel(nn.Module):
         assert demo_pointer or not stay_pointer, "stay_pointer compares with the match scores of demo_pointer"
         assert demo_pointer or not type_match, "type_match trains the match projections of demo_pointer"
         self.type_match = type_match
+        self.stay_gain = stay_gain     # multiplies the gate of the stay pointer (1: the gate as first defined)
         self.abstain_no_step = False   # set after loading: a demonstration without a step then makes the model stop
         self.demo_pointer, self.goal_given_pick, self.dest_pointer, self.scale = demo_pointer, goal_given_pick, dest_pointer, d ** -0.5
         self.joint_stop, self.app_context, self.local_pick, self.stay_pointer = joint_stop, app_context, local_pick, stay_pointer
@@ -196,7 +203,7 @@ class SortICLModel(nn.Module):
                 ms = torch.einsum("btd,bud->btu", qm, self.match_k(app_demo[rows, last])).float() * self.scale
                 stay = torch.logsumexp(ms + F.logsigmoid(sp.float())[:, None, :], -1)   # best match with an object that stayed
                 out["sptr_logits"] = sp; out["stay_match"] = stay; out["move_match"] = match   # both matches, before the gate
-                match = match + torch.where(any_step, F.logsigmoid(match - stay), torch.zeros_like(match))
+                match = match + torch.where(any_step, self.stay_gain * F.logsigmoid(match - stay), torch.zeros_like(match))
             pick_logits = pick_logits + match.to(pick_logits.dtype)
             out["dptr_logits"] = ptr
             if self.type_match:   # every query patch against every patch of the first demo frame (all objects on the table); loss only
