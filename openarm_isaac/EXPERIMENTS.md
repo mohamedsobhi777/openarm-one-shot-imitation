@@ -156,7 +156,12 @@ Every number below is traceable to a log or metrics file in this repository; the
   three ordinary splits right against 395 without it (held-out rules: 136 against 122 of 150; 48 episodes gained and 8
   lost, p < 0.001), which is level with or above the stay pointer on twice the pairs (557 against 542 and 544 of 600).
   Episodes without the last stop fall from 66 to 31, and the stop errors no longer follow the two counts (rank
-  correlations -0.49 and -0.26 against 0.89 and -0.83). One seed so far.
+  correlations -0.49 and -0.26 against 0.89 and -0.83). On the 2146 pairs (`sort_m8_3k_s0`): 424 of 450 and 138 of
+  150 with held-out rules, against 410 and 413 and 132 and 131 for the two seeds without the loss (562 against 542
+  and 544 of 600; p = 0.001 and 0.004); with the loss the doubled data adds little (562 against 557). In closed loop
+  the model trained on the 1082 pairs completes 42 of the 50 episodes (37 without the loss, 7 episodes gained and 2
+  lost, p = 0.18; scripted ceiling 46), and the robot moves exactly the objects the rule sorts in 45 of 50. One seed
+  at each size so far.
 - A demonstration without a step. Without a demonstration the models with the stay pointer act (they pick an object
   in 516 to 600 of the 600 first frames, the last model in 154 and 106). `--abstain-no-step` of `icl.eval_sort_ckpt` and
   `scripts/eval_sort.py` sets the match of a demonstration without a step to that of an empty set, so nothing is
