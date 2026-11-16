@@ -149,8 +149,18 @@ Every number below is traceable to a log or metrics file in this repository; the
   episodes right on the three ordinary splits from 361 to 395 of 450 with the 1082 pairs and from 383 to 410 with the
   2146 (0.88 and 0.91; one seed each). It marks every left object and removes most wrong picks and early stops; the
   model still goes on where a half match looks to the embedding almost as much like the moved type as like its own.
+- What is still picked after the last object (`figs/tables.py sorthalfpick test,test2,test3,held <runs>`, from the
+  decision dumps `runs/<run>/pointers_<split>.json`): almost never an object that shares nothing with a moved one,
+  0.04 to 0.06 of those of the same size and another colour (orange beside yellow: 0.20 to 0.25), 0.10 to 0.17 of
+  those of the same colour and the other size, 0.19 to 0.29 of those that share the colour with one moved object and
+  the size with another. The frozen tokens are not the limit (`figs/probe_appearance.py`, numpy on the cached
+  tokens): a linear read of the token at an object's centre and its eight neighbours gets the colour of 0.997 and the
+  size of 0.999 of the test objects, and a rule that gives every object the outcome of the moved demonstration object
+  of its read type is right for every object in 147 of 150 test pairs (the best model: 135 episodes).
 - Closed-loop sorting (`scripts/eval_sort.py`, 50 episodes, scripted ceiling 46): 22 completed with P + G (13 with an
-  object in the wrong bin), 29 with D + R (no wrong bin), and 35 with all six changes. Rule switch, the same scene executed under two demonstrated
+  object in the wrong bin), 29 with D + R (no wrong bin), 35 with all six changes, and 38 with the pointer to the
+  left objects as well (trained on the 2146 pairs; 5 episodes gained and 2 lost against the 35, which 50 episodes do
+  not tell apart). Rule switch, the same scene executed under two demonstrated
   rules: both executions right in 7, 12 and 24 of 50 pairs for the three models; the last model completes nothing
   without a demonstration (0 of 30).
 - A demonstration that the scripted expert really executed under physics serves at least as well as a rendered
