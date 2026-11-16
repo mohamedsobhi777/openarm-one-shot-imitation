@@ -40,6 +40,19 @@ Options (added after the plain model stalled at picking any unsorted object, as 
   object almost only where an object that must stay shares its colour or its size with a moved demonstration
   object (0.02 of the final frames without such an object, 0.24 with two or more); an object of exactly that type
   is always among those the demonstration left, and nothing in the pick compared the two.
+- type_match (needs demo_pointer): the two projections of the match are also trained directly on pairs of objects,
+  one in the query frame and one in the first demonstration frame, with the generator's label "same colour and
+  size" (loss_fn: a binary term on every pair through a learned scale and bias, and a ranking term that puts the
+  demonstration objects of the query object's type first). Nothing changes in the forward pass that decides. Reason
+  (tables.py sorthalfpick, figs/probe_appearance.py): what the models with the stay pointer still pick after the
+  last object are objects of the other size, orange beside yellow and objects that share one feature with each of
+  two moved objects, while a linear read of the frozen tokens tells all of them apart; the match was trained only
+  through the pick and stop losses.
+- abstain_no_step (an attribute set after loading, not a training option; eval scripts: --abstain-no-step): with a
+  demonstration that shows no step, the match is the log-sum-exp over no steps, minus infinity, instead of 0, so no
+  patch is picked and the model stops. This is a rule, not something learned: training has no demonstration without
+  a step. Reason: without a demonstration the models with stay_pointer move one object (5 of 30 closed-loop
+  episodes completed, 28 to 42 of 600 right offline), the others almost never.
 """
 from __future__ import annotations
 
@@ -75,12 +88,15 @@ class MaskedBlock(nn.Module):
 class SortICLModel(nn.Module):
     def __init__(self, in_dim=384, d=256, heads=8, n_spatial=2, n_cross=4, grids=None, n_frame_types=6, drop=0.1,
                  demo_pointer=False, goal_given_pick=False, dest_pointer=False, joint_stop=False, app_context=False,
-                 local_pick=False, stay_pointer=False):
+                 local_pick=False, stay_pointer=False, type_match=False):
         super().__init__()
         assert demo_pointer or not dest_pointer, "dest_pointer uses the match scores of demo_pointer"
         assert demo_pointer or not app_context, "app_context changes the appearance embedding of demo_pointer"
         assert (demo_pointer and joint_stop) or not local_pick, "local_pick reads the pick and the stop from the match scores"
         assert demo_pointer or not stay_pointer, "stay_pointer compares with the match scores of demo_pointer"
+        assert demo_pointer or not type_match, "type_match trains the match projections of demo_pointer"
+        self.type_match = type_match
+        self.abstain_no_step = False   # set after loading: a demonstration without a step then makes the model stop
         self.demo_pointer, self.goal_given_pick, self.dest_pointer, self.scale = demo_pointer, goal_given_pick, dest_pointer, d ** -0.5
         self.joint_stop, self.app_context, self.local_pick, self.stay_pointer = joint_stop, app_context, local_pick, stay_pointer
         grids = grids or {"overhead": 16, "wrist_left": 8, "wrist_right": 8}
@@ -107,6 +123,8 @@ class SortICLModel(nn.Module):
             if stay_pointer:
                 self.sptr = nn.Linear(d, 1)
                 nn.init.constant_(self.sptr.bias, -5.0)   # few patches hold an object that stayed: the gate starts near log(1/2) everywhere
+            if type_match:
+                self.tm_scale = nn.Parameter(torch.ones(())); self.tm_bias = nn.Parameter(torch.zeros(()))   # score -> "same type" logit
         if local_pick:
             self.pick_local = nn.Sequential(nn.LayerNorm(in_dim), nn.Linear(in_dim, 1))   # what the patch itself shows
             self.pick_pos = nn.Parameter(torch.zeros(grids["overhead"] ** 2))               # where it is (fixed camera, fixed bins)
@@ -171,7 +189,7 @@ class SortICLModel(nn.Module):
             has_step = torch.cat([valid[:, 1:Fd], torch.zeros_like(valid[:, :1])], 1)   # frame f precedes a step iff frame f+1 is a demo frame
             m = m.masked_fill(~has_step[:, None, :], -1e4)
             any_step = has_step.any(-1, keepdim=True)
-            match = torch.where(any_step, torch.logsumexp(m, -1), torch.zeros_like(m[..., 0]))
+            match = torch.where(any_step, torch.logsumexp(m, -1), torch.full_like(m[..., 0], -1e4 if self.abstain_no_step else 0.0))
             if self.stay_pointer:
                 last = valid[:, :Fd].long().sum(1).clamp(min=1) - 1                # the demo frame after the last step
                 sp = self.sptr(demo_n[rows, last]).squeeze(-1)                     # (B, n_ext): an object the demonstration left is here
@@ -181,6 +199,9 @@ class SortICLModel(nn.Module):
                 match = match + torch.where(any_step, F.logsigmoid(match - stay), torch.zeros_like(match))
             pick_logits = pick_logits + match.to(pick_logits.dtype)
             out["dptr_logits"] = ptr
+            if self.type_match:   # every query patch against every patch of the first demo frame (all objects on the table); loss only
+                out["type_match"] = torch.einsum("btd,bud->btu", qm, self.match_k(app_demo[:, 0])).float() * self.scale
+                out["tm_scale"] = self.tm_scale; out["tm_bias"] = self.tm_bias
         goal_logits = self.goal_logit(ext).squeeze(-1)
         idx = pick_logits.argmax(-1) if pick_idx is None else pick_idx
         if self.goal_given_pick:
@@ -234,4 +255,14 @@ def loss_fn(out, batch, ptr_weight: float = 1.0):
         hs = batch["has_stay"]
         l_stay = F.binary_cross_entropy_with_logits(out["sptr_logits"][hs], batch["stay_mask"][hs], pos_weight=out["sptr_logits"].new_tensor(STAY_POS_WEIGHT))
         loss = loss + ptr_weight * l_stay; parts["demo_stay"] = l_stay.item()
+    if "type_match" in out and "tm_same" in batch and batch["tm_qmask"].any():            # auxiliary: same type or not, for pairs of objects
+        s = out["type_match"]; rows = torch.arange(s.shape[0], device=s.device)[:, None, None]
+        sc = s[rows, batch["tm_q"][:, :, None], batch["tm_d"][:, None, :]]                 # (B, O, O): query object against demo object
+        pair = batch["tm_qmask"][:, :, None] & batch["tm_dmask"][:, None, :]; same = batch["tm_same"]
+        l_tm = F.binary_cross_entropy_with_logits(out["tm_scale"] * sc[pair] + out["tm_bias"], same[pair])
+        pos = same.sum(-1); use = batch["tm_qmask"] & (pos > 0)                             # query objects whose type the demonstration shows
+        if use.any():   # the demo objects of its type before every other demo object
+            logp = F.log_softmax(sc.masked_fill(~batch["tm_dmask"][:, None, :], -1e4), -1)
+            l_tm = l_tm + (-(same * logp).sum(-1)[use] / pos[use]).mean()
+        loss = loss + ptr_weight * l_tm; parts["type_match"] = l_tm.item()
     return loss, parts

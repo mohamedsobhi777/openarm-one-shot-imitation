@@ -17,6 +17,7 @@ from PIL import Image
 from .camera import CAM, TABLE_Z
 
 MAX_DEMO_FRAMES = 5          # demo start + up to 4 steps
+MAX_OBJECTS = 8        # objects per scene in the type-match labels (the generator makes 2 to 7)
 QUERY_ID = MAX_DEMO_FRAMES   # frame-type id of the query frame
 N_FRAME_TYPES = MAX_DEMO_FRAMES + 1
 HEIGHTS = {"short": 0.05, "tall": 0.07, "cylinder": 0.05}   # layout.CYL_HEIGHT, CYL_TALL_HEIGHT (tall became 7 cm)
@@ -95,10 +96,15 @@ class SortStepDataset(torch.utils.data.Dataset):
     that rule's bin is the goal, and if that rule sorts nothing more the label is to stop. The same frame then
     carries different labels under different demonstrations, so the scene alone cannot predict the decision.
     stay_labels=True: every sample also carries the patches of the objects its demonstration leaves on the table
-    (stay_mask, for SortICLModel(stay_pointer=True)); without it the mask is empty and has_stay is False."""
+    (stay_mask, for SortICLModel(stay_pointer=True)); without it the mask is empty and has_stay is False.
+    type_labels=True: every sample also carries the patch of every object still on the table in the query frame, the
+    patch of every object in the first frame of its demonstration, and for every such pair whether the two have the
+    same colour and size (tm_q, tm_d, tm_qmask, tm_dmask, tm_same; for SortICLModel(type_match=True)). Without it the
+    masks are empty."""
 
     def __init__(self, root: str | Path, split: str = "all", cams=("overhead", "wrist_left", "wrist_right"), max_pairs: int | None = None,
-                 repair: bool = False, demo_scenes: bool = False, rule_aug: float = 0.0, stay_labels: bool = False):
+                 repair: bool = False, demo_scenes: bool = False, rule_aug: float = 0.0, stay_labels: bool = False,
+                 type_labels: bool = False):
         self.root = Path(root)
         self.pairs = [json.loads(l) for l in open(self.root / "index.jsonl")]
         self.meta = json.loads((self.root / "tokens" / "meta.json").read_text())
@@ -146,7 +152,8 @@ class SortStepDataset(torch.utils.data.Dataset):
                             pools[j].append(int(d))                      # agrees on the moved objects, so differs on the rest
                     for j, pool in enumerate(pools):
                         self.aug_pool[(int(i), h, j)] = pool
-        if rule_aug > 0 or stay_labels:
+        self.type_labels = type_labels
+        if rule_aug > 0 or stay_labels or type_labels:
             # pixel of every object in the first frame of every scene (mask centroid, projected centre as fallback)
             ocache = self.root / "tokens" / "labels_sort_objects.json"
             if ocache.exists():
@@ -250,7 +257,24 @@ class SortStepDataset(torch.utils.data.Dataset):
             for nm, o in self.pairs[d]["demo"]["objects"].items():
                 if o["outcome"] == "leave":
                     stay[self.px_to_label(np.asarray(dpx[nm]))[0]] = 1.0
+        # pairs of objects for the type-match loss: on the table in the query frame (objects not yet moved are where they
+        # were in the first frame) against the first frame of the demonstration
+        tq = np.zeros(MAX_OBJECTS, np.int64); td = np.zeros(MAX_OBJECTS, np.int64)
+        tqm = np.zeros(MAX_OBJECTS, bool); tdm = np.zeros(MAX_OBJECTS, bool); same = np.zeros((MAX_OBJECTS, MAX_OBJECTS), np.float32)
+        if self.type_labels:
+            qpx = self.obj_px[(str(i), half)]; dpx = self.obj_px[(str(d), "demo")]; dob = self.pairs[d]["demo"]["objects"]
+            qn = [nm for nm in ex["objects"] if nm not in ex["order"][:j]][:MAX_OBJECTS]; dn = list(dob)[:MAX_OBJECTS]
+            for a_, nm in enumerate(qn):
+                tq[a_] = self.px_to_label(np.asarray(qpx[nm]))[0]; tqm[a_] = True
+            for b_, nm in enumerate(dn):
+                td[b_] = self.px_to_label(np.asarray(dpx[nm]))[0]; tdm[b_] = True
+            for a_, nm in enumerate(qn):
+                o = ex["objects"][nm]
+                for b_, dm_ in enumerate(dn):
+                    same[a_, b_] = float(o["colour"] == dob[dm_]["colour"] and o["kind"] == dob[dm_]["kind"])
         return {"tokens": tokens, "frame_ids": ids, "valid": valid, "stop": float(stop), "dptr_idx": torch.from_numpy(dptr),
+                "tm_q": torch.from_numpy(tq), "tm_d": torch.from_numpy(td), "tm_qmask": torch.from_numpy(tqm), "tm_dmask": torch.from_numpy(tdm),
+                "tm_same": torch.from_numpy(same),
                 "gdst_idx": torch.from_numpy(gdst), "aug": aug is not None, "stay_mask": torch.from_numpy(stay), "has_stay": self.stay_labels,
                 "pick_idx": pick_idx, "pick_off": torch.from_numpy(pick_off), "goal_idx": goal_idx, "goal_off": torch.from_numpy(goal_off),
                 "pick_px": torch.from_numpy(np.asarray(pick_px, np.float32)), "goal_px": torch.from_numpy(np.asarray(goal_px, np.float32)),

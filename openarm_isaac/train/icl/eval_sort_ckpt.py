@@ -84,6 +84,7 @@ def first_frame_preds(model, ds, dev):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ckpt"); ap.add_argument("data_dir"); ap.add_argument("--name", default="test"); ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--abstain-no-step", action="store_true", help="a demonstration without a step makes the model stop (SortICLModel.abstain_no_step)")
     a = ap.parse_args()
     dev = "cuda"
     ck = torch.load(a.ckpt, map_location=dev, weights_only=False)
@@ -93,9 +94,10 @@ def main():
                          n_spatial=cfg["n_spatial"],
                      demo_pointer=cfg.get("demo_pointer", False), goal_given_pick=cfg.get("goal_given_pick", False), dest_pointer=cfg.get("dest_pointer", False),
                      joint_stop=cfg.get("joint_stop", False), app_context=cfg.get("app_context", False),
-                     local_pick=cfg.get("local_pick", False), stay_pointer=cfg.get("stay_pointer", False)).to(dev)
-    model.load_state_dict(ck["model"])
-    res = {"ckpt": str(a.ckpt), "step": ck["step"], "data": a.data_dir}
+                     local_pick=cfg.get("local_pick", False), stay_pointer=cfg.get("stay_pointer", False),
+                     type_match=cfg.get("type_match", False)).to(dev)
+    model.load_state_dict(ck["model"]); model.abstain_no_step = a.abstain_no_step
+    res = {"ckpt": str(a.ckpt), "step": ck["step"], "data": a.data_dir, "abstain_no_step": a.abstain_no_step}
     res["informative"], rows = evaluate(model, ds, dev)
     res["no_demo"], _ = evaluate(model, NoDemo(a.data_dir, split="all", cams=cams), dev)
 

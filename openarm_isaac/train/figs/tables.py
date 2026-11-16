@@ -13,7 +13,8 @@ sortprior <split,split> <runs> (stop errors beside the share of stop labels per 
 sortphysdemo [run] (sorting: rendered against executed demonstration), sortevidence <split,split> <runs> (stop head against pick evidence),
 sortclosedcount [runs] (closed-loop sorting failures by demonstration steps against objects to sort),
 sortstopwhy <split,split> <runs> (missing stops by half-matching objects, early stops by second object of a type),
-sortnew <run[,run]> ... (later sorting variants on the four splits), sortcompare <run a> <run b> [split,split] (two runs on the same episodes)."""
+sortnew <run[,run]> ... (later sorting variants on the four splits), sortcompare <run a> <run b> [split,split] (two runs on the same episodes),
+sorttypematch <split,split> <runs> (does the match rank a demonstration object of the object's own type first)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -1094,6 +1095,33 @@ def sortsize(*runs):
               + (f"; three test splits {sum(k3)}/450" if len(k3) == 3 else ""))
 
 
+def sorttypematch(split="test,test2,test3,held", *runs):
+    """Does the match tell the object types apart (icl.eval_type_match -> runs/<run>/typematch_<split>.json)? One row
+    per run over the given splits: execution objects, the share whose best-scoring demonstration object has their
+    colour and size (all, and those with a demonstration object that shares only the colour or only the size), and the
+    probability that a same-type pair scores above a pair that shares the colour only, the size only, orange beside
+    yellow at equal size, nothing."""
+    from math import comb
+    splits = split.split(","); kinds = ("colour_only", "size_only", "orange_yellow", "none"); wrong = {}
+    def auc(pos, neg):
+        pos, neg = np.asarray(pos, float), np.asarray(neg, float)
+        allv = np.concatenate([pos, neg]); _, inv, cnt = np.unique(allv, return_inverse=True, return_counts=True)
+        rank = (np.cumsum(cnt) - (cnt - 1) / 2)[inv]
+        return float((rank[: len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
+    for r in runs:
+        d = [load(R / r / f"typematch_{sp}.json") for sp in splits]
+        if any(x is None for x in d):
+            print(f"% {r}: typematch files missing for {[sp for sp, x in zip(splits, d) if x is None]}"); continue
+        t = {k: (sum(x["top1"][k]["right"] for x in d), sum(x["top1"][k]["n"] for x in d)) for k in ("all", "with_half_match", "without_half_match")}
+        sc = {k: sum((x["scores"][k] for x in d), []) for k in ("same",) + kinds}
+        a = [auc(sc["same"], sc[k]) for k in kinds]
+        lo, hi = wilson(*t["all"])
+        print(f"{r} & {t['all'][1]} & {f(t['all'][0] / t['all'][1], 3)} & {f(t['with_half_match'][0] / t['with_half_match'][1], 3)} & " + " & ".join(f(x, 3) for x in a) + " \\\\"
+              f"   % best-scoring demo object of the object's type {t['all'][0]}/{t['all'][1]} (Wilson {lo:.3f}-{hi:.3f}), with a half match in the demo "
+              f"{t['with_half_match'][0]}/{t['with_half_match'][1]}, without {t['without_half_match'][0]}/{t['without_half_match'][1]}; pairs: same {len(sc['same'])}, "
+              + ", ".join(f"{k} {len(sc[k])}" for k in kinds) + f"; trained with --type-match: {d[0]['trained_with_type_match']}")
+
+
 def mcnemar(b, c):
     """Exact two-sided McNemar test from the two discordant counts."""
     from math import comb
@@ -1147,4 +1175,5 @@ if __name__ == "__main__":
      "sortphysdemo": lambda: sortphysdemo(*sys.argv[2:]), "sortevidence": lambda: sortevidence(*sys.argv[2:]),
      "sortclosedcount": lambda: sortclosedcount(*sys.argv[2:]), "sortstopwhy": lambda: sortstopwhy(*sys.argv[2:]),
      "sortnew": lambda: sortnew(*sys.argv[2:]), "sortcompare": lambda: sortcompare(*sys.argv[2:]),
-     "sortstaycheck": lambda: sortstaycheck(*sys.argv[2:]), "sorthalfpick": lambda: sorthalfpick(*sys.argv[2:])}[sys.argv[1]]()
+     "sortstaycheck": lambda: sortstaycheck(*sys.argv[2:]), "sorthalfpick": lambda: sorthalfpick(*sys.argv[2:]),
+     "sorttypematch": lambda: sorttypematch(*sys.argv[2:])}[sys.argv[1]]()
