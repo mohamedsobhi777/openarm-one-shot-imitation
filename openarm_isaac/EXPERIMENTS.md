@@ -214,7 +214,9 @@ Every number below is traceable to a log or metrics file in this repository; the
   the model stops in 1722 of 1722 frames in all three cases of `icl.eval_no_step` (no demonstration, final image
   with index 0, final image with its own index), and with a demonstration it gets 417 of 450 and 135 of 150 with
   held-out rules (552 of 600; 9 gained and 14 lost against the model without the option, p = 0.40; 14 and 16
-  against `sort_m10_s0`, p = 0.86). The second seed `sort_m12_s1` is in training.
+  against `sort_m10_s0`, p = 0.86). The second seed `sort_m12_s1` does the same: 1722 of 1722 in all three cases,
+  424 of 450 and 137 of 150 (561 of 600; 15 gained and 13 lost against `sort_m8_s1`, p = 0.85). So the abstention
+  is learned at no measurable cost in two seeds (417 and 424 against 421 and 421 of 450).
 - **The closed-loop frames were not encoded like the training frames (found 2026-11-17).** `gen_sort_dataset.py`
   and `gen_dataset.py` store every frame as a JPEG file of quality 92, and the token caches for training and for
   all offline tests are computed from those files. `scripts/eval_sort.py` and `scripts/eval_policy.py` encoded the
