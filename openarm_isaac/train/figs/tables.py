@@ -1310,6 +1310,36 @@ def sortcontrolmoves(*runs):
                       f"not sorted {sum(x['missed'] for x in v)}; of the {nobj - nsort} that should stay: moved {sum(x['moved_leave'] for x in v)}; toppled {sum(x['toppled'] for x in v)}")
 
 
+def sortsummary(*specs, splits=("test", "test2", "test3", "held")):
+    """One row per sorting model for the overview table: episodes right offline on the three ordinary splits and on
+    the split with held-out rules, episodes completed in closed loop, pairs with both executions right in the rule
+    switch, and the objects that the robot moves in the closed-loop control without a demonstration. A spec is
+    label=offline run[:closed-loop run[:switch run[:controls run]]]; a later run defaults to the one before it, and -
+    marks a stage that was not run (default: the first seeds on the 1082 pairs)."""
+    specs = specs or ("Plain model=sort_m0_s0:-:-:-", "+ P + G=sort_m1_s0", "+ P + G + D + R=sort_m2_s0", "+ P + G + D + R + S + N=sort_m4_s0",
+                      "+ K=sort_m7_s0:sort_m7_s0:-:-", "+ K + T=sort_m8_s0", "+ K + T + A=sort_m10_s0")
+    for spec in specs:
+        label, runs = spec.split("="); runs = runs.split(":")
+        while len(runs) < 4: runs.append(runs[-1])
+        off, closed, switch, ctrl = runs
+        eps = [_sort_eps(off, sp) for sp in splits]
+        if any(e is None for e in eps): print(f"% {label}: offline evaluation of {off} missing"); continue
+        ok = [sum(v[0] for v in e.values()) for e in eps]; n = [len(e) for e in eps]
+        cells = [f(sum(ok[:3]) / sum(n[:3])), f(ok[3] / n[3])]; notes = [f"{off}: ordinary {sum(ok[:3])}/{sum(n[:3])}, held-out rules {ok[3]}/{n[3]}"]
+        d = load(R / closed / "eval_sort_main_seed100.json") if closed != "-" else None
+        if d: e = d["episodes"]["informative"]; k = sum(x["verdict"]["success"] for x in e); cells.append(f"{k}"); notes.append(f"{closed}: closed loop {k}/{len(e)}")
+        else: cells.append("--")
+        d = load(R / switch / "eval_sort_switch_seed400.json") if switch != "-" else None
+        if d: e = d["episodes"]["switch"]; k = sum(x["verdict"]["success"] for x in e); cells.append(f"{k}"); notes.append(f"{switch}: switch {k}/{len(e)}")
+        else: cells.append("--")
+        d = load(R / ctrl / "eval_sort_controls_seed200.json") if ctrl != "-" else None
+        if d and d["episodes"].get("no_demo"):
+            e = d["episodes"]["no_demo"]; mv = sum(len(set(x["moved"])) for x in e); nobj = sum(x["n_objects"] for x in e)
+            cells.append(f"{mv}"); notes.append(f"{ctrl}: without a demonstration {mv}/{nobj} objects moved, {sum(x['verdict']['success'] for x in e)}/{len(e)} completed, nothing moved in {sum(not x['moved'] for x in e)} scenes")
+        else: cells.append("--")
+        print(f"{label} & " + " & ".join(cells) + " \\\\   % " + "; ".join(notes))
+
+
 def mcnemar(b, c):
     """Exact two-sided McNemar test from the two discordant counts."""
     from math import comb
@@ -1366,4 +1396,4 @@ if __name__ == "__main__":
      "sortstaycheck": lambda: sortstaycheck(*sys.argv[2:]), "sorthalfpick": lambda: sorthalfpick(*sys.argv[2:]),
      "sorttypematch": lambda: sorttypematch(*sys.argv[2:]), "sortabstain": lambda: sortabstain(*sys.argv[2:]),
      "sortallfail": lambda: sortallfail(*sys.argv[2:]), "sortdiffrule": lambda: sortdiffrule(*sys.argv[2:]), "sortstaygain": lambda: sortstaygain(*sys.argv[2:]),
-     "sortcontrolmoves": lambda: sortcontrolmoves(*sys.argv[2:])}[sys.argv[1]]()
+     "sortcontrolmoves": lambda: sortcontrolmoves(*sys.argv[2:]), "sortsummary": lambda: sortsummary(*sys.argv[2:])}[sys.argv[1]]()

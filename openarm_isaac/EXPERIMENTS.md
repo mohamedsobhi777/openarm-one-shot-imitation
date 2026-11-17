@@ -188,11 +188,14 @@ Every number below is traceable to a log or metrics file in this repository; the
   specific to the pointer.
 - Abstaining can be learned (`--nodemo-aug 0.1`, run `sort_m10_s0`: stay pointer and loss on the match, 1082 pairs,
   seed 0; a tenth of the training samples are shown a one-frame demonstration without a step and labelled stop).
-  Without a demonstration the model stops in all 1722 frames of the four evaluation splits, and in all 1722 with
-  only the final image of the demonstration (`icl.eval_no_step` -> `<run>/nostep.json`; without the option 21 and 20
-  frames, and a pick in each of the 600 first frames). With a demonstration: 417 of 450 and 137 of 150 with held-out
-  rules, against 421 and 136 without the option (554 against 557 of 600; 11 gained, 14 lost, p = 0.69). The first
-  decision follows a swapped demonstration in 480 of 499 cases. One seed; closed loop queued.
+  Without a demonstration the model stops in all 1722 frames of the four evaluation splits (`icl.eval_no_step` ->
+  `<run>/nostep.json`; without the option 21 frames, and a pick in each of the 600 first frames). What it learns is
+  tied to the frame index: the single frame always has index 0 in these samples, and the model stops in all 1722
+  frames on the final image with index 0 but in only 20 on the final image with the index it has in the full
+  demonstration, which is how the closed-loop control `final_only` passes it. With a demonstration: 417 of 450 and
+  137 of 150 with held-out rules, against 421 and 136 without the option (554 against 557 of 600; 11 gained, 14
+  lost, p = 0.69). The first decision follows a swapped demonstration in 480 of 499 cases. One seed; closed loop
+  queued.
 - What the models with the loss on the match still get wrong (`figs/tables.py sortallfail`, `sortstaygain`,
   `sortdiffrule`; `figs/probe_read_vs_runs.py`). The four runs fail much the same episodes: 527 of the 600 are right
   in all four and 18 wrong in all four; in 16 of these every run goes on after the last object and in 15 all pick
