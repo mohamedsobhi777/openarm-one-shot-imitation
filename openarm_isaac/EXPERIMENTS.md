@@ -173,7 +173,10 @@ Every number below is traceable to a log or metrics file in this repository; the
   with the demonstration of another rule, but without a demonstration the robot does not hold still: it moves 100
   of the 115 objects of the 30 scenes (33 with the stay pointer alone, 11 for the last model). With the rule
   `--abstain-no-step` it stops in every first frame without a demonstration offline; `isaac_abstain.sh <checkpoint>`
-  runs the two controls without a step with that rule in closed loop.
+  runs the two controls without a step with that rule in closed loop: the robot moves nothing in 30 of 30 scenes,
+  without a demonstration and with only the final image, for `sort_m8_s0` and for `sort_m7_3k_s0`
+  (`figs/tables.py sortcontrolmoves`; 30 scenes drawn with the seed of the controls, of which only the first is the
+  same scene, because the controls stage draws once more per episode for the demonstration of another rule).
 - The loss on the match without the stay pointer (`sort_m9_s0`, 1082 pairs, seed 0): 391 of the 450 episodes and 122
   of the 150 with held-out rules. More than the last model (361 and 110; 51 episodes gained, 9 lost, p < 0.001),
   level with the stay pointer alone (513 of 600 against 517 for both of its seeds) and less than both together (557

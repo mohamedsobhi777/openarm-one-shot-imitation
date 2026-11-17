@@ -1287,6 +1287,29 @@ def sortstaygain(*runs, splits=("test", "test2", "test3", "held"), val="val"):
                   f"missing stops {sum(S[sp]['1'][i][2] for sp in splits for i in S[sp]['1'])} -> {sum(S[sp][g][i][2] for sp in splits for i in S[sp][g])}")
 
 
+def sortcontrolmoves(*runs):
+    """What the robot moves in the closed-loop controls (scripts/eval_sort.py), without and with the rule for a
+    demonstration without a step (--abstain-no-step; isaac_abstain.sh): per run, result file and control, the
+    episodes completed, the scenes in which nothing is moved and in which every object is moved, the objects moved
+    of all objects, the objects that the rule sorts by where they end, and the objects that should stay but are
+    moved. The scenes of two result files are the same only if the files ran the same list of modes: the generator
+    draws once more per episode for the demonstration of another rule."""
+    files = (("eval_sort_controls_seed200.json", "no rule"), ("eval_sort_controls_abstain_seed200.json", "with the rule"),
+             ("eval_sort_nodemo_abstain_seed200.json", "with the rule, earlier run"))
+    for run in runs:
+        for fn, label in files:
+            d = load(R / run / fn)
+            if d is None: continue
+            for mode, es in d["episodes"].items():
+                if not es: continue
+                mv = [len(set(e["moved"])) for e in es]; v = [e["verdict"] for e in es]
+                nobj, nsort = sum(e["n_objects"] for e in es), sum(e["n_sortable"] for e in es)
+                print(f"% {run} {fn} ({label}; abstain_no_step {d.get('abstain_no_step', False)}) {mode}: {sum(x['success'] for x in v)}/{len(es)} completed; "
+                      f"nothing moved in {sum(m == 0 for m in mv)} scenes, every object moved in {sum(m == e['n_objects'] for m, e in zip(mv, es))}; "
+                      f"objects moved {sum(mv)}/{nobj}; of the {nsort} objects that the rule sorts: right bin {sum(x['sorted'] for x in v)}, other bin {sum(x['wrong_bin'] for x in v)}, "
+                      f"not sorted {sum(x['missed'] for x in v)}; of the {nobj - nsort} that should stay: moved {sum(x['moved_leave'] for x in v)}; toppled {sum(x['toppled'] for x in v)}")
+
+
 def mcnemar(b, c):
     """Exact two-sided McNemar test from the two discordant counts."""
     from math import comb
@@ -1342,4 +1365,5 @@ if __name__ == "__main__":
      "sortnew": lambda: sortnew(*sys.argv[2:]), "sortcompare": lambda: sortcompare(*sys.argv[2:]),
      "sortstaycheck": lambda: sortstaycheck(*sys.argv[2:]), "sorthalfpick": lambda: sorthalfpick(*sys.argv[2:]),
      "sorttypematch": lambda: sorttypematch(*sys.argv[2:]), "sortabstain": lambda: sortabstain(*sys.argv[2:]),
-     "sortallfail": lambda: sortallfail(*sys.argv[2:]), "sortdiffrule": lambda: sortdiffrule(*sys.argv[2:]), "sortstaygain": lambda: sortstaygain(*sys.argv[2:])}[sys.argv[1]]()
+     "sortallfail": lambda: sortallfail(*sys.argv[2:]), "sortdiffrule": lambda: sortdiffrule(*sys.argv[2:]), "sortstaygain": lambda: sortstaygain(*sys.argv[2:]),
+     "sortcontrolmoves": lambda: sortcontrolmoves(*sys.argv[2:])}[sys.argv[1]]()

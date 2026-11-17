@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The two controls in which the demonstration shows no step (no demonstration, final image only), run with the rule
 # that a demonstration without a step lets no patch be picked (scripts/eval_sort.py --abstain-no-step): N_CTRL
-# episodes, seed 200, the episodes of the controls stage of isaac_queue4.sh.
+# episodes, seed 200. Only the first scene is that of the controls stage of isaac_queue4.sh: that stage also runs
+# the demonstration of another rule, for which the generator draws once more per episode.
 #   isaac_abstain.sh <sorting checkpoint>   -> <run>/eval_sort_controls_abstain_seed200.{json,log}
 # One Isaac process; an existing output file is skipped. (env: N_CTRL=30)
 set -u
