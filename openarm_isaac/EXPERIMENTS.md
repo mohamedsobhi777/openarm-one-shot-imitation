@@ -261,8 +261,14 @@ Every number below is traceable to a log or metrics file in this repository; the
     models (`figs/tables.py sortmatchedlogits`); the SD between two renders is 1.2 to 2.5. A frame after a real
     pick and place is, for the stop decision, close to the teleported frame that training shows, perhaps a few
     tenths of a logit nearer to stopping.
-  - The relational task has the same fault; `scripts/rel_render_probe.py` (`isaac_rel_render.sh`,
-    `figs/tables.py relrender`) measures its size on decisions and is queued.
+  - The relational task has the same fault and it costs little there (`scripts/rel_render_probe.py`,
+    `isaac_rel_render.sh`, `runs/rel_render_probe_seed100.json`, `figs/tables.py relrender`): 200 pairs rendered
+    three times, three seeds of the main model, decision right = right cylinder and goal within 2 cm. As rendered
+    1723 of 1800 (0.957), compressed 1742 of 1800 (0.968), difference 0.011 (95% interval -0.004 to 0.026); per
+    seed 0.960 -> 0.975, 0.947 -> 0.958, 0.965 -> 0.970. The goal is 0.05 cm more precise with compressed frames
+    (median 0.62 against 0.68 cm). Both are 2 to 3 points below the 0.99 of the test split, which the encoding does
+    not explain. `eval_policy.py --jpeg 92` exists (`isaac_matched_rel.sh`); the relational closed loop has not
+    been repeated with it.
 - What the models with the loss on the match still get wrong (`figs/tables.py sortallfail`, `sortstaygain`,
   `sortdiffrule`; `figs/probe_read_vs_runs.py`). The four runs fail much the same episodes: 527 of the 600 are right
   in all four and 18 wrong in all four; in 16 of these every run goes on after the last object and in 15 all pick

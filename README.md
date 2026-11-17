@@ -61,7 +61,8 @@ scene then disagree half as often. Repeated under physics with compressed frames
 **44 / 50** episodes (42 before), the model with the pointer to untouched objects 41 / 50 (37 before) and the
 baseline 31 / 50 (35 before); 50 episodes do not separate any of them from its first run, but the gain from that
 pointer is now clear (41 against 31). The other runs are being repeated; pass `--jpeg 92` to the closed-loop scripts for new runs. Offline
-numbers are not affected.
+numbers are not affected, and the placement decisions barely change between the two encodings (95.7% against 96.8%
+of 1800 rendered decisions over three seeds).
 
 The main finding is that a model can learn placement patterns while initially
 ignoring which object was demonstrated. Explicit object and destination matching

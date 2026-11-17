@@ -1581,7 +1581,17 @@ def relrender(fn="rel_render_probe_seed100.json"):
         v = np.asarray(per_ep, float)[boot].mean(1); return f"{np.percentile(v, 2.5):.3f}--{np.percentile(v, 97.5):.3f}"
     print(f"% {fn}: {n} pairs, {P} renders each, JPEG quality {d['jpeg']}; token cosine of a frame with its compressed version: " + ", ".join(f"{c} {np.mean([e['token_cos']['raw_jpeg'][c] for e in E]):.3f}" for c in E[0]["token_cos"]["raw_jpeg"])
           + ("; between two renders as rendered: overhead " + f"{np.mean([e['token_cos']['pass0_pass1_raw']['overhead'] for e in E]):.3f}, compressed {np.mean([e['token_cos']['pass0_pass1_jpeg']['overhead'] for e in E]):.3f}" if P > 1 else ""))
-    for m in E[0]["decisions"]["raw"][0]:
+    models = list(E[0]["decisions"]["raw"][0]); tot = {}
+    for kind in ("raw", "jpeg"):   # the models together: per pair the share of its renders and models that are right
+        ok = np.array([[[e["decisions"][kind][k][m]["pick_correct"] and e["decisions"][kind][k][m]["goal_err_cm"] < 2.0 for k in range(P)] for m in models] for e in E], bool)
+        err = np.array([[[e["decisions"][kind][k][m]["goal_err_cm"] for k in range(P)] for m in models] for e in E], float)
+        tot[kind] = (ok, err)
+    r, j = tot["raw"][0].reshape(n, -1), tot["jpeg"][0].reshape(n, -1)
+    better, worse = int((j.sum(1) > r.sum(1)).sum()), int((j.sum(1) < r.sum(1)).sum())
+    print(f"% the {len(models)} models together: decisions right as rendered {int(r.sum())}/{r.size} ({r.mean():.3f}, {ci(r.mean(1))}), compressed {int(j.sum())}/{j.size} ({j.mean():.3f}, {ci(j.mean(1))}), difference {(j.mean(1) - r.mean(1)).mean():+.3f} ({ci(j.mean(1) - r.mean(1))}); "
+          f"pairs with more decisions right compressed {better}, fewer {worse} (sign test p = {mcnemar(better, worse):.4f}); median goal error {np.median(tot['raw'][1]):.2f} cm as rendered, {np.median(tot['jpeg'][1]):.2f} cm compressed; "
+          f"goal error of one decision, compressed minus as rendered: {(tot['jpeg'][1] - tot['raw'][1]).mean():+.3f} cm ({ci((tot['jpeg'][1] - tot['raw'][1]).reshape(n, -1).mean(1))})")
+    for m in models:
         A = {}
         for kind in ("raw", "jpeg"):
             pick = np.array([[e["decisions"][kind][k][m]["pick_correct"] for k in range(P)] for e in E], bool)
