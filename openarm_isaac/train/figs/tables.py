@@ -1289,13 +1289,14 @@ def sortstaygain(*runs, splits=("test", "test2", "test3", "held"), val="val"):
 
 def sortcontrolmoves(*runs):
     """What the robot moves in the closed-loop controls (scripts/eval_sort.py), without and with the rule for a
-    demonstration without a step (--abstain-no-step; isaac_abstain.sh): per run, result file and control, the
+    demonstration without a step (--abstain-no-step; isaac_abstain.sh; isaac_nodemo.sh): per run, result file and control, the
     episodes completed, the scenes in which nothing is moved and in which every object is moved, the objects moved
     of all objects, the objects that the rule sorts by where they end, and the objects that should stay but are
     moved. The scenes of two result files are the same only if the files ran the same list of modes: the generator
     draws once more per episode for the demonstration of another rule."""
     files = (("eval_sort_controls_seed200.json", "no rule"), ("eval_sort_controls_abstain_seed200.json", "with the rule"),
-             ("eval_sort_nodemo_abstain_seed200.json", "with the rule, earlier run"))
+             ("eval_sort_nodemo_abstain_seed200.json", "with the rule, earlier run"),
+             ("eval_sort_nodemo_seed200.json", "no rule, the control without a demonstration alone (isaac_nodemo.sh)"))
     for run in runs:
         for fn, label in files:
             d = load(R / run / fn)

@@ -196,8 +196,10 @@ Every number below is traceable to a log or metrics file in this repository; the
   frames on the final image with index 0 but in only 20 on the final image with the index it has in the full
   demonstration, which is how the closed-loop control `final_only` passes it. With a demonstration: 417 of 450 and
   137 of 150 with held-out rules, against 421 and 136 without the option (554 against 557 of 600; 11 gained, 14
-  lost, p = 0.69). The first decision follows a swapped demonstration in 480 of 499 cases. One seed; closed loop
-  queued. Runs `sort_m12_s0` and `sort_m12_s1` repeat it with `--nodemo-keep-id` (queued).
+  lost, p = 0.69). The first decision follows a swapped demonstration in 480 of 499 cases. In closed loop without a
+  demonstration and without the rule (`isaac_nodemo.sh` -> `eval_sort_nodemo_seed200.json`) the robot moves 0 of the
+  114 objects of 30 scenes (the model without the option: 100 of 115). One seed; closed loop with a demonstration
+  running. Runs `sort_m12_s0` and `sort_m12_s1` repeat it with `--nodemo-keep-id` (queued).
 - What the models with the loss on the match still get wrong (`figs/tables.py sortallfail`, `sortstaygain`,
   `sortdiffrule`; `figs/probe_read_vs_runs.py`). The four runs fail much the same episodes: 527 of the 600 are right
   in all four and 18 wrong in all four; in 16 of these every run goes on after the last object and in 15 all pick
