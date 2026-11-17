@@ -214,7 +214,12 @@ Every number below is traceable to a log or metrics file in this repository; the
   552 and 551 against 516, 542 and 544), and a decision on the difference of the two matches alone (objects'
   patches from the records, threshold per run on validation, bin not judged) 569, 570, 573 and 574, with 144 or 145
   of the 150 held-out-rule episodes against 136 to 138. `--stay-gain g` sets the factor in training
-  (`icl.train_sort`) or at evaluation (`icl.eval_sort_ckpt`, `scripts/eval_sort.py`).
+  (`icl.train_sort`) or at evaluation (`icl.eval_sort_ckpt`, `scripts/eval_sort.py`). Trained with the factor 3
+  (`sort_m11_s0`, 1082 pairs, seed 0) the model gets 563 of 600 (426 of 450 and 137 of 150), against 557 and 559
+  for the two seeds trained with the factor 1 (17 gained, 11 lost against the first, p = 0.34; last stop missing in
+  23 episodes instead of 31 and 33, early stop in 10 instead of 8 and 7). The network adapts to the factor: with
+  the factor 1 at evaluation it gets 503 and with 4 it gets 568, and the decision on the difference gets 575 on its
+  weights (p = 0.008 against the model). Without a demonstration it stops in none of the 1722 frames.
 - A demonstration without a step. Without a demonstration the models with the stay pointer act (they pick an object
   in 516 to 600 of the 600 first frames, the last model in 154 and 106). `--abstain-no-step` of `icl.eval_sort_ckpt` and
   `scripts/eval_sort.py` sets the match of a demonstration without a step to that of an empty set, so nothing is
