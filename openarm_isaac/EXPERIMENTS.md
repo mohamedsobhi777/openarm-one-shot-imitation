@@ -248,14 +248,19 @@ Every number below is traceable to a log or metrics file in this repository; the
     frames (0.89 with frames as rendered).
   - Closed loop repeated with compressed frames, same 50 episodes (`figs/tables.py sortmatched`): `sort_m8_s0`
     44 (was 42; 3 gained, 1 lost, p = 0.63; failures: 5 toppled cylinders, 1 object moved that had to stay; 44 of the
-    46 episodes that the scripted executor completes with the true decisions), `sort_m4_s0` 31 (was 35; 1 gained,
-    5 lost, p = 0.22). Fifty episodes do not separate either from its first run, but they separate the two models:
-    44 against 31, 13 episodes only the later model and none only the earlier (p = 0.0002; first runs 42 against
-    35, p = 0.04). The other repetitions are queued (one simulator at a time).
-  - With compressed frames the closed-loop frames behave like the probe's: where the robot has moved the same
-    objects in the same order, the recorded stop logit differs from the mean of the probe's six renders by -0.06
-    to +0.37 on average (|t| <= 1.6; `figs/tables.py sortmatchedlogits`). A frame after a real pick and place is,
-    for the stop decision, like the teleported frame that training shows.
+    46 episodes that the scripted executor completes with the true decisions), `sort_m7_s0` 41 (was 37; 6 gained,
+    2 lost, p = 0.29; an object that had to stay is moved in 4 episodes instead of 8), `sort_m4_s0` 31 (was 35;
+    1 gained, 5 lost, p = 0.22). Fifty episodes separate none of them from its first run (together 10 gained, 8
+    lost), but they separate the models: last model 31, with the stay pointer 41 (11 episodes only the later model,
+    1 only the earlier, p = 0.006; first runs 37 against 35, p = 0.75), with the loss on the match as well 44 (13
+    and 0 against the last model, p = 0.0002; 5 and 2 against the stay pointer alone, p = 0.45). The other
+    repetitions are queued (one simulator at a time).
+  - With compressed frames the closed-loop frames are close to the probe's: where the robot has moved the same
+    objects in the same order, the recorded stop logit differs from the mean of the probe's six renders by +0.16
+    (first frames, n 150), +0.42 (frames in between, n 41, t = 2.1) and +0.29 (last frames, n 85) over the three
+    models (`figs/tables.py sortmatchedlogits`); the SD between two renders is 1.2 to 2.5. A frame after a real
+    pick and place is, for the stop decision, close to the teleported frame that training shows, perhaps a few
+    tenths of a logit nearer to stopping.
   - The relational task has the same fault; `scripts/rel_render_probe.py` (`isaac_rel_render.sh`,
     `figs/tables.py relrender`) measures its size on decisions and is queued.
 - What the models with the loss on the match still get wrong (`figs/tables.py sortallfail`, `sortstaygain`,

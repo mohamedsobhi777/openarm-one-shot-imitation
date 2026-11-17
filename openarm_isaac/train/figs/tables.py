@@ -1541,11 +1541,12 @@ def sortmatchedlogits(fn="render_noise_probe_seed100_p6_jpeg.json", *runs):
     runs = runs or tuple(Path(c).parent.name for c in d["checkpoints"])
     rng = np.random.default_rng(d["seed"]); pairs = [S.sample_sorting_pair(rng) for _ in range(len(E))]
     assert all(pairs[i][0].instruction() == E[i]["instruction"] for i in range(len(E))), "not the pairs of the probe"
+    pooled, n_models = {"first": [], "middle": [], "last": []}, 0
     for m in runs:
         c = load(R / m / "eval_sort_main_seed100_jpeg.json")
         if not c or not c["episodes"].get("informative") or m not in E[0]["jpeg"]["episode_right"]:
             continue
-        rows = {"first": [], "middle": [], "last": []}
+        rows = {"first": [], "middle": [], "last": []}; n_models += 1
         for i, x in enumerate(c["episodes"]["informative"]):
             assert x["instruction"] == E[i]["instruction"], "not the same episodes"
             order = [o for o, _ in pairs[i][1].steps()]; jd = E[i]["jpeg"]["decisions"]; sl = x["stop_logits"]
@@ -1560,6 +1561,10 @@ def sortmatchedlogits(fn="render_noise_probe_seed100_p6_jpeg.json", *runs):
             if len(v) > 1:
                 out.append(f"{k} frames (n {len(v)}): {v[:, 0].mean():+.2f} (SD {v[:, 0].std(ddof=1):.2f}, t {v[:, 0].mean() / (v[:, 0].std(ddof=1) / np.sqrt(len(v))):+.1f}; more than 2 SD away {v[:, 1].mean():.2f}; stops {int(v[:, 2].sum())} in closed loop, {int(v[:, 3].sum())} by the probe's mean)")
         print(f"% {m}, stop logit in closed loop minus the mean of the probe's six compressed renders of the same frame: " + "; ".join(out))
+        for k, v in rows.items():
+            pooled[k] += [r[0] for r in v]
+    if n_models > 1:
+        print(f"% the {n_models} models together: " + "; ".join(f"{k} frames (n {len(v)}): {np.mean(v):+.2f} (SD {np.std(v, ddof=1):.2f}, t {np.mean(v) / (np.std(v, ddof=1) / np.sqrt(len(v))):+.1f})" for k, v in pooled.items() if len(v) > 1))
 
 
 def relrender(fn="rel_render_probe_seed100.json"):

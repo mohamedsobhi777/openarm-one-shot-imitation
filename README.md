@@ -58,8 +58,9 @@ frame encoded directly, whereas the models were trained on tokens of JPEG-compre
 the sorting decisions of all seven models tested are 3.5 to 7 points better once the frames are compressed the same
 way (final model: 94% against 86% of 600 rendered episodes, which is its offline level), and two renders of the same
 scene then disagree half as often. Repeated under physics with compressed frames, the final sorting model completes
-**44 / 50** episodes (42 before) and the baseline 31 / 50 (35 before); 50 episodes do not separate either from its
-first run. The other runs are being repeated; pass `--jpeg 92` to the closed-loop scripts for new runs. Offline
+**44 / 50** episodes (42 before), the model with the pointer to untouched objects 41 / 50 (37 before) and the
+baseline 31 / 50 (35 before); 50 episodes do not separate any of them from its first run, but the gain from that
+pointer is now clear (41 against 31). The other runs are being repeated; pass `--jpeg 92` to the closed-loop scripts for new runs. Offline
 numbers are not affected.
 
 The main finding is that a model can learn placement patterns while initially
