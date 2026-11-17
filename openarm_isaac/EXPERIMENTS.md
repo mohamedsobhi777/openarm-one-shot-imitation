@@ -163,7 +163,9 @@ Every number below is traceable to a log or metrics file in this repository; the
   150 with held-out rules, against 410 and 413 and 132 and 131 for the two seeds without the loss (562 against 542
   and 544 of 600; p = 0.001 and 0.004); with the loss the doubled data adds little (562 against 557). In closed loop
   the model trained on the 1082 pairs completes 42 of the 50 episodes (37 without the loss, 7 episodes gained and 2
-  lost, p = 0.18; scripted ceiling 46), and the robot moves exactly the objects the rule sorts in 45 of 50. A second
+  lost, p = 0.18; scripted ceiling 46), and the robot moves exactly the objects the rule sorts in 45 of 50. The model
+  trained on the 2146 pairs completes 39 (38 without the loss); over both sizes 81 against 75 of 100 (p = 0.24) and
+  64 for the last model (p < 0.001), so the offline gain of the loss is not shown in closed loop. A second
   seed on the 1082 pairs (`sort_m8_s1`) gives the same 421 of 450 and 138 of 150 with held-out rules; the two seeds
   differ in 24 of the 600 episodes, and a second seed on the 2146 pairs (`sort_m8_3k_s1`) 421 of 450 and 137 of 150
   (558 of 600 against 542 and 544 without the loss, p = 0.03 for both). The closed-loop controls of `sort_m8_s0`
