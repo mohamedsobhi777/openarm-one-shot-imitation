@@ -1334,9 +1334,12 @@ def sortsummary(*specs, splits=("test", "test2", "test3", "held")):
         if d: e = d["episodes"]["switch"]; k = sum(x["verdict"]["success"] for x in e); cells.append(f"{k}"); notes.append(f"{switch}: switch {k}/{len(e)}")
         else: cells.append("--")
         d = load(R / ctrl / "eval_sort_controls_seed200.json") if ctrl != "-" else None
+        star = ""
+        if d is None and ctrl != "-":   # the control without a demonstration alone (isaac_nodemo.sh): other scenes after the first
+            d = load(R / ctrl / "eval_sort_nodemo_seed200.json"); star = "$^{*}$"
         if d and d["episodes"].get("no_demo"):
             e = d["episodes"]["no_demo"]; mv = sum(len(set(x["moved"])) for x in e); nobj = sum(x["n_objects"] for x in e)
-            cells.append(f"{mv}"); notes.append(f"{ctrl}: without a demonstration {mv}/{nobj} objects moved, {sum(x['verdict']['success'] for x in e)}/{len(e)} completed, nothing moved in {sum(not x['moved'] for x in e)} scenes")
+            cells.append(f"{mv}{star}"); notes.append(f"{ctrl}: without a demonstration {mv}/{nobj} objects moved, {sum(x['verdict']['success'] for x in e)}/{len(e)} completed, nothing moved in {sum(not x['moved'] for x in e)} scenes")
         else: cells.append("--")
         print(f"{label} & " + " & ".join(cells) + " \\\\   % " + "; ".join(notes))
 

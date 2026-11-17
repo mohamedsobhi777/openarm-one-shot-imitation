@@ -200,8 +200,11 @@ Every number below is traceable to a log or metrics file in this repository; the
   137 of 150 with held-out rules, against 421 and 136 without the option (554 against 557 of 600; 11 gained, 14
   lost, p = 0.69). The first decision follows a swapped demonstration in 480 of 499 cases. In closed loop without a
   demonstration and without the rule (`isaac_nodemo.sh` -> `eval_sort_nodemo_seed200.json`) the robot moves 0 of the
-  114 objects of 30 scenes (the model without the option: 100 of 115). One seed; closed loop with a demonstration
-  running. Runs `sort_m12_s0` and `sort_m12_s1` repeat it with `--nodemo-keep-id` (queued).
+  114 objects of 30 scenes (the model without the option: 100 of 115). With a demonstration it completes 38 of 50
+  episodes (42 and 40 without the option; 3 gained, 7 lost against the first seed, p = 0.34). In episodes 1 and 20
+  the robot moves nothing: the model stops in the first frame, which no other model does in closed loop and this
+  one does offline in 1 of 600 episodes. One seed. Runs `sort_m12_s0` and `sort_m12_s1` repeat it with
+  `--nodemo-keep-id` (running).
 - What the models with the loss on the match still get wrong (`figs/tables.py sortallfail`, `sortstaygain`,
   `sortdiffrule`; `figs/probe_read_vs_runs.py`). The four runs fail much the same episodes: 527 of the 600 are right
   in all four and 18 wrong in all four; in 16 of these every run goes on after the last object and in 15 all pick
