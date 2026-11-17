@@ -263,6 +263,14 @@ Every number below is traceable to a log or metrics file in this repository; the
     models (`figs/tables.py sortmatchedlogits`); the SD between two renders is 1.2 to 2.5. A frame after a real
     pick and place is, for the stop decision, close to the teleported frame that training shows, perhaps a few
     tenths of a logit nearer to stopping.
+  - Isotropic noise on the tokens is not a stand-in for a second render (`icl/eval_token_noise.py`,
+    `runs/sort_m8_s0/tokennoise.json`; offline, 600 episodes, three draws; not in the report yet). Noise of a random
+    direction with 0.23 of each token's norm gives the token cosine of two renders (0.975) but changes far more:
+    447, 459 and 436 episodes right instead of 557, and two draws differ in 0.27 of the episodes (two renders:
+    0.13 as rendered, 0.06 compressed). The same disagreement as two renders needs a relative norm of about 0.15
+    (cosine 0.989; 502 to 516 right, two draws differ in 0.13); at 0.05 it is 0.04 and at 0.10 it is 0.08. What a
+    render changes is therefore smaller in effect than its token cosine suggests, and the decisions are fragile to
+    token noise in general; training with such noise is an untested remedy.
   - The relational task has the same fault and it costs little there (`scripts/rel_render_probe.py`,
     `isaac_rel_render.sh`, `runs/rel_render_probe_seed100.json`, `figs/tables.py relrender`): 200 pairs rendered
     three times, three seeds of the main model, decision right = right cylinder and goal within 2 cm. As rendered
