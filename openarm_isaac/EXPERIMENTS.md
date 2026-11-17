@@ -172,6 +172,14 @@ Every number below is traceable to a log or metrics file in this repository; the
   of the 115 objects of the 30 scenes (33 with the stay pointer alone, 11 for the last model). With the rule
   `--abstain-no-step` it stops in every first frame without a demonstration offline; `isaac_abstain.sh <checkpoint>`
   runs the two controls without a step with that rule in closed loop.
+- The loss on the match without the stay pointer (`sort_m9_s0`, 1082 pairs, seed 0): 391 of the 450 episodes and 122
+  of the 150 with held-out rules. More than the last model (361 and 110; 51 episodes gained, 9 lost, p < 0.001),
+  level with the stay pointer alone (513 of 600 against 517 for both of its seeds) and less than both together (557
+  and 559, p < 0.001). The match separates the types as well as with the pointer (0.974 of the objects), but the
+  model still goes on in 51 of the 600 final frames (66 with the pointer alone, 30 with both): the loss sharpens the
+  match and the comparison with the left objects turns it into stops. Without a demonstration this model also acts:
+  it picks an object in 598 of the 600 first frames (56 of 600 episodes right), so losing the abstention is not
+  specific to the pointer.
 - What the models with the loss on the match still get wrong (`figs/tables.py sortallfail`, `sortstaygain`,
   `sortdiffrule`; `figs/probe_read_vs_runs.py`). The four runs fail much the same episodes: 527 of the 600 are right
   in all four and 18 wrong in all four; in 16 of these every run goes on after the last object and in 15 all pick
