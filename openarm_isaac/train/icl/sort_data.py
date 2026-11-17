@@ -104,13 +104,16 @@ class SortStepDataset(torch.utils.data.Dataset):
     nodemo_aug=p: with probability p a sample is shown a demonstration without a step, one frame only (the query frame
     itself, or the first or the last frame of its demonstration, drawn at random), and its label is to stop. Without
     it no training sample has such a demonstration, so what a model does with one (the controls without a
-    demonstration and with the final image only) is not trained. Such a sample carries no pointer or match labels."""
+    demonstration and with the final image only) is not trained. Such a sample carries no pointer or match labels.
+    nodemo_keep_id=True: when that one frame is the last frame of the demonstration, it keeps the frame index it has
+    in the full demonstration (1 to 4), which is how scripts/eval_sort.py passes the final image; otherwise the one
+    frame always has index 0, and a model trained so stops on a single frame with index 0 only."""
 
     def __init__(self, root: str | Path, split: str = "all", cams=("overhead", "wrist_left", "wrist_right"), max_pairs: int | None = None,
                  repair: bool = False, demo_scenes: bool = False, rule_aug: float = 0.0, stay_labels: bool = False,
-                 type_labels: bool = False, nodemo_aug: float = 0.0):
+                 type_labels: bool = False, nodemo_aug: float = 0.0, nodemo_keep_id: bool = False):
         self.root = Path(root)
-        self.nodemo_aug = nodemo_aug
+        self.nodemo_aug = nodemo_aug; self.nodemo_keep_id = nodemo_keep_id
         self.pairs = [json.loads(l) for l in open(self.root / "index.jsonl")]
         self.meta = json.loads((self.root / "tokens" / "meta.json").read_text())
         self.rows = {int(k): v for k, v in self.meta["rows"].items()}
@@ -235,6 +238,8 @@ class SortStepDataset(torch.utils.data.Dataset):
             k = int(torch.randint(3, (1,)))
             one = self.rows[i][half][j] if k == 0 else self.rows[d]["demo"][0 if k == 1 else -1]
             tokens, ids, valid = self.frames_for(i, j, demo_rows=[one], half=half)
+            if self.nodemo_keep_id and k == 2:   # the final image with its own frame index
+                ids[0] = min(len(self.rows[d]["demo"]), MAX_DEMO_FRAMES) - 1
             aug = None
         else:
             tokens, ids, valid = self.frames_for(i, j, half=half, demo_pair=d)

@@ -44,7 +44,9 @@ matches one of them better than any moved object loses pick evidence), `--balanc
 stopping and going on weigh the same for every pair of counts), `--type-match` (T, a loss that trains the match
 directly on pairs of objects labelled same type or not; the forward pass that decides is unchanged), `--nodemo-aug p`
 (with probability p a training sample is shown a demonstration without a step, one frame only, and the label is to
-stop), `--stay-gain g` (the gate of the stay pointer multiplied by g; 1 in all runs of the report unless stated),
+stop; with `--nodemo-keep-id` the last frame of the demonstration, shown alone, keeps the frame index it has in the
+full demonstration, otherwise the one frame always has index 0),
+`--stay-gain g` (the gate of the stay pointer multiplied by g; 1 in all runs of the report unless stated),
 `--local-pick` (L, a diagnostic), and `--max-pairs N` for the data-size runs. `data/sort_train3k` is the training set extended to 3000 pairs (2146 with seen rules).
 The training runs of the report were executed on Colab GPUs: `[TRAIN=sort_train3k] train/colab_sort_queue3.sh
 <jobs file>` on the VM (the job files `train/colab_sort_jobs_*.txt` hold the exact options of every run),
@@ -195,7 +197,7 @@ Every number below is traceable to a log or metrics file in this repository; the
   demonstration, which is how the closed-loop control `final_only` passes it. With a demonstration: 417 of 450 and
   137 of 150 with held-out rules, against 421 and 136 without the option (554 against 557 of 600; 11 gained, 14
   lost, p = 0.69). The first decision follows a swapped demonstration in 480 of 499 cases. One seed; closed loop
-  queued.
+  queued. Runs `sort_m12_s0` and `sort_m12_s1` repeat it with `--nodemo-keep-id` (queued).
 - What the models with the loss on the match still get wrong (`figs/tables.py sortallfail`, `sortstaygain`,
   `sortdiffrule`; `figs/probe_read_vs_runs.py`). The four runs fail much the same episodes: 527 of the 600 are right
   in all four and 18 wrong in all four; in 16 of these every run goes on after the last object and in 15 all pick

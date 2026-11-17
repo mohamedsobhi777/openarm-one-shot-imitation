@@ -127,12 +127,14 @@ def main():
     ap.add_argument("--stay-gain", type=float, default=1.0, help="multiplies the gate of the stay pointer (SortICLModel.stay_gain)")
     ap.add_argument("--nodemo-aug", type=float, default=0.0,
                     help="probability of showing a training sample a demonstration without a step (one frame) with the label stop")
+    ap.add_argument("--nodemo-keep-id", action="store_true",
+                    help="with --nodemo-aug: the last frame of the demonstration, shown alone, keeps its frame index (as the final-image control passes it)")
     a = ap.parse_args()
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     dev = "cuda"
     cams = a.cams.split(",")
     tr = SortStepDataset(a.train_dir, split="seen", cams=cams, max_pairs=a.max_pairs, repair=not a.fixed_pairs, demo_scenes=not a.fixed_pairs,
-                         rule_aug=a.rule_aug, stay_labels=a.stay_pointer, type_labels=a.type_match, nodemo_aug=a.nodemo_aug)
+                         rule_aug=a.rule_aug, stay_labels=a.stay_pointer, type_labels=a.type_match, nodemo_aug=a.nodemo_aug, nodemo_keep_id=a.nodemo_keep_id)
     va = SortStepDataset(a.val_dir, split="all", cams=cams)
     grids = {c: tr.meta["cams"][c]["grid"] for c in cams}
     model = SortICLModel(in_dim=tr.meta["dim"], d=a.d, grids=grids, n_cross=a.n_cross, n_spatial=a.n_spatial,
