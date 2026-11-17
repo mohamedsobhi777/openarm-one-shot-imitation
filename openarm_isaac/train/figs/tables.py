@@ -1452,22 +1452,34 @@ def sortrender(fn="render_noise_probe_seed100_p6_jpeg.json", first=None):
               f"stop logit differs by {np.abs(l[:, :, 0] - l[:, :, 1]).mean():.2f} and {np.abs(l[:, :, 0] - l[:, :, 2]).mean():.2f} on average")
 
 
-def sortframes(fn="render_noise_probe_seed100_p6_jpeg.json", *specs):
+def sortframes(fn="render_noise_probe_seed100_p6_jpeg.json,render_noise_probe_seed100_p6_jpeg_b.json", *specs):
     """Table rows from the render probe with the JPEG variant: per model the share of the renderings of a pair that
     are right with the frames encoded as rendered and after the JPEG round trip of the datasets, the difference,
     the renderings right with only one of the two, and the share of pairs in which two renders give another outcome
     (percentile bootstrap over the pairs, 2000 draws); then the closed-loop episodes completed with frames as
     rendered and compressed (eval_sort_main_seed100.json and eval_sort_main_seed100_jpeg.json), where run.
-    specs: label=run:training pairs (default: the seven models of the probe)."""
+    fn: one probe file or several separated by commas (every run of the probe has its own renders; a model is taken
+    from the first file that contains it, and the comment of its row names the file).
+    specs: label=run:training pairs (default: the fifteen models of the two probe runs)."""
     from itertools import combinations
-    specs = specs or (r"Last model=sort_m4_s0:1082", r"\quad + K=sort_m7_s0:1082", r"\quad + K + T=sort_m8_s0:1082", r"\quad + K + T, seed 1=sort_m8_s1:1082",
-                      r"\quad + K + T=sort_m8_3k_s0:2146", r"\quad + K + T + A=sort_m10_s0:1082", r"\quad + K + T, gate $\times$3=sort_m11_s0:1082")
-    d = load(R / fn); E = d["episodes"]; P = d["passes"]; n = len(E); pp = list(combinations(range(P), 2))
-    boot = np.random.default_rng(0).integers(0, n, size=(2000, n))
-    def ci(per_ep):
-        m = np.asarray(per_ep, float)[boot].mean(1); return f"{np.percentile(m, 2.5):.2f}--{np.percentile(m, 97.5):.2f}"
+    specs = specs or ("P + G=sort_m1_s0:1082", "P + G + D + R=sort_m2_s0:1082", "Last model=sort_m4_s0:1082", "Last model, seed 1=sort_m4_s1:1082",
+                      "Last model, seed 2=sort_m4_s2:1082", "Last model=sort_m4_3k_s0:2146", r"\quad + K=sort_m7_s0:1082", r"\quad + K, seed 1=sort_m7_s1:1082",
+                      r"\quad + K=sort_m7_3k_s0:2146", r"\quad + K + T=sort_m8_s0:1082", r"\quad + K + T, seed 1=sort_m8_s1:1082", r"\quad + K + T=sort_m8_3k_s0:2146",
+                      r"\quad + K + T + A=sort_m10_s0:1082", r"\quad + K + T + A, own index=sort_m12_s0:1082", r"\quad + K + T, gate $\times$3=sort_m11_s0:1082")
+    files = []
+    for f in fn.split(","):
+        d = load(R / f)
+        if d is None: continue
+        E = d["episodes"]; n = len(E)
+        files.append((f, E, list(combinations(range(d["passes"]), 2)), np.random.default_rng(0).integers(0, n, size=(2000, n))))
     for spec in specs:
         label, rest = spec.rsplit("=", 1); run, pairs = rest.split(":")
+        hit = [x for x in files if run in x[1][0]["episode_right"]]
+        if not hit:
+            print(f"% {run}: in none of the probe files"); continue
+        f, E, pp, boot = hit[0]
+        def ci(per_ep):
+            m = np.asarray(per_ep, float)[boot].mean(1); return f"{np.percentile(m, 2.5):.2f}--{np.percentile(m, 97.5):.2f}"
         r = np.array([e["episode_right"][run] for e in E], bool); j = np.array([e["jpeg"]["episode_right"][run] for e in E], bool)
         dis = np.mean([r[:, a] != r[:, b] for a, b in pp], axis=0); jdis = np.mean([j[:, a] != j[:, b] for a, b in pp], axis=0)
         cl = []
@@ -1476,7 +1488,7 @@ def sortframes(fn="render_noise_probe_seed100_p6_jpeg.json", *specs):
             cl.append(f"{sum(x['verdict']['success'] for x in c['episodes']['informative'])}" if c and c["episodes"].get("informative") else "--")
         better, worse = int((j.sum(1) > r.sum(1)).sum()), int((j.sum(1) < r.sum(1)).sum())
         print(f"{label} & {pairs} & {r.mean():.2f} & {j.mean():.2f} & {(j.mean(1) - r.mean(1)).mean():+.2f} ({ci(j.mean(1) - r.mean(1))}) & {int((r & ~j).sum())} & {int((j & ~r).sum())} & {dis.mean():.2f} & {jdis.mean():.2f} & {cl[0]} & {cl[1]} \\\\"
-              f"   % {run}: right as rendered {r.mean():.3f} ({ci(r.mean(1))}), compressed {j.mean():.3f} ({ci(j.mean(1))}); pairs with more renders right compressed {better}, fewer {worse}, sign test p = {mcnemar(better, worse):.4f}; "
+              f"   % {run} ({f}): right as rendered {r.mean():.3f} ({ci(r.mean(1))}), compressed {j.mean():.3f} ({ci(j.mean(1))}), difference {(j.mean(1) - r.mean(1)).mean():+.3f}; pairs with more renders right compressed {better}, fewer {worse}, sign test p = {mcnemar(better, worse):.4f}; "
               f"two renders differ {dis.mean():.3f} ({ci(dis)}) and {jdis.mean():.3f} ({ci(jdis)}), change {(jdis - dis).mean():+.3f} ({ci(jdis - dis)})")
 
 
@@ -1606,7 +1618,7 @@ def relrender(fn="rel_render_probe_seed100.json"):
             if P > 1:
                 line += f", two renders give another outcome in {np.mean([ok[:, a] != ok[:, b] for a, b in pp]):.3f} of the pairs"
         print(line)
-        c = load(R / m / "eval_main_seed100.json")
+        c = load(R / m / "eval_main_seed100.json") if d.get("seed") == 100 else None   # the closed-loop runs drew their pairs from seed 100
         if c and list(c["episodes"]) == ["informative"]:
             ce = c["episodes"]["informative"]; k = min(len(ce), n)
             dec = [x["pick_correct"] and x["goal_err_cm"] < 2.0 for x in ce[:k]]
@@ -1617,6 +1629,71 @@ def relrender(fn="rel_render_probe_seed100.json"):
                 g = sum(1 for a, b in zip(dec, decj) if b and not a); l = sum(1 for a, b in zip(dec, decj) if a and not b)
                 gs = sum(1 for a, b in zip(ce[:k], cje) if b["verdict"]["success"] and not a["verdict"]["success"]); ls = sum(1 for a, b in zip(ce[:k], cje) if a["verdict"]["success"] and not b["verdict"]["success"])
                 print(f"%   closed loop with compressed frames: decisions right {sum(decj)}/{len(cje)} (gained {g}, lost {l}, exact McNemar p = {mcnemar(g, l):.3f}), completed {sum(x['verdict']['success'] for x in cje)}/{len(cje)} (gained {gs}, lost {ls}, p = {mcnemar(gs, ls):.3f})")
+
+
+def relrenderpool(*fns):
+    """The two encodings over several runs of the relational render probe together (default: the pairs of the
+    closed-loop seed and the pairs of the test split): per pair the share of its renders and models that are right
+    as rendered and compressed; difference with a percentile-bootstrap interval over all pairs (2000 draws), sign
+    test over the pairs, and the same per run of the probe."""
+    fns = fns or ("rel_render_probe_seed100.json", "rel_render_probe_seed3.json")
+    R_, J_ = [], []
+    for fn in fns:
+        d = load(R / fn); E = d["episodes"]; P = d["passes"]; models = list(E[0]["decisions"]["raw"][0])
+        ok = lambda kind: np.array([[e["decisions"][kind][k][m]["pick_correct"] and e["decisions"][kind][k][m]["goal_err_cm"] < 2.0 for k in range(P) for m in models] for e in E], bool)
+        r, j = ok("raw"), ok("jpeg"); R_.append(r.mean(1)); J_.append(j.mean(1))
+        print(f"% {fn}: {len(E)} pairs, {P} renders, {len(models)} models: as rendered {int(r.sum())}/{r.size} ({r.mean():.3f}), compressed {int(j.sum())}/{j.size} ({j.mean():.3f})")
+    r, j = np.concatenate(R_), np.concatenate(J_); n = len(r)
+    boot = np.random.default_rng(0).integers(0, n, size=(2000, n))
+    ci = lambda v: (lambda m: f"{np.percentile(m, 2.5):.3f} to {np.percentile(m, 97.5):.3f}")(np.asarray(v, float)[boot].mean(1))
+    better, worse = int((j > r).sum()), int((j < r).sum())
+    print(f"% together, {n} pairs (every pair with the same weight): as rendered {r.mean():.3f} ({ci(r)}), compressed {j.mean():.3f} ({ci(j)}), difference {(j - r).mean():+.3f} ({ci(j - r)}); "
+          f"pairs better compressed {better}, worse {worse} (sign test p = {mcnemar(better, worse):.4f})")
+
+
+def relsplit(fn="rel_render_probe_seed3.json", split="test"):
+    """Fresh renders of the pairs of a stored relational split against the stored frames of the same pairs.
+    scripts/rel_render_probe.py with the seed of the split regenerates its pairs (seed 3: data/rel_test); the
+    decisions on the stored frames are the rows of icl.eval_rel_rows (<run>/eval_<split>_rows.json). Per model: the
+    decisions right (cylinder and goal within 2 cm) on the stored frames and on every render with both encodings,
+    the pairs right with only one of the two (exact McNemar, per render), the paired difference of the goal error
+    with a percentile-bootstrap interval over the pairs (2000 draws), and the pairs wrong on the stored frames with
+    what the renders give there. Then the same for the models together."""
+    d = load(R / fn); E = d["episodes"]; P = d["passes"]; n = len(E)
+    names = [Path(c).parent.name for c in d["checkpoints"]]
+    ok = lambda r: r["pick_correct"] and r["goal_err_cm"] < 2.0
+    boot = np.random.default_rng(0).integers(0, n, size=(2000, n))
+    ci = lambda v, f="{:.3f}": (lambda m: f.format(np.percentile(m, 2.5)) + " to " + f.format(np.percentile(m, 97.5)))(np.asarray(v, float)[boot].mean(1))
+    pooled = {"stored": [], "jpeg": [], "raw": []}
+    for name in names:
+        rows = load(R / name / f"eval_{split}_rows.json")
+        if rows is None:
+            print(f"% {name}: no eval_{split}_rows.json (python -m icl.eval_rel_rows)"); continue
+        st = {r["pair"]: r for r in rows["rows"]}
+        assert len(st) >= n and all(e["ep"] in st for e in E), "the probe has pairs that the split does not have"
+        s_ok = np.array([bool(st[e["ep"]]["pick_obj_ok"] and st[e["ep"]]["goal_err_m"] < 0.02) for e in E]); gs = np.array([100 * st[e["ep"]]["goal_err_m"] for e in E])
+        pooled["stored"].append(s_ok)
+        print(f"% {name}, {n} pairs of the {split} split: stored frames {int(s_ok.sum())}/{n} ({s_ok.mean():.3f}), right cylinder {sum(st[e['ep']]['pick_obj_ok'] for e in E)}, "
+              f"goal within 2 cm {sum(st[e['ep']]['goal_err_m'] < 0.02 for e in E)}, median goal error {np.median(gs):.2f} cm")
+        for kind, lab in (("jpeg", "rendered anew, compressed"), ("raw", "rendered anew, as rendered")):
+            f_ok = np.array([[ok(e["decisions"][kind][k][name]) for k in range(P)] for e in E], bool)
+            ge = np.array([[e["decisions"][kind][k][name]["goal_err_cm"] for k in range(P)] for e in E], float)
+            pc = np.array([[e["decisions"][kind][k][name]["pick_correct"] for k in range(P)] for e in E], bool)
+            pooled[kind].append(f_ok)
+            mc = "; ".join(f"render {k}: only stored {int((s_ok & ~f_ok[:, k]).sum())}, only render {int((~s_ok & f_ok[:, k]).sum())}, p = {mcnemar(int((s_ok & ~f_ok[:, k]).sum()), int((~s_ok & f_ok[:, k]).sum())):.3f}" for k in range(P))
+            print(f"%   {lab}: right per render {f_ok.sum(0).tolist()} ({f_ok.mean():.3f}), difference to the stored frames {f_ok.mean() - s_ok.mean():+.3f} ({ci(f_ok.mean(1) - s_ok)}); right cylinder {pc.sum(0).tolist()}, "
+                  f"goal within 2 cm {(ge < 2.0).sum(0).tolist()}, median goal error {np.median(ge):.2f} cm, paired difference of the goal error {np.mean(ge.mean(1) - gs):+.3f} cm ({ci(ge.mean(1) - gs)}); {mc}")
+        bad = [e["ep"] for e, o in zip(E, s_ok) if not o]
+        print(f"%   pairs wrong on the stored frames: " + "; ".join(f"{i} (stored goal error {gs[i]:.1f} cm, cylinder {'right' if st[i]['pick_obj_ok'] else 'wrong'}; compressed renders "
+              + "".join("+" if ok(E[i]["decisions"]["jpeg"][k][name]) else "-" for k in range(P)) + ")" for i in bad))
+    if len(pooled["stored"]) > 1:
+        s_all = np.mean(pooled["stored"], axis=0)
+        print(f"% the {len(pooled['stored'])} models together: stored frames {int(np.sum(pooled['stored']))}/{n * len(pooled['stored'])} ({s_all.mean():.3f}, {ci(s_all)})")
+        for kind, lab in (("jpeg", "compressed"), ("raw", "as rendered")):
+            f_all = np.mean([x.mean(1) for x in pooled[kind]], axis=0)
+            better = int((f_all > s_all).sum()); worse = int((f_all < s_all).sum())
+            print(f"%   rendered anew, {lab}: {int(np.sum(pooled[kind]))}/{n * P * len(pooled[kind])} ({f_all.mean():.3f}, {ci(f_all)}), difference to the stored frames {f_all.mean() - s_all.mean():+.3f} ({ci(f_all - s_all)}); "
+                  f"pairs better on the renders {better}, worse {worse} (sign test p = {mcnemar(better, worse):.4f})")
 
 
 def mcnemar(b, c):
@@ -1678,4 +1755,4 @@ if __name__ == "__main__":
      "sortcontrolmoves": lambda: sortcontrolmoves(*sys.argv[2:]), "sortsummary": lambda: sortsummary(*sys.argv[2:]),
      "sortrender": lambda: sortrender(*sys.argv[2:]), "sortframes": lambda: sortframes(*sys.argv[2:]),
      "sortmatched": lambda: sortmatched(*sys.argv[2:]), "sortmatchedlogits": lambda: sortmatchedlogits(*sys.argv[2:]),
-     "relrender": lambda: relrender(*sys.argv[2:])}[sys.argv[1]]()
+     "relrender": lambda: relrender(*sys.argv[2:]), "relsplit": lambda: relsplit(*sys.argv[2:]), "relrenderpool": lambda: relrenderpool(*sys.argv[2:])}[sys.argv[1]]()

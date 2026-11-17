@@ -216,7 +216,11 @@ Every number below is traceable to a log or metrics file in this repository; the
   held-out rules (552 of 600; 9 gained and 14 lost against the model without the option, p = 0.40; 14 and 16
   against `sort_m10_s0`, p = 0.86). The second seed `sort_m12_s1` does the same: 1722 of 1722 in all three cases,
   424 of 450 and 137 of 150 (561 of 600; 15 gained and 13 lost against `sort_m8_s1`, p = 0.85). So the abstention
-  is learned at no measurable cost in two seeds (417 and 424 against 421 and 421 of 450).
+  is learned at no measurable cost in two seeds (417 and 424 against 421 and 421 of 450). In closed loop without a
+  demonstration, with compressed frames (`isaac_matched.sh nodemo` -> `eval_sort_nodemo_seed200_jpeg.json`),
+  `sort_m12_s0` moves 0 of the 114 objects of the same 30 scenes (first-frame stop logits 9.3 to 11.6). Its run
+  with a demonstration was interrupted after 12 of 50 episodes (11 completed) when the machine ran out of memory
+  on 2026-11-18 at about 00:57, and has to be repeated.
 - **The closed-loop frames were not encoded like the training frames (found 2026-11-17).** `gen_sort_dataset.py`
   and `gen_dataset.py` store every frame as a JPEG file of quality 92, and the token caches for training and for
   all offline tests are computed from those files. `scripts/eval_sort.py` and `scripts/eval_policy.py` encoded the
@@ -236,13 +240,26 @@ Every number below is traceable to a log or metrics file in this repository; the
     pick of an object still to sort and the last frame stops (the bin is not judged). Share of the 600 renderings
     right, as rendered -> compressed: last model 0.73 -> 0.78, + stay pointer 0.82 -> 0.89, + loss on the match
     0.86 -> 0.94 (seed 1: 0.86 -> 0.93; 2146 pairs: 0.90 -> 0.94), + abstention samples 0.85 -> 0.92, gate x3
-    0.93 -> 0.96. The gain is 3.5 to 7 points for every model (95% bootstrap intervals over the pairs exclude 0),
-    and the compressed numbers are the offline level (0.94 for the model with the loss on the match).
+    0.93 -> 0.96. The gain is 3.5 to 7 points for every model of this run (95% bootstrap intervals over the pairs
+    exclude 0), and the compressed numbers are the offline level (0.94 for the model with the loss on the match).
+  - Second run of the probe with eight further models (`isaac_render_noise_tag.sh b ...`,
+    `runs/render_noise_probe_seed100_p6_jpeg_b.json`; the same 100 pairs, rendered anew). As rendered ->
+    compressed: P+G 0.58 -> 0.60 (+0.03, interval -0.01 to 0.06), +D+R 0.63 -> 0.62 (-0.00, -0.04 to 0.03), last
+    model seed 1 0.69 -> 0.73 (+0.04, -0.01 to 0.08), seed 2 0.73 -> 0.74 (+0.01, -0.03 to 0.05), last model with
+    2146 pairs 0.76 -> 0.83 (+0.07, 0.03 to 0.12), + stay pointer seed 1 0.82 -> 0.88 (+0.06, 0.03 to 0.09) and
+    with 2146 pairs 0.85 -> 0.90 (+0.05, 0.02 to 0.09), abstention with kept index 0.90 -> 0.92 (+0.03, -0.00 to
+    0.06). So over the fifteen models: 3 to 7 points for the nine with the stay pointer, nothing to 7 for the six
+    before it, and nothing measurable for the two earliest, whose errors are of another kind (they go on after the
+    last object in 85 and 108 of 600 renderings as rendered and in 92 and 117 compressed; each of the other
+    thirteen models has fewer such renderings compressed). `figs/tables.py sortframes` prints all fifteen rows.
   - Test-retest: with frames as rendered, two renders of a pair give another outcome in 0.09 to 0.13 of the pairs;
     compressed, in 0.04 to 0.07 for the models with the loss on the match (0.13 -> 0.06 for `sort_m8_s0`). The
     stop logit of one frame has a standard deviation of 1.5 between renders (2.5 for last frames). Two seeds
     deviate together (correlation 0.87), so comparisons on the same frames (all offline tests) are not affected,
     but two closed-loop runs each draw their own renders.
+  - Stops in a first frame over the thirteen models from the last model on: 85 renderings as rendered, 23
+    compressed; the two earliest models have none. `sort_m12_s0` (abstention with kept index): 8 as rendered (of 6
+    pairs), 1 compressed, like the models without the abstention samples in the same run (1 to 7 as rendered).
   - Stops in a first frame, of 600 renderings: `sort_m10_s0` 17 as rendered and 8 compressed; the two seeds
     without the abstention samples 6 and 8 as rendered, 1 and 4 compressed. The two closed-loop episodes that
     `sort_m10_s0` did not start are of this kind.
@@ -252,33 +269,52 @@ Every number below is traceable to a log or metrics file in this repository; the
     44 (was 42; 3 gained, 1 lost, p = 0.63; failures: 5 toppled cylinders, 1 object moved that had to stay; 44 of the
     46 episodes that the scripted executor completes with the true decisions), `sort_m7_s0` 41 (was 37; 6 gained,
     2 lost, p = 0.29; an object that had to stay is moved in 4 episodes instead of 8), `sort_m4_s0` 31 (was 35;
-    1 gained, 5 lost, p = 0.22). Fifty episodes separate none of them from its first run (together 10 gained, 8
+    1 gained, 5 lost, p = 0.22), `sort_m10_s0` 43 (was 38; 7 gained, 2 lost, p = 0.18; level with `sort_m8_s0`,
+    2 episodes against 3). Fifty episodes separate none of them from its first run (together 17 gained, 10
     lost), but they separate the models: last model 31, with the stay pointer 41 (11 episodes only the later model,
     1 only the earlier, p = 0.006; first runs 37 against 35, p = 0.75), with the loss on the match as well 44 (13
     and 0 against the last model, p = 0.0002; 5 and 2 against the stay pointer alone, p = 0.45). The other
     repetitions are queued (one simulator at a time).
+  - The abstention model `sort_m10_s0` with compressed frames starts and completes the two episodes it did not
+    start (pairs 1 and 20). It does not start pair 36, which its first run completed, and that stop is its own: in
+    the probe it stops in the first frame of pair 36 in 4 of 6 compressed renders (logits -4.2 to +4.4; the two
+    seeds without the samples -4.4 to -7.4) and of pair 95 in 3 of 6; the seeds without the samples stop in at
+    most one render of any pair, and the version with the kept index (`sort_m12_s0`) in one render of one pair.
   - With compressed frames the closed-loop frames are close to the probe's: where the robot has moved the same
     objects in the same order, the recorded stop logit differs from the mean of the probe's six renders by +0.16
     (first frames, n 150), +0.42 (frames in between, n 41, t = 2.1) and +0.29 (last frames, n 85) over the three
     models (`figs/tables.py sortmatchedlogits`); the SD between two renders is 1.2 to 2.5. A frame after a real
     pick and place is, for the stop decision, close to the teleported frame that training shows, perhaps a few
     tenths of a logit nearer to stopping.
-  - Isotropic noise on the tokens is not a stand-in for a second render (`icl/eval_token_noise.py`,
-    `runs/sort_m8_s0/tokennoise.json`; offline, 600 episodes, three draws; not in the report yet). Noise of a random
-    direction with 0.23 of each token's norm gives the token cosine of two renders (0.975) but changes far more:
-    447, 459 and 436 episodes right instead of 557, and two draws differ in 0.27 of the episodes (two renders:
-    0.13 as rendered, 0.06 compressed). The same disagreement as two renders needs a relative norm of about 0.15
-    (cosine 0.989; 502 to 516 right, two draws differ in 0.13); at 0.05 it is 0.04 and at 0.10 it is 0.08. What a
-    render changes is therefore smaller in effect than its token cosine suggests, and the decisions are fragile to
-    token noise in general; training with such noise is an untested remedy.
+  - Noise of a random direction on the tokens is more harmful than a second render of the same size
+    (`icl/eval_token_noise.py`, `runs/sort_m8_s0/tokennoise.json`; offline, final model, 600 episodes, three draws).
+    Two noisy versions of every token with the cosine of two renders (0.973: isotropic noise with 0.167 of the
+    token's norm in each) give another outcome in 0.16 of the episodes, where two renders give 0.06 compressed and
+    0.13 as rendered, and each noisy version is right in 496 to 508 episodes instead of 557 (0.83 to 0.85 instead
+    of 0.93; a second compressed render costs nothing, the raw encoding 7 points). Taking the stored token as one
+    render and its noisy version as the other (cosine 0.972 at a relative norm of 0.24): another outcome in 0.23,
+    against 0.06 between two compressed renders and 0.11 between a render and its compressed version. So what a
+    render or the JPEG round trip changes lies mostly in directions the model ignores, and the decisions have
+    little margin against token changes in general (relative norm 0.05: another outcome in 0.03; 0.10: 0.06;
+    0.15: 0.10). Training with such noise is an untested remedy. (The first version of this note, in commit
+    a9f4678, compared two draws at a relative norm of 0.23 with two renders; the mutual cosine of those draws is
+    0.95, not 0.975, so it overstated the difference.)
   - The relational task has the same fault and it costs little there (`scripts/rel_render_probe.py`,
     `isaac_rel_render.sh`, `runs/rel_render_probe_seed100.json`, `figs/tables.py relrender`): 200 pairs rendered
     three times, three seeds of the main model, decision right = right cylinder and goal within 2 cm. As rendered
     1723 of 1800 (0.957), compressed 1742 of 1800 (0.968), difference 0.011 (95% interval -0.004 to 0.026); per
     seed 0.960 -> 0.975, 0.947 -> 0.958, 0.965 -> 0.970. The goal is 0.05 cm more precise with compressed frames
-    (median 0.62 against 0.68 cm). Both are 2 to 3 points below the 0.99 of the test split, which the encoding does
-    not explain. `eval_policy.py --jpeg 92` exists (`isaac_matched_rel.sh`); the relational closed loop has not
-    been repeated with it.
+    (median 0.62 against 0.68 cm). Both are 2 to 3 points below the 0.99 of the test split.
+  - That gap is mostly the pairs, not the rendering path. The probe with seed 3 regenerates the 300 pairs of the
+    test split exactly (checked against `data/rel_test/index.jsonl`) and renders them anew, twice
+    (`runs/rel_render_probe_seed3.json`; `figs/tables.py relsplit` against the decisions on the stored frames,
+    `icl/eval_rel_rows.py` -> `runs/<run>/eval_test_rows.json`). Stored frames 888 of 900 (0.987); new renders,
+    compressed 1766 of 1800 (0.981; difference -0.006, interval -0.014 to 0.004), as rendered 1741 of 1800 (0.967;
+    -0.019, -0.031 to -0.009). So fresh renders reproduce the stored frames once compressed, and with the same
+    pipeline the 200 pairs of seed 100 give 0.968 where the 300 test pairs give 0.981. Over the 500 pairs of both
+    runs the raw encoding costs 1.3 points (0.963 against 0.976, interval 0.004 to 0.021; 46 pairs better
+    compressed, 20 worse, p = 0.002; `figs/tables.py relrenderpool`). `eval_policy.py --jpeg 92` exists
+    (`isaac_matched_rel.sh`); the relational closed loop has not been repeated with it.
 - What the models with the loss on the match still get wrong (`figs/tables.py sortallfail`, `sortstaygain`,
   `sortdiffrule`; `figs/probe_read_vs_runs.py`). The four runs fail much the same episodes: 527 of the 600 are right
   in all four and 18 wrong in all four; in 16 of these every run goes on after the last object and in 15 all pick

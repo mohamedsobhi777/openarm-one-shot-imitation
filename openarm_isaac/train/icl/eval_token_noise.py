@@ -3,11 +3,16 @@
 Two renders of one frame give tokens with a cosine of about 0.973, and that difference changes the outcome of an
 episode in about one pair of ten (scripts/render_noise_probe.py). Is the size of the difference what matters, or
 its direction? Here every token of every frame, demonstration and query, gets Gaussian noise of a random direction
-whose norm is `noise` times the norm of the token: 0.23 gives a cosine of 0.974 between a token and its noisy
-version. For every split the evaluation of icl.train_sort.evaluate is repeated with `draws` independent draws of
-the noise. Counted over the splits: episodes right without noise and per draw, and the share of the episodes whose
-outcome (every step right or not) differs between two draws, which is the counterpart of the probe's "two renders
-give another outcome".
+whose norm is `noise` times the norm of the token. For every split the evaluation of icl.train_sort.evaluate is
+repeated with `draws` independent draws of the noise. Counted over the splits: episodes right without noise and per
+draw, the share of the episodes whose outcome (every step right or not) differs from the outcome without noise, and
+the share whose outcome differs between two draws.
+
+Which level matches two renders depends on the comparison. A token and its noisy version have a cosine of
+1 / sqrt(1 + noise^2) ("cosine" in the output: 0.973 at 0.24); two noisy versions of one token have
+1 / (1 + noise^2) ("cosine_two_draws": 0.973 at 0.167). The counterpart of the probe's "two renders give another
+outcome" is therefore "two_draws_differ" at about 0.167, where both versions deviate from the token as two renders
+deviate from their mean, or "differs_from_clean" at about 0.24, where the token itself is taken as the one render.
 
 python -m icl.eval_token_noise <run>/best.pt [--noise 0.23,0.5] [--draws 3] [--splits test,test2,test3,held] [--data ../data]
     -> <run>/tokennoise.json
@@ -73,13 +78,13 @@ def main():
     for s in levels:
         m = np.array([[noisy[s][k][key] for k in range(a.draws)] for key in keys], bool)
         c = np.array([clean[key] for key in keys], bool)
-        res["levels"][str(s)] = {"cosine": float(1 / np.sqrt(1 + s * s)), "right_per_draw": m.sum(0).tolist(),
+        res["levels"][str(s)] = {"cosine": float(1 / np.sqrt(1 + s * s)), "cosine_two_draws": float(1 / (1 + s * s)), "right_per_draw": m.sum(0).tolist(),
                                  "differs_from_clean": float(np.mean(m != c[:, None])),
                                  "two_draws_differ": float(np.mean([m[:, x] != m[:, y] for x, y in combinations(range(a.draws), 2)])) if a.draws > 1 else None,
                                  "right_only_clean": int((c[:, None] & ~m).sum()), "right_only_noisy": int((~c[:, None] & m).sum())}
     (Path(a.ckpt).parent / "tokennoise.json").write_text(json.dumps(res))
     print(f"{Path(a.ckpt).parent.name}: {res['right_clean']}/{n} episodes right without noise; " + "; ".join(
-        f"noise {s} (cosine {v['cosine']:.3f}): right per draw {v['right_per_draw']}, another outcome than without noise in {v['differs_from_clean']:.3f}, two draws differ in {v['two_draws_differ']:.3f}"
+        f"noise {s} (cosine with the token {v['cosine']:.3f}, of two draws {v['cosine_two_draws']:.3f}): right per draw {v['right_per_draw']}, another outcome than without noise in {v['differs_from_clean']:.3f}, two draws differ in {v['two_draws_differ']:.3f}"
         for s, v in res["levels"].items()))
 
 

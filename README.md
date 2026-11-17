@@ -55,14 +55,16 @@ parts of the pipeline.
 
 **Measurement caveat (found 2026-11-17).** The "under physics" numbers above were measured with each rendered
 frame encoded directly, whereas the models were trained on tokens of JPEG-compressed frames. On identical renders,
-the sorting decisions of all seven models tested are 3.5 to 7 points better once the frames are compressed the same
-way (final model: 94% against 86% of 600 rendered episodes, which is its offline level), and two renders of the same
-scene then disagree half as often. Repeated under physics with compressed frames, the final sorting model completes
-**44 / 50** episodes (42 before), the model with the pointer to untouched objects 41 / 50 (37 before) and the
-baseline 31 / 50 (35 before); 50 episodes do not separate any of them from its first run, but the gain from that
-pointer is now clear (41 against 31). The other runs are being repeated; pass `--jpeg 92` to the closed-loop scripts for new runs. Offline
-numbers are not affected, and the placement decisions barely change between the two encodings (95.7% against 96.8%
-of 1800 rendered decisions over three seeds).
+the sorting decisions of the nine later models tested (those with the pointer to untouched objects) are 3 to 7
+points better once the frames are compressed the same way (final model: 94% against 86% of 600 rendered episodes,
+which is its offline level), and for the models with the loss on the object match two renders of the same scene then
+disagree half as often. The two earliest models, whose errors are of another kind, gain nothing measurable. Repeated under physics with compressed frames, the final sorting model completes
+**44 / 50** episodes (42 before), the model with the pointer to untouched objects 41 / 50 (37 before), the
+baseline 31 / 50 (35 before) and the model that learned to abstain 43 / 50 (38 before); 50 episodes do not separate
+any of them from its first run, but the gain from that pointer is now clear (41 against 31). The other runs are being repeated; pass `--jpeg 92` to the closed-loop scripts for new runs. Offline
+numbers are not affected. The placement decisions lose about one point to the same fault (96.3% against 97.6% over
+500 rendered pairs and three seeds), and fresh renders of the test split's own pairs, once compressed, reproduce the
+decisions on its stored frames (98.1% against 98.7%).
 
 The main finding is that a model can learn placement patterns while initially
 ignoring which object was demonstrated. Explicit object and destination matching
