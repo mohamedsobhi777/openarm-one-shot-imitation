@@ -74,7 +74,13 @@ switch_obj, scripted = the expert executes the true decision):
 openarm_isaac/run_isaac.sh openarm_isaac/scripts/eval_policy.py openarm_isaac/runs/gate_m1_ptr_s0/best.pt 100 0
 openarm_isaac/run_isaac.sh openarm_isaac/scripts/eval_sort.py openarm_isaac/runs/sort_m4_s0/best.pt 50 100 --modes informative
 openarm_isaac/isaac_queue4.sh full openarm_isaac/runs/sort_m4_s0/best.pt   # sorting: informative, rule switch, controls
+openarm_isaac/isaac_matched.sh main openarm_isaac/runs/sort_m8_s0/best.pt  # the same stage with the frames compressed as in the datasets (--jpeg 92)
+openarm_isaac/isaac_render_noise.sh openarm_isaac/runs/sort_m8_s0/best.pt,openarm_isaac/runs/sort_m4_s0/best.pt 100 100 6 3 0 92   # decisions on six renders of 100 pairs, both encodings
 ```
+
+Use `--jpeg 92` (or the `isaac_matched*.sh` wrappers) for any new closed-loop run: the datasets store JPEG frames and
+the models were trained on tokens of those files. Runs made before 2026-11-17 encoded the rendered image directly;
+their output files have no `jpeg` field.
 
 `eval_sort.py` has the same controls for sorting plus `switch` (the same scene executed under two demonstrated
 rules) and `physics_demo` (the demonstration is executed by the scripted expert instead of rendered by teleporting;
@@ -203,8 +209,55 @@ Every number below is traceable to a log or metrics file in this repository; the
   114 objects of 30 scenes (the model without the option: 100 of 115). With a demonstration it completes 38 of 50
   episodes (42 and 40 without the option; 3 gained, 7 lost against the first seed, p = 0.34). In episodes 1 and 20
   the robot moves nothing: the model stops in the first frame, which no other model does in closed loop and this
-  one does offline in 1 of 600 episodes. One seed. Runs `sort_m12_s0` and `sort_m12_s1` repeat it with
-  `--nodemo-keep-id` (running).
+  one does offline in 1 of 600 episodes (explained below: the frames, not the option). One seed.
+  With `--nodemo-keep-id` the single frame keeps the index it has in the full demonstration (`sort_m12_s0`, seed 0):
+  the model stops in 1722 of 1722 frames in all three cases of `icl.eval_no_step` (no demonstration, final image
+  with index 0, final image with its own index), and with a demonstration it gets 417 of 450 and 135 of 150 with
+  held-out rules (552 of 600; 9 gained and 14 lost against the model without the option, p = 0.40; 14 and 16
+  against `sort_m10_s0`, p = 0.86). The second seed `sort_m12_s1` is in training.
+- **The closed-loop frames were not encoded like the training frames (found 2026-11-17).** `gen_sort_dataset.py`
+  and `gen_dataset.py` store every frame as a JPEG file of quality 92, and the token caches for training and for
+  all offline tests are computed from those files. `scripts/eval_sort.py` and `scripts/eval_policy.py` encoded the
+  rendered image directly. Every closed-loop number above was measured that way; the offline numbers are not
+  affected. Both scripts now take `--jpeg 92`, and `isaac_matched.sh` / `isaac_matched_rel.sh` repeat the stages
+  with it (outputs with the suffix `_jpeg`). How it was found, and what it costs:
+  - The two episodes that `sort_m10_s0` did not start are not caused by the arm pose: after `go_home()` the arm is
+    0.11 degrees from home, the same as after a reset (`scripts/first_frame_probe.py`,
+    `runs/first_frame_probe_seed100.json`), and the first decision changes anyway.
+  - The renderer is not deterministic. Two renders of one frame with every object at the same position (0.00 mm)
+    differ by 1.3 grey levels on average (0.23% of the pixels by more than 24), along the edges of objects and
+    shadows; the cosine of their frozen tokens is 0.973 (overhead). The JPEG round trip changes the tokens as
+    much: 0.972 between a frame and its compressed version (`scripts/render_noise_probe.py`).
+  - Probe (`isaac_render_noise.sh`, `runs/render_noise_probe_seed100_p6_jpeg.json`, `figs/tables.py sortrender`,
+    `sortframes`): 100 pairs rendered six times each as the datasets render them, nothing executed, seven models
+    decide on every frame with both encodings. An episode is right if every frame before the last goes on with a
+    pick of an object still to sort and the last frame stops (the bin is not judged). Share of the 600 renderings
+    right, as rendered -> compressed: last model 0.73 -> 0.78, + stay pointer 0.82 -> 0.89, + loss on the match
+    0.86 -> 0.94 (seed 1: 0.86 -> 0.93; 2146 pairs: 0.90 -> 0.94), + abstention samples 0.85 -> 0.92, gate x3
+    0.93 -> 0.96. The gain is 3.5 to 7 points for every model (95% bootstrap intervals over the pairs exclude 0),
+    and the compressed numbers are the offline level (0.94 for the model with the loss on the match).
+  - Test-retest: with frames as rendered, two renders of a pair give another outcome in 0.09 to 0.13 of the pairs;
+    compressed, in 0.04 to 0.07 for the models with the loss on the match (0.13 -> 0.06 for `sort_m8_s0`). The
+    stop logit of one frame has a standard deviation of 1.5 between renders (2.5 for last frames). Two seeds
+    deviate together (correlation 0.87), so comparisons on the same frames (all offline tests) are not affected,
+    but two closed-loop runs each draw their own renders.
+  - Stops in a first frame, of 600 renderings: `sort_m10_s0` 17 as rendered and 8 compressed; the two seeds
+    without the abstention samples 6 and 8 as rendered, 1 and 4 compressed. The two closed-loop episodes that
+    `sort_m10_s0` did not start are of this kind.
+  - The mean of the tokens of three renders per frame helps a little more: 0.95 for `sort_m8_s0` with compressed
+    frames (0.89 with frames as rendered).
+  - Closed loop repeated with compressed frames, same 50 episodes (`figs/tables.py sortmatched`): `sort_m8_s0`
+    44 (was 42; 3 gained, 1 lost, p = 0.63; failures: 5 toppled cylinders, 1 object moved that had to stay; 44 of the
+    46 episodes that the scripted executor completes with the true decisions), `sort_m4_s0` 31 (was 35; 1 gained,
+    5 lost, p = 0.22). Fifty episodes do not separate either from its first run, but they separate the two models:
+    44 against 31, 13 episodes only the later model and none only the earlier (p = 0.0002; first runs 42 against
+    35, p = 0.04). The other repetitions are queued (one simulator at a time).
+  - With compressed frames the closed-loop frames behave like the probe's: where the robot has moved the same
+    objects in the same order, the recorded stop logit differs from the mean of the probe's six renders by -0.06
+    to +0.37 on average (|t| <= 1.6; `figs/tables.py sortmatchedlogits`). A frame after a real pick and place is,
+    for the stop decision, like the teleported frame that training shows.
+  - The relational task has the same fault; `scripts/rel_render_probe.py` (`isaac_rel_render.sh`,
+    `figs/tables.py relrender`) measures its size on decisions and is queued.
 - What the models with the loss on the match still get wrong (`figs/tables.py sortallfail`, `sortstaygain`,
   `sortdiffrule`; `figs/probe_read_vs_runs.py`). The four runs fail much the same episodes: 527 of the 600 are right
   in all four and 18 wrong in all four; in 16 of these every run goes on after the last object and in 15 all pick

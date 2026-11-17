@@ -16,9 +16,14 @@ key frames are rendered with the arm back home after every step, instead of tele
 slots; the verdict of the demonstration itself is recorded. Run it together with informative: the two modes then
 use the same demonstration and execution tasks, so the pairs differ only in how the demonstration was produced).
 
-Usage: run_isaac.sh scripts/eval_sort.py <checkpoint> <n_episodes> [seed] [--modes a,b] [--out file.json] [--abstain-no-step] [--stay-gain g]
+--jpeg q: every rendered frame goes through the JPEG round trip of the datasets before it is encoded. The datasets
+store their frames as JPEG files of quality 92 (gen_sort_dataset.py) and the training tokens are computed from those
+files; without the flag the rendered image is encoded as it is, which is how every run before 2026-11-17 was made.
+The stop logit of every decision is recorded per execution (stop_logits).
+
+Usage: run_isaac.sh scripts/eval_sort.py <checkpoint> <n_episodes> [seed] [--modes a,b] [--out file.json] [--abstain-no-step] [--stay-gain g] [--jpeg q]
 """
-import json, sys, time
+import io, json, sys, time
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "openarm_isaac" / "train"))
@@ -27,10 +32,12 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 CKPT = Path(args[0]); N = int(args[1]); SEED = int(args[2]) if len(args) > 2 else 0
 MODES = (sys.argv[sys.argv.index("--modes") + 1] if "--modes" in sys.argv else "informative,no_demo,final_only,wrong_demo,scripted").split(",")
 OUT_FILE = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else CKPT.parent / f"eval_sort_seed{SEED}.json"
+JPEG = int(sys.argv[sys.argv.index("--jpeg") + 1]) if "--jpeg" in sys.argv else 0
 from openarm_isaac import layout as L, sorting as S
 from isaacsim import SimulationApp
 app = SimulationApp({"headless": True})
 import torch
+from PIL import Image
 from openarm_isaac.isaac_scene import TableScene
 from openarm_isaac.task_env import HEIGHTS, TaskEnv
 from icl.camera import CAM, TABLE_Z
@@ -59,7 +66,15 @@ if "--stay-gain" in sys.argv:   # gate of the stay pointer multiplied by this at
 grid = ck["grids"]["overhead"]; ppx = CAM.res / grid
 
 
+def jpeg(img, q):
+    """The image after the round trip of the datasets: saved as JPEG with quality q and read again."""
+    buf = io.BytesIO(); Image.fromarray(img).save(buf, format="JPEG", quality=q)
+    return np.asarray(Image.open(io.BytesIO(buf.getvalue())).convert("RGB"))
+
+
 def encode_frame(imgs):
+    if JPEG:
+        imgs = {c: jpeg(np.asarray(imgs[c]), JPEG) for c in cams}
     return {c: enc(c, imgs[c][None])[0][0] for c in cams}          # (T, D) per cam
 
 
@@ -78,7 +93,7 @@ def predict(demo, query, demo_ids):
         out = model(tokens, torch.from_numpy(ids)[None].cuda(), torch.from_numpy(valid)[None].cuda())
     out = {k: v.float() for k, v in out.items()}
     d = decode(out, grid, ppx)
-    return bool(out["stop_logit"][0] > 0), d["pick"][0].cpu().numpy(), d["goal"][0].cpu().numpy()
+    return bool(out["stop_logit"][0] > 0), d["pick"][0].cpu().numpy(), d["goal"][0].cpu().numpy(), float(out["stop_logit"][0])
 
 
 def demo_frames(task):
@@ -105,7 +120,7 @@ def demo_frames_physics(task):
 
 def run_execution(task, demo, demo_ids, scripted=False):
     env.load_task(task)
-    moved, decisions, status = [], [], "done"
+    moved, decisions, status, logits = [], [], "done", []
     for step in range(len(task.objects) + 1):
         if scripted:
             todo = [n for n in task.order if n not in moved]
@@ -114,7 +129,8 @@ def run_execution(task, demo, demo_ids, scripted=False):
             obj = todo[0]; goal_xy = task.goal_xy(obj); stop = False
         else:
             q = encode_frame(scene.render())
-            stop, pick_px, goal_px = predict(demo, q, demo_ids)
+            stop, pick_px, goal_px, logit = predict(demo, q, demo_ids)
+            logits.append(round(logit, 3))
             if stop:
                 break
             if step == len(task.objects):
@@ -134,7 +150,7 @@ def run_execution(task, demo, demo_ids, scripted=False):
     verdict = env.judge_sort(task, status=status, moved_order=moved)
     correct_set = set(moved) == set(task.sortable)
     return {"verdict": verdict, "moved": moved, "decisions": decisions, "status": status, "correct_set": correct_set,
-            "n_sortable": len(task.sortable), "n_objects": len(task.objects)}
+            "n_sortable": len(task.sortable), "n_objects": len(task.objects), "stop_logits": logits}
 
 
 rng = np.random.default_rng(SEED)
@@ -145,7 +161,7 @@ PARTIAL = OUT_FILE.with_name(OUT_FILE.stem + ".partial.json")   # rewritten afte
 
 def save(path, summary=None):
     """Write the results so far (atomic). If the disk refuses, fall back to /dev/shm and say so; never stop the run."""
-    doc = json.dumps({"checkpoint": str(CKPT), "seed": SEED, "abstain_no_step": bool(model.abstain_no_step), "stay_gain": float(model.stay_gain), "summary": summary, "episodes": results}, indent=1)
+    doc = json.dumps({"checkpoint": str(CKPT), "seed": SEED, "abstain_no_step": bool(model.abstain_no_step), "stay_gain": float(model.stay_gain), "jpeg": JPEG, "summary": summary, "episodes": results}, indent=1)
     try:
         tmp = path.with_name(path.name + ".tmp"); tmp.write_text(doc); tmp.replace(path)
         return path

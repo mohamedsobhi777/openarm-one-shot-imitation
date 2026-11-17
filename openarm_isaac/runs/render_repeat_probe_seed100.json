@@ -1,0 +1,7407 @@
+{
+ "checkpoints": [
+  "openarm_isaac/runs/sort_m10_s0/best.pt",
+  "openarm_isaac/runs/sort_m8_s0/best.pt",
+  "openarm_isaac/runs/sort_m8_s1/best.pt"
+ ],
+ "seed": 100,
+ "passes": 3,
+ "episodes": [
+  {
+   "ep": 0,
+   "instruction": "put the tall green cylinders into bin B; leave the rest",
+   "n_sortable": 1,
+   "n_objects": 3,
+   "demo_steps": 1,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -6.67578125,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.7265625,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.370117664337158,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -8.458984375,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.886720180511475,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.519540786743164,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -8.566407203674316,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.191407203674316,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.530277252197266,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -7.197265625,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.078125,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.520508766174316,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -7.9375,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.566407203674316,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.43164587020874,
+      "pick": "obj0",
+      "should": "B"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9688317775726318,
+        "wrist_left": 0.9681409597396851,
+        "wrist_right": 0.9724133014678955
+       },
+       "token_cos_min_overhead": 0.5404180288314819,
+       "pixel_mean_abs": 1.2720025510204083,
+       "pixel_share_over_24": 0.0016840720663265306,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9720785617828369,
+        "wrist_left": 0.9665073752403259,
+        "wrist_right": 0.9800319075584412
+       },
+       "token_cos_min_overhead": 0.6303307414054871,
+       "pixel_mean_abs": 1.255665058992347,
+       "pixel_share_over_24": 0.0022221779336734694,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9769910573959351,
+       "wrist_left": 0.9677259922027588,
+       "wrist_right": 0.9719345569610596
+      },
+      "token_cos_min_overhead": 0.8492196798324585,
+      "pixel_mean_abs": 1.1778539540816326,
+      "pixel_share_over_24": 0.00277523118622449,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9679840803146362,
+        "wrist_left": 0.9723816514015198,
+        "wrist_right": 0.9562731981277466
+       },
+       "token_cos_min_overhead": 0.5708218812942505,
+       "pixel_mean_abs": 1.2479073660714286,
+       "pixel_share_over_24": 0.0012107382015306123,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9674540758132935,
+        "wrist_left": 0.9671707153320312,
+        "wrist_right": 0.9700350761413574
+       },
+       "token_cos_min_overhead": 0.6638140678405762,
+       "pixel_mean_abs": 1.392333984375,
+       "pixel_share_over_24": 0.0035176179846938774,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9700488448143005,
+       "wrist_left": 0.9708578586578369,
+       "wrist_right": 0.962409257888794
+      },
+      "token_cos_min_overhead": 0.7852174639701843,
+      "pixel_mean_abs": 1.3107162786989797,
+      "pixel_share_over_24": 0.004020846619897959,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 1.8906259536743164
+  },
+  {
+   "ep": 1,
+   "instruction": "put the short purple cylinders into bin B; leave the rest",
+   "n_sortable": 1,
+   "n_objects": 4,
+   "demo_steps": 1,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -1.990236759185791,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -1.625028133392334,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -4.50634765625,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -4.634765625,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -3.46484375,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -4.533203125,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -6.138671875,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.234375,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.0751953125,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -1.2099814414978027,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -0.5039435625076294,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.595703125,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -4.369140625,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -3.03125,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -3.5673828125,
+      "pick": "obj0",
+      "should": "B"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9690696001052856,
+        "wrist_left": 0.9694273471832275,
+        "wrist_right": 0.9714698791503906
+       },
+       "token_cos_min_overhead": 0.6952812671661377,
+       "pixel_mean_abs": 1.1613071986607142,
+       "pixel_share_over_24": 0.0016790896045918368,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.973314642906189,
+        "wrist_left": 0.9449516534805298,
+        "wrist_right": 0.971707284450531
+       },
+       "token_cos_min_overhead": 0.76823890209198,
+       "pixel_mean_abs": 1.156997369260204,
+       "pixel_share_over_24": 0.001908282844387755,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9757574200630188,
+       "wrist_left": 0.977860152721405,
+       "wrist_right": 0.9566235542297363
+      },
+      "token_cos_min_overhead": 0.818515956401825,
+      "pixel_mean_abs": 1.1261658960459184,
+      "pixel_share_over_24": 0.0013502471301020409,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9713703989982605,
+        "wrist_left": 0.9767000675201416,
+        "wrist_right": 0.9533518552780151
+       },
+       "token_cos_min_overhead": 0.4775247275829315,
+       "pixel_mean_abs": 1.1221799266581634,
+       "pixel_share_over_24": 0.0005131935586734694,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.970460057258606,
+        "wrist_left": 0.9721503257751465,
+        "wrist_right": 0.9752114415168762
+       },
+       "token_cos_min_overhead": 0.5991687774658203,
+       "pixel_mean_abs": 1.117092833227041,
+       "pixel_share_over_24": 0.0008021763392857143,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9744845032691956,
+       "wrist_left": 0.9724200963973999,
+       "wrist_right": 0.9577343463897705
+      },
+      "token_cos_min_overhead": 0.8393243551254272,
+      "pixel_mean_abs": 1.1933045679209184,
+      "pixel_share_over_24": 0.0019232302295918368,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 4.148435115814209
+  },
+  {
+   "ep": 2,
+   "instruction": "put the short purple cylinders into bin A; put the short blue cylinders into bin B; leave the rest",
+   "n_sortable": 3,
+   "n_objects": 5,
+   "demo_steps": 2,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -6.140744209289551,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.1648054122924805,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.231071949005127,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -5.784789085388184,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.792690277099609,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.429430961608887,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -4.498766899108887,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.3784661293029785,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.304758548736572,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -5.013050079345703,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.338630676269531,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.439596652984619,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -7.053849220275879,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.405023574829102,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.421730041503906,
+      "pick": "obj0",
+      "should": "B"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9723557233810425,
+        "wrist_left": 0.963740348815918,
+        "wrist_right": 0.9565221071243286
+       },
+       "token_cos_min_overhead": 0.7130818367004395,
+       "pixel_mean_abs": 1.121920838647959,
+       "pixel_share_over_24": 0.0012057557397959183,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9769150018692017,
+        "wrist_left": 0.9737008810043335,
+        "wrist_right": 0.9697815179824829
+       },
+       "token_cos_min_overhead": 0.7537579536437988,
+       "pixel_mean_abs": 1.1274713010204083,
+       "pixel_share_over_24": 0.0012406329719387755,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9755887985229492,
+        "wrist_left": 0.9644938707351685,
+        "wrist_right": 0.9553589820861816
+       },
+       "token_cos_min_overhead": 0.67522132396698,
+       "pixel_mean_abs": 1.1523636798469388,
+       "pixel_share_over_24": 0.001016422193877551,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.975922703742981,
+       "wrist_left": 0.9741499423980713,
+       "wrist_right": 0.9555923938751221
+      },
+      "token_cos_min_overhead": 0.8766471147537231,
+      "pixel_mean_abs": 1.3308553890306123,
+      "pixel_share_over_24": 0.004344706632653061,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9734837412834167,
+        "wrist_left": 0.9755332469940186,
+        "wrist_right": 0.9659519791603088
+       },
+       "token_cos_min_overhead": 0.780562162399292,
+       "pixel_mean_abs": 1.28857421875,
+       "pixel_share_over_24": 0.003039301658163265,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9756793975830078,
+        "wrist_left": 0.9746028780937195,
+        "wrist_right": 0.9545421600341797
+       },
+       "token_cos_min_overhead": 0.8526538610458374,
+       "pixel_mean_abs": 1.2201251594387754,
+       "pixel_share_over_24": 0.0022171954719387753,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9752289652824402,
+        "wrist_left": 0.9706432819366455,
+        "wrist_right": 0.963064432144165
+       },
+       "token_cos_min_overhead": 0.8216288685798645,
+       "pixel_mean_abs": 1.2538863201530612,
+       "pixel_share_over_24": 0.0036421795280612247,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9748407602310181,
+       "wrist_left": 0.9660860300064087,
+       "wrist_right": 0.9286168813705444
+      },
+      "token_cos_min_overhead": 0.8573514819145203,
+      "pixel_mean_abs": 1.322659239477041,
+      "pixel_share_over_24": 0.004150390625,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 1.786339282989502
+  },
+  {
+   "ep": 3,
+   "instruction": "put the tall red cylinders into bin A; leave the rest",
+   "n_sortable": 1,
+   "n_objects": 2,
+   "demo_steps": 1,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -8.095148086547852,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.098844528198242,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.792420387268066,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -8.021210670471191,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.658090591430664,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.82589864730835,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -6.655542850494385,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.1606597900390625,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.955360412597656,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -7.038475036621094,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.718225955963135,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.7768731117248535,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -9.156659126281738,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.130556106567383,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.892932415008545,
+      "pick": "obj0",
+      "should": "A"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9774767160415649,
+        "wrist_left": 0.9785251617431641,
+        "wrist_right": 0.9675916433334351
+       },
+       "token_cos_min_overhead": 0.7788330316543579,
+       "pixel_mean_abs": 1.0761120854591837,
+       "pixel_share_over_24": 0.0009964923469387755,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.977607786655426,
+        "wrist_left": 0.9789533615112305,
+        "wrist_right": 0.9631069898605347
+       },
+       "token_cos_min_overhead": 0.7788476943969727,
+       "pixel_mean_abs": 1.0935357541454083,
+       "pixel_share_over_24": 0.0006576849489795918,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9766498804092407,
+       "wrist_left": 0.9788489937782288,
+       "wrist_right": 0.980933427810669
+      },
+      "token_cos_min_overhead": 0.6729220151901245,
+      "pixel_mean_abs": 1.0380112005739797,
+      "pixel_share_over_24": 0.0009715800382653062,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9734790325164795,
+        "wrist_left": 0.978769063949585,
+        "wrist_right": 0.9707919955253601
+       },
+       "token_cos_min_overhead": 0.7814310193061829,
+       "pixel_mean_abs": 1.159274354272959,
+       "pixel_share_over_24": 0.001265545280612245,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9705854058265686,
+        "wrist_left": 0.9851886034011841,
+        "wrist_right": 0.9653069972991943
+       },
+       "token_cos_min_overhead": 0.7035611867904663,
+       "pixel_mean_abs": 1.1969467474489797,
+       "pixel_share_over_24": 0.0007523517219387755,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9771498441696167,
+       "wrist_left": 0.9669618010520935,
+       "wrist_right": 0.9653933048248291
+      },
+      "token_cos_min_overhead": 0.738781213760376,
+      "pixel_mean_abs": 1.1443917410714286,
+      "pixel_share_over_24": 0.002291932397959184,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 2.4974308013916016
+  },
+  {
+   "ep": 4,
+   "instruction": "put the tall orange cylinders into bin A; leave the rest",
+   "n_sortable": 2,
+   "n_objects": 4,
+   "demo_steps": 1,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -10.209625244140625,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -10.761774063110352,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -9.150178909301758,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -8.428702354431152,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.45145034790039,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.08231258392334,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -8.349851608276367,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.472808837890625,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.001012802124023,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -8.794912338256836,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.424056053161621,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.2002592086792,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -9.698720932006836,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -10.719539642333984,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -9.145787239074707,
+      "pick": "obj0",
+      "should": "A"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9771349430084229,
+        "wrist_left": 0.9760215282440186,
+        "wrist_right": 0.9730110168457031
+       },
+       "token_cos_min_overhead": 0.7606736421585083,
+       "pixel_mean_abs": 1.0798240194515305,
+       "pixel_share_over_24": 0.0015246332908163266,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9725521802902222,
+        "wrist_left": 0.9795369505882263,
+        "wrist_right": 0.9718818664550781
+       },
+       "token_cos_min_overhead": 0.7817469239234924,
+       "pixel_mean_abs": 1.1347556600765305,
+       "pixel_share_over_24": 0.0019680723852040817,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9758695363998413,
+       "wrist_left": 0.983875036239624,
+       "wrist_right": 0.9647284746170044
+      },
+      "token_cos_min_overhead": 0.797356128692627,
+      "pixel_mean_abs": 1.1428571428571428,
+      "pixel_share_over_24": 0.0017040019132653062,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9752326011657715,
+        "wrist_left": 0.9773882627487183,
+        "wrist_right": 0.9779297113418579
+       },
+       "token_cos_min_overhead": 0.6177981495857239,
+       "pixel_mean_abs": 1.1688058035714286,
+       "pixel_share_over_24": 0.0010712292729591836,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.974298357963562,
+        "wrist_left": 0.9777696132659912,
+        "wrist_right": 0.9746648073196411
+       },
+       "token_cos_min_overhead": 0.6341825127601624,
+       "pixel_mean_abs": 1.1988351004464286,
+       "pixel_share_over_24": 0.002117546237244898,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9791673421859741,
+       "wrist_left": 0.9766665697097778,
+       "wrist_right": 0.9771937131881714
+      },
+      "token_cos_min_overhead": 0.8720657825469971,
+      "pixel_mean_abs": 1.1999611367984695,
+      "pixel_share_over_24": 0.001021404655612245,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 1.8597736358642578
+  },
+  {
+   "ep": 5,
+   "instruction": "put the short blue cylinders into bin A; put the short red, short yellow cylinders into bin B; leave the rest",
+   "n_sortable": 1,
+   "n_objects": 2,
+   "demo_steps": 3,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -14.30859375,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -14.50390625,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -14.6953125,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -12.343750953674316,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -12.9765625,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -12.935547828674316,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -10.679688453674316,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -11.0546875,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -11.379883766174316,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -13.43359375,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -13.369140625,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -13.813477516174316,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -13.15625,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -13.984375,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -13.7548828125,
+      "pick": "obj0",
+      "should": "A"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9752817153930664,
+        "wrist_left": 0.9746065139770508,
+        "wrist_right": 0.9669075608253479
+       },
+       "token_cos_min_overhead": 0.8496170043945312,
+       "pixel_mean_abs": 1.2194475446428572,
+       "pixel_share_over_24": 0.0023816167091836736,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9769014120101929,
+        "wrist_left": 0.9655821323394775,
+        "wrist_right": 0.9617299437522888
+       },
+       "token_cos_min_overhead": 0.7996330261230469,
+       "pixel_mean_abs": 1.2642598054846939,
+       "pixel_share_over_24": 0.0036023198341836736,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.972750186920166,
+        "wrist_left": 0.9742326736450195,
+        "wrist_right": 0.9542895555496216
+       },
+       "token_cos_min_overhead": 0.46820494532585144,
+       "pixel_mean_abs": 1.2248286033163265,
+       "pixel_share_over_24": 0.002780213647959184,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9732725620269775,
+        "wrist_left": 0.9804824590682983,
+        "wrist_right": 0.9476392269134521
+       },
+       "token_cos_min_overhead": 0.5115983486175537,
+       "pixel_mean_abs": 1.2492277184311225,
+       "pixel_share_over_24": 0.002849968112244898,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9705784320831299,
+       "wrist_left": 0.9770033359527588,
+       "wrist_right": 0.9676142334938049
+      },
+      "token_cos_min_overhead": 0.6043304204940796,
+      "pixel_mean_abs": 1.1889598612882653,
+      "pixel_share_over_24": 0.002087651466836735,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9762674570083618,
+        "wrist_left": 0.980398416519165,
+        "wrist_right": 0.9655666351318359
+       },
+       "token_cos_min_overhead": 0.817607045173645,
+       "pixel_mean_abs": 1.216358418367347,
+       "pixel_share_over_24": 0.0022620376275510204,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9768424034118652,
+        "wrist_left": 0.9564508199691772,
+        "wrist_right": 0.959026575088501
+       },
+       "token_cos_min_overhead": 0.8143858909606934,
+       "pixel_mean_abs": 1.3031479193239797,
+       "pixel_share_over_24": 0.0035973373724489796,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9726402759552002,
+        "wrist_left": 0.9782198667526245,
+        "wrist_right": 0.9651395082473755
+       },
+       "token_cos_min_overhead": 0.42999425530433655,
+       "pixel_mean_abs": 1.2285903619260203,
+       "pixel_share_over_24": 0.002575932716836735,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9721270799636841,
+        "wrist_left": 0.9798992872238159,
+        "wrist_right": 0.9518065452575684
+       },
+       "token_cos_min_overhead": 0.45086658000946045,
+       "pixel_mean_abs": 1.3533312739158163,
+       "pixel_share_over_24": 0.004235092474489796,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.966055154800415,
+       "wrist_left": 0.9830073118209839,
+       "wrist_right": 0.968315839767456
+      },
+      "token_cos_min_overhead": 0.5390129089355469,
+      "pixel_mean_abs": 1.1480040258290816,
+      "pixel_share_over_24": 0.0006327726403061224,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 3.6289052963256836
+  },
+  {
+   "ep": 6,
+   "instruction": "put the short blue cylinders into bin A; put the short orange cylinders into bin B; leave the rest",
+   "n_sortable": 2,
+   "n_objects": 3,
+   "demo_steps": 2,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -5.947447299957275,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.104762554168701,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.300515651702881,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -4.225583076477051,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -3.19722318649292,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -4.607625961303711,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -4.240431308746338,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -4.878195285797119,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -4.403664588928223,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -4.702343463897705,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.822325229644775,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.079733371734619,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -4.677438259124756,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -2.8271644115448,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -4.9985857009887695,
+      "pick": "obj1",
+      "should": "A"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9712459444999695,
+        "wrist_left": 0.9676015377044678,
+        "wrist_right": 0.9466814398765564
+       },
+       "token_cos_min_overhead": 0.6239277720451355,
+       "pixel_mean_abs": 1.2845384247448979,
+       "pixel_share_over_24": 0.002321827168367347,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.972482442855835,
+        "wrist_left": 0.9682833552360535,
+        "wrist_right": 0.9674477577209473
+       },
+       "token_cos_min_overhead": 0.6623876690864563,
+       "pixel_mean_abs": 1.257553411989796,
+       "pixel_share_over_24": 0.0027702487244897957,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.968347430229187,
+        "wrist_left": 0.9634115695953369,
+        "wrist_right": 0.9658911228179932
+       },
+       "token_cos_min_overhead": 0.682410478591919,
+       "pixel_mean_abs": 1.2225516183035714,
+       "pixel_share_over_24": 0.002536073022959184,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9797400236129761,
+       "wrist_left": 0.9680742025375366,
+       "wrist_right": 0.9673095941543579
+      },
+      "token_cos_min_overhead": 0.7908651828765869,
+      "pixel_mean_abs": 1.0859673947704083,
+      "pixel_share_over_24": 0.0005480707908163265,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9744910001754761,
+        "wrist_left": 0.9731816649436951,
+        "wrist_right": 0.97288978099823
+       },
+       "token_cos_min_overhead": 0.5910784602165222,
+       "pixel_mean_abs": 1.2306929607780612,
+       "pixel_share_over_24": 0.0012755102040816326,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9638700485229492,
+        "wrist_left": 0.9750252962112427,
+        "wrist_right": 0.964128315448761
+       },
+       "token_cos_min_overhead": 0.6619259119033813,
+       "pixel_mean_abs": 1.2976672114158163,
+       "pixel_share_over_24": 0.0032236527423469387,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9663756489753723,
+        "wrist_left": 0.9761626720428467,
+        "wrist_right": 0.9787181615829468
+       },
+       "token_cos_min_overhead": 0.6788206100463867,
+       "pixel_mean_abs": 1.2091986208545917,
+       "pixel_share_over_24": 0.0013751594387755102,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9748268127441406,
+       "wrist_left": 0.969059407711029,
+       "wrist_right": 0.9754530191421509
+      },
+      "token_cos_min_overhead": 0.8105506896972656,
+      "pixel_mean_abs": 1.1643116230867347,
+      "pixel_share_over_24": 0.0019481425382653062,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 3.9075393676757812
+  },
+  {
+   "ep": 7,
+   "instruction": "put the short red cylinders into bin A; put the short green, short purple cylinders into bin B; leave the rest",
+   "n_sortable": 2,
+   "n_objects": 5,
+   "demo_steps": 3,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -5.262668132781982,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.825150489807129,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.38137149810791,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -7.3220062255859375,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.4771623611450195,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.072945594787598,
+      "pick": "obj1",
+      "should": "B"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -5.385417938232422,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.080689907073975,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.92227840423584,
+      "pick": "obj1",
+      "should": "B"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -6.8491363525390625,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.281058311462402,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.0208258628845215,
+      "pick": "obj1",
+      "should": "B"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -5.644805908203125,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.547720909118652,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.0440287590026855,
+      "pick": "obj1",
+      "should": "B"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9744094610214233,
+        "wrist_left": 0.9789043068885803,
+        "wrist_right": 0.9701496362686157
+       },
+       "token_cos_min_overhead": 0.7520691752433777,
+       "pixel_mean_abs": 1.2113410794005102,
+       "pixel_share_over_24": 0.0013303172831632653,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9758495092391968,
+        "wrist_left": 0.9789453148841858,
+        "wrist_right": 0.9535690546035767
+       },
+       "token_cos_min_overhead": 0.7950319051742554,
+       "pixel_mean_abs": 1.249606385522959,
+       "pixel_share_over_24": 0.0031887755102040817,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9757444858551025,
+        "wrist_left": 0.9849359393119812,
+        "wrist_right": 0.9646323919296265
+       },
+       "token_cos_min_overhead": 0.8310781717300415,
+       "pixel_mean_abs": 1.2592574139030612,
+       "pixel_share_over_24": 0.0013153698979591836,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9746344089508057,
+        "wrist_left": 0.9701695442199707,
+        "wrist_right": 0.9513704776763916
+       },
+       "token_cos_min_overhead": 0.700190007686615,
+       "pixel_mean_abs": 1.2889329559948979,
+       "pixel_share_over_24": 0.00341796875,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9775945544242859,
+       "wrist_left": 0.9710756540298462,
+       "wrist_right": 0.9717386960983276
+      },
+      "token_cos_min_overhead": 0.7913365364074707,
+      "pixel_mean_abs": 1.1994031010841837,
+      "pixel_share_over_24": 0.0011509486607142857,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9762213230133057,
+        "wrist_left": 0.9771881103515625,
+        "wrist_right": 0.9757721424102783
+       },
+       "token_cos_min_overhead": 0.7059416770935059,
+       "pixel_mean_abs": 1.234619140625,
+       "pixel_share_over_24": 0.002197265625,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9778890609741211,
+        "wrist_left": 0.970901370048523,
+        "wrist_right": 0.9552410840988159
+       },
+       "token_cos_min_overhead": 0.7506862878799438,
+       "pixel_mean_abs": 1.2315349968112246,
+       "pixel_share_over_24": 0.0033482142857142855,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9804103374481201,
+        "wrist_left": 0.9723564982414246,
+        "wrist_right": 0.9592477083206177
+       },
+       "token_cos_min_overhead": 0.8482376337051392,
+       "pixel_mean_abs": 1.2370406170280612,
+       "pixel_share_over_24": 0.0021275111607142855,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9747421741485596,
+        "wrist_left": 0.9718273878097534,
+        "wrist_right": 0.9654868841171265
+       },
+       "token_cos_min_overhead": 0.5592882037162781,
+       "pixel_mean_abs": 1.2699996014030612,
+       "pixel_share_over_24": 0.004344706632653061,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9779305458068848,
+       "wrist_left": 0.9783591032028198,
+       "wrist_right": 0.9685078859329224
+      },
+      "token_cos_min_overhead": 0.8817928433418274,
+      "pixel_mean_abs": 1.1663793447066326,
+      "pixel_share_over_24": 0.001096141581632653,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 2.6915740966796875
+  },
+  {
+   "ep": 8,
+   "instruction": "put the short green cylinders into bin A; leave the rest",
+   "n_sortable": 2,
+   "n_objects": 4,
+   "demo_steps": 1,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -2.9695041179656982,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -3.031233310699463,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -2.434677839279175,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -4.048690319061279,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -4.861930847167969,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -4.646669387817383,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -2.624757766723633,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -3.4582107067108154,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -3.27489972114563,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -2.6745805740356445,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -3.323726177215576,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -3.086057186126709,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -4.270188331604004,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -3.897933006286621,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -3.9263181686401367,
+      "pick": "obj0",
+      "should": "A"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9796257019042969,
+        "wrist_left": 0.9796543121337891,
+        "wrist_right": 0.9737309217453003
+       },
+       "token_cos_min_overhead": 0.7998831272125244,
+       "pixel_mean_abs": 1.1467584103954083,
+       "pixel_share_over_24": 0.0017388791454081632,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.975372850894928,
+        "wrist_left": 0.9802029728889465,
+        "wrist_right": 0.9564517140388489
+       },
+       "token_cos_min_overhead": 0.8499448895454407,
+       "pixel_mean_abs": 1.1507045200892858,
+       "pixel_share_over_24": 0.0013851243622448979,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9722822308540344,
+       "wrist_left": 0.9824665188789368,
+       "wrist_right": 0.9692894816398621
+      },
+      "token_cos_min_overhead": 0.7791628241539001,
+      "pixel_mean_abs": 1.1731405452806123,
+      "pixel_share_over_24": 0.0022969148596938774,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9758492708206177,
+        "wrist_left": 0.9700510501861572,
+        "wrist_right": 0.9566664695739746
+       },
+       "token_cos_min_overhead": 0.7909425497055054,
+       "pixel_mean_abs": 1.209716796875,
+       "pixel_share_over_24": 0.0016541772959183674,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9681257009506226,
+        "wrist_left": 0.9638168215751648,
+        "wrist_right": 0.9545217156410217
+       },
+       "token_cos_min_overhead": 0.7253926396369934,
+       "pixel_mean_abs": 1.189861686862245,
+       "pixel_share_over_24": 0.0016442123724489796,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9735078811645508,
+       "wrist_left": 0.9837865829467773,
+       "wrist_right": 0.9736460447311401
+      },
+      "token_cos_min_overhead": 0.6893470287322998,
+      "pixel_mean_abs": 1.2205636160714286,
+      "pixel_share_over_24": 0.0018435108418367347,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 2.211991548538208
+  },
+  {
+   "ep": 9,
+   "instruction": "put the tall yellow cylinders into bin A; leave the rest",
+   "n_sortable": 1,
+   "n_objects": 2,
+   "demo_steps": 1,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -8.444358825683594,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.312577247619629,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -9.564465522766113,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -4.967042446136475,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.978318691253662,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.713054180145264,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -7.169933319091797,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.810601711273193,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.386728286743164,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -6.583171367645264,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.024349212646484,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.185628890991211,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -6.514679908752441,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.949362754821777,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.810568809509277,
+      "pick": "obj0",
+      "should": "A"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9788209199905396,
+        "wrist_left": 0.9756433963775635,
+        "wrist_right": 0.9692317843437195
+       },
+       "token_cos_min_overhead": 0.8402685523033142,
+       "pixel_mean_abs": 1.1968022560586735,
+       "pixel_share_over_24": 0.0022470902423469387,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9649920463562012,
+        "wrist_left": 0.9754279851913452,
+        "wrist_right": 0.9567575454711914
+       },
+       "token_cos_min_overhead": 0.5716168880462646,
+       "pixel_mean_abs": 1.2716288663903061,
+       "pixel_share_over_24": 0.0034329161352040817,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9636943340301514,
+       "wrist_left": 0.9757887125015259,
+       "wrist_right": 0.9634590148925781
+      },
+      "token_cos_min_overhead": 0.4111430048942566,
+      "pixel_mean_abs": 1.1233508051658163,
+      "pixel_share_over_24": 0.0019381776147959183,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9774340391159058,
+        "wrist_left": 0.9669842720031738,
+        "wrist_right": 0.9754973649978638
+       },
+       "token_cos_min_overhead": 0.8351772427558899,
+       "pixel_mean_abs": 1.2191087372448979,
+       "pixel_share_over_24": 0.0030691964285714285,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9683119058609009,
+        "wrist_left": 0.9822210073471069,
+        "wrist_right": 0.9624224901199341
+       },
+       "token_cos_min_overhead": 0.500940203666687,
+       "pixel_mean_abs": 1.271564094387755,
+       "pixel_share_over_24": 0.0026606345663265306,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9705995321273804,
+       "wrist_left": 0.9787671566009521,
+       "wrist_right": 0.9581218957901001
+      },
+      "token_cos_min_overhead": 0.5035330057144165,
+      "pixel_mean_abs": 1.118084343112245,
+      "pixel_share_over_24": 0.00023417570153061223,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 3.477316379547119
+  },
+  {
+   "ep": 10,
+   "instruction": "put the short purple cylinders into bin A; put the short blue, tall yellow cylinders into bin B; leave the rest",
+   "n_sortable": 2,
+   "n_objects": 5,
+   "demo_steps": 3,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -6.791868209838867,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.775773525238037,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.463931560516357,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -8.843125343322754,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -10.113588333129883,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -9.163408279418945,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -7.699322700500488,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.958541870117188,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.156135559082031,
+      "pick": "obj1",
+      "should": "B"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -7.965974807739258,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.328170776367188,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.220250129699707,
+      "pick": "obj1",
+      "should": "B"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -6.576155662536621,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.287388801574707,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.203071594238281,
+      "pick": "obj0",
+      "should": "A"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9739946722984314,
+        "wrist_left": 0.9805434942245483,
+        "wrist_right": 0.9560761451721191
+       },
+       "token_cos_min_overhead": 0.6685563921928406,
+       "pixel_mean_abs": 1.2132244499362246,
+       "pixel_share_over_24": 0.0014050542091836734,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9728328585624695,
+        "wrist_left": 0.9816298484802246,
+        "wrist_right": 0.9585803747177124
+       },
+       "token_cos_min_overhead": 0.6776881814002991,
+       "pixel_mean_abs": 1.1888054049744898,
+       "pixel_share_over_24": 0.0020926339285714285,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9737545251846313,
+        "wrist_left": 0.9727738499641418,
+        "wrist_right": 0.9722267389297485
+       },
+       "token_cos_min_overhead": 0.5402158498764038,
+       "pixel_mean_abs": 1.1825025908801021,
+       "pixel_share_over_24": 0.0012505978954081632,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9734691381454468,
+        "wrist_left": 0.9740127325057983,
+        "wrist_right": 0.9748570322990417
+       },
+       "token_cos_min_overhead": 0.6077477931976318,
+       "pixel_mean_abs": 1.191241828762755,
+       "pixel_share_over_24": 0.001958107461734694,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9717710614204407,
+       "wrist_left": 0.9733532667160034,
+       "wrist_right": 0.9715973734855652
+      },
+      "token_cos_min_overhead": 0.8603048920631409,
+      "pixel_mean_abs": 1.2003647161989797,
+      "pixel_share_over_24": 0.0019381776147959183,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9772318005561829,
+        "wrist_left": 0.973477840423584,
+        "wrist_right": 0.9746406078338623
+       },
+       "token_cos_min_overhead": 0.6620770692825317,
+       "pixel_mean_abs": 1.231838926977041,
+       "pixel_share_over_24": 0.0027453364158163264,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9761339426040649,
+        "wrist_left": 0.9851768016815186,
+        "wrist_right": 0.9475215077400208
+       },
+       "token_cos_min_overhead": 0.769572377204895,
+       "pixel_mean_abs": 1.2241808832908163,
+       "pixel_share_over_24": 0.0027851961096938774,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9711353182792664,
+        "wrist_left": 0.9856352210044861,
+        "wrist_right": 0.965671181678772
+       },
+       "token_cos_min_overhead": 0.5604255199432373,
+       "pixel_mean_abs": 1.2863570232780612,
+       "pixel_share_over_24": 0.003208705357142857,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9699097871780396,
+        "wrist_left": 0.9747910499572754,
+        "wrist_right": 0.9457307457923889
+       },
+       "token_cos_min_overhead": 0.6263316869735718,
+       "pixel_mean_abs": 1.2757543447066326,
+       "pixel_share_over_24": 0.0030691964285714285,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9703346490859985,
+       "wrist_left": 0.9797089099884033,
+       "wrist_right": 0.9693969488143921
+      },
+      "token_cos_min_overhead": 0.7937227487564087,
+      "pixel_mean_abs": 1.2431989397321428,
+      "pixel_share_over_24": 0.002072704081632653,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 3.3378148078918457
+  },
+  {
+   "ep": 11,
+   "instruction": "put the tall blue cylinders into bin A; leave the rest",
+   "n_sortable": 2,
+   "n_objects": 4,
+   "demo_steps": 1,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -7.895412445068359,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.709548950195312,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.634716033935547,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -11.705262184143066,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -12.330357551574707,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -12.30160903930664,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -11.927204132080078,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -12.148396492004395,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -12.274373054504395,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -9.858843803405762,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -10.120596885681152,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -10.501453399658203,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -9.952215194702148,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -10.89368724822998,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -10.437832832336426,
+      "pick": "obj1",
+      "should": "A"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9718253016471863,
+        "wrist_left": 0.9724537134170532,
+        "wrist_right": 0.9612663388252258
+       },
+       "token_cos_min_overhead": 0.7594231367111206,
+       "pixel_mean_abs": 1.2331642617984695,
+       "pixel_share_over_24": 0.0029795121173469387,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.973080039024353,
+        "wrist_left": 0.9758956432342529,
+        "wrist_right": 0.9659086465835571
+       },
+       "token_cos_min_overhead": 0.7017736434936523,
+       "pixel_mean_abs": 1.2038175621811225,
+       "pixel_share_over_24": 0.0016442123724489796,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9755963087081909,
+       "wrist_left": 0.9703022241592407,
+       "wrist_right": 0.9536586999893188
+      },
+      "token_cos_min_overhead": 0.8282017707824707,
+      "pixel_mean_abs": 1.136325135522959,
+      "pixel_share_over_24": 0.0009018255739795918,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9738805294036865,
+        "wrist_left": 0.9763613939285278,
+        "wrist_right": 0.9490122199058533
+       },
+       "token_cos_min_overhead": 0.8344227075576782,
+       "pixel_mean_abs": 1.3075275031887754,
+       "pixel_share_over_24": 0.00332828443877551,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9765772223472595,
+        "wrist_left": 0.9767005443572998,
+        "wrist_right": 0.9757344722747803
+       },
+       "token_cos_min_overhead": 0.854486882686615,
+       "pixel_mean_abs": 1.2848074776785714,
+       "pixel_share_over_24": 0.003826530612244898,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9772084951400757,
+       "wrist_left": 0.9650327563285828,
+       "wrist_right": 0.967647910118103
+      },
+      "token_cos_min_overhead": 0.7775672078132629,
+      "pixel_mean_abs": 1.188571229272959,
+      "pixel_share_over_24": 0.0019331951530612245,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 4.031791687011719
+  },
+  {
+   "ep": 12,
+   "instruction": "put the tall red cylinders into bin A; put the tall blue, tall green cylinders into bin B; leave the rest",
+   "n_sortable": 2,
+   "n_objects": 5,
+   "demo_steps": 3,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -10.704364776611328,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.571011543273926,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -9.612266540527344,
+      "pick": "obj1",
+      "should": "B"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -11.46938419342041,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -10.857933044433594,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -10.439192771911621,
+      "pick": "obj1",
+      "should": "B"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -13.435019493103027,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -12.432300567626953,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -12.603415489196777,
+      "pick": "obj1",
+      "should": "B"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -12.075668334960938,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -11.383167266845703,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -10.426828384399414,
+      "pick": "obj1",
+      "should": "B"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -10.35000991821289,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.427515983581543,
+      "pick": "obj1",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -9.872126579284668,
+      "pick": "obj1",
+      "should": "B"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9727187156677246,
+        "wrist_left": 0.9738771915435791,
+        "wrist_right": 0.9769886136054993
+       },
+       "token_cos_min_overhead": 0.8176865577697754,
+       "pixel_mean_abs": 1.3414680325255102,
+       "pixel_share_over_24": 0.0031489158163265306,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9745101928710938,
+        "wrist_left": 0.9754295349121094,
+        "wrist_right": 0.9736498594284058
+       },
+       "token_cos_min_overhead": 0.8547132015228271,
+       "pixel_mean_abs": 1.288330078125,
+       "pixel_share_over_24": 0.002192283163265306,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9746423363685608,
+        "wrist_left": 0.9743472933769226,
+        "wrist_right": 0.9658639430999756
+       },
+       "token_cos_min_overhead": 0.8550734519958496,
+       "pixel_mean_abs": 1.2521623883928572,
+       "pixel_share_over_24": 0.002575932716836735,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9763728976249695,
+        "wrist_left": 0.9793998003005981,
+        "wrist_right": 0.9567168951034546
+       },
+       "token_cos_min_overhead": 0.8992396593093872,
+       "pixel_mean_abs": 1.2149035395408163,
+       "pixel_share_over_24": 0.0019431600765306123,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9801358580589294,
+       "wrist_left": 0.9760809540748596,
+       "wrist_right": 0.9762814044952393
+      },
+      "token_cos_min_overhead": 0.9051657915115356,
+      "pixel_mean_abs": 1.235775071747449,
+      "pixel_share_over_24": 0.002062739158163265,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9725157022476196,
+        "wrist_left": 0.9797192811965942,
+        "wrist_right": 0.9597892761230469
+       },
+       "token_cos_min_overhead": 0.8741464614868164,
+       "pixel_mean_abs": 1.3436902104591837,
+       "pixel_share_over_24": 0.003412986288265306,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9771226644515991,
+        "wrist_left": 0.971599817276001,
+        "wrist_right": 0.9644969701766968
+       },
+       "token_cos_min_overhead": 0.881696879863739,
+       "pixel_mean_abs": 1.2749272560586735,
+       "pixel_share_over_24": 0.002760283801020408,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9740946292877197,
+        "wrist_left": 0.9707902669906616,
+        "wrist_right": 0.9550356864929199
+       },
+       "token_cos_min_overhead": 0.8498489856719971,
+       "pixel_mean_abs": 1.3160275829081634,
+       "pixel_share_over_24": 0.003049266581632653,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9770344495773315,
+        "wrist_left": 0.9783291816711426,
+        "wrist_right": 0.9534149765968323
+       },
+       "token_cos_min_overhead": 0.791317880153656,
+       "pixel_mean_abs": 1.2440957828443877,
+       "pixel_share_over_24": 0.0018086336096938774,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9781380295753479,
+       "wrist_left": 0.9765468835830688,
+       "wrist_right": 0.9766896367073059
+      },
+      "token_cos_min_overhead": 0.8322807550430298,
+      "pixel_mean_abs": 1.1980827487244898,
+      "pixel_share_over_24": 0.001145966198979592,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 2.9911489486694336
+  },
+  {
+   "ep": 13,
+   "instruction": "put the tall orange, short yellow cylinders into bin A; put the short blue cylinders into bin B; leave the rest",
+   "n_sortable": 4,
+   "n_objects": 5,
+   "demo_steps": 3,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -9.132895469665527,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.386725425720215,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.541009902954102,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -10.653969764709473,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -10.318177223205566,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -10.342345237731934,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -9.048538208007812,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.297666549682617,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.599194526672363,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -9.724838256835938,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -10.414145469665527,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -9.757732391357422,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -10.317133903503418,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.848685264587402,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -9.770820617675781,
+      "pick": "obj0",
+      "should": "A"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9725164175033569,
+        "wrist_left": 0.9606785774230957,
+        "wrist_right": 0.9577796459197998
+       },
+       "token_cos_min_overhead": 0.7705594301223755,
+       "pixel_mean_abs": 1.2538962850765305,
+       "pixel_share_over_24": 0.0025061782525510204,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9733319282531738,
+        "wrist_left": 0.9782462120056152,
+        "wrist_right": 0.9653406143188477
+       },
+       "token_cos_min_overhead": 0.7520637512207031,
+       "pixel_mean_abs": 1.2920469945790816,
+       "pixel_share_over_24": 0.002780213647959184,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9741480350494385,
+        "wrist_left": 0.9781707525253296,
+        "wrist_right": 0.9693018198013306
+       },
+       "token_cos_min_overhead": 0.8055304884910583,
+       "pixel_mean_abs": 1.2397161989795917,
+       "pixel_share_over_24": 0.0027901785714285715,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9720166921615601,
+        "wrist_left": 0.9742106199264526,
+        "wrist_right": 0.9746007919311523
+       },
+       "token_cos_min_overhead": 0.8170125484466553,
+       "pixel_mean_abs": 1.2511609135841837,
+       "pixel_share_over_24": 0.0028300382653061226,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9779024720191956,
+       "wrist_left": 0.9699902534484863,
+       "wrist_right": 0.946561336517334
+      },
+      "token_cos_min_overhead": 0.8473031520843506,
+      "pixel_mean_abs": 1.251270527742347,
+      "pixel_share_over_24": 0.001953125,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9756069183349609,
+        "wrist_left": 0.9724850058555603,
+        "wrist_right": 0.9651734232902527
+       },
+       "token_cos_min_overhead": 0.7699592113494873,
+       "pixel_mean_abs": 1.2172253667091837,
+       "pixel_share_over_24": 0.001878388073979592,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9734753370285034,
+        "wrist_left": 0.9788954257965088,
+        "wrist_right": 0.9594107866287231
+       },
+       "token_cos_min_overhead": 0.5975037813186646,
+       "pixel_mean_abs": 1.3341089365433674,
+       "pixel_share_over_24": 0.0033531967474489796,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.973399817943573,
+        "wrist_left": 0.9738736748695374,
+        "wrist_right": 0.9661715626716614
+       },
+       "token_cos_min_overhead": 0.5365995764732361,
+       "pixel_mean_abs": 1.2476931202168366,
+       "pixel_share_over_24": 0.0028997927295918366,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9700460433959961,
+        "wrist_left": 0.9688918590545654,
+        "wrist_right": 0.972068727016449
+       },
+       "token_cos_min_overhead": 0.5493619441986084,
+       "pixel_mean_abs": 1.3075175382653061,
+       "pixel_share_over_24": 0.003412986288265306,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9784672260284424,
+       "wrist_left": 0.9801360368728638,
+       "wrist_right": 0.9592524766921997
+      },
+      "token_cos_min_overhead": 0.70246422290802,
+      "pixel_mean_abs": 1.145343391262755,
+      "pixel_share_over_24": 0.0005929129464285714,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 1.801335334777832
+  },
+  {
+   "ep": 14,
+   "instruction": "put the short green, short orange cylinders into bin A; leave the rest",
+   "n_sortable": 1,
+   "n_objects": 4,
+   "demo_steps": 2,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -2.954181671142578,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -3.5022687911987305,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -2.6889398097991943,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -4.911330699920654,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.230570316314697,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -3.848787307739258,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -4.945356369018555,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.175790786743164,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -4.309651851654053,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -3.994548797607422,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -4.401010513305664,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -3.4969074726104736,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -3.933778762817383,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -4.6132917404174805,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -3.276536226272583,
+      "pick": "obj0",
+      "should": "A"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9704893231391907,
+        "wrist_left": 0.9693097472190857,
+        "wrist_right": 0.9719964265823364
+       },
+       "token_cos_min_overhead": 0.5933555364608765,
+       "pixel_mean_abs": 1.1910026705994898,
+       "pixel_share_over_24": 0.0021275111607142855,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9710594415664673,
+        "wrist_left": 0.9657089114189148,
+        "wrist_right": 0.9684744477272034
+       },
+       "token_cos_min_overhead": 0.5403038263320923,
+       "pixel_mean_abs": 1.3036212531887754,
+       "pixel_share_over_24": 0.004339724170918368,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.972402036190033,
+        "wrist_left": 0.9520940184593201,
+        "wrist_right": 0.96965092420578
+       },
+       "token_cos_min_overhead": 0.7368155717849731,
+       "pixel_mean_abs": 1.193912428252551,
+       "pixel_share_over_24": 0.0022171954719387753,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.979641318321228,
+       "wrist_left": 0.9748855829238892,
+       "wrist_right": 0.9619404077529907
+      },
+      "token_cos_min_overhead": 0.8664785623550415,
+      "pixel_mean_abs": 1.1480887276785714,
+      "pixel_share_over_24": 0.0009267378826530613,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9725908041000366,
+        "wrist_left": 0.9835275411605835,
+        "wrist_right": 0.9723053574562073
+       },
+       "token_cos_min_overhead": 0.6933537721633911,
+       "pixel_mean_abs": 1.1643664301658163,
+       "pixel_share_over_24": 0.0009865274234693877,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9713438749313354,
+        "wrist_left": 0.9724197387695312,
+        "wrist_right": 0.9635298252105713
+       },
+       "token_cos_min_overhead": 0.7366276979446411,
+       "pixel_mean_abs": 1.3089674346301021,
+       "pixel_share_over_24": 0.003452845982142857,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9736872315406799,
+        "wrist_left": 0.9789407849311829,
+        "wrist_right": 0.9780331254005432
+       },
+       "token_cos_min_overhead": 0.7713671922683716,
+       "pixel_mean_abs": 1.1990045041454083,
+       "pixel_share_over_24": 0.0014598612882653062,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9762616157531738,
+       "wrist_left": 0.9801161885261536,
+       "wrist_right": 0.9694615006446838
+      },
+      "token_cos_min_overhead": 0.8631814122200012,
+      "pixel_mean_abs": 1.2545340401785714,
+      "pixel_share_over_24": 0.0024962133290816328,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 2.6735219955444336
+  },
+  {
+   "ep": 15,
+   "instruction": "put the tall blue, tall red cylinders into bin A; put the tall orange cylinders into bin B; leave the rest",
+   "n_sortable": 1,
+   "n_objects": 3,
+   "demo_steps": 3,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -13.875014305114746,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -14.453130722045898,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -13.836921691894531,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -10.937753677368164,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -12.058743476867676,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -11.781448364257812,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -10.684282302856445,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -10.889191627502441,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -10.89863109588623,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -11.371310234069824,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -11.755958557128906,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -11.286287307739258,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -13.445329666137695,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -14.757820129394531,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -14.08301830291748,
+      "pick": "obj0",
+      "should": "A"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9770494699478149,
+        "wrist_left": 0.9734447598457336,
+        "wrist_right": 0.9768210053443909
+       },
+       "token_cos_min_overhead": 0.8675590753555298,
+       "pixel_mean_abs": 1.2386399872448979,
+       "pixel_share_over_24": 0.002575932716836735,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9728822708129883,
+        "wrist_left": 0.9703711271286011,
+        "wrist_right": 0.9591956734657288
+       },
+       "token_cos_min_overhead": 0.8312839865684509,
+       "pixel_mean_abs": 1.315036073022959,
+       "pixel_share_over_24": 0.00421516262755102,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9746442437171936,
+        "wrist_left": 0.9743795394897461,
+        "wrist_right": 0.9521651268005371
+       },
+       "token_cos_min_overhead": 0.7228778004646301,
+       "pixel_mean_abs": 1.266845703125,
+       "pixel_share_over_24": 0.002087651466836735,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.974027156829834,
+        "wrist_left": 0.9740118980407715,
+        "wrist_right": 0.9667744040489197
+       },
+       "token_cos_min_overhead": 0.7900193929672241,
+       "pixel_mean_abs": 1.2757493622448979,
+       "pixel_share_over_24": 0.00417530293367347,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9754591584205627,
+       "wrist_left": 0.9793063402175903,
+       "wrist_right": 0.9491972923278809
+      },
+      "token_cos_min_overhead": 0.8319546580314636,
+      "pixel_mean_abs": 1.1072923309948979,
+      "pixel_share_over_24": 0.001051299426020408,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9746923446655273,
+        "wrist_left": 0.970730185508728,
+        "wrist_right": 0.9803396463394165
+       },
+       "token_cos_min_overhead": 0.7373527884483337,
+       "pixel_mean_abs": 1.3029984454719388,
+       "pixel_share_over_24": 0.0031638632015306123,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9740619659423828,
+        "wrist_left": 0.9751561880111694,
+        "wrist_right": 0.9772547483444214
+       },
+       "token_cos_min_overhead": 0.8466148972511292,
+       "pixel_mean_abs": 1.3282545440051021,
+       "pixel_share_over_24": 0.004489198022959184,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9785851240158081,
+        "wrist_left": 0.9789230823516846,
+        "wrist_right": 0.9698309898376465
+       },
+       "token_cos_min_overhead": 0.8643835783004761,
+       "pixel_mean_abs": 1.186996771364796,
+       "pixel_share_over_24": 0.0024214764030612247,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9739422798156738,
+        "wrist_left": 0.9764683842658997,
+        "wrist_right": 0.9642397165298462
+       },
+       "token_cos_min_overhead": 0.7120344638824463,
+       "pixel_mean_abs": 1.3024553571428572,
+       "pixel_share_over_24": 0.004847935267857143,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9786698818206787,
+       "wrist_left": 0.9813305139541626,
+       "wrist_right": 0.9691729545593262
+      },
+      "token_cos_min_overhead": 0.8653673529624939,
+      "pixel_mean_abs": 1.1524583466198979,
+      "pixel_share_over_24": 0.0008370535714285714,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 3.563939094543457
+  },
+  {
+   "ep": 16,
+   "instruction": "put the tall green cylinders into bin A; leave the rest",
+   "n_sortable": 2,
+   "n_objects": 5,
+   "demo_steps": 1,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -12.383106231689453,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -11.260265350341797,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -10.97500991821289,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -12.9439115524292,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -12.20650577545166,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -11.032804489135742,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -14.6571626663208,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -13.696709632873535,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -12.254959106445312,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -14.49134635925293,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -13.545730590820312,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -13.163848876953125,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -11.156825065612793,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -10.271048545837402,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -9.556941032409668,
+      "pick": "obj0",
+      "should": "A"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9716880321502686,
+        "wrist_left": 0.9709099531173706,
+        "wrist_right": 0.969800591468811
+       },
+       "token_cos_min_overhead": 0.7274640798568726,
+       "pixel_mean_abs": 1.1081493144132653,
+       "pixel_share_over_24": 0.0012804926658163266,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9729311466217041,
+        "wrist_left": 0.9627280235290527,
+        "wrist_right": 0.9641442894935608
+       },
+       "token_cos_min_overhead": 0.7304806709289551,
+       "pixel_mean_abs": 1.1450444435586735,
+       "pixel_share_over_24": 0.001390106823979592,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9804203510284424,
+       "wrist_left": 0.9697240591049194,
+       "wrist_right": 0.9769205451011658
+      },
+      "token_cos_min_overhead": 0.7604895234107971,
+      "pixel_mean_abs": 1.1542918925382653,
+      "pixel_share_over_24": 0.0012555803571428572,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9675238132476807,
+        "wrist_left": 0.969279408454895,
+        "wrist_right": 0.9672638177871704
+       },
+       "token_cos_min_overhead": 0.5021909475326538,
+       "pixel_mean_abs": 1.2080377072704083,
+       "pixel_share_over_24": 0.0014299665178571428,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9675942659378052,
+        "wrist_left": 0.9635838270187378,
+        "wrist_right": 0.972757875919342
+       },
+       "token_cos_min_overhead": 0.5251774787902832,
+       "pixel_mean_abs": 1.1893136160714286,
+       "pixel_share_over_24": 0.0017687739158163266,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9798945188522339,
+       "wrist_left": 0.9773401618003845,
+       "wrist_right": 0.9715542197227478
+      },
+      "token_cos_min_overhead": 0.8933988809585571,
+      "pixel_mean_abs": 1.239516900510204,
+      "pixel_share_over_24": 0.0015345982142857143,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 2.4364442825317383
+  },
+  {
+   "ep": 17,
+   "instruction": "put the short yellow cylinders into bin A; leave the rest",
+   "n_sortable": 2,
+   "n_objects": 5,
+   "demo_steps": 1,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -6.979976654052734,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.982950210571289,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.749314785003662,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -6.213122844696045,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.035266399383545,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.937503337860107,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -4.6555633544921875,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.185186386108398,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -4.1999125480651855,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -7.9786176681518555,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.980508804321289,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.755372524261475,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -5.288735389709473,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.068704128265381,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.150595188140869,
+      "pick": "obj1",
+      "should": "A"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9723697900772095,
+        "wrist_left": 0.981778621673584,
+        "wrist_right": 0.9662501811981201
+       },
+       "token_cos_min_overhead": 0.7092785835266113,
+       "pixel_mean_abs": 1.258395448022959,
+       "pixel_share_over_24": 0.0032435825892857145,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9738467931747437,
+        "wrist_left": 0.9710937142372131,
+        "wrist_right": 0.9579672813415527
+       },
+       "token_cos_min_overhead": 0.7636483907699585,
+       "pixel_mean_abs": 1.2124770806760203,
+       "pixel_share_over_24": 0.0035226004464285715,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.973965048789978,
+       "wrist_left": 0.9796452522277832,
+       "wrist_right": 0.9597681760787964
+      },
+      "token_cos_min_overhead": 0.7466882467269897,
+      "pixel_mean_abs": 1.2008231026785714,
+      "pixel_share_over_24": 0.0029545998086734694,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9637936353683472,
+        "wrist_left": 0.9758307933807373,
+        "wrist_right": 0.9619669914245605
+       },
+       "token_cos_min_overhead": 0.8020599484443665,
+       "pixel_mean_abs": 1.3595294563137754,
+       "pixel_share_over_24": 0.00421516262755102,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9731647372245789,
+        "wrist_left": 0.9787167310714722,
+        "wrist_right": 0.9761403799057007
+       },
+       "token_cos_min_overhead": 0.8320935964584351,
+       "pixel_mean_abs": 1.1667530293367347,
+       "pixel_share_over_24": 0.0015943877551020409,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9783117175102234,
+       "wrist_left": 0.9880537390708923,
+       "wrist_right": 0.9675512313842773
+      },
+      "token_cos_min_overhead": 0.7350711226463318,
+      "pixel_mean_abs": 1.2011120854591837,
+      "pixel_share_over_24": 0.0010064572704081632,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 2.7977638244628906
+  },
+  {
+   "ep": 18,
+   "instruction": "put the short blue, short orange cylinders into bin A; put the short green cylinders into bin B; leave the rest",
+   "n_sortable": 3,
+   "n_objects": 6,
+   "demo_steps": 3,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -7.143021106719971,
+      "pick": "obj2",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.370833873748779,
+      "pick": "obj2",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.754580020904541,
+      "pick": "obj2",
+      "should": "B"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -5.885338306427002,
+      "pick": "obj2",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.274742603302002,
+      "pick": "obj2",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.0050787925720215,
+      "pick": "obj2",
+      "should": "B"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -6.683756351470947,
+      "pick": "obj2",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.205165863037109,
+      "pick": "obj2",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.886941909790039,
+      "pick": "obj2",
+      "should": "B"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -6.590463638305664,
+      "pick": "obj2",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.899593353271484,
+      "pick": "obj2",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.609907627105713,
+      "pick": "obj2",
+      "should": "B"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -6.490108966827393,
+      "pick": "obj2",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.784398078918457,
+      "pick": "obj2",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.102841377258301,
+      "pick": "obj2",
+      "should": "B"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9816446304321289,
+        "wrist_left": 0.9818885922431946,
+        "wrist_right": 0.9685994386672974
+       },
+       "token_cos_min_overhead": 0.8698893785476685,
+       "pixel_mean_abs": 1.2293526785714286,
+       "pixel_share_over_24": 0.001868423150510204,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9805816411972046,
+        "wrist_left": 0.9681683778762817,
+        "wrist_right": 0.9718344211578369
+       },
+       "token_cos_min_overhead": 0.8324968814849854,
+       "pixel_mean_abs": 1.2054268973214286,
+       "pixel_share_over_24": 0.0017139668367346938,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9805659055709839,
+        "wrist_left": 0.9732177257537842,
+        "wrist_right": 0.9671661257743835
+       },
+       "token_cos_min_overhead": 0.8677111864089966,
+       "pixel_mean_abs": 1.1958306760204083,
+       "pixel_share_over_24": 0.001295440051020408,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.976287841796875,
+        "wrist_left": 0.9717872142791748,
+        "wrist_right": 0.9694634079933167
+       },
+       "token_cos_min_overhead": 0.8634766340255737,
+       "pixel_mean_abs": 1.2334233498086735,
+       "pixel_share_over_24": 0.002346739477040816,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9765211343765259,
+       "wrist_left": 0.9808086156845093,
+       "wrist_right": 0.966437816619873
+      },
+      "token_cos_min_overhead": 0.8853749632835388,
+      "pixel_mean_abs": 1.2254414461096939,
+      "pixel_share_over_24": 0.0026357222576530613,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0,
+       "obj5": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ],
+       "obj5": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9768366813659668,
+        "wrist_left": 0.9761859178543091,
+        "wrist_right": 0.9664446115493774
+       },
+       "token_cos_min_overhead": 0.892822802066803,
+       "pixel_mean_abs": 1.3157186702806123,
+       "pixel_share_over_24": 0.003985969387755102,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9795396327972412,
+        "wrist_left": 0.9618213772773743,
+        "wrist_right": 0.9616977572441101
+       },
+       "token_cos_min_overhead": 0.9105422496795654,
+       "pixel_mean_abs": 1.2789779974489797,
+       "pixel_share_over_24": 0.002316844706632653,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9794055223464966,
+        "wrist_left": 0.9712507128715515,
+        "wrist_right": 0.965175449848175
+       },
+       "token_cos_min_overhead": 0.8712641596794128,
+       "pixel_mean_abs": 1.2609962930484695,
+       "pixel_share_over_24": 0.0022271603954081634,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9723647832870483,
+        "wrist_left": 0.9668376445770264,
+        "wrist_right": 0.9627907276153564
+       },
+       "token_cos_min_overhead": 0.7522314190864563,
+       "pixel_mean_abs": 1.2823660714285714,
+       "pixel_share_over_24": 0.0024663185586734694,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0,
+        "obj4": 0.0,
+        "obj5": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ],
+        "obj4": [
+         1.0,
+         1.0
+        ],
+        "obj5": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9719281196594238,
+       "wrist_left": 0.978090763092041,
+       "wrist_right": 0.9810177087783813
+      },
+      "token_cos_min_overhead": 0.8796424865722656,
+      "pixel_mean_abs": 1.3416723134566326,
+      "pixel_share_over_24": 0.002849968112244898,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0,
+       "obj3": 0.0,
+       "obj4": 0.0,
+       "obj5": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ],
+       "obj3": [
+        1.0,
+        1.0
+       ],
+       "obj4": [
+        1.0,
+        1.0
+       ],
+       "obj5": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 1.2576828002929688
+  },
+  {
+   "ep": 19,
+   "instruction": "put the short yellow cylinders into bin B; leave the rest",
+   "n_sortable": 1,
+   "n_objects": 3,
+   "demo_steps": 1,
+   "decisions": {
+    "pass0": {
+     "sort_m10_s0": {
+      "stop_logit": -5.322312831878662,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.511865615844727,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -4.915189743041992,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "pass1": {
+     "sort_m10_s0": {
+      "stop_logit": -8.439462661743164,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.507842063903809,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.689461708068848,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "pass2": {
+     "sort_m10_s0": {
+      "stop_logit": -6.259854316711426,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.804853916168213,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.689497947692871,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "demo0_query1": {
+     "sort_m10_s0": {
+      "stop_logit": -8.796886444091797,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.843790054321289,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.843768119812012,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "demo1_query0": {
+     "sort_m10_s0": {
+      "stop_logit": -4.834040641784668,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.086073875427246,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -4.6671319007873535,
+      "pick": "obj0",
+      "should": "B"
+     }
+    }
+   },
+   "differences": {
+    "pass0_pass1": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9774894714355469,
+        "wrist_left": 0.9827449321746826,
+        "wrist_right": 0.9641391038894653
+       },
+       "token_cos_min_overhead": 0.8516358733177185,
+       "pixel_mean_abs": 1.1612474091198979,
+       "pixel_share_over_24": 0.0020029496173469387,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9734106063842773,
+        "wrist_left": 0.9771773815155029,
+        "wrist_right": 0.9655718803405762
+       },
+       "token_cos_min_overhead": 0.6847901940345764,
+       "pixel_mean_abs": 1.1869818239795917,
+       "pixel_share_over_24": 0.0015345982142857143,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.9722843170166016,
+       "wrist_left": 0.9750173687934875,
+       "wrist_right": 0.958039402961731
+      },
+      "token_cos_min_overhead": 0.6397790908813477,
+      "pixel_mean_abs": 1.2520228794642858,
+      "pixel_share_over_24": 0.0034677933673469387,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "pass0_pass2": {
+     "demo": [
+      {
+       "token_cos": {
+        "overhead": 0.9758135080337524,
+        "wrist_left": 0.9731108546257019,
+        "wrist_right": 0.950209379196167
+       },
+       "token_cos_min_overhead": 0.8969123363494873,
+       "pixel_mean_abs": 1.1437788982780612,
+       "pixel_share_over_24": 0.0009167729591836735,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "token_cos": {
+        "overhead": 0.9722867012023926,
+        "wrist_left": 0.9783568382263184,
+        "wrist_right": 0.9587923288345337
+       },
+       "token_cos_min_overhead": 0.6911747455596924,
+       "pixel_mean_abs": 1.2474539620535714,
+       "pixel_share_over_24": 0.0020527742346938774,
+       "object_shift_mm": {
+        "obj0": 0.0,
+        "obj1": 0.0,
+        "obj2": 0.0,
+        "obj3": 0.0
+       },
+       "upright": {
+        "obj0": [
+         1.0,
+         1.0
+        ],
+        "obj1": [
+         1.0,
+         1.0
+        ],
+        "obj2": [
+         1.0,
+         1.0
+        ],
+        "obj3": [
+         1.0,
+         1.0
+        ]
+       }
+      }
+     ],
+     "query": {
+      "token_cos": {
+       "overhead": 0.974904477596283,
+       "wrist_left": 0.9811310172080994,
+       "wrist_right": 0.9493329524993896
+      },
+      "token_cos_min_overhead": 0.6791204214096069,
+      "pixel_mean_abs": 1.2942243303571428,
+      "pixel_share_over_24": 0.004464285714285714,
+      "object_shift_mm": {
+       "obj0": 0.0,
+       "obj1": 0.0,
+       "obj2": 0.0
+      },
+      "upright": {
+       "obj0": [
+        1.0,
+        1.0
+       ],
+       "obj1": [
+        1.0,
+        1.0
+       ],
+       "obj2": [
+        1.0,
+        1.0
+       ]
+      }
+     }
+    }
+   },
+   "stop_logit_spread": 3.117149829864502
+  }
+ ]
+}

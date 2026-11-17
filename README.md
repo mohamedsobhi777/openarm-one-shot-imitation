@@ -53,6 +53,15 @@ parts of the pipeline.
 | Sorting: every decision correct offline, later model with a pointer to objects left untouched and a loss that trains the object match directly | **94%** | Three ordinary test splits, two seeds each on the original and the expanded training set (421, 421, 424 and 421 of 450); 88% and 91–92% without that loss. Under physics the model trained on the original set completes **42 / 50** episodes and sorts the same scene under two demonstrated rules in 35 / 50 pairs (24 / 50 for the baseline); a second seed completes 40 / 50 and the model trained on the expanded set 39 / 50. |
 | Sorting: later model with a pointer to objects left untouched | **37 / 50** and **38 / 50** | Original and expanded training set, one seed each; 35 and 29 without the pointer on the same sets (75 against 64 of 100 overall). Unlike the baseline, this model still moves one object when given no demonstration. |
 
+**Measurement caveat (found 2026-11-17).** The "under physics" numbers above were measured with each rendered
+frame encoded directly, whereas the models were trained on tokens of JPEG-compressed frames. On identical renders,
+the sorting decisions of all seven models tested are 3.5 to 7 points better once the frames are compressed the same
+way (final model: 94% against 86% of 600 rendered episodes, which is its offline level), and two renders of the same
+scene then disagree half as often. Repeated under physics with compressed frames, the final sorting model completes
+**44 / 50** episodes (42 before) and the baseline 31 / 50 (35 before); 50 episodes do not separate either from its
+first run. The other runs are being repeated; pass `--jpeg 92` to the closed-loop scripts for new runs. Offline
+numbers are not affected.
+
 The main finding is that a model can learn placement patterns while initially
 ignoring which object was demonstrated. Explicit object and destination matching
 helps it follow the demonstration. Sorting remains harder, particularly deciding

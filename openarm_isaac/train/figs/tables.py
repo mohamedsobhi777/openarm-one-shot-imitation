@@ -15,7 +15,12 @@ sortclosedcount [runs] (closed-loop sorting failures by demonstration steps agai
 sortstopwhy <split,split> <runs> (missing stops by half-matching objects, early stops by second object of a type),
 sortnew <run[,run]> ... (later sorting variants on the four splits), sortcompare <run a> <run b> [split,split] (two runs on the same episodes),
 sorttypematch <split,split> <runs> (does the match rank a demonstration object of the object's own type first),
-sortabstain <runs> (offline effect of the switch that stops on a demonstration without a step)."""
+sortabstain <runs> (offline effect of the switch that stops on a demonstration without a step),
+sortrender [probe file] [first n pairs] (test-retest of the sorting decisions under repeated rendering),
+sortframes [probe file] [label=run:pairs ...] (frames encoded as rendered against frames compressed as in the datasets),
+sortmatched [runs] (closed-loop sorting with compressed frames against the runs with frames as rendered),
+sortmatchedlogits [probe file] [runs] (stop logits of the closed loop with compressed frames against the probe's renders),
+relrender [probe file] (relational decisions on repeated renders, as rendered and compressed)."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -1344,6 +1349,261 @@ def sortsummary(*specs, splits=("test", "test2", "test3", "held")):
         print(f"{label} & " + " & ".join(cells) + " \\\\   % " + "; ".join(notes))
 
 
+def sortrender(fn="render_noise_probe_seed100_p6_jpeg.json", first=None):
+    """Test-retest of the sorting decisions when one pair is rendered several times (scripts/render_noise_probe.py).
+    Per model: pairs right in each pass, in every pass, in none; the share of pairs in which two renders give another
+    outcome; the errors by kind and whether they appear in every pass of the pair; the spread of the stop logit
+    between passes. With decisions on the mean of several renders: the same for those. With the JPEG round trip of
+    the datasets: the same renders decided on raw and on compressed frames. Between models: how often two models
+    differ on one render. For the first 50 pairs, which are those of the closed-loop runs: the closed-loop outcome
+    by how many passes of the pair are right. Intervals: percentile bootstrap over the pairs (2000 draws).
+    first: use only the first so many pairs."""
+    from collections import Counter
+    from itertools import combinations
+    d = load(R / fn); E = d["episodes"][: int(first)] if first else d["episodes"]; P = d["passes"]; K = d.get("mean", 0); J = d.get("jpeg", 0)
+    models = list(E[0]["episode_right"]); n = len(E); pp = list(combinations(range(P), 2))
+    boot = np.random.default_rng(0).integers(0, n, size=(2000, n))
+    def ci(per_ep, nd=2):
+        m = np.asarray(per_ep, float)[boot].mean(1); return f"{np.percentile(m, 2.5):.{nd}f}--{np.percentile(m, 97.5):.{nd}f}"
+    def sd(a):
+        a = np.array(a); return np.sqrt(((a - a.mean(1, keepdims=True)) ** 2).sum() / (a.shape[0] * (P - 1)))
+    def flips(a):
+        a = np.array(a); return int(((a > 0).any(1) & (a <= 0).any(1)).sum())
+    def mean_lines(get, acc, dis, m):
+        keys = list(get(E[0])[m]); mr = np.array([[get(e)[m][k] for k in keys] for e in E], bool)
+        sets = [set(k.split("-")) for k in keys]; dj = [(i, j) for i in range(len(keys)) for j in range(i + 1, len(keys)) if not sets[i] & sets[j]]
+        mdis = np.mean([mr[:, i] != mr[:, j] for i, j in dj], axis=0); macc = mr.mean(1)
+        return (f"on the mean of the tokens of {K} renders ({len(keys)} choices, {len(dj)} disjoint splits): right {macc.mean():.3f} ({ci(macc)}), gain over one render {(macc - acc).mean():+.3f} ({ci(macc - acc, 3)}); "
+                f"two disjoint sets give another outcome in {mdis.mean():.3f} ({ci(mdis)}), change {(mdis - dis).mean():+.3f} ({ci(mdis - dis, 3)})")
+    def detail(e_get, m):
+        """Errors by kind and stop-logit spread for one variant; e_get(e) -> (frame_right, decisions) of the pair."""
+        kinds, some, every = Counter(), Counter(), Counter(); lg = {"first": [], "middle": [], "last": []}
+        for e in E:
+            fr_, dec = e_get(e); Ks, per = e["n_sortable"], []
+            for k in range(P):
+                errs = set()
+                for j, ok in enumerate(fr_[m][k]):
+                    if not ok:
+                        stop = dec[k][j][m]["stop_logit"] > 0
+                        errs.add("no last stop" if j == Ks else ("stop in the first frame" if j == 0 else "early stop later") if stop else "wrong pick")
+                per.append(errs); kinds.update(errs)
+            for kind in set().union(*per):
+                (every if all(kind in q for q in per) else some)[kind] += 1
+            for j in range(Ks + 1):
+                lg["first" if j == 0 else "last" if j == Ks else "middle"].append([dec[k][j][m]["stop_logit"] for k in range(P)])
+        print(f"%     errors over the {n * P} renderings of a pair: " + (", ".join(f"{k} {v}" for k, v in kinds.most_common()) or "none") + "; pairs with the error in some passes only: "
+              + (", ".join(f"{k} {v}" for k, v in some.most_common()) or "none") + "; in every pass: " + (", ".join(f"{k} {v}" for k, v in every.most_common()) or "none"))
+        print("%     stop logit, SD between passes of one frame: " + ", ".join(f"{k} frames {sd(v):.2f} (n {len(v)}, sign differs in {flips(v)})" for k, v in lg.items() if v))
+        allf = np.array([v for part in lg.values() for v in part]); return (allf - allf.mean(1, keepdims=True)).ravel()
+    fr = [x for e in E for k in range(1, P) for part in ("demo", "execution") for x in e["differences"][f"pass0_pass{k}"][part]]
+    print(f"% {fn}: {n} pairs, {P} passes, {len(fr)} frame comparisons with the first pass: overhead token cosine {np.mean([x['token_cos']['overhead'] for x in fr]):.3f} "
+          f"(5th percentile {np.percentile([x['token_cos']['overhead'] for x in fr], 5):.3f}), wrists {np.mean([x['token_cos'][c] for x in fr for c in x['token_cos'] if c != 'overhead']):.3f}; "
+          f"pixels differ by {np.mean([x['pixel_mean_abs'] for x in fr]):.2f} grey levels on average, {100 * np.mean([x['pixel_share_over_24'] for x in fr]):.2f}% by more than 24; "
+          f"largest object shift {max(x['object_shift_mm'] for x in fr):.2f} mm")
+    if J:
+        print(f"% JPEG quality {J}: overhead token cosine of a frame with its compressed version {np.mean([e['jpeg']['token_cos_with_raw']['overhead'] for e in E]):.3f}, "
+              f"wrists {np.mean([e['jpeg']['token_cos_with_raw'][c] for e in E for c in e['jpeg']['token_cos_with_raw'] if c != 'overhead']):.3f}; "
+              f"between two renders, both compressed: overhead {np.mean([e['jpeg']['token_cos_between_passes']['overhead'] for e in E]):.3f}")
+    right, dev = {}, {}
+    for m in models:
+        r = np.array([e["episode_right"][m] for e in E], bool); right[m] = r
+        dis = np.mean([r[:, a] != r[:, b] for a, b in pp], axis=0); acc = r.mean(1)
+        print(f"% {m}: right per pass {r.sum(0).tolist()} of {n} (mean {acc.mean():.3f}, {ci(acc)}); right in every pass {int(r.all(1).sum())}, in none {int((~r).all(1).sum())}, "
+              f"in some {int((r.any(1) & ~r.all(1)).sum())}; two renders give another outcome in {dis.mean():.3f} of the pairs ({ci(dis)})")
+        if K:
+            print("%   " + mean_lines(lambda e: e["mean_episode_right"], acc, dis, m))
+        dev[m] = detail(lambda e: (e["frame_right"], e["decisions"]), m)
+        if J:
+            j = np.array([e["jpeg"]["episode_right"][m] for e in E], bool); jdis = np.mean([j[:, a] != j[:, b] for a, b in pp], axis=0); jacc = j.mean(1)
+            better, worse = int((j.sum(1) > r.sum(1)).sum()), int((j.sum(1) < r.sum(1)).sum())
+            print(f"%   after JPEG: right per pass {j.sum(0).tolist()} (mean {jacc.mean():.3f}, {ci(jacc)}), against raw {(jacc - acc).mean():+.3f} ({ci(jacc - acc, 3)}); renderings right only raw {int((r & ~j).sum())}, "
+                  f"only after JPEG {int((j & ~r).sum())} of {n * P}; pairs with more passes right after JPEG {better}, with fewer {worse} (sign test p = {mcnemar(better, worse):.4f}); "
+                  f"right in every pass {int(j.all(1).sum())}, in none {int((~j).all(1).sum())}, in some {int((j.any(1) & ~j.all(1)).sum())}; two renders give another outcome in {jdis.mean():.3f} ({ci(jdis)}), "
+                  f"against raw {(jdis - dis).mean():+.3f} ({ci(jdis - dis, 3)}); one render raw and compressed gives another outcome in {np.mean(r != j):.3f}")
+            if K:
+                print("%   after JPEG, " + mean_lines(lambda e: e["jpeg"]["mean_episode_right"], jacc, jdis, m))
+            detail(lambda e: (e["jpeg"]["frame_right"], e["jpeg"]["decisions"]), m)
+    if len(models) > 1:
+        dm = {(a, b): float(np.mean(right[a] != right[b])) for a, b in combinations(models, 2)}
+        cm = {(a, b): float(np.corrcoef(dev[a], dev[b])[0, 1]) for a, b in combinations(models, 2)}
+        print("% two models on one render give another outcome in: " + ", ".join(f"{a}/{b} {v:.3f}" for (a, b), v in dm.items()))
+        print("% correlation between two models of the deviation of a frame's stop logit from its mean over the passes: " + ", ".join(f"{a}/{b} {v:.2f}" for (a, b), v in cm.items()))
+    for m in models:
+        c = load(R / m / "eval_sort_main_seed100.json")
+        if not c or "informative" not in c["episodes"]:
+            continue
+        ce = c["episodes"]["informative"]; m50 = min(50, n, len(ce))
+        assert all(E[i]["instruction"] == ce[i]["instruction"] for i in range(m50)), "not the pairs of the closed-loop run"
+        by = {"every pass right": [], "some": [], "no pass right": []}
+        for i in range(m50):
+            r = E[i]["episode_right"][m]
+            by["every pass right" if all(r) else "no pass right" if not any(r) else "some"].append(ce[i]["verdict"])
+        print(f"% {m} in closed loop on the first {m50} pairs, by the passes of the pair: " + "; ".join(
+            f"{k}: completed {sum(v['success'] for v in vs)}/{len(vs)}" + (f" (failures: {dict(Counter(v['reason'] for v in vs if not v['success']))})" if any(not v['success'] for v in vs) else "")
+            for k, vs in by.items()))
+    for i in (1, 20):
+        if i < n:
+            print(f"% pair {i}, stop logit of the first frame by pass: " + "; ".join(f"{m} " + " ".join(f"{E[i]['decisions'][k][0][m]['stop_logit']:+.1f}" for k in range(P)) for m in models))
+    sub = [e["subframes"] for e in E if "subframes" in e]
+    for s_ in (sorted(sub[0], key=int) if sub else []):
+        a = [x[s_]["repeat"] for x in sub]; b = [x[s_]["against_reference"] for x in sub]; l = np.array([list(x[s_]["stop_logit"].values()) for x in sub])
+        print(f"% renderer, {s_} subframes ({len(sub)} pairs): two renders in a row: token cosine {np.mean([x['token_cos']['overhead'] for x in a]):.3f}, pixels {np.mean([x['pixel_mean_abs'] for x in a]):.2f}; "
+              f"against a render with 32 subframes 200 updates later: {np.mean([x['token_cos']['overhead'] for x in b]):.3f}, {np.mean([x['pixel_mean_abs'] for x in b]):.2f}; "
+              f"stop logit differs by {np.abs(l[:, :, 0] - l[:, :, 1]).mean():.2f} and {np.abs(l[:, :, 0] - l[:, :, 2]).mean():.2f} on average")
+
+
+def sortframes(fn="render_noise_probe_seed100_p6_jpeg.json", *specs):
+    """Table rows from the render probe with the JPEG variant: per model the share of the renderings of a pair that
+    are right with the frames encoded as rendered and after the JPEG round trip of the datasets, the difference,
+    the renderings right with only one of the two, and the share of pairs in which two renders give another outcome
+    (percentile bootstrap over the pairs, 2000 draws); then the closed-loop episodes completed with frames as
+    rendered and compressed (eval_sort_main_seed100.json and eval_sort_main_seed100_jpeg.json), where run.
+    specs: label=run:training pairs (default: the seven models of the probe)."""
+    from itertools import combinations
+    specs = specs or (r"Last model=sort_m4_s0:1082", r"\quad + K=sort_m7_s0:1082", r"\quad + K + T=sort_m8_s0:1082", r"\quad + K + T, seed 1=sort_m8_s1:1082",
+                      r"\quad + K + T=sort_m8_3k_s0:2146", r"\quad + K + T + A=sort_m10_s0:1082", r"\quad + K + T, gate $\times$3=sort_m11_s0:1082")
+    d = load(R / fn); E = d["episodes"]; P = d["passes"]; n = len(E); pp = list(combinations(range(P), 2))
+    boot = np.random.default_rng(0).integers(0, n, size=(2000, n))
+    def ci(per_ep):
+        m = np.asarray(per_ep, float)[boot].mean(1); return f"{np.percentile(m, 2.5):.2f}--{np.percentile(m, 97.5):.2f}"
+    for spec in specs:
+        label, rest = spec.rsplit("=", 1); run, pairs = rest.split(":")
+        r = np.array([e["episode_right"][run] for e in E], bool); j = np.array([e["jpeg"]["episode_right"][run] for e in E], bool)
+        dis = np.mean([r[:, a] != r[:, b] for a, b in pp], axis=0); jdis = np.mean([j[:, a] != j[:, b] for a, b in pp], axis=0)
+        cl = []
+        for f_ in ("eval_sort_main_seed100.json", "eval_sort_main_seed100_jpeg.json"):
+            c = load(R / run / f_)
+            cl.append(f"{sum(x['verdict']['success'] for x in c['episodes']['informative'])}" if c and c["episodes"].get("informative") else "--")
+        better, worse = int((j.sum(1) > r.sum(1)).sum()), int((j.sum(1) < r.sum(1)).sum())
+        print(f"{label} & {pairs} & {r.mean():.2f} & {j.mean():.2f} & {(j.mean(1) - r.mean(1)).mean():+.2f} ({ci(j.mean(1) - r.mean(1))}) & {int((r & ~j).sum())} & {int((j & ~r).sum())} & {dis.mean():.2f} & {jdis.mean():.2f} & {cl[0]} & {cl[1]} \\\\"
+              f"   % {run}: right as rendered {r.mean():.3f} ({ci(r.mean(1))}), compressed {j.mean():.3f} ({ci(j.mean(1))}); pairs with more renders right compressed {better}, fewer {worse}, sign test p = {mcnemar(better, worse):.4f}; "
+              f"two renders differ {dis.mean():.3f} ({ci(dis)}) and {jdis.mean():.3f} ({ci(jdis)}), change {(jdis - dis).mean():+.3f} ({ci(jdis - dis)})")
+
+
+def sortmatched(*runs):
+    """Closed-loop sorting with the frames compressed as in the datasets (eval_sort_main_seed100_jpeg.json,
+    scripts/eval_sort.py --jpeg 92) against the run of the same model on the same episodes with the frames encoded
+    as rendered (eval_sort_main_seed100.json): completed episodes of each, episodes gained and lost, exact McNemar
+    test, failure reasons, episodes in which nothing was moved, and the count on the scenes that the scripted
+    executor completes with the true decisions. Then the runs with compressed frames against each other."""
+    from collections import Counter
+    from itertools import combinations
+    runs = runs or ("sort_m1_s0", "sort_m2_s0", "sort_m4_s0", "sort_m4_3k_s0", "sort_m7_s0", "sort_m7_3k_s0", "sort_m8_s0", "sort_m8_s1", "sort_m8_3k_s0", "sort_m10_s0", "sort_m12_s0")
+    scr = load(R / "sort_m1_s0" / "eval_sort_main_seed100.json"); scr = scr["episodes"].get("scripted") if scr else None
+    def desc(e):
+        k = sum(x["verdict"]["success"] for x in e); lo, hi = wilson(k, len(e)); pr = k / len(e)
+        by = {}
+        for x in e:
+            by.setdefault(min(x["n_sortable"], 3), []).append(x["verdict"]["success"])
+        t = f"{k}/{len(e)} ({pr:.2f}, {lo:.2f}--{hi:.2f}); failures {dict(Counter(x['verdict']['reason'] for x in e if not x['verdict']['success']))}; right object set {sum(x['correct_set'] for x in e)}; nothing moved in {sum(not x['moved'] for x in e)}"
+        t += "; by objects to sort (3 = three or four) " + ", ".join(f"{a}: {sum(v)}/{len(v)}" for a, v in sorted(by.items()))
+        if scr:
+            ok = [i for i, x in enumerate(scr[: len(e)]) if x["verdict"]["success"]]
+            t += f"; on the {len(ok)} scenes the scripted executor completes {sum(e[i]['verdict']['success'] for i in ok)}, on its other {len(e) - len(ok)} {sum(x['verdict']['success'] for i, x in enumerate(e) if i not in ok)}"
+        return t
+    have = {}
+    for run in runs:
+        b = load(R / run / "eval_sort_main_seed100_jpeg.json")
+        if not b or not b["episodes"].get("informative"):
+            continue
+        eb = b["episodes"]["informative"]; have[run] = eb
+        print(f"% {run}, frames compressed (JPEG {b.get('jpeg')}): {desc(eb)}")
+        a = load(R / run / "eval_sort_main_seed100.json")
+        if a and a["episodes"].get("informative"):
+            ea = a["episodes"]["informative"]
+            assert len(ea) == len(eb) and all(x["instruction"] == y["instruction"] for x, y in zip(ea, eb)), "not the same episodes"
+            g = sum(1 for x, y in zip(ea, eb) if y["verdict"]["success"] and not x["verdict"]["success"]); l = sum(1 for x, y in zip(ea, eb) if x["verdict"]["success"] and not y["verdict"]["success"])
+            print(f"%   as rendered: {desc(ea)}")
+            print(f"%   compressed against as rendered: gained {g}, lost {l}, exact McNemar p = {mcnemar(g, l):.3f}; reasons (as rendered, compressed) of the episodes that differ: "
+                  f"{Counter((x['verdict']['reason'], y['verdict']['reason']) for x, y in zip(ea, eb) if x['verdict']['success'] != y['verdict']['success']).most_common()}")
+            dec = lambda e: sum(1 for x in e if not x["verdict"]["success"] and x["verdict"]["reason"] != "toppled")
+            print(f"%   failures that are not a toppled cylinder: as rendered {dec(ea)}, compressed {dec(eb)}")
+    for a, b in combinations(have, 2):
+        ea, eb = have[a], have[b]
+        if len(ea) != len(eb) or any(x["instruction"] != y["instruction"] for x, y in zip(ea, eb)):
+            continue
+        g = sum(1 for x, y in zip(ea, eb) if y["verdict"]["success"] and not x["verdict"]["success"]); l = sum(1 for x, y in zip(ea, eb) if x["verdict"]["success"] and not y["verdict"]["success"])
+        print(f"% compressed frames, {a} {sum(x['verdict']['success'] for x in ea)} against {b} {sum(x['verdict']['success'] for x in eb)}: only {b} {g}, only {a} {l}, exact McNemar p = {mcnemar(g, l):.5f}")
+
+
+def sortmatchedlogits(fn="render_noise_probe_seed100_p6_jpeg.json", *runs):
+    """Are the frames of the closed loop, once compressed as in the datasets, like the frames that training shows?
+    The closed-loop runs with compressed frames record the stop logit of every decision; the render probe has, for
+    the same pairs, the logits on six renders of every frame of the episode as the datasets render it (objects
+    teleported in the generator's order, nothing executed), compressed in the same way. A closed-loop frame is
+    compared with the probe's frame only where the robot has moved the same objects in the same order (the first frame
+    always). Printed per run: the difference of the closed-loop logit from the mean of the probe's renders, for
+    first, middle and last frames, its SD and t statistic, and the share of frames more than two of the probe's
+    SDs away (about 0.12 is expected for a seventh draw against six)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from openarm_isaac import sorting as S
+    d = load(R / fn); E = d["episodes"]
+    runs = runs or tuple(Path(c).parent.name for c in d["checkpoints"])
+    rng = np.random.default_rng(d["seed"]); pairs = [S.sample_sorting_pair(rng) for _ in range(len(E))]
+    assert all(pairs[i][0].instruction() == E[i]["instruction"] for i in range(len(E))), "not the pairs of the probe"
+    for m in runs:
+        c = load(R / m / "eval_sort_main_seed100_jpeg.json")
+        if not c or not c["episodes"].get("informative") or m not in E[0]["jpeg"]["episode_right"]:
+            continue
+        rows = {"first": [], "middle": [], "last": []}
+        for i, x in enumerate(c["episodes"]["informative"]):
+            assert x["instruction"] == E[i]["instruction"], "not the same episodes"
+            order = [o for o, _ in pairs[i][1].steps()]; jd = E[i]["jpeg"]["decisions"]; sl = x["stop_logits"]
+            for j in range(min(len(sl), len(jd[0]))):
+                if x["moved"][:j] != order[:j]:
+                    break
+                pr = [jd[k][j][m]["stop_logit"] for k in range(len(jd))]
+                rows["first" if j == 0 else "last" if j == len(jd[0]) - 1 else "middle"].append((sl[j] - np.mean(pr), abs(sl[j] - np.mean(pr)) > 2 * np.std(pr, ddof=1), sl[j] > 0, np.mean(pr) > 0))
+        out = []
+        for k, v in rows.items():
+            v = np.array(v, float)
+            if len(v) > 1:
+                out.append(f"{k} frames (n {len(v)}): {v[:, 0].mean():+.2f} (SD {v[:, 0].std(ddof=1):.2f}, t {v[:, 0].mean() / (v[:, 0].std(ddof=1) / np.sqrt(len(v))):+.1f}; more than 2 SD away {v[:, 1].mean():.2f}; stops {int(v[:, 2].sum())} in closed loop, {int(v[:, 3].sum())} by the probe's mean)")
+        print(f"% {m}, stop logit in closed loop minus the mean of the probe's six compressed renders of the same frame: " + "; ".join(out))
+
+
+def relrender(fn="rel_render_probe_seed100.json"):
+    """Relational decisions on repeated renders of one pair, with the frames encoded as rendered and compressed as in
+    the datasets (scripts/rel_render_probe.py): per model the decisions right (cylinder and goal within 2 cm), the
+    right cylinders, the goals within 2 cm and the median goal error for both encodings, the difference with a
+    percentile-bootstrap interval over the pairs (2000 draws), pairs with more and with fewer renders right (sign
+    test), the share of pairs in which two renders give another outcome, and the token cosines. Where a closed-loop
+    run with --modes informative and the same seed exists, its decisions on the same pairs are added."""
+    from itertools import combinations
+    d = load(R / fn); E = d["episodes"]; P = d["passes"]; n = len(E); pp = list(combinations(range(P), 2))
+    boot = np.random.default_rng(0).integers(0, n, size=(2000, n))
+    def ci(per_ep):
+        v = np.asarray(per_ep, float)[boot].mean(1); return f"{np.percentile(v, 2.5):.3f}--{np.percentile(v, 97.5):.3f}"
+    print(f"% {fn}: {n} pairs, {P} renders each, JPEG quality {d['jpeg']}; token cosine of a frame with its compressed version: " + ", ".join(f"{c} {np.mean([e['token_cos']['raw_jpeg'][c] for e in E]):.3f}" for c in E[0]["token_cos"]["raw_jpeg"])
+          + ("; between two renders as rendered: overhead " + f"{np.mean([e['token_cos']['pass0_pass1_raw']['overhead'] for e in E]):.3f}, compressed {np.mean([e['token_cos']['pass0_pass1_jpeg']['overhead'] for e in E]):.3f}" if P > 1 else ""))
+    for m in E[0]["decisions"]["raw"][0]:
+        A = {}
+        for kind in ("raw", "jpeg"):
+            pick = np.array([[e["decisions"][kind][k][m]["pick_correct"] for k in range(P)] for e in E], bool)
+            err = np.array([[e["decisions"][kind][k][m]["goal_err_cm"] for k in range(P)] for e in E], float)
+            A[kind] = (pick & (err < 2.0), pick, err)
+        r, j = A["raw"][0], A["jpeg"][0]
+        better, worse = int((j.sum(1) > r.sum(1)).sum()), int((j.sum(1) < r.sum(1)).sum())
+        line = f"% {m}: decisions right as rendered {int(r.sum())}/{r.size} ({r.mean():.3f}, {ci(r.mean(1))}), compressed {int(j.sum())}/{j.size} ({j.mean():.3f}, {ci(j.mean(1))}), difference {(j.mean(1) - r.mean(1)).mean():+.3f} ({ci(j.mean(1) - r.mean(1))}); renders right only as rendered {int((r & ~j).sum())}, only compressed {int((j & ~r).sum())}; pairs with more renders right compressed {better}, fewer {worse} (sign test p = {mcnemar(better, worse):.4f})"
+        for kind, lab in (("raw", "as rendered"), ("jpeg", "compressed")):
+            ok, pick, err = A[kind]
+            line += f"; {lab}: right cylinder {pick.mean():.3f}, goal within 2 cm {(err < 2.0).mean():.3f}, median goal error {np.median(err):.2f} cm, 95th percentile {np.percentile(err, 95):.2f} cm"
+            if P > 1:
+                line += f", two renders give another outcome in {np.mean([ok[:, a] != ok[:, b] for a, b in pp]):.3f} of the pairs"
+        print(line)
+        c = load(R / m / "eval_main_seed100.json")
+        if c and list(c["episodes"]) == ["informative"]:
+            ce = c["episodes"]["informative"]; k = min(len(ce), n)
+            dec = [x["pick_correct"] and x["goal_err_cm"] < 2.0 for x in ce[:k]]
+            print(f"%   closed loop with frames as rendered, the first {k} pairs: decisions right {sum(dec)}/{k}, completed {sum(x['verdict']['success'] for x in ce[:k])}/{k}; the probe on these pairs: as rendered {r[:k].mean():.3f}, compressed {j[:k].mean():.3f}")
+            cj = load(R / m / "eval_main_seed100_jpeg.json")
+            if cj:
+                cje = cj["episodes"]["informative"][:k]; decj = [x["pick_correct"] and x["goal_err_cm"] < 2.0 for x in cje]
+                g = sum(1 for a, b in zip(dec, decj) if b and not a); l = sum(1 for a, b in zip(dec, decj) if a and not b)
+                gs = sum(1 for a, b in zip(ce[:k], cje) if b["verdict"]["success"] and not a["verdict"]["success"]); ls = sum(1 for a, b in zip(ce[:k], cje) if a["verdict"]["success"] and not b["verdict"]["success"])
+                print(f"%   closed loop with compressed frames: decisions right {sum(decj)}/{len(cje)} (gained {g}, lost {l}, exact McNemar p = {mcnemar(g, l):.3f}), completed {sum(x['verdict']['success'] for x in cje)}/{len(cje)} (gained {gs}, lost {ls}, p = {mcnemar(gs, ls):.3f})")
+
+
 def mcnemar(b, c):
     """Exact two-sided McNemar test from the two discordant counts."""
     from math import comb
@@ -1400,4 +1660,7 @@ if __name__ == "__main__":
      "sortstaycheck": lambda: sortstaycheck(*sys.argv[2:]), "sorthalfpick": lambda: sorthalfpick(*sys.argv[2:]),
      "sorttypematch": lambda: sorttypematch(*sys.argv[2:]), "sortabstain": lambda: sortabstain(*sys.argv[2:]),
      "sortallfail": lambda: sortallfail(*sys.argv[2:]), "sortdiffrule": lambda: sortdiffrule(*sys.argv[2:]), "sortstaygain": lambda: sortstaygain(*sys.argv[2:]),
-     "sortcontrolmoves": lambda: sortcontrolmoves(*sys.argv[2:]), "sortsummary": lambda: sortsummary(*sys.argv[2:])}[sys.argv[1]]()
+     "sortcontrolmoves": lambda: sortcontrolmoves(*sys.argv[2:]), "sortsummary": lambda: sortsummary(*sys.argv[2:]),
+     "sortrender": lambda: sortrender(*sys.argv[2:]), "sortframes": lambda: sortframes(*sys.argv[2:]),
+     "sortmatched": lambda: sortmatched(*sys.argv[2:]), "sortmatchedlogits": lambda: sortmatchedlogits(*sys.argv[2:]),
+     "relrender": lambda: relrender(*sys.argv[2:])}[sys.argv[1]]()
