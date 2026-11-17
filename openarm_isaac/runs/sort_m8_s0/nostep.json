@@ -1,0 +1,1 @@
+{"ckpt": "../runs/sort_m8_s0/best.pt", "step": 15000, "splits": ["test", "test2", "test3", "held"], "no_demo": {"frames": 1722, "stops": 21, "first_frames": 600, "first_stops": 0}, "final_only": {"frames": 1722, "stops": 20, "first_frames": 600, "first_stops": 0}}
