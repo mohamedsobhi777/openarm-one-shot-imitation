@@ -117,6 +117,19 @@ Every number below is traceable to a log or metrics file in this repository; the
   informative demonstration, the decision right in 96; the scripted executor given the true decision completes 94;
   20% without a demonstration, none with the demonstration of another task; shown one scene with two different
   cylinders moved, the robot moves the demonstrated one in 199 of 200 executions.
+- Action heads in place of the pointer heads (`icl/action_heads.py`, `icl/train_heads.py --head regress|flow`;
+  runs `head_regress_s0..s2`, `head_flow_s0..s2`; settings of the main pointer runs: 8000 steps, batch 32,
+  `--demo-pointer`, `tokens_pool2`; `figs/tables.py relheads`). One action token reads the external query tokens
+  (plus fixed patch-centre features and the appearance match) through two cross-attention blocks and outputs the
+  pick and goal pixels; regression with an L1 loss, or rectified flow with ten Euler steps at test. Test split,
+  object and goal within 2 cm: pointer heads 295, 296, 297 of 300; regression 278, 275, 266; flow 220, 160, 197.
+  The object is right as often (0.98-1.00 per object, swapped demonstration followed 0.96-0.98); the goal is not
+  (within 2 cm 0.99 / 0.91 / 0.65; median error 0.66-0.68 / 0.70-0.94 / 1.36-1.84 cm). Pooled McNemar against
+  the pointer heads: 81 vs 12 and 318 vs 7 queries right with only one of the two, p < 1e-4. The flow error is a
+  bias, not sampling noise (`icl/eval_flow_samples.py`): 16 draws spread by a median of 0.5-0.7 cm; integrating
+  from zero noise or averaging 16 draws gives 0.77, 0.62, 0.73 instead of 0.73, 0.53, 0.66; 50 Euler steps with one
+  draw give 0.61, 0.37, 0.51. The action heads had not converged (validation +8 to +38 points over the last 2000
+  steps; pointer heads at most +1.3); one seed of each is being trained for 24000 steps.
 - Sorting (several objects, a rule to infer, a stop decision), test split of 150 pairs, episodes with every step
   right: plain model 0.30; with the pathway for the object (P + G) 0.53 in each of three seeds, but the bin is still
   chosen from the scene; with a second pointer to where each demonstrated object was put and rule relabelling

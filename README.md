@@ -116,8 +116,11 @@ expanded sorting training set are separate from that release.
   motion. Privileged object positions resolve the selected pick to an object.
 - Scenes use primitive objects on a fixed table. There are no physical-robot trials
   or results demonstrating learned coordination between the two arms.
-- Flow matching and the pouring extension remain future work. Only a pouring scene
-  preview exists.
+- Flow matching was compared offline only, as an action head of the relational model
+  in place of the pointer heads: at the same training steps it picks the right object
+  but places the goal less precisely (64% of test queries right against 99%; a
+  regression head 91%). The pouring extension remains future work; only a pouring
+  scene preview exists.
 
 ## Team
 
