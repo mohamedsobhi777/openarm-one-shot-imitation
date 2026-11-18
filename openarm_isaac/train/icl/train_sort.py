@@ -125,6 +125,7 @@ def main():
     ap.add_argument("--type-match", action="store_true",
                     help="also train the match projections on pairs of objects (query frame, first demo frame) labelled same type or not")
     ap.add_argument("--stay-gain", type=float, default=1.0, help="multiplies the gate of the stay pointer (SortICLModel.stay_gain)")
+    ap.add_argument("--diff-match", action="store_true", help="with --stay-pointer: the pick adds match(moved) - match(left) instead of the gated match (SortICLModel.diff_match)")
     ap.add_argument("--nodemo-aug", type=float, default=0.0,
                     help="probability of showing a training sample a demonstration without a step (one frame) with the label stop")
     ap.add_argument("--nodemo-keep-id", action="store_true",
@@ -140,7 +141,7 @@ def main():
     model = SortICLModel(in_dim=tr.meta["dim"], d=a.d, grids=grids, n_cross=a.n_cross, n_spatial=a.n_spatial,
                          demo_pointer=a.demo_pointer, goal_given_pick=a.goal_given_pick, dest_pointer=a.dest_pointer,
                          joint_stop=a.joint_stop, app_context=a.app_context, local_pick=a.local_pick, stay_pointer=a.stay_pointer,
-                         type_match=a.type_match, stay_gain=a.stay_gain).to(dev)
+                         type_match=a.type_match, stay_gain=a.stay_gain, diff_match=a.diff_match).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.05)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=a.steps, pct_start=0.05)
     dl = torch.utils.data.DataLoader(tr, batch_size=a.batch, shuffle=True, collate_fn=collate, num_workers=4, drop_last=True, persistent_workers=True)

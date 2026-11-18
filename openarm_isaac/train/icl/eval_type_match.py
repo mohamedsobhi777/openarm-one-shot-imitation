@@ -50,7 +50,7 @@ def main():
     ck = torch.load(a.ckpt, map_location=dev, weights_only=False); cfg = ck["config"]; cams = cfg["cams"].split(",")
     assert cfg.get("demo_pointer"), "the match exists only with --demo-pointer"
     ds = SortStepDataset(a.data_dir, split="all", cams=cams, type_labels=True)
-    model = SortICLModel(in_dim=ds.meta["dim"], d=cfg["d"], grids={c: ck["grids"][c] for c in cams}, n_cross=cfg["n_cross"], n_spatial=cfg["n_spatial"],
+    model = SortICLModel(diff_match=cfg.get("diff_match", False), in_dim=ds.meta["dim"], d=cfg["d"], grids={c: ck["grids"][c] for c in cams}, n_cross=cfg["n_cross"], n_spatial=cfg["n_spatial"],
                          demo_pointer=True, goal_given_pick=cfg.get("goal_given_pick", False), dest_pointer=cfg.get("dest_pointer", False),
                          joint_stop=cfg.get("joint_stop", False), app_context=cfg.get("app_context", False),
                          local_pick=cfg.get("local_pick", False), stay_pointer=cfg.get("stay_pointer", False), type_match=True, stay_gain=cfg.get("stay_gain", 1.0)).to(dev)
