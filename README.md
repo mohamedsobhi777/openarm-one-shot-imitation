@@ -127,7 +127,9 @@ expanded sorting training set are separate from that release.
   work; only a pouring scene preview exists.
 - The image encoder stays frozen. Fine-tuning its last four blocks on the query frame
   (demonstration side cached) gives 296, 290 and 298 of 300 test queries (three seeds)
-  against 295-297 frozen; object tokens read at the true object positions pick the demonstrated
+  against 295-297 frozen; without the pointer-and-match pathway it does not end the late
+  switch to the object rule and does worse on held-out colour-relation combinations
+  (25 against 40 of 49, one seed). Object tokens read at the true object positions pick the demonstrated
   object only with the pointer-and-match pathway.
 
 ## Team

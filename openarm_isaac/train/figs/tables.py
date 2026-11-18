@@ -1771,6 +1771,42 @@ def relheads(split="test", steps="8k"):
             print(f"%   pooled against the pointer heads: only the pointer heads {only_a}, only the {name.lower()} {only_b}, exact McNemar p = {mcnemar(only_a, only_b):.4f}")
 
 
+def qftplain(split="test"):
+    """The unchanged relational model (no pointer-and-match pathway, 20k steps) with the query side of the encoder
+    fine-tuned (icl.train_qft, encoder lr 1e-5, run qft_plain_lr1e5_s0) against the frozen encoder (gate_m0_linear_s0,
+    main_m0_s1, main_m0_s2): a row as in the main table, the per-seed frozen rows, the paired comparison with the frozen
+    seed 0 over all, held-out and seen colour-relation combinations (rows of icl.eval_rel_rows), the validation pick
+    on queries with two or more legal cylinders and the swap test per 1000 steps, and the training pick loss (mean
+    over each 1000 steps) of both seed-0 runs; then the held-out queries of the pathway model, frozen against fine-tuned."""
+    import re
+    keys = [("all", "pick_obj_acc"), ("all", "pick_obj_acc_multi"), ("all", "goal_within_2cm"), ("all", "both_obj_ok"), ("held_out", "both_obj_ok"), ("swap", "pick_follow")]
+    ft = load(R / "qft_plain_lr1e5_s0" / f"eval_{split}.json")
+    print(" & ".join(["Unchanged, query side fine-tuned, 20k"] + [f(ft[g][k]) for g, k in keys]) + r" \\" + f"   % best.pt step {ft['step']}; query tokens against the cache, cosine {ft.get('cache_cosine', float('nan')):.3f}")
+    for n in ("gate_m0_linear_s0", "main_m0_s1", "main_m0_s2"):
+        r = load(R / f"{n}.{split}.json")
+        print(f"%   frozen {n} (best step {r.get('step')}): " + ", ".join(f(r[g][k]) for g, k in keys))
+    def rows(n):
+        return {x["pair"]: (x["pick_obj_ok"] and x["goal_err_m"] < 0.02, x["held_out"], x["pick_obj_ok"]) for x in json.loads((R / n / f"eval_{split}_rows.json").read_text())["rows"]}
+    A, B = rows("gate_m0_linear_s0"), rows("qft_plain_lr1e5_s0")
+    assert set(A) == set(B) and all(A[k][1] == B[k][1] for k in A)
+    for name, sel in (("all", lambda k: True), ("held-out combinations", lambda k: A[k][1]), ("seen combinations", lambda k: not A[k][1])):
+        ks = [k for k in A if sel(k)]
+        oa = sum(A[k][0] and not B[k][0] for k in ks); ob = sum(B[k][0] and not A[k][0] for k in ks)
+        print(f"%   {name} ({len(ks)} queries): right frozen {sum(A[k][0] for k in ks)}, fine-tuned {sum(B[k][0] for k in ks)} "
+              f"(object right {sum(A[k][2] for k in ks)}, {sum(B[k][2] for k in ks)}); only frozen {oa}, only fine-tuned {ob}, exact McNemar p = {mcnemar(oa, ob):.4f}")
+    lg = json.loads((R / "qft_plain_lr1e5_s0" / "log.json").read_text())
+    print("%   fine-tuned, validation (k steps: pick with >=2 legal, swap followed):", ", ".join(f"{x['step'] // 1000}: {x['all']['pick_obj_acc_multi']:.2f} {x['swap']['pick_follow']:.2f}" for x in lg))
+    for n, path in (("frozen gate_m0_linear_s0", R / "gate_m0_linear_s0.log"), ("fine-tuned qft_plain_lr1e5_s0", R / "qft_plain_lr1e5_s0" / "train.log")):
+        pk = [(int(l.split()[1]), float(m.group(1))) for l in path.read_text(errors="replace").splitlines() if l.startswith("step ")
+              for m in [re.search(r"'pick': ([0-9.e-]+)", l)] if m]
+        print(f"%   {n}, training pick loss per 1000 steps:", ", ".join(f"{k}: {np.mean([v for s_, v in pk if k * 1000 - 1000 < s_ <= k * 1000]):.2f}" for k in range(1, 21)))
+    held = []
+    for fz, fq in (("gate_m1_ptr_s0", "qft_lr1e5_s0"), ("main_m1_s1", "qft_lr1e5_s1"), ("main_m1_s2", "qft_lr1e5_s2")):
+        a, b = rows(fz), rows(fq)
+        held.append((sum(a[k][0] for k in a if a[k][1]), sum(b[k][0] for k in b if b[k][1]), sum(1 for k in a if a[k][1])))
+    print("%   pointer + match, held-out combinations right (frozen, fine-tuned, of):", held)
+
+
 def mcnemar(b, c):
     """Exact two-sided McNemar test from the two discordant counts."""
     from math import comb
@@ -1816,7 +1852,7 @@ if __name__ == "__main__":
     {"screen": screen, "oracle": oracle, "closed": lambda: closed(*sys.argv[2:3]), "closedseeds": closedseeds, "main": lambda: main(sys.argv[2] if len(sys.argv) > 2 else "test"),
      "sort": lambda: sort(sys.argv[2] if len(sys.argv) > 2 else "test"), "sortclosed": lambda: sortclosed(*sys.argv[2:3]),
      "sortswitch": lambda: sortswitch(*sys.argv[2:]), "sorterrors": lambda: sorterrors(*sys.argv[2:]), "sortpicks": lambda: sortpicks(*sys.argv[2:]), "sortclosedcmp": lambda: sortclosedcmp(*sys.argv[2:]), "sortstoprule": lambda: sortstoprule(*sys.argv[2:]),
-     "sortseeds": lambda: sortseeds(*sys.argv[2:]), "relheads": lambda: relheads(*sys.argv[2:]), "sortpaired": lambda: sortpaired(*sys.argv[2:]),
+     "sortseeds": lambda: sortseeds(*sys.argv[2:]), "relheads": lambda: relheads(*sys.argv[2:]), "qftplain": lambda: qftplain(*sys.argv[2:]), "sortpaired": lambda: sortpaired(*sys.argv[2:]),
      "sortstops": lambda: sortstops(*sys.argv[2:]), "sort2": lambda: sort2(*sys.argv[2:]),
      "sortheld": lambda: sortheld(*sys.argv[2:]), "sortsteps": lambda: sortsteps(*sys.argv[2:]),
      "physdemo": lambda: physdemo(*sys.argv[2:]), "sortsize": lambda: sortsize(*sys.argv[2:]),

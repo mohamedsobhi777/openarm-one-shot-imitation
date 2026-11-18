@@ -145,6 +145,12 @@ Every number below is traceable to a log or metrics file in this repository; the
   frozen runs' (memorised training queries, no gain on new scenes). The query tokens drift (`icl/eval_qft_shift.py`,
   test): cosine with the cache 0.57-0.60 (1e-5) / 0.41 (3e-5); a shift common to all tokens carries 59-60% / 68% of
   the change (cosine 0.83-0.85 / 0.80 without it). 33 min for 8000 steps against 13-14 frozen.
+  The unchanged model (no pathway) with the same fine-tuning at 1e-5, 20000 steps, seed 0 (`qft_plain_lr1e5_s0`;
+  `figs/tables.py qftplain`; frozen rows from `icl.eval_rel_rows`): validation pick at chance with two or more legal
+  cylinders until 11k (0.44-0.52), training pick loss falls in the same steps as with the frozen encoder (mean over
+  steps 11-12k 0.40, 13-14k 0.09; frozen seed 0 0.55, 0.23). Test 271 against 272 frozen (`gate_m0_linear_s0`), but seen combinations 246 vs
+  232 of 251 (McNemar 19 vs 5, p = 0.007) and held-out 25 vs 40 of 49 (3 vs 18, p = 0.002). With the pathway no such
+  trade (held out 48, 47, 49 fine-tuned vs 47, 46, 49 frozen).
 - Object-token arm (`icl/object_tokens.py`; privileged object positions): the state oracle's model with the colour
   one-hot replaced by the frozen DINOv2 token interpolated at the object's projected centre (within about 1 px of the
   mask centroid; median cosine 0.98 with the token at the centroid). Test split (`figs/tables.py relheads test
