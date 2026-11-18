@@ -138,12 +138,13 @@ Every number below is traceable to a log or metrics file in this repository; the
   only, demonstration side frozen and cached as in JEDI, arXiv:2610.40356). The external query frame is encoded live
   and the last 4 of the 12 DINOv2 blocks and the final norm are trained (AdamW group with its own peak learning rate);
   demonstration frames and wrist cameras keep the cached tokens; the initial encoder reproduces the cache (cosine
-  0.999 under bf16). Main model, `--demo-pointer`, 8000 steps, seed 0 (`figs/tables.py relheads test qft`): encoder
-  lr 1e-5 (`qft_lr1e5_s0`) 296 and 3e-5 (`qft_s0`) 295 of 300, frozen 295 (McNemar 5/4 and 4/4, p = 1). Validation
-  right after 1000 / 2000 steps 0.32, 0.41 / 0.65, 0.69 against 0.16-0.19 / 0.70-0.76 frozen. Training pick and goal
-  losses fall to about 1/100 of the frozen runs' (memorised training queries, no gain on new scenes). The query
-  tokens drift (`icl/eval_qft_shift.py`, test): cosine with the cache 0.60 / 0.41, a shift common to all tokens
-  carries 59% / 68% of the change (cosine 0.85 / 0.80 without it). 33 min for 8000 steps against 13-14 frozen.
+  0.999 under bf16). Main model, `--demo-pointer`, 8000 steps (`figs/tables.py relheads test qft`): encoder lr
+  1e-5, seeds 0-2 (`qft_lr1e5_s0..s2`) 296, 290, 298 of 300 against 295, 296, 297 frozen (pooled McNemar 11 vs 15,
+  p = 0.56); 3e-5, seed 0 (`qft_s0`) 295 (4 vs 4, p = 1). Validation right after 1000 / 2000 steps 0.32-0.41 /
+  0.65-0.69 against 0.16-0.19 / 0.70-0.76 frozen. Training pick and goal losses end 30-400 times lower than the
+  frozen runs' (memorised training queries, no gain on new scenes). The query tokens drift (`icl/eval_qft_shift.py`,
+  test): cosine with the cache 0.57-0.60 (1e-5) / 0.41 (3e-5); a shift common to all tokens carries 59-60% / 68% of
+  the change (cosine 0.83-0.85 / 0.80 without it). 33 min for 8000 steps against 13-14 frozen.
 - Object-token arm (`icl/object_tokens.py`; privileged object positions): the state oracle's model with the colour
   one-hot replaced by the frozen DINOv2 token interpolated at the object's projected centre (within about 1 px of the
   mask centroid; median cosine 0.98 with the token at the centroid). Test split (`figs/tables.py relheads test
