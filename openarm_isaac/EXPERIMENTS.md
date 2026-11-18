@@ -333,6 +333,18 @@ Every number below is traceable to a log or metrics file in this repository; the
   23 episodes instead of 31 and 33, early stop in 10 instead of 8 and 7). The network adapts to the factor: with
   the factor 1 at evaluation it gets 503 and with 4 it gets 568, and the decision on the difference gets 575 on its
   weights (p = 0.008 against the model). Without a demonstration it stops in none of the 1722 frames.
+- A pick on the difference of the two matches (variant M in the report; `--diff-match` of `icl.train_sort`, needs
+  `--stay-pointer`): the match score of a query patch is m - s instead of m + log sigmoid(m - s). `sort_m13_s0`
+  (options and seed of `sort_m8_s0`) gets 574 of 600 (433/450, Wilson 0.94-0.98; 141/150 with held-out rules)
+  against 557 (24 gained, 7 lost, exact McNemar p = 0.003), 559 for `sort_m8_s1` (p = 0.02) and 563 with the gate
+  x3 (`sort_m11_s0`, p = 0.07). Last stop missing in 15 episodes instead of 31, early stop in 9 instead of 8; the
+  match is hardly better (best-scoring demonstration object of the query object's type 0.978 of 2308 against
+  0.974, `sorttypematch`). The decision on the difference on its weights gets 571 (6 gained, 9 lost, p = 0.61), so
+  the model now uses what the two matches hold; of the 18 episodes failed by all four K+T runs it gets 6 right
+  (`sortallfail` with the five runs); in the 15 final frames where it goes on with a left object, that object
+  matches a moved demonstration object better in 8. A checkpoint trained with the option holds the buffer
+  `diff_match_on`, so code that builds the model without the option refuses to load it. Second seed `sort_m13_s1`
+  in training; not run in closed loop (simulator).
 - A demonstration without a step. Without a demonstration the models with the stay pointer act (they pick an object
   in 516 to 600 of the 600 first frames, the last model in 154 and 106). `--abstain-no-step` of `icl.eval_sort_ckpt` and
   `scripts/eval_sort.py` sets the match of a demonstration without a step to that of an empty set, so nothing is
