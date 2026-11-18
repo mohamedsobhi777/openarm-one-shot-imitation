@@ -343,8 +343,13 @@ Every number below is traceable to a log or metrics file in this repository; the
   the model now uses what the two matches hold; of the 18 episodes failed by all four K+T runs it gets 6 right
   (`sortallfail` with the five runs); in the 15 final frames where it goes on with a left object, that object
   matches a moved demonstration object better in 8. A checkpoint trained with the option holds the buffer
-  `diff_match_on`, so code that builds the model without the option refuses to load it. Second seed `sort_m13_s1`
-  in training; not run in closed loop (simulator).
+  `diff_match_on`, so code that builds the model without the option refuses to load it. `sort_m13_s1` (options and
+  seed of `sort_m8_s1`): 576 of 600 (434/450, 142/150) against 559 (26 gained, 9 lost, p = 0.006); last stop
+  missing in 12 instead of 33, early stop 9 instead of 7; type match 0.977 against 0.973; the decision on the
+  difference on its weights 568 (p = 0.08). The two seeds differ in 18 episodes (10 against 8); 7 of the 18
+  episodes failed by all four K+T runs are right with at least one of them (`sortallfail` with the six runs).
+  Two seeds on the 2146 pairs (`sort_m13_3k_s0`, `sort_m13_3k_s1`) are in training; not run in closed loop
+  (simulator).
 - A demonstration without a step. Without a demonstration the models with the stay pointer act (they pick an object
   in 516 to 600 of the 600 first frames, the last model in 154 and 106). `--abstain-no-step` of `icl.eval_sort_ckpt` and
   `scripts/eval_sort.py` sets the match of a demonstration without a step to that of an empty set, so nothing is
