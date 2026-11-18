@@ -119,8 +119,9 @@ expanded sorting training set are separate from that release.
 - Flow matching was compared offline only, as an action head of the relational model
   in place of the pointer heads: at the same training steps it picks the right object
   but places the goal less precisely (64% of test queries right against 99%; a
-  regression head 91%). The pouring extension remains future work; only a pouring
-  scene preview exists.
+  regression head 91%). Trained three times as long, all three heads are at the
+  same level (297-300 of 300, one seed each). The pouring extension remains future
+  work; only a pouring scene preview exists.
 
 ## Team
 

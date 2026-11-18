@@ -1696,14 +1696,18 @@ def relsplit(fn="rel_render_probe_seed3.json", split="test"):
                   f"pairs better on the renders {better}, worse {worse} (sign test p = {mcnemar(better, worse):.4f})")
 
 
-def relheads(split="test"):
+def relheads(split="test", steps="8k"):
     """Action heads against the pointer heads on the relational test split (icl.train_heads; three seeds each, the
     settings of the main pointer runs). Per head the columns of `main` as mean and standard deviation over the seeds,
     then the relation swap and the median goal error; per seed the queries with the right object and the goal within
     2 cm; last, pooled over the seeds (seed i against seed i, the same 300 queries), the queries only one head gets
-    right and the exact McNemar test against the pointer heads."""
-    groups = [("Pointer heads", ["gate_m1_ptr_s0", "main_m1_s1", "main_m1_s2"]), ("Regression head", ["head_regress_s0", "head_regress_s1", "head_regress_s2"]),
-              ("Flow-matching head", ["head_flow_s0", "head_flow_s1", "head_flow_s2"])]
+    right and the exact McNemar test against the pointer heads. steps="24k": the runs trained three times as long
+    (seed 0 of each: main_m1_24k_s0 with icl.train, head_regress_24k_s0 and head_flow_24k_s0)."""
+    if steps == "24k":
+        groups = [("Pointer heads, 24k", ["main_m1_24k_s0"]), ("Regression head, 24k", ["head_regress_24k_s0"]), ("Flow-matching head, 24k", ["head_flow_24k_s0"])]
+    else:
+        groups = [("Pointer heads", ["gate_m1_ptr_s0", "main_m1_s1", "main_m1_s2"]), ("Regression head", ["head_regress_s0", "head_regress_s1", "head_regress_s2"]),
+                  ("Flow-matching head", ["head_flow_s0", "head_flow_s1", "head_flow_s2"])]
     keys = [("all", "pick_obj_acc"), ("all", "pick_obj_acc_multi"), ("all", "goal_within_2cm"), ("all", "both_obj_ok"), ("held_out", "both_obj_ok"), ("swap", "pick_follow")]
     def res(run):
         return load(R / run / f"eval_{split}.json") or load(R / f"{run}.{split}.json")

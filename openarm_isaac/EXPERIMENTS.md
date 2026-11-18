@@ -129,7 +129,11 @@ Every number below is traceable to a log or metrics file in this repository; the
   bias, not sampling noise (`icl/eval_flow_samples.py`): 16 draws spread by a median of 0.5-0.7 cm; integrating
   from zero noise or averaging 16 draws gives 0.77, 0.62, 0.73 instead of 0.73, 0.53, 0.66; 50 Euler steps with one
   draw give 0.61, 0.37, 0.51. The action heads had not converged (validation +8 to +38 points over the last 2000
-  steps; pointer heads at most +1.3); one seed of each is being trained for 24000 steps.
+  steps; pointer heads at most +1.3). Trained for 24000 steps (seed 0; `head_regress_24k_s0`, `head_flow_24k_s0`, and
+  the pointer model `main_m1_24k_s0` with `icl.train`; `figs/tables.py relheads test 24k`): pointer 297, regression
+  300, flow 299 of 300 (median goal error 0.56 / 0.59 / 0.69 cm; McNemar against the pointer 3/0 and 2/0, p = 0.25
+  and 0.5). The flow samples then agree (spread 0.15 cm) and every sampler gives 0.97-1.00. The gap at 8000 steps is
+  learning speed, not capacity.
 - Sorting (several objects, a rule to infer, a stop decision), test split of 150 pairs, episodes with every step
   right: plain model 0.30; with the pathway for the object (P + G) 0.53 in each of three seeds, but the bin is still
   chosen from the scene; with a second pointer to where each demonstrated object was put and rule relabelling
