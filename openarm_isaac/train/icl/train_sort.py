@@ -130,6 +130,9 @@ def main():
                     help="probability of showing a training sample a demonstration without a step (one frame) with the label stop")
     ap.add_argument("--nodemo-keep-id", action="store_true",
                     help="with --nodemo-aug: the last frame of the demonstration, shown alone, keeps its frame index (as the final-image control passes it)")
+    ap.add_argument("--token-noise", type=float, default=0.0,
+                    help="in training only, add to every frozen token noise of a random direction whose norm is this fraction of the token's "
+                         "norm (as icl.eval_token_noise; 0.24 gives a token and its noisy version the cosine 0.973 of two renders of a frame)")
     a = ap.parse_args()
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     dev = "cuda"
@@ -154,6 +157,10 @@ def main():
     while step < a.steps:
         for b in dl:
             tokens = {c: t.to(dev, non_blocking=True) for c, t in b["tokens"].items()}
+            if a.token_noise > 0:   # a fresh draw for every token of every frame, demonstration and query
+                for c, t in tokens.items():
+                    tf = t.float(); e = torch.randn_like(tf)
+                    tokens[c] = (tf + e / e.norm(dim=-1, keepdim=True).clamp_min(1e-6) * tf.norm(dim=-1, keepdim=True) * a.token_noise).to(t.dtype)
             tgt = {k: b[k].to(dev) for k in ("pick_idx", "goal_idx", "pick_off", "goal_off", "stop", "dptr_idx", "gdst_idx", "stay_mask", "has_stay",
                                                 "tm_q", "tm_d", "tm_qmask", "tm_dmask", "tm_same")}
             if a.balance_stop:   # weight 1 / (2 P(label | cell)): both labels of a cell weigh the same, a cell keeps its weight
