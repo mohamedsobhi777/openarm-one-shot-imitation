@@ -348,8 +348,10 @@ Every number below is traceable to a log or metrics file in this repository; the
   missing in 12 instead of 33, early stop 9 instead of 7; type match 0.977 against 0.973; the decision on the
   difference on its weights 568 (p = 0.08). The two seeds differ in 18 episodes (10 against 8); 7 of the 18
   episodes failed by all four K+T runs are right with at least one of them (`sortallfail` with the six runs).
-  Two seeds on the 2146 pairs (`sort_m13_3k_s0`, `sort_m13_3k_s1`) are in training; not run in closed loop
-  (simulator).
+  On the 2146 pairs, `sort_m13_3k_s0` (options and seed of `sort_m8_3k_s0`): 578 of 600 (437/450, Wilson
+  0.95-0.98; 141/150) against 562 (22 gained, 6 lost, p = 0.004) and 558 for `sort_m8_3k_s1`; last stop missing
+  in 12 instead of 26, early stop 8 as before; type match 0.987 against 0.979; the decision on the difference on
+  its weights 580 (p = 0.80). `sort_m13_3k_s1` in training. Not run in closed loop (simulator).
 - A demonstration without a step. Without a demonstration the models with the stay pointer act (they pick an object
   in 516 to 600 of the 600 first frames, the last model in 154 and 106). `--abstain-no-step` of `icl.eval_sort_ckpt` and
   `scripts/eval_sort.py` sets the match of a demonstration without a step to that of an empty set, so nothing is
