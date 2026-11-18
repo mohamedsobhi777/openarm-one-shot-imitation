@@ -1727,8 +1727,13 @@ def relheads(split="test", steps="8k"):
     then the relation swap and the median goal error; per seed the queries with the right object and the goal within
     2 cm; last, pooled over the seeds (seed i against seed i, the same 300 queries), the queries only one head gets
     right and the exact McNemar test against the pointer heads. steps="24k": the runs trained three times as long
-    (seed 0 of each: main_m1_24k_s0 with icl.train, head_regress_24k_s0 and head_flow_24k_s0)."""
-    if steps == "24k":
+    (seed 0 of each: main_m1_24k_s0 with icl.train, head_regress_24k_s0 and head_flow_24k_s0). steps="qft": the frozen
+    encoder (the main pointer runs) against query-side fine-tuning of its last blocks (icl.train_qft) at two encoder
+    learning rates; the comments add the cosine of the fine-tuned query tokens with the cached ones."""
+    if steps == "qft":
+        groups = [("Frozen encoder", ["gate_m1_ptr_s0", "main_m1_s1", "main_m1_s2"]), ("Query side fine-tuned, encoder lr 3e-5", ["qft_s0", "qft_s1", "qft_s2"]),
+                  ("Query side fine-tuned, encoder lr 1e-5", ["qft_lr1e5_s0", "qft_lr1e5_s1", "qft_lr1e5_s2"])]
+    elif steps == "24k":
         groups = [("Pointer heads, 24k", ["main_m1_24k_s0"]), ("Regression head, 24k", ["head_regress_24k_s0"]), ("Flow-matching head, 24k", ["head_flow_24k_s0"])]
     else:
         groups = [("Pointer heads", ["gate_m1_ptr_s0", "main_m1_s1", "main_m1_s2"]), ("Regression head", ["head_regress_s0", "head_regress_s1", "head_regress_s2"]),
@@ -1750,7 +1755,9 @@ def relheads(split="test", steps="8k"):
             cells.append("--" if not v else (f"{np.mean(v):.2f}" if len(v) == 1 else f"{np.mean(v):.2f} $\\pm$ {np.std(v, ddof=1):.2f}"))
         print(" & ".join([name + f" ({len(rs)} seed{'s' if len(rs) > 1 else ''})"] + cells) + r" \\")
         rel = [r["swap"]["rel_follow"] for _, r in rs if r.get("swap")]; med = [r["all"]["goal_err_cm_median"] for _, r in rs]
-        print(f"%   relation swap followed {', '.join(f'{x:.3f}' for x in rel)}; median goal error (cm) {', '.join(f'{x:.2f}' for x in med)}; steps of best.pt {[r['step'] for _, r in rs]}")
+        cc = [r["cache_cosine"] for _, r in rs if r.get("cache_cosine") is not None]
+        print(f"%   relation swap followed {', '.join(f'{x:.3f}' for x in rel)}; median goal error (cm) {', '.join(f'{x:.2f}' for x in med)}; steps of best.pt {[r['step'] for _, r in rs]}"
+              + (f"; query tokens against the cache, cosine {', '.join(f'{x:.3f}' for x in cc)}" if cc else ""))
         print("%   right (object and goal within 2 cm) per seed: " + ", ".join(f"{n} {sum(o)}/{len(o)}" for n in runs for o in [ok(n)] if o is not None))
         if name != groups[0][0]:
             only_a = only_b = 0
