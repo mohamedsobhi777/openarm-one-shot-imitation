@@ -1696,6 +1696,41 @@ def relsplit(fn="rel_render_probe_seed3.json", split="test"):
                   f"pairs better on the renders {better}, worse {worse} (sign test p = {mcnemar(better, worse):.4f})")
 
 
+def relheads(split="test"):
+    """Action heads against the pointer heads on the relational test split (icl.train_heads; three seeds each, the
+    settings of the main pointer runs). Per head the columns of `main` as mean and standard deviation over the seeds,
+    then the relation swap and the median goal error; per seed the queries with the right object and the goal within
+    2 cm; last, pooled over the seeds (seed i against seed i, the same 300 queries), the queries only one head gets
+    right and the exact McNemar test against the pointer heads."""
+    groups = [("Pointer heads", ["gate_m1_ptr_s0", "main_m1_s1", "main_m1_s2"]), ("Regression head", ["head_regress_s0", "head_regress_s1", "head_regress_s2"]),
+              ("Flow-matching head", ["head_flow_s0", "head_flow_s1", "head_flow_s2"])]
+    keys = [("all", "pick_obj_acc"), ("all", "pick_obj_acc_multi"), ("all", "goal_within_2cm"), ("all", "both_obj_ok"), ("held_out", "both_obj_ok"), ("swap", "pick_follow")]
+    def res(run):
+        return load(R / run / f"eval_{split}.json") or load(R / f"{run}.{split}.json")
+    def ok(run):
+        d = load(R / run / f"eval_{split}_rows.json")
+        return None if d is None else [bool(r["pick_obj_ok"] and r["goal_err_m"] < 0.02) for r in d["rows"]]
+    base = [ok(r) for r in groups[0][1]]
+    for name, runs in groups:
+        rs = [(n, res(n)) for n in runs]; rs = [(n, r) for n, r in rs if r]
+        if not rs:
+            print(f"% {name}: no results"); continue
+        cells = []
+        for g, k in keys:
+            v = [r[g][k] for _, r in rs if r.get(g) and r[g].get(k) is not None]
+            cells.append("--" if not v else (f"{np.mean(v):.2f}" if len(v) == 1 else f"{np.mean(v):.2f} $\\pm$ {np.std(v, ddof=1):.2f}"))
+        print(" & ".join([name + f" ({len(rs)} seed{'s' if len(rs) > 1 else ''})"] + cells) + r" \\")
+        rel = [r["swap"]["rel_follow"] for _, r in rs if r.get("swap")]; med = [r["all"]["goal_err_cm_median"] for _, r in rs]
+        print(f"%   relation swap followed {', '.join(f'{x:.3f}' for x in rel)}; median goal error (cm) {', '.join(f'{x:.2f}' for x in med)}; steps of best.pt {[r['step'] for _, r in rs]}")
+        print("%   right (object and goal within 2 cm) per seed: " + ", ".join(f"{n} {sum(o)}/{len(o)}" for n in runs for o in [ok(n)] if o is not None))
+        if name != groups[0][0]:
+            only_a = only_b = 0
+            for a, b in zip(base, [ok(n) for n in runs]):
+                if a is None or b is None: continue
+                only_a += sum(x and not y for x, y in zip(a, b)); only_b += sum(y and not x for x, y in zip(a, b))
+            print(f"%   pooled against the pointer heads: only the pointer heads {only_a}, only the {name.lower()} {only_b}, exact McNemar p = {mcnemar(only_a, only_b):.4f}")
+
+
 def mcnemar(b, c):
     """Exact two-sided McNemar test from the two discordant counts."""
     from math import comb
@@ -1741,7 +1776,7 @@ if __name__ == "__main__":
     {"screen": screen, "oracle": oracle, "closed": lambda: closed(*sys.argv[2:3]), "closedseeds": closedseeds, "main": lambda: main(sys.argv[2] if len(sys.argv) > 2 else "test"),
      "sort": lambda: sort(sys.argv[2] if len(sys.argv) > 2 else "test"), "sortclosed": lambda: sortclosed(*sys.argv[2:3]),
      "sortswitch": lambda: sortswitch(*sys.argv[2:]), "sorterrors": lambda: sorterrors(*sys.argv[2:]), "sortpicks": lambda: sortpicks(*sys.argv[2:]), "sortclosedcmp": lambda: sortclosedcmp(*sys.argv[2:]), "sortstoprule": lambda: sortstoprule(*sys.argv[2:]),
-     "sortseeds": lambda: sortseeds(*sys.argv[2:]), "sortpaired": lambda: sortpaired(*sys.argv[2:]),
+     "sortseeds": lambda: sortseeds(*sys.argv[2:]), "relheads": lambda: relheads(*sys.argv[2:]), "sortpaired": lambda: sortpaired(*sys.argv[2:]),
      "sortstops": lambda: sortstops(*sys.argv[2:]), "sort2": lambda: sort2(*sys.argv[2:]),
      "sortheld": lambda: sortheld(*sys.argv[2:]), "sortsteps": lambda: sortsteps(*sys.argv[2:]),
      "physdemo": lambda: physdemo(*sys.argv[2:]), "sortsize": lambda: sortsize(*sys.argv[2:]),
