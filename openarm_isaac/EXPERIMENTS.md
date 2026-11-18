@@ -134,6 +134,25 @@ Every number below is traceable to a log or metrics file in this repository; the
   300, flow 299 of 300 (median goal error 0.56 / 0.59 / 0.69 cm; McNemar against the pointer 3/0 and 2/0, p = 0.25
   and 0.5). The flow samples then agree (spread 0.15 cm) and every sampler gives 0.97-1.00. The gap at 8000 steps is
   learning speed, not capacity.
+- Query-side fine-tuning of the encoder (`icl/train_qft.py`; the review's frozen-versus-fine-tuned check, query side
+  only, demonstration side frozen and cached as in JEDI, arXiv:2610.40356). The external query frame is encoded live
+  and the last 4 of the 12 DINOv2 blocks and the final norm are trained (AdamW group with its own peak learning rate);
+  demonstration frames and wrist cameras keep the cached tokens; the initial encoder reproduces the cache (cosine
+  0.999 under bf16). Main model, `--demo-pointer`, 8000 steps, seed 0 (`figs/tables.py relheads test qft`): encoder
+  lr 1e-5 (`qft_lr1e5_s0`) 296 and 3e-5 (`qft_s0`) 295 of 300, frozen 295 (McNemar 5/4 and 4/4, p = 1). Validation
+  right after 1000 / 2000 steps 0.32, 0.41 / 0.65, 0.69 against 0.16-0.19 / 0.70-0.76 frozen. Training pick and goal
+  losses fall to about 1/100 of the frozen runs' (memorised training queries, no gain on new scenes). The query
+  tokens drift (`icl/eval_qft_shift.py`, test): cosine with the cache 0.60 / 0.41, a shift common to all tokens
+  carries 59% / 68% of the change (cosine 0.85 / 0.80 without it). 33 min for 8000 steps against 13-14 frozen.
+- Object-token arm (`icl/object_tokens.py`; privileged object positions): the state oracle's model with the colour
+  one-hot replaced by the frozen DINOv2 token interpolated at the object's projected centre (within about 1 px of the
+  mask centroid; median cosine 0.98 with the token at the centroid). Test split (`figs/tables.py relheads test
+  objtok`): with the pointer-and-match pathway (`--match`, `objtok_match_s0..s2`, 8000 steps) the object is right in
+  all 900 queries (pointer heads miss 3), swaps followed 0.99, but the goal, regressed from the mean query token,
+  misses 2 cm in 40 of 900 (pointer heads 9): 285, 289, 286 of 300 right (McNemar 40 vs 12, p = 1.3e-4). Without
+  the pathway (`objtok_plain_s0`, `objtok_plain_24k_s0`) the pick stays at chance on queries with two or more legal
+  cylinders after 8000 and 24000 steps (0.48 / 0.46, chance 0.47; swaps followed 0.46 / 0.43, chance 0.45); the
+  oracle's late switch (10k-14k with exact colours) does not come by 24k with image tokens.
 - Sorting (several objects, a rule to infer, a stop decision), test split of 150 pairs, episodes with every step
   right: plain model 0.30; with the pathway for the object (P + G) 0.53 in each of three seeds, but the bin is still
   chosen from the scene; with a second pointer to where each demonstrated object was put and rule relabelling

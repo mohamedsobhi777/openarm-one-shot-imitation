@@ -1729,8 +1729,12 @@ def relheads(split="test", steps="8k"):
     right and the exact McNemar test against the pointer heads. steps="24k": the runs trained three times as long
     (seed 0 of each: main_m1_24k_s0 with icl.train, head_regress_24k_s0 and head_flow_24k_s0). steps="qft": the frozen
     encoder (the main pointer runs) against query-side fine-tuning of its last blocks (icl.train_qft) at two encoder
-    learning rates; the comments add the cosine of the fine-tuned query tokens with the cached ones."""
-    if steps == "qft":
+    learning rates; the comments add the cosine of the fine-tuned query tokens with the cached ones. steps="objtok":
+    the pointer heads against the object-token arm (icl.object_tokens) with and without the pointer-and-match pathway."""
+    if steps == "objtok":   # icl.object_tokens: the oracle's model on frozen image tokens at the simulator's object positions
+        groups = [("Pointer + match, patch tokens", ["gate_m1_ptr_s0", "main_m1_s1", "main_m1_s2"]), ("Object tokens + match", ["objtok_match_s0", "objtok_match_s1", "objtok_match_s2"]),
+                  ("Object tokens, no pathway, 8k", ["objtok_plain_s0"]), ("Object tokens, no pathway, 24k", ["objtok_plain_24k_s0"])]
+    elif steps == "qft":
         groups = [("Frozen encoder", ["gate_m1_ptr_s0", "main_m1_s1", "main_m1_s2"]), ("Query side fine-tuned, encoder lr 3e-5", ["qft_s0", "qft_s1", "qft_s2"]),
                   ("Query side fine-tuned, encoder lr 1e-5", ["qft_lr1e5_s0", "qft_lr1e5_s1", "qft_lr1e5_s2"])]
     elif steps == "24k":

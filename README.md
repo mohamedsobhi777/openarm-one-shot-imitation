@@ -125,6 +125,10 @@ expanded sorting training set are separate from that release.
   regression head 91%). Trained three times as long, all three heads are at the
   same level (297-300 of 300, one seed each). The pouring extension remains future
   work; only a pouring scene preview exists.
+- The image encoder stays frozen. Fine-tuning its last four blocks on the query frame
+  (demonstration side cached) gives 296 and 295 of 300 test queries against 295 frozen
+  (seed 0); object tokens read at the true object positions pick the demonstrated
+  object only with the pointer-and-match pathway.
 
 ## Team
 
