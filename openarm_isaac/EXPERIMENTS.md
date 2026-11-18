@@ -377,6 +377,17 @@ Every number below is traceable to a log or metrics file in this repository; the
   `--abstain-no-step` (`icl.eval_sort_ckpt ... --name <split>_abstain`, `tables.py sortabstain`) all four stop in
   every frame without a demonstration (0 of 600 right) and no episode with a demonstration changes. Not run in
   closed loop (simulator).
+- Training with noise on the tokens (`--token-noise 0.24` of `icl.train_sort`: in training, every token of every
+  frame gets noise of a random direction with 0.24 of its norm, cosine 0.973 with the token, as two renders of a
+  frame; runs `sort_m13n_s0/s1`, options of `sort_m13_s0/s1`, 1082 pairs; `figs/tables.py sorttokennoise
+  sort_m13_s0,sort_m13_s1 sort_m13n_s0,sort_m13n_s1`, `sortnew`, `sortcompare`). On the stored frames: 561 and 541
+  of the 600 episodes of the four splits, against 574 and 576 without the noise (60 right only without, 12 only
+  with, p = 8e-9); early stops 35 against 18, missing last stops 48 against 27, wrong pick or goal 26 against 7,
+  right without a demonstration 0.09 against 0.05. Under isotropic noise (`icl.eval_token_noise`, 3 draws): at 0.167
+  (two noisy versions at the cosine of two renders) two draws differ in 0.07 of the episodes against 0.13 and the
+  episodes right per draw are 542 and 531 against 528 and 536 (level); at 0.24, 0.13 against 0.23 and 0.27, and 519
+  and 511 right against 457 and 475. Halves the flips, costs accuracy on clean tokens, no net gain offline. The
+  render probe of these models (the real test) needs the simulator.
 - A demonstration without a step. Without a demonstration the models with the stay pointer act (they pick an object
   in 516 to 600 of the 600 first frames, the last model in 154 and 106). `--abstain-no-step` of `icl.eval_sort_ckpt` and
   `scripts/eval_sort.py` sets the match of a demonstration without a step to that of an empty set, so nothing is

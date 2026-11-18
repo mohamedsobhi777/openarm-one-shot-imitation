@@ -65,7 +65,10 @@ baseline 31 / 50 (35 before) and the model that learned to abstain 43 / 50 (38 b
 any of them from its first run, but the gain from that pointer is now clear (41 against 31). The other runs are being repeated; pass `--jpeg 92` to the closed-loop scripts for new runs. Offline
 numbers are not affected. The placement decisions lose about one point to the same fault (96.3% against 97.6% over
 500 rendered pairs and three seeds), and fresh renders of the test split's own pairs, once compressed, reproduce the
-decisions on its stored frames (98.1% against 98.7%).
+decisions on its stored frames (98.1% against 98.7%). Training the 96% sorting model with noise on its
+tokens (`--token-noise 0.24`, two seeds) halves how often token noise of the size of a render changes an
+episode, but costs 2 to 6 points on the stored frames (561 and 541 of 600 against 574 and 576), so under such
+noise both end level; whether it helps against real renders needs the simulator.
 
 The main finding is that a model can learn placement patterns while initially
 ignoring which object was demonstrated. Explicit object and destination matching

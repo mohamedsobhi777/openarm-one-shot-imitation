@@ -914,6 +914,31 @@ def sortcompare(run_a, run_b, split="test,test2,test3,held"):
               f"early stops {t[5]} -> {t[6]}, missing stops {t[7]} -> {t[8]}")
 
 
+def sorttokennoise(*groups, splits=("test", "test2", "test3", "held")):
+    """Decisions under isotropic noise on the frozen tokens (icl.eval_token_noise -> <run>/tokennoise.json), per group
+    of runs (comma-separated training seeds): episodes right without noise, and per noise level the episodes right per
+    draw, the share of the episodes whose outcome differs from the one without noise and the share whose outcome
+    differs between two draws. With two groups of as many runs, the runs are paired in order (seed with seed) and the
+    episodes right without noise are compared over the four splits: only one of the two right, exact McNemar test."""
+    gs = [g.split(",") for g in groups]
+    for runs in gs:
+        for r in runs:
+            t = load(R / r / "tokennoise.json")
+            if t is None:
+                print(f"% {r}: no tokennoise.json"); continue
+            print(f"% {r}: {t['right_clean']}/{t['episodes']} right without noise; " + "; ".join(
+                f"noise {lv}: right per draw {v['right_per_draw']} (mean {np.mean(v['right_per_draw']):.1f}), another outcome than without noise {v['differs_from_clean']:.3f}, "
+                f"two draws differ {v['two_draws_differ']:.3f}" for lv, v in t["levels"].items()))
+    if len(gs) == 2 and len(gs[0]) == len(gs[1]):
+        only_a = only_b = 0
+        for ra, rb in zip(*gs):
+            for sp in splits:
+                ea, eb = _sort_eps(ra, sp), _sort_eps(rb, sp)
+                assert set(ea) == set(eb)
+                only_a += sum(ea[i][0] and not eb[i][0] for i in ea); only_b += sum(eb[i][0] and not ea[i][0] for i in ea)
+        print(f"% without noise, runs paired in order over {', '.join(splits)}: only {groups[0]} right {only_a}, only {groups[1]} right {only_b}, "
+              f"exact McNemar p = {mcnemar(only_a, only_b):.2g}")
+
 def sortstopwhy(split="test,test2,test3,held", *runs):
     """Two checks on the stop errors that the counts of sortprior leave open (rows of icl.eval_sort_ckpt and the
     index of the split; splits pooled, runs added up).
@@ -1787,7 +1812,7 @@ if __name__ == "__main__":
      "sortsplits": lambda: sortsplits(*sys.argv[2:]), "sortprior": lambda: sortprior(*sys.argv[2:]),
      "sortphysdemo": lambda: sortphysdemo(*sys.argv[2:]), "sortevidence": lambda: sortevidence(*sys.argv[2:]),
      "sortclosedcount": lambda: sortclosedcount(*sys.argv[2:]), "sortstopwhy": lambda: sortstopwhy(*sys.argv[2:]),
-     "sortnew": lambda: sortnew(*sys.argv[2:]), "sortcompare": lambda: sortcompare(*sys.argv[2:]),
+     "sortnew": lambda: sortnew(*sys.argv[2:]), "sortcompare": lambda: sortcompare(*sys.argv[2:]), "sorttokennoise": lambda: sorttokennoise(*sys.argv[2:]),
      "sortstaycheck": lambda: sortstaycheck(*sys.argv[2:]), "sorthalfpick": lambda: sorthalfpick(*sys.argv[2:]),
      "sorttypematch": lambda: sorttypematch(*sys.argv[2:]), "sortabstain": lambda: sortabstain(*sys.argv[2:]),
      "sortallfail": lambda: sortallfail(*sys.argv[2:]), "sortdiffrule": lambda: sortdiffrule(*sys.argv[2:]), "sortstaygain": lambda: sortstaygain(*sys.argv[2:]),
