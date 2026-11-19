@@ -1733,7 +1733,8 @@ def relheads(split="test", steps="8k"):
     the pointer heads against the object-token arm (icl.object_tokens) with and without the pointer-and-match pathway."""
     if steps == "objtok":   # icl.object_tokens: the oracle's model on frozen image tokens at the simulator's object positions
         groups = [("Pointer + match, patch tokens", ["gate_m1_ptr_s0", "main_m1_s1", "main_m1_s2"]), ("Object tokens + match", ["objtok_match_s0", "objtok_match_s1", "objtok_match_s2"]),
-                  ("Object tokens, no pathway, 8k", ["objtok_plain_s0"]), ("Object tokens, no pathway, 24k", ["objtok_plain_24k_s0"])]
+                  ("Object tokens, no pathway, 8k", ["objtok_plain_s0"]), ("Object tokens, no pathway, 24k", ["objtok_plain_24k_s0", "objtok_plain_24k_s1", "objtok_plain_24k_s2"]),
+                  ("Object tokens, no pathway, 60k schedule", ["objtok_plain_60k_s0"])]
     elif steps == "qft":
         groups = [("Frozen encoder", ["gate_m1_ptr_s0", "main_m1_s1", "main_m1_s2"]), ("Query side fine-tuned, encoder lr 3e-5", ["qft_s0", "qft_s1", "qft_s2"]),
                   ("Query side fine-tuned, encoder lr 1e-5", ["qft_lr1e5_s0", "qft_lr1e5_s1", "qft_lr1e5_s2"])]
@@ -1773,30 +1774,44 @@ def relheads(split="test", steps="8k"):
 
 def qftplain(split="test"):
     """The unchanged relational model (no pointer-and-match pathway, 20k steps) with the query side of the encoder
-    fine-tuned (icl.train_qft, encoder lr 1e-5, run qft_plain_lr1e5_s0) against the frozen encoder (gate_m0_linear_s0,
-    main_m0_s1, main_m0_s2): a row as in the main table, the per-seed frozen rows, the paired comparison with the frozen
-    seed 0 over all, held-out and seen colour-relation combinations (rows of icl.eval_rel_rows), the validation pick
-    on queries with two or more legal cylinders and the swap test per 1000 steps, and the training pick loss (mean
-    over each 1000 steps) of both seed-0 runs; then the held-out queries of the pathway model, frozen against fine-tuned."""
+    fine-tuned (icl.train_qft, encoder lr 1e-5, runs qft_plain_lr1e5_s<i>) against the frozen encoder with the same
+    seed (gate_m0_linear_s0, main_m0_s1, main_m0_s2): a row as in the main table (mean and standard deviation over the
+    seeds run), the per-seed rows, the paired comparison seed against seed, pooled, over all, held-out and seen
+    colour-relation combinations (rows of icl.eval_rel_rows), the validation pick on queries with two or more legal
+    cylinders and the swap test per 1000 steps, and the training pick loss (mean over each 1000 steps) of every run;
+    then the held-out queries of the pathway model, frozen against fine-tuned."""
     import re
     keys = [("all", "pick_obj_acc"), ("all", "pick_obj_acc_multi"), ("all", "goal_within_2cm"), ("all", "both_obj_ok"), ("held_out", "both_obj_ok"), ("swap", "pick_follow")]
-    ft = load(R / "qft_plain_lr1e5_s0" / f"eval_{split}.json")
-    print(" & ".join(["Unchanged, query side fine-tuned, 20k"] + [f(ft[g][k]) for g, k in keys]) + r" \\" + f"   % best.pt step {ft['step']}; query tokens against the cache, cosine {ft.get('cache_cosine', float('nan')):.3f}")
-    for n in ("gate_m0_linear_s0", "main_m0_s1", "main_m0_s2"):
-        r = load(R / f"{n}.{split}.json")
-        print(f"%   frozen {n} (best step {r.get('step')}): " + ", ".join(f(r[g][k]) for g, k in keys))
+    pairs = [(fz, f"qft_plain_lr1e5_s{i}") for i, fz in enumerate(("gate_m0_linear_s0", "main_m0_s1", "main_m0_s2"))]
+    pairs = [(fz, fq) for fz, fq in pairs if (R / fq / f"eval_{split}_rows.json").exists()]
+    fts = [load(R / fq / f"eval_{split}.json") for _, fq in pairs]
+    cells = []
+    for g, k in keys:
+        v = [r[g][k] for r in fts]
+        cells.append(f(v[0]) if len(v) == 1 else f"{np.mean(v):.2f} $\\pm$ {np.std(v, ddof=1):.2f}")
+    print(" & ".join([f"Unchanged, query side fine-tuned, 20k" + (f" ({len(fts)} seeds)" if len(fts) > 1 else "")] + cells) + r" \\"
+          + "   % best.pt steps " + ", ".join(str(r["step"]) for r in fts) + "; query tokens against the cache, cosine " + ", ".join(f"{r.get('cache_cosine', float('nan')):.3f}" for r in fts))
+    for (fz, fq), r in zip(pairs, fts):
+        z = load(R / f"{fz}.{split}.json")
+        print(f"%   {fq} (best step {r['step']}): " + ", ".join(f(r[g][k]) for g, k in keys) + f"  |  frozen {fz} (best step {z.get('step')}): " + ", ".join(f(z[g][k]) for g, k in keys))
     def rows(n):
         return {x["pair"]: (x["pick_obj_ok"] and x["goal_err_m"] < 0.02, x["held_out"], x["pick_obj_ok"]) for x in json.loads((R / n / f"eval_{split}_rows.json").read_text())["rows"]}
-    A, B = rows("gate_m0_linear_s0"), rows("qft_plain_lr1e5_s0")
-    assert set(A) == set(B) and all(A[k][1] == B[k][1] for k in A)
-    for name, sel in (("all", lambda k: True), ("held-out combinations", lambda k: A[k][1]), ("seen combinations", lambda k: not A[k][1])):
-        ks = [k for k in A if sel(k)]
-        oa = sum(A[k][0] and not B[k][0] for k in ks); ob = sum(B[k][0] and not A[k][0] for k in ks)
-        print(f"%   {name} ({len(ks)} queries): right frozen {sum(A[k][0] for k in ks)}, fine-tuned {sum(B[k][0] for k in ks)} "
-              f"(object right {sum(A[k][2] for k in ks)}, {sum(B[k][2] for k in ks)}); only frozen {oa}, only fine-tuned {ob}, exact McNemar p = {mcnemar(oa, ob):.4f}")
-    lg = json.loads((R / "qft_plain_lr1e5_s0" / "log.json").read_text())
-    print("%   fine-tuned, validation (k steps: pick with >=2 legal, swap followed):", ", ".join(f"{x['step'] // 1000}: {x['all']['pick_obj_acc_multi']:.2f} {x['swap']['pick_follow']:.2f}" for x in lg))
-    for n, path in (("frozen gate_m0_linear_s0", R / "gate_m0_linear_s0.log"), ("fine-tuned qft_plain_lr1e5_s0", R / "qft_plain_lr1e5_s0" / "train.log")):
+    tot = {}
+    for fz, fq in pairs:
+        A, B = rows(fz), rows(fq)
+        assert set(A) == set(B) and all(A[k][1] == B[k][1] for k in A)
+        for name, sel in (("all", lambda k: True), ("held-out combinations", lambda k: A[k][1]), ("seen combinations", lambda k: not A[k][1])):
+            ks = [k for k in A if sel(k)]
+            c = (len(ks), sum(A[k][0] for k in ks), sum(B[k][0] for k in ks), sum(A[k][0] and not B[k][0] for k in ks), sum(B[k][0] and not A[k][0] for k in ks))
+            print(f"%   {fq} against {fz}, {name} ({c[0]} queries): right frozen {c[1]}, fine-tuned {c[2]}; only frozen {c[3]}, only fine-tuned {c[4]}, exact McNemar p = {mcnemar(c[3], c[4]):.4f}")
+            tot[name] = [a + b for a, b in zip(tot.get(name, [0] * 5), c)]
+    if len(pairs) > 1:
+        for name, c in tot.items():
+            print(f"%   pooled over {len(pairs)} seeds, {name} ({c[0]} queries): right frozen {c[1]}, fine-tuned {c[2]}; only frozen {c[3]}, only fine-tuned {c[4]}, exact McNemar p = {mcnemar(c[3], c[4]):.4f}")
+    for _, fq in pairs:
+        lg = json.loads((R / fq / "log.json").read_text())
+        print(f"%   {fq}, validation (k steps: pick with >=2 legal, swap followed):", ", ".join(f"{x['step'] // 1000}: {x['all']['pick_obj_acc_multi']:.2f} {x['swap']['pick_follow']:.2f}" for x in lg))
+    for n, path in [(fz, R / f"{fz}.log") for fz, _ in pairs] + [(fq, R / fq / "train.log") for _, fq in pairs]:
         pk = [(int(l.split()[1]), float(m.group(1))) for l in path.read_text(errors="replace").splitlines() if l.startswith("step ")
               for m in [re.search(r"'pick': ([0-9.e-]+)", l)] if m]
         print(f"%   {n}, training pick loss per 1000 steps:", ", ".join(f"{k}: {np.mean([v for s_, v in pk if k * 1000 - 1000 < s_ <= k * 1000]):.2f}" for k in range(1, 21)))

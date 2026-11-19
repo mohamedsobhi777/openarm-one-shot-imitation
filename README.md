@@ -128,9 +128,11 @@ expanded sorting training set are separate from that release.
 - The image encoder stays frozen. Fine-tuning its last four blocks on the query frame
   (demonstration side cached) gives 296, 290 and 298 of 300 test queries (three seeds)
   against 295-297 frozen; without the pointer-and-match pathway it does not end the late
-  switch to the object rule and does worse on held-out colour-relation combinations
-  (25 against 40 of 49, one seed). Object tokens read at the true object positions pick the demonstrated
-  object only with the pointer-and-match pathway.
+  switch to the object rule and loses held-out colour-relation combinations in every
+  seed (62 against 111 of 147). Object tokens read at the true object positions follow
+  the demonstration after 8000 steps with the pathway; without it they switch to the
+  object rule later than exact states (steps 22k-26k on a 60k schedule, one of three
+  seeds by 24k).
 
 ## Team
 

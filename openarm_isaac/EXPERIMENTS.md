@@ -145,21 +145,27 @@ Every number below is traceable to a log or metrics file in this repository; the
   frozen runs' (memorised training queries, no gain on new scenes). The query tokens drift (`icl/eval_qft_shift.py`,
   test): cosine with the cache 0.57-0.60 (1e-5) / 0.41 (3e-5); a shift common to all tokens carries 59-60% / 68% of
   the change (cosine 0.83-0.85 / 0.80 without it). 33 min for 8000 steps against 13-14 frozen.
-  The unchanged model (no pathway) with the same fine-tuning at 1e-5, 20000 steps, seed 0 (`qft_plain_lr1e5_s0`;
-  `figs/tables.py qftplain`; frozen rows from `icl.eval_rel_rows`): validation pick at chance with two or more legal
-  cylinders until 11k (0.44-0.52), training pick loss falls in the same steps as with the frozen encoder (mean over
-  steps 11-12k 0.40, 13-14k 0.09; frozen seed 0 0.55, 0.23). Test 271 against 272 frozen (`gate_m0_linear_s0`), but seen combinations 246 vs
-  232 of 251 (McNemar 19 vs 5, p = 0.007) and held-out 25 vs 40 of 49 (3 vs 18, p = 0.002). With the pathway no such
-  trade (held out 48, 47, 49 fine-tuned vs 47, 46, 49 frozen).
+  The unchanged model (no pathway) with the same fine-tuning at 1e-5, 20000 steps, seeds 0-2
+  (`qft_plain_lr1e5_s0..s2`; `figs/tables.py qftplain`; frozen rows of `gate_m0_linear_s0`, `main_m0_s1`, `main_m0_s2`
+  from `icl.eval_rel_rows`: 272, 257, 250 right; the stored `main_m0_s1.test.json` has 256): validation pick at chance
+  with two or more legal cylinders until 11k or later (0.39-0.52); training pick loss falls only after 12k in every
+  seed, as frozen (mean over 11-12k 0.40-0.46 against 0.52-0.55). Test 271, 244, 226 against 272, 257, 250 (pooled
+  72 vs 110, p = 0.006); held-out combinations 25, 20, 17 against 40, 36, 35 of 49 (pooled 7 vs 56, p < 1e-4); seen
+  combinations 679 vs 668 of 753 (65 vs 54, p = 0.36). With the pathway no such cost (held out 48, 47, 49
+  fine-tuned vs 47, 46, 49 frozen).
 - Object-token arm (`icl/object_tokens.py`; privileged object positions): the state oracle's model with the colour
   one-hot replaced by the frozen DINOv2 token interpolated at the object's projected centre (within about 1 px of the
   mask centroid; median cosine 0.98 with the token at the centroid). Test split (`figs/tables.py relheads test
   objtok`): with the pointer-and-match pathway (`--match`, `objtok_match_s0..s2`, 8000 steps) the object is right in
   all 900 queries (pointer heads miss 3), swaps followed 0.99, but the goal, regressed from the mean query token,
   misses 2 cm in 40 of 900 (pointer heads 9): 285, 289, 286 of 300 right (McNemar 40 vs 12, p = 1.3e-4). Without
-  the pathway (`objtok_plain_s0`, `objtok_plain_24k_s0`) the pick stays at chance on queries with two or more legal
-  cylinders after 8000 and 24000 steps (0.48 / 0.46, chance 0.47; swaps followed 0.46 / 0.43, chance 0.45); the
-  oracle's late switch (10k-14k with exact colours) does not come by 24k with image tokens.
+  the pathway the switch to the object rule comes later than with exact states. On the oracle's 60k schedule
+  (`objtok_plain_60k_s0`; same steps, batch and learning rate as `gate_m4_state_long60k_s0`, which switched at
+  10k-14k) between 22k and 26k (validation pick with two or more legal cylinders 0.48 / 0.80 / 0.97 at 22k / 24k /
+  26k), then 297 of 300 test queries right, held-out 49 of 49, swaps 214 of 214 (McNemar against the pointer heads
+  2 vs 4, p = 0.69). On a 24k schedule (`objtok_plain_24k_s0..s2`) only seed 2 switches (14k-16k; 274 of 300); seeds
+  0 and 1 end at chance (198 and 209 of 300; 0.46 / 0.50 with two or more legal cylinders, chance 0.47; swaps
+  followed 0.43 / 0.48, chance 0.45). At 8000 steps (`objtok_plain_s0`) at chance too (0.48).
 - Sorting (several objects, a rule to infer, a stop decision), test split of 150 pairs, episodes with every step
   right: plain model 0.30; with the pathway for the object (P + G) 0.53 in each of three seeds, but the bin is still
   chosen from the scene; with a second pointer to where each demonstrated object was put and rule relabelling
