@@ -1,0 +1,730 @@
+{
+ "checkpoints": [
+  "openarm_isaac/runs/sort_m10_s0/best.pt",
+  "openarm_isaac/runs/sort_m8_s0/best.pt",
+  "openarm_isaac/runs/sort_m8_s1/best.pt"
+ ],
+ "seed": 100,
+ "episodes": [
+  {
+   "ep": 0,
+   "instruction": "put the tall green cylinders into bin B; leave the rest",
+   "n_sortable": 1,
+   "n_objects": 3,
+   "demo_steps": 1,
+   "moved": "obj0",
+   "move_side": "right",
+   "home_lag_deg_after_move": 0.10855546286239186,
+   "arm_pristine": {
+    "left": {
+     "lag_deg": 0.1097608820691774,
+     "finger": 0.040000058710575104
+    },
+    "right": {
+     "lag_deg": 0.10854777889957559,
+     "finger": 0.03999999165534973
+    }
+   },
+   "arm_after_move": {
+    "left": {
+     "lag_deg": 0.10977112735293242,
+     "finger": 0.04000001400709152
+    },
+    "right": {
+     "lag_deg": 0.1085546090887456,
+     "finger": 0.04000002518296242
+    }
+   },
+   "token_cos_query": {
+    "overhead": 0.9725748300552368,
+    "wrist_left": 0.9713540077209473,
+    "wrist_right": 0.9707504510879517
+   },
+   "token_cos_demo_first": {
+    "overhead": 0.9667679071426392,
+    "wrist_left": 0.9710159301757812,
+    "wrist_right": 0.9561460018157959
+   },
+   "decisions": {
+    "pristine": {
+     "sort_m10_s0": {
+      "stop_logit": -7.40625,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.0390625,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.318359851837158,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -9.166015625,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.81640625,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.1640625,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "demo_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -7.220703125,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.40625,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.9091796875,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "query_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -8.853515625,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.13671875,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.4794921875,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "overhead_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -9.1953125,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.8984375,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.0986328125,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "wrists_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -7.376953125,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.9609375,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.355469226837158,
+      "pick": "obj0",
+      "should": "B"
+     }
+    }
+   }
+  },
+  {
+   "ep": 1,
+   "instruction": "put the short purple cylinders into bin B; leave the rest",
+   "n_sortable": 1,
+   "n_objects": 4,
+   "demo_steps": 1,
+   "moved": "obj0",
+   "move_side": "right",
+   "home_lag_deg_after_move": 0.1085529015414531,
+   "arm_pristine": {
+    "left": {
+     "lag_deg": 0.10977283490022492,
+     "finger": 0.04000005125999451
+    },
+    "right": {
+     "lag_deg": 0.1085494864468681,
+     "finger": 0.040000010281801224
+    }
+   },
+   "arm_after_move": {
+    "left": {
+     "lag_deg": 0.10976941980563992,
+     "finger": 0.04000004380941391
+    },
+    "right": {
+     "lag_deg": 0.1085494864468681,
+     "finger": 0.04000002145767212
+    }
+   },
+   "token_cos_query": {
+    "overhead": 0.9742842316627502,
+    "wrist_left": 0.9743794798851013,
+    "wrist_right": 0.9744722843170166
+   },
+   "token_cos_demo_first": {
+    "overhead": 0.9650363326072693,
+    "wrist_left": 0.978337287902832,
+    "wrist_right": 0.9674700498580933
+   },
+   "decisions": {
+    "pristine": {
+     "sort_m10_s0": {
+      "stop_logit": 0.2363128662109375,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": 0.7380790710449219,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -2.0625009536743164,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -6.175781726837158,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.765626430511475,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.524415493011475,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "demo_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -6.0703125,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.78125,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.2509765625,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "query_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -0.21487164497375488,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": 0.3746480345726013,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -2.6006009578704834,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "overhead_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -6.158203601837158,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.796876430511475,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.526368618011475,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "wrists_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": 0.23435938358306885,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": 0.7419929504394531,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -2.0605478286743164,
+      "pick": "obj0",
+      "should": "B"
+     }
+    }
+   }
+  },
+  {
+   "ep": 2,
+   "instruction": "put the short purple cylinders into bin A; put the short blue cylinders into bin B; leave the rest",
+   "n_sortable": 3,
+   "n_objects": 5,
+   "demo_steps": 2,
+   "moved": "obj0",
+   "move_side": "left",
+   "home_lag_deg_after_move": 0.1097642971637624,
+   "arm_pristine": {
+    "left": {
+     "lag_deg": 0.10976600471105491,
+     "finger": 0.04000005125999451
+    },
+    "right": {
+     "lag_deg": 0.1085494864468681,
+     "finger": 0.04000001400709152
+    }
+   },
+   "arm_after_move": {
+    "left": {
+     "lag_deg": 0.10976941980563992,
+     "finger": 0.03999999538064003
+    },
+    "right": {
+     "lag_deg": 0.10855034022051434,
+     "finger": 0.04000002518296242
+    }
+   },
+   "token_cos_query": {
+    "overhead": 0.97312331199646,
+    "wrist_left": 0.9837222099304199,
+    "wrist_right": 0.9571425914764404
+   },
+   "token_cos_demo_first": {
+    "overhead": 0.9623809456825256,
+    "wrist_left": 0.979264497756958,
+    "wrist_right": 0.9715991616249084
+   },
+   "decisions": {
+    "pristine": {
+     "sort_m10_s0": {
+      "stop_logit": -6.672327995300293,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.334298133850098,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.236673355102539,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -5.795132637023926,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.115309238433838,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.89877462387085,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "demo_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -5.28847074508667,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.795084476470947,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.754343032836914,
+      "pick": "obj0",
+      "should": "B"
+     }
+    },
+    "query_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -7.541661262512207,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.2349214553833,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.340949058532715,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "overhead_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -5.8030266761779785,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -5.96757698059082,
+      "pick": "obj0",
+      "should": "B"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.868178367614746,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "wrists_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -6.63923454284668,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.296308517456055,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.363886833190918,
+      "pick": "obj1",
+      "should": "A"
+     }
+    }
+   }
+  },
+  {
+   "ep": 3,
+   "instruction": "put the tall red cylinders into bin A; leave the rest",
+   "n_sortable": 1,
+   "n_objects": 2,
+   "demo_steps": 1,
+   "moved": "obj0",
+   "move_side": "right",
+   "home_lag_deg_after_move": 0.10855034022051434,
+   "arm_pristine": {
+    "left": {
+     "lag_deg": 0.1097591745218849,
+     "finger": 0.04000005125999451
+    },
+    "right": {
+     "lag_deg": 0.10855119399416059,
+     "finger": 0.04000002518296242
+    }
+   },
+   "arm_after_move": {
+    "left": {
+     "lag_deg": 0.10976941980563992,
+     "finger": 0.04000004753470421
+    },
+    "right": {
+     "lag_deg": 0.10855119399416059,
+     "finger": 0.04000001773238182
+    }
+   },
+   "token_cos_query": {
+    "overhead": 0.969798743724823,
+    "wrist_left": 0.9700405597686768,
+    "wrist_right": 0.9799168109893799
+   },
+   "token_cos_demo_first": {
+    "overhead": 0.9644432067871094,
+    "wrist_left": 0.9693716168403625,
+    "wrist_right": 0.9579456448554993
+   },
+   "decisions": {
+    "pristine": {
+     "sort_m10_s0": {
+      "stop_logit": -7.152795314788818,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.664689064025879,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.844760894775391,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -8.89859390258789,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.388073921203613,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.656096935272217,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -9.44743824005127,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.848129272460938,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -8.343633651733398,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "query_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -7.543025970458984,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.14312744140625,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.864354610443115,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "overhead_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -8.90054702758789,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.399239540100098,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.710783004760742,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "wrists_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -7.146935939788818,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -7.688126564025879,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -5.769629001617432,
+      "pick": "obj0",
+      "should": "A"
+     }
+    }
+   }
+  },
+  {
+   "ep": 4,
+   "instruction": "put the tall orange cylinders into bin A; leave the rest",
+   "n_sortable": 2,
+   "n_objects": 4,
+   "demo_steps": 1,
+   "moved": "obj0",
+   "move_side": "left",
+   "home_lag_deg_after_move": 0.1097608820691774,
+   "arm_pristine": {
+    "left": {
+     "lag_deg": 0.10976258961646991,
+     "finger": 0.04000004380941391
+    },
+    "right": {
+     "lag_deg": 0.10855034022051434,
+     "finger": 0.03999999910593033
+    }
+   },
+   "arm_after_move": {
+    "left": {
+     "lag_deg": 0.1097642971637624,
+     "finger": 0.03999999538064003
+    },
+    "right": {
+     "lag_deg": 0.10855034022051434,
+     "finger": 0.040000006556510925
+    }
+   },
+   "token_cos_query": {
+    "overhead": 0.9727033972740173,
+    "wrist_left": 0.9690320491790771,
+    "wrist_right": 0.9607319831848145
+   },
+   "token_cos_demo_first": {
+    "overhead": 0.970202624797821,
+    "wrist_left": 0.9750909805297852,
+    "wrist_right": 0.9748939275741577
+   },
+   "decisions": {
+    "pristine": {
+     "sort_m10_s0": {
+      "stop_logit": -8.522733688354492,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.342073440551758,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.4299702644348145,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -6.876253604888916,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.396760940551758,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.239930629730225,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "demo_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -5.606439590454102,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -6.733322620391846,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -4.482320785522461,
+      "pick": "obj1",
+      "should": "A"
+     }
+    },
+    "query_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -9.531994819641113,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -10.450639724731445,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -9.218564987182617,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "overhead_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -6.870394229888916,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -8.490002632141113,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -6.209657669067383,
+      "pick": "obj0",
+      "should": "A"
+     }
+    },
+    "wrists_after_move": {
+     "sort_m10_s0": {
+      "stop_logit": -8.529570579528809,
+      "pick": "obj1",
+      "should": "A"
+     },
+     "sort_m8_s0": {
+      "stop_logit": -9.314247131347656,
+      "pick": "obj0",
+      "should": "A"
+     },
+     "sort_m8_s1": {
+      "stop_logit": -7.467947959899902,
+      "pick": "obj0",
+      "should": "A"
+     }
+    }
+   }
+  }
+ ]
+}

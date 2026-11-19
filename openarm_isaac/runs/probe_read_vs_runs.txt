@@ -1,0 +1,11 @@
+linear read (3x3 tokens): every object gets its true outcome in 591 of 600 pairs; per split test 147/150, test2 146/150, test3 150/150, held 148/150; 10 of 2308 objects wrong
+episodes by (number of the 4 runs sort_m8_s0, sort_m8_s1, sort_m8_3k_s0, sort_m8_3k_s1 that fail them, linear read wrong): {(0, False): 521, (0, True): 6, (1, False): 28, (1, True): 1, (2, False): 14, (2, True): 1, (3, False): 11, (4, False): 17, (4, True): 1}
+  read wrong: ('test', 20) | runs failing: 0 | execution orange short read as yellow short
+  read wrong: ('test', 118) | runs failing: 4 | demo yellow tall read as orange tall
+  read wrong: ('test', 135) | runs failing: 1 | execution yellow short read as orange short
+  read wrong: ('test2', 68) | runs failing: 0 | demo yellow short read as yellow tall
+  read wrong: ('test2', 81) | runs failing: 0 | execution green tall read as green short
+  read wrong: ('test2', 109) | runs failing: 0 | demo purple short read as purple tall
+  read wrong: ('test2', 140) | runs failing: 2 | demo red short read as red tall
+  read wrong: ('held', 21) | runs failing: 0 | execution yellow short read as orange short
+  read wrong: ('held', 119) | runs failing: 0 | demo red short read as purple short

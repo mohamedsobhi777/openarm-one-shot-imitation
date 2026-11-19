@@ -1,0 +1,20 @@
+{
+ "train_dir": "../data/rel_train",
+ "val_dir": "../data/rel_val",
+ "out": "../runs/objtok_plain_60k_s0",
+ "steps": 60000,
+ "batch": 64,
+ "lr": 0.0003,
+ "seed": 0,
+ "eval_every": 1000,
+ "tokens_dir": "tokens_pool2",
+ "moved_flag": false,
+ "match": false,
+ "goal_weight": 1.0,
+ "test_dir": "../data/rel_test",
+ "device": "cuda",
+ "max_pairs": null,
+ "model": "object_tokens",
+ "n_train": 12881,
+ "params": 877828
+}

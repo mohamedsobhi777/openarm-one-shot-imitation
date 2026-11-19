@@ -1,0 +1,11 @@
+{
+ "run": "qft_lr1e5_s0",
+ "step": 8000,
+ "data": "../data/rel_test",
+ "n_frames": 300,
+ "cosine": 0.5972943902015686,
+ "share_of_change_in_common_shift": 0.5915942192077637,
+ "cosine_after_removing_common_shift": 0.8457808494567871,
+ "shift_norm_over_mean_token_norm": 0.7765429019927979,
+ "cosine_within_frame": 0.7548951506614685
+}

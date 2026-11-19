@@ -1,0 +1,549 @@
+2026-11-17T13:30:08Z [Info] [carb] Logging to file: /home/mohamed/tries/2026-10-21-ISDN5240/scene/extracted/.isaac_home/kit_portable/logs/Kit/Isaac-Sim Python/6.1/kit_20261117_213008.log
+[0.098s] [ext: omni.assets.plugins-0.0.0] startup
+[0.100s] [ext: omni.blobkey-1.1.2] startup
+[0.101s] [ext: omni.kit.async_engine-0.0.3] startup
+[0.480s] [ext: omni.client.lib-1.1.1] startup
+[0.500s] [ext: omni.client-1.3.0] startup
+[0.562s] [ext: omni.protobuf.lib-1.0.1] startup
+[0.567s] [ext: omni.grpc.lib-1.0.0] startup
+[0.580s] [ext: omni.metrics.core-0.0.3] startup
+[0.580s] [ext: omni.datastore-0.0.0] startup
+[0.583s] [ext: omni.gpu_foundation.shadercache.vulkan-1.0.0] startup
+[0.586s] [ext: omni.hsscclient-1.1.4] startup
+[0.587s] [ext: omni.stats-1.0.1] startup
+[0.589s] [ext: omni.ujitso.default-1.0.0] startup
+[0.596s] [ext: omni.gpu_foundation-0.0.0] startup
+[0.809s] [ext: carb.windowing.plugins-1.0.1] startup
+[0.811s] [ext: omni.kit.renderer.init-1.0.1] startup
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.178.04    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 4090 Laptop.. | Yes: 0 |     | 16376   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2757      | b3266eb4.. |
+|     |                                  |        |     |            | 1         |            |
+|---------------------------------------------------------------------------------------------|
+| 1   | Intel(R) Graphics (RPL-S)        |        |     | 23856   MB | 8086      | 0          |
+|     |                                  |        |     |            | a788      | 868088a7.. |
+|     |                                  |        |     |            | 0         |            |
+|=============================================================================================|
+| OS: 24.04.5 LTS (Noble Numbat) ubuntu, Version: 24.04.5, Kernel: 7.0.0-38-generic
+| Processor: Intel(R) Core(TM) i9-14900HX
+| Bare Metal Cores: 24 | Bare Metal Logical Cores: 48
+| Available Cores:  32 
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 31808 | Free Memory: 8922
+| Total Page/Swap (MB): 8191 | Free Page/Swap: 1844
+|---------------------------------------------------------------------------------------------|
+[1.929s] [ext: omni.kit.pipapi-0.0.0] startup
+[1.931s] [ext: omni.kit.telemetry-0.5.2] startup
+[1.962s] [ext: omni.kit.loop-isaac-1.6.2] startup
+[1.964s] [ext: omni.kit.test-2.1.1] startup
+[2.028s] [ext: omni.materialx.libs-1.0.9] startup
+[2.040s] [ext: omni.gpucompute.plugins-0.0.0] startup
+[2.042s] [ext: omni.usd.config-1.0.8] startup
+[2.047s] [ext: omni.usd.libs-1.0.3] startup
+[2.201s] [ext: omni.iray.libs-0.0.1] startup
+[2.241s] [ext: omni.mdl-57.0.6] startup
+[2.260s] [ext: omni.mdl.neuraylib-0.2.22] startup
+[2.263s] [ext: omni.kit.usd.mdl-1.1.11] startup
+[2.411s] [ext: omni.appwindow-1.2.2] startup
+[2.413s] [ext: omni.kit.renderer.core-1.3.1] startup
+[2.452s] [ext: omni.kit.renderer.capture-2.0.1] startup
+[2.455s] [ext: omni.kit.renderer.imgui-2.1.0] startup
+[2.514s] [ext: omni.ui-3.3.1] startup
+[2.526s] [ext: omni.kit.mainwindow-1.0.4] startup
+[2.527s] [ext: carb.audio-0.1.0] startup
+[2.532s] [ext: omni.uiaudio-1.0.0] startup
+[2.533s] [ext: omni.kit.uiapp-0.0.0] startup
+[2.533s] [ext: omni.usd.schema.metrics.assembler-110.1.0] startup
+[2.536s] [ext: omni.usd.schema.audio-0.0.1] startup
+[2.540s] [ext: omni.usd_resolver-1.0.0] startup
+[2.545s] [ext: omni.usd.core-1.10.10] startup
+[2.550s] [ext: omni.metropolis.schema-0.0.3] startup
+[2.551s] [ext: isaacsim.anim.robot.schema-0.1.1] startup
+[2.551s] [ext: isaacsim.common-6.2.0] startup
+[2.554s] [ext: omni.usd.schema.anim-0.0.1] startup
+[2.576s] [ext: omni.usd.schema.geospatial-0.0.1] startup
+[2.579s] [ext: omni.usd.schema.omnigraph-1.0.1] startup
+[2.586s] [ext: omni.usd.schema.semantics-0.0.0] startup
+[2.589s] [ext: omni.activity.core-1.0.4] startup
+[2.591s] [ext: omni.cubric-0.1.0] startup
+[2.592s] [ext: omni.graph.exec-0.9.6] startup
+[2.592s] [ext: omni.hydra.scene_delegate-0.3.5] startup
+[2.597s] [ext: usdrt.scenegraph-7.6.3] startup
+[2.637s] [ext: omni.hydra.usdrt_delegate-7.5.2] startup
+[2.645s] [ext: omni.inspect-1.0.2] startup
+[2.648s] [ext: omni.kit.actions.core-1.2.0] startup
+[2.650s] [ext: omni.kit.audiodeviceenum-1.0.2] startup
+[2.652s] [ext: omni.kit.commands-1.5.0] startup
+[2.657s] [ext: omni.kit.exec.core-0.13.6] startup
+[2.659s] [ext: omni.kit.usd_undo-0.1.8] startup
+[2.659s] [ext: omni.kit.window.popup_dialog-2.0.26] startup
+[2.663s] [ext: omni.kit.widget.connection_manager-1.0.3] startup
+[2.670s] [ext: omni.timeline-1.1.0] startup
+[2.672s] [ext: omni.usd-1.18.0] startup
+[2.721s] [ext: omni.graph.core-3.1.5] startup
+[2.731s] [ext: omni.kit.notification_manager-1.0.16] startup
+[2.734s] [ext: isaacsim.core.deprecation_manager-0.4.4] startup
+[2.736s] [ext: isaacsim.replicator.agent.schema-0.1.1] startup
+[2.738s] [ext: isaacsim.robot.schema-7.0.2] startup
+[2.743s] [ext: isaacsim.robot_motion.schema-0.2.2] startup
+[2.744s] [ext: omni.anim.behavior.schema-110.3.0] startup
+[2.751s] [ext: omni.anim.graph.schema-110.3.0] startup
+[2.761s] [ext: omni.anim.navigation.schema-110.3.0] startup
+[2.766s] [ext: omni.behavior.tree.schema-110.3.0] startup
+[2.767s] [ext: omni.kit.asset_converter-6.0.5] startup
+[2.803s] [ext: omni.usd.schema.flow-110.0.0] startup
+[2.805s] [ext: omni.usd.schema.newton-1.4.0] startup
+[2.806s] [ext: omni.usd.schema.mujoco-1.1.4] startup
+[2.807s] [ext: omni.usd.schema.omni_dome_light-1.0.0] startup
+[2.808s] [ext: omni.usd.schema.omni_lens_distortion-1.0.0] startup
+[2.809s] [ext: omni.usd.schema.omni_projectors-1.0.0] startup
+[2.810s] [ext: omni.usd.schema.omni_sensors-0.0.0] startup
+[2.823s] [ext: omni.usd.schema.omniscripting-1.0.1] startup
+[2.830s] [ext: omni.usd.schema.physical_lighting-0.1.0] startup
+[2.834s] [ext: omni.usd.schema.physx-110.3.2] startup
+[2.879s] [ext: omni.usd.schema.render_settings.rtx-1.0.3] startup
+[2.884s] [ext: omni.usd.schema.usd_particle_field-1.0.0] startup
+[2.885s] [ext: isaacsim.core.version-2.2.1] startup
+[2.887s] [ext: omni.kit.menu.core-1.3.0] startup
+[2.888s] [ext: omni.kit.menu.utils-2.2.8] startup
+[2.895s] [ext: isaacsim.app.about-2.3.2] startup
+[2.903s] [ext: isaacsim.asset.transformer-6.1.0] startup
+[2.906s] [ext: omni.scene.optimizer.core-110.2.1] startup
+[2.985s] [ext: isaacsim.asset.importer.utils-1.9.1] startup
+[2.988s] [ext: omni.convexdecomposition-110.3.2] startup
+[2.991s] [ext: omni.physics-110.3.2] startup
+[2.997s] [ext: omni.physx.gpu-110.3.2] startup
+[2.997s] [ext: omni.physx.foundation-110.3.2] startup
+[3.000s] [ext: omni.usdphysics-110.3.2] startup
+[3.003s] [ext: omni.physx.cooking-110.3.2] startup
+[3.007s] [ext: omni.physx-110.3.2] startup
+[3.020s] [ext: omni.physics.physx-110.3.2] startup
+[3.022s] [ext: isaacsim.asset.exporter.urdf-2.2.6] startup
+[3.030s] [ext: omni.kit.clipboard-1.1.1] startup
+[3.031s] [ext: omni.kit.usd.layers-2.7.2] startup
+[3.040s] [ext: omni.kit.widget.context_menu-1.5.0] startup
+[3.042s] [ext: omni.kit.context_menu-1.10.0] startup
+[3.044s] [ext: omni.kit.helper.file_utils-0.1.10] startup
+[3.045s] [ext: omni.kit.widget.nucleus_info-2.0.2] startup
+[3.046s] [ext: omni.kit.search_core-1.0.8] startup
+[3.047s] [ext: omni.kit.widget.path_field-2.0.13] startup
+[3.048s] [ext: omni.kit.widget.browser_bar-2.0.11] startup
+[3.049s] [ext: omni.kit.widget.filebrowser-2.14.0] startup
+[3.054s] [ext: omni.kit.widget.nucleus_connector-2.4.0] startup
+[3.055s] [ext: omni.kit.widget.options_menu-1.1.7] startup
+[3.058s] [ext: omni.kit.widget.options_button-1.0.3] startup
+[3.058s] [ext: omni.kit.widget.search_delegate-1.0.10] startup
+[3.059s] [ext: omni.ui.scene-2.0.4] startup
+[3.066s] [ext: omni.kit.window.filepicker-3.0.14] startup
+[3.080s] [ext: omni.kit.window.file_importer-1.1.22] startup
+[3.082s] [ext: omni.kit.material.library-3.1.7] startup
+[3.087s] [ext: isaacsim.asset.transformer.rules-1.7.18] startup
+[3.098s] [ext: omni.usdex.libs-2.3.0] startup
+[3.109s] [ext: isaacsim.asset.importer.mjcf-3.12.1] startup
+[3.111s] [ext: omni.kit.primitive.mesh-1.1.1] startup
+[3.115s] [ext: omni.kit.stage_template.core-1.1.23] startup
+[3.116s] [ext: omni.kit.stage_templates-2.0.3] startup
+[3.118s] [ext: omni.usd.metrics.assembler-110.1.2] startup
+[3.121s] [ext: omni.warp.core-1.16.0] startup
+[3.279s] [ext: isaacsim.core.experimental.utils-0.23.0] startup
+[3.280s] [ext: isaacsim.asset.importer.urdf-3.11.10] startup
+[3.284s] [ext: omni.physics.stageupdate-110.3.2] startup
+[3.287s] [ext: omni.physics.tensors-110.3.2] startup
+[3.293s] [ext: omni.physx.tensors-110.3.2] startup
+[3.299s] [ext: isaacsim.core.simulation_manager-1.17.1] startup
+[3.312s] [ext: isaacsim.storage.native-1.11.0] startup
+[3.314s] [ext: omni.usd.metrics.assembler.physics-110.3.2] startup
+[3.316s] [ext: isaacsim.core.utils-4.1.9] startup
+[3.319s] [ext: isaacsim.core.prims-0.11.7] startup
+[5.057s] [ext: isaacsim.core.api-5.3.2] startup
+[5.065s] [ext: isaacsim.core.cloner-1.7.5] startup
+[5.067s] [ext: isaacsim.test.docstring-1.3.2] startup
+[5.072s] [ext: isaacsim.core.experimental.prims-1.10.8] startup
+[5.119s] [ext: isaacsim.core.experimental.primdata-0.3.6] startup
+[5.122s] [ext: omni.graph.tools-1.81.0] startup
+[5.145s] [ext: omni.graph-1.142.5] startup
+[5.188s] [ext: isaacsim.core.experimental.actuators-0.1.6] startup
+[5.208s] [ext: isaacsim.core.experimental.materials-0.10.0] startup
+[5.215s] [ext: isaacsim.core.experimental.objects-0.9.0] startup
+[5.297s] [ext: omni.hydra.engine.stats-1.0.5] startup
+[5.300s] [ext: omni.hydra.rtx.shadercache.vulkan-1.0.0] startup
+[5.301s] [ext: omni.index.libs-392300.961.0] startup
+[5.301s] [ext: omni.index-1.0.1] startup
+[5.303s] [ext: omni.ujitso.client-0.0.0] startup
+[5.303s] [ext: omni.usd.schema.playback-1.1.0] startup
+[5.304s] [ext: omni.volume-0.5.2] startup
+[5.319s] [ext: omni.hydra.rtx-1.0.4] startup
+[5.407s] [ext: omni.kit.hydra_texture-1.6.2] startup
+[5.411s] [ext: omni.kit.raycast.query-1.2.0] startup
+[5.417s] [ext: omni.kit.viewport.legacy_gizmos-1.0.24] startup
+[5.419s] [ext: omni.kit.viewport.registry-104.0.6] startup
+[5.420s] [ext: omni.kit.viewport.scene_camera_model-1.0.7] startup
+[5.425s] [ext: omni.kit.widget.viewport-110.0.0] startup
+[5.429s] [ext: omni.kit.window.drop_support-1.0.8] startup
+[5.430s] [ext: omni.kit.viewport.window-110.0.1] startup
+[5.450s] [ext: omni.kit.viewport.utility-2.1.0] startup
+[5.451s] [ext: isaacsim.core.rendering_manager-0.5.1] startup
+[5.462s] [ext: omni.graph.action_core-1.1.9] startup
+[5.465s] [ext: omni.graph.action_nodes_core-2.11.0] startup
+[5.480s] [ext: omni.graph.action_nodes-2.11.0] startup
+[5.505s] [ext: omni.graph.action-2.10.2] startup
+[5.506s] [ext: omni.graph.image.core-0.6.1] startup
+[5.508s] [ext: omni.graph.image.nodes-1.3.2] startup
+[5.510s] [ext: omni.graph.nodes_core-2.11.0] startup
+[5.529s] [ext: omni.graph.nodes-2.12.0] startup
+[5.543s] [ext: omni.kit.hotkeys.core-1.4.0] startup
+[5.544s] [ext: omni.kit.property.adapter.core-1.1.1] startup
+[5.559s] [ext: omni.kit.property.adapter.usd-1.0.6] startup
+[5.561s] [ext: omni.kit.widget.filter-1.1.8] startup
+[5.562s] [ext: omni.kit.widget.highlight_label-1.0.3] startup
+[5.563s] [ext: omni.kit.widget.searchfield-1.1.8] startup
+[5.565s] [ext: omni.kit.window.file_exporter-1.0.38] startup
+[5.566s] [ext: omni.kit.widget.stage-4.6.5] startup
+[5.578s] [ext: omni.kit.window.content_browser_registry-0.0.6] startup
+[5.579s] [ext: omni.kit.window.file-2.0.15] startup
+[5.583s] [ext: omni.kit.window.content_browser-3.1.12] startup
+[5.593s] [ext: omni.kit.window.property-1.15.2] startup
+[5.610s] [ext: omni.kit.property.usd-4.9.14] startup
+[5.621s] [ext: omni.graph.scriptnode-2.10.2] startup
+[5.631s] [ext: omni.kit.widget.searchable_combobox-1.0.7] startup
+[5.633s] [ext: omni.kit.widget.settings-2.0.1] startup
+[5.635s] [ext: omni.kit.window.preferences-1.8.5] startup
+[5.641s] [ext: omni.kit.viewport.menubar.core-110.0.3] startup
+[5.654s] [ext: omni.syntheticdata-0.6.17] startup
+[5.685s] [ext: omni.replicator.nv-1.1.6] startup
+[5.694s] [ext: omni.videoencoding-0.2.1] startup
+[5.697s] [ext: omni.replicator.core-1.13.36] startup
+[6.203s] [ext: isaacsim.core.nodes-5.10.13] startup
+[6.246s] [ext: isaacsim.core.throttling-2.3.7] startup
+[6.248s] [ext: omni.kit.manipulator.viewport-107.0.1] startup
+[6.250s] [ext: omni.graph.visualization.nodes-2.1.4] startup
+[6.274s] [ext: omni.kit.window.extensions-1.5.16] startup
+[6.283s] [ext: isaacsim.gui.components-1.8.9] startup
+[6.289s] [ext: isaacsim.robot.surface_gripper-3.6.3] startup
+[6.304s] [ext: isaacsim.robot.manipulators-3.4.5] startup
+[6.317s] [ext: isaacsim.robot_motion.lula-4.1.4] startup
+[6.336s] [ext: isaacsim.robot_motion.motion_generation-8.2.9] startup
+[6.347s] [ext: isaacsim.cortex.framework-1.0.20] startup
+[6.350s] [ext: isaacsim.cortex.behaviors-2.0.18] startup
+[6.353s] [ext: isaacsim.examples.base-1.3.4] startup
+[6.360s] [ext: omni.kit.widget.zoombar-1.0.7] startup
+[6.361s] [ext: omni.kit.browser.core-2.3.18] startup
+[6.367s] [ext: omni.kit.browser.folder.core-2.0.3] startup
+[6.373s] [ext: omni.kit.widget.stage_icons-1.0.8] startup
+[6.374s] [ext: omni.kit.window.stage-2.6.1] startup
+[6.379s] [ext: omni.kit.menu.stage-1.2.7] startup
+[6.380s] [ext: omni.kit.usd.collect-3.0.6] startup
+[6.384s] [ext: omni.kit.widget.prompt-1.0.7] startup
+[6.385s] [ext: omni.kit.tool.collect-2.2.19] startup
+[6.388s] [ext: isaacsim.examples.browser-0.3.4] startup
+[6.391s] [ext: omni.kit.search.files-1.0.4] startup
+[6.393s] [ext: omni.kit.widget.calendar-1.0.9] startup
+[6.394s] [ext: omni.kit.widget.extended_searchfield-1.0.31] startup
+[6.404s] [ext: omni.simready.content.browser-0.3.8] startup
+[6.531s] [ext: isaacsim.gui.content_browser-0.5.1] startup
+[6.535s] [ext: omni.kit.selection-0.1.6] startup
+[6.537s] [ext: isaacsim.gui.menu-2.10.12] startup
+[6.547s] [ext: isaacsim.gui.property-1.6.4] startup
+[6.557s] [ext: omni.kit.viewport.actions-110.1.0] startup
+[6.562s] [ext: omni.kit.viewport.menubar.display-110.0.0] startup
+[6.564s] [ext: isaacsim.gui.sensors.icon-2.2.4] startup
+[6.568s] [ext: omni.behavior.scripting.core-110.3.0] startup
+[6.572s] [ext: isaacsim.replicator.behavior-1.6.2] startup
+[6.578s] [ext: isaacsim.replicator.experimental.domain_randomization-1.2.10] startup
+[6.598s] [ext: isaacsim.replicator.domain_randomization-1.2.3] startup
+[6.686s] [ext: isaacsim.replicator.writers-1.5.6] startup
+[6.715s] [ext: isaacsim.robot.experimental.wheeled_robots-0.2.14] startup
+[6.740s] [ext: isaacsim.robot_motion.experimental.motion_generation-7.1.2] startup
+[6.749s] [ext: isaacsim.robot.policy.examples-7.2.0] startup
+[8.359s] [ext: isaacsim.robot.wheeled_robots-5.2.5] startup
+[8.368s] [ext: isaacsim.robot.wheeled_robots.nodes-0.1.12] startup
+[8.401s] [ext: isaacsim.robot_motion.controllers-0.3.2] startup
+[8.414s] [ext: isaacsim.robot_motion.cumotion-1.4.0] startup
+[8.434s] [ext: omni.kit.numpy.common-0.1.3] startup
+[8.436s] [ext: omni.rtx.spg-0.4.0] startup
+[8.505s] [ext: omni.sensors.nv.camera-1.0.0] startup
+[8.526s] [ext: isaacsim.sensors.camera-1.7.13] startup
+[8.553s] [ext: isaacsim.sensors.experimental.physics-3.3.0] startup
+[8.565s] [ext: omni.sensors.net-1.0.1] startup
+[8.571s] [ext: omni.sensors.nv.common-3.0.0] startup
+[8.667s] [ext: omni.sensors.nv.materials-2.0.0] startup
+[8.675s] [ext: omni.sensors.nv.acoustic-3.0.0] startup
+[8.681s] [ext: omni.sensors.nv.ids-2.0.1] startup
+[8.685s] [ext: omni.sensors.nv.lidar-3.0.0] startup
+[8.693s] [ext: omni.sensors.nv.radar-3.0.0] startup
+[8.700s] [ext: isaacsim.sensors.experimental.rtx-1.9.0] startup
+[8.954s] [ext: isaacsim.sensors.physics.nodes-1.6.2] startup
+[8.966s] [ext: isaacsim.util.debug_draw-3.2.6] startup
+[8.975s] [ext: isaacsim.sensors.physx-2.5.7] startup
+[8.987s] [ext: isaacsim.sensors.rtx-15.17.5] startup
+[9.002s] [ext: isaacsim.simulation_app-2.19.0] startup
+[9.003s] [ext: omni.anim.curve.core-1.6.1] startup
+[9.016s] [ext: omni.graph.ui_nodes-2.11.1] startup
+[9.059s] [ext: omni.kit.manipulator.camera-110.1.0] startup
+[9.065s] [ext: omni.kit.manipulator.selector-1.1.4] startup
+[9.067s] [ext: omni.kit.manipulator.transform-107.0.1] startup
+[9.073s] [ext: omni.kit.widget.toolbar-2.1.0] startup
+[9.079s] [ext: omni.kit.manipulator.tool.snap-1.5.15] startup
+[9.084s] [ext: omni.kit.viewport.manipulator.transform-107.0.4] startup
+[9.086s] [ext: omni.kit.manipulator.prim.core-108.0.2] startup
+[9.093s] [ext: omni.kit.manipulator.prim.usd-107.0.3] startup
+[9.095s] [ext: omni.kit.manipulator.prim-108.0.0] startup
+[9.095s] [ext: omni.kit.manipulator.selection-110.0.0] startup
+[9.096s] [ext: omni.kit.menu.create-2.0.2] startup
+[9.098s] [ext: omni.kit.property.audio-1.0.18] startup
+[9.103s] [ext: omni.kit.property.camera-1.0.14] startup
+[9.104s] [ext: omni.kit.property.geometry-2.1.2] startup
+[9.108s] [ext: omni.kit.property.light-1.0.16] startup
+[9.157s] [ext: omni.kit.property.material-1.14.10] startup
+[9.165s] [ext: omni.kit.property.render-1.2.2] startup
+[9.166s] [ext: omni.kit.property.transform-1.6.12] startup
+[9.170s] [ext: omni.kit.property.bundle-1.5.2] startup
+[9.171s] [ext: omni.kit.usdz_export-1.1.1] startup
+[9.174s] [ext: omni.kit.tool.asset_importer-6.0.2] startup
+[9.179s] [ext: omni.kit.ui.actions-1.0.5] startup
+[9.181s] [ext: omni.kit.viewport.menubar.camera-107.0.14] startup
+[9.186s] [ext: omni.kit.viewport.menubar.lighting-107.3.2] startup
+[9.189s] [ext: omni.kit.viewport.menubar.render-110.1.1] startup
+[9.192s] [ext: omni.kit.viewport.menubar.settings-110.0.1] startup
+[9.196s] [ext: omni.kit.window.console-1.1.10] startup
+[9.202s] [ext: omni.kit.window.status_bar-0.1.11] startup
+[9.206s] [ext: omni.kit.window.toolbar-3.0.3] startup
+[9.208s] [ext: omni.ocio-0.1.1] startup
+[9.210s] [ext: omni.physx.commands-110.3.2] startup
+[9.213s] [ext: omni.replicator.replicator_yaml-2.0.12] startup
+[9.226s] [ext: omni.rtx.window.settings-0.8.2] startup
+[9.232s] [ext: omni.rtx.settings.core-0.7.1] startup
+[9.237s] [ext: omni.usd.metrics.assembler.ui-110.1.1] startup
+[9.245s] [ext: semantics.schema.editor-2.0.2] startup
+[9.249s] [ext: semantics.schema.property-2.0.2] startup
+[9.251s] [ext: omni.kit.menu.common-2.0.2] startup
+[9.253s] [ext: isaacsim.exp.base-6.1.0] startup
+[9.253s] [ext: isaacsim.exp.base.python-6.1.0] startup
+[9.255s] Simulation App Starting
+[11.611s] Simulation App Startup Complete
+[11.617s] app ready
+Starting kit application with the following args:  ['/home/mohamed/tries/2026-10-21-ISDN5240/scene/.venv-isaac/lib/python3.12/site-packages/isaacsim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py', '/home/mohamed/tries/2026-10-21-ISDN5240/scene/.venv-isaac/lib/python3.12/site-packages/isaacsim/apps/isaacsim.exp.base.python.kit', '--/app/tokens/exe-path=/home/mohamed/tries/2026-10-21-ISDN5240/scene/.venv-isaac/lib/python3.12/site-packages/isaacsim/kit', '--/persistent/app/viewport/displayOptions=3094', '--/rtx/materialDb/syncLoads=True', '--/rtx/hydra/materialSyncLoads=True', '--/omni/kit/plugin/syncUsdLoads=True', '--/app/renderer/resolution/width=1280', '--/app/renderer/resolution/height=720', '--/app/window/width=1440', '--/app/window/height=900', '--/renderer/multiGpu/enabled=True', '--/app/fastShutdown=True', '--/app/installSignalHandlers=0', '--ext-folder', '/home/mohamed/tries/2026-10-21-ISDN5240/scene/.venv-isaac/lib/python3.12/site-packages/isaacsim/exts', '--ext-folder', '/home/mohamed/tries/2026-10-21-ISDN5240/scene/.venv-isaac/lib/python3.12/site-packages/isaacsim/apps', '--/physics/cudaDevice=0', '--/plugins/carb.tasking.plugin/threadCount=16', '--/plugins/omni.tbb.globalcontrol/maxThreadCount=16', '--no-window', '--/app/window/hideUi=1']
+Passing the following args to the base kit application:  ['openarm_isaac/runs/gate_m1_ptr_s0/best.pt,openarm_isaac/runs/main_m1_s1/best.pt,openarm_isaac/runs/main_m1_s2/best.pt', '200', '100', '--out', 'openarm_isaac/runs/rel_render_probe_seed100.json', '--passes', '3', '--jpeg', '92', '--portable-root', '/home/mohamed/tries/2026-10-21-ISDN5240/scene/extracted/.isaac_home/kit_portable']
+Warp 1.16.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090 Laptop GPU" (16 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     /home/mohamed/.cache/warp/1.16.0
+OpenArm loaded after 1 updates, 0.5s
+  x = torch.from_numpy(np.ascontiguousarray(images)).to(self.dev).permute(0, 3, 1, 2).half().div_(255).sub_(self.mean).div_(self.std)
+ep 0 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 13s
+ep 1 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 27s
+ep 2 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.962 40s
+ep 3 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 53s
+ep 4 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 67s
+ep 5 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 80s
+ep 6 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 94s
+ep 7 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 107s
+ep 8 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw --- jpeg ---; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 120s
+ep 9 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +-+ jpeg +++ | token cos raw/jpeg 0.970 133s
+ep 10 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 146s
+ep 11 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 159s
+ep 12 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 172s
+ep 13 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 185s
+ep 14 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.966 198s
+ep 15 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 212s
+ep 16 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 225s
+ep 17 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 239s
+ep 18 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 252s
+ep 19 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw ++- jpeg +-+; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 265s
+ep 20 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 279s
+ep 21 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 292s
+ep 22 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw -++ jpeg +++ | token cos raw/jpeg 0.970 305s
+ep 23 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 319s
+ep 24 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg ++-; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 333s
+ep 25 gate_m1_ptr_s0 raw ++- jpeg ---; main_m1_s1 raw +++ jpeg ++-; main_m1_s2 raw +++ jpeg ++- | token cos raw/jpeg 0.971 346s
+ep 26 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.967 359s
+ep 27 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 372s
+ep 28 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg -++ | token cos raw/jpeg 0.972 385s
+ep 29 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 399s
+ep 30 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 412s
+ep 31 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.974 425s
+ep 32 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 439s
+ep 33 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.967 452s
+ep 34 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.975 465s
+ep 35 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 478s
+ep 36 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 491s
+ep 37 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 504s
+ep 38 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 518s
+ep 39 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 532s
+ep 40 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 545s
+ep 41 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.967 559s
+ep 42 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 572s
+ep 43 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 585s
+ep 44 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 597s
+ep 45 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 611s
+ep 46 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw ++- jpeg +--; main_m1_s2 raw +++ jpeg +-- | token cos raw/jpeg 0.965 624s
+ep 47 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 638s
+ep 48 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 651s
+ep 49 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.966 664s
+ep 50 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 677s
+ep 51 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 690s
+ep 52 gate_m1_ptr_s0 raw -++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 704s
+ep 53 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 717s
+ep 54 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw ++- jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 730s
+ep 55 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 743s
+ep 56 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 756s
+ep 57 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 770s
+ep 58 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 783s
+ep 59 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.974 796s
+ep 60 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 809s
+ep 61 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 822s
+ep 62 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 836s
+ep 63 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 850s
+ep 64 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 864s
+ep 65 gate_m1_ptr_s0 raw ++- jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 877s
+ep 66 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.965 890s
+ep 67 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 903s
+ep 68 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.967 916s
+ep 69 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 930s
+ep 70 gate_m1_ptr_s0 raw ++- jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.967 943s
+ep 71 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.965 957s
+ep 72 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 970s
+ep 73 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 984s
+ep 74 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 997s
+ep 75 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.975 1010s
+ep 76 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 1024s
+ep 77 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.967 1038s
+ep 78 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.966 1051s
+ep 79 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 1064s
+ep 80 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 1077s
+ep 81 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.966 1090s
+ep 82 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 1104s
+ep 83 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.974 1117s
+ep 84 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw --- jpeg ---; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 1131s
+ep 85 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 1144s
+ep 86 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 1158s
+ep 87 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 1171s
+ep 88 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 1184s
+ep 89 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.965 1197s
+ep 90 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 1211s
+ep 91 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 1223s
+ep 92 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 1236s
+ep 93 gate_m1_ptr_s0 raw +++ jpeg --+; main_m1_s1 raw +++ jpeg --+; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 1250s
+ep 94 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.967 1263s
+ep 95 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 1276s
+ep 96 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 1289s
+ep 97 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 1302s
+ep 98 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 1317s
+ep 99 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 1330s
+ep 100 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg ++- | token cos raw/jpeg 0.971 1343s
+ep 101 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.966 1357s
+ep 102 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 1371s
+ep 103 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 1384s
+ep 104 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 1398s
+ep 105 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.967 1411s
+ep 106 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.962 1425s
+ep 107 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw --- jpeg -++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 1438s
+ep 108 gate_m1_ptr_s0 raw ++- jpeg +++; main_m1_s1 raw +++ jpeg +-+; main_m1_s2 raw +-- jpeg --- | token cos raw/jpeg 0.973 1452s
+ep 109 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 1465s
+ep 110 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 1478s
+ep 111 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.962 1492s
+ep 112 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 1505s
+ep 113 gate_m1_ptr_s0 raw ++- jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw -++ jpeg +++ | token cos raw/jpeg 0.972 1519s
+ep 114 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 1533s
+ep 115 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 1546s
+ep 116 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 1559s
+ep 117 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 1573s
+ep 118 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 1587s
+ep 119 gate_m1_ptr_s0 raw +++ jpeg +--; main_m1_s1 raw -+- jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 1600s
+ep 120 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 1613s
+ep 121 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 1626s
+ep 122 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 1639s
+ep 123 gate_m1_ptr_s0 raw ++- jpeg +++; main_m1_s1 raw ++- jpeg ++-; main_m1_s2 raw ++- jpeg ++- | token cos raw/jpeg 0.969 1652s
+ep 124 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 1665s
+ep 125 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 1678s
+ep 126 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 1692s
+ep 127 gate_m1_ptr_s0 raw --+ jpeg ---; main_m1_s1 raw --+ jpeg +++; main_m1_s2 raw -++ jpeg +++ | token cos raw/jpeg 0.968 1706s
+ep 128 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.967 1719s
+ep 129 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +-- jpeg ++-; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.974 1732s
+ep 130 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg -+-; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.966 1746s
+ep 131 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 1759s
+ep 132 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 1772s
+ep 133 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 1785s
+ep 134 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 1798s
+ep 135 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 1812s
+ep 136 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 1825s
+ep 137 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 1838s
+ep 138 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 1851s
+ep 139 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 1864s
+ep 140 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.965 1877s
+ep 141 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 1891s
+ep 142 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 1904s
+ep 143 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 1917s
+ep 144 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 1930s
+ep 145 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 1943s
+ep 146 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 1957s
+ep 147 gate_m1_ptr_s0 raw --- jpeg +++; main_m1_s1 raw --- jpeg +++; main_m1_s2 raw --+ jpeg +++ | token cos raw/jpeg 0.969 1971s
+ep 148 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 1984s
+ep 149 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw -++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 1997s
+ep 150 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 2011s
+ep 151 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 2025s
+ep 152 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 2038s
+ep 153 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw --- jpeg ---; main_m1_s2 raw --- jpeg --- | token cos raw/jpeg 0.968 2051s
+ep 154 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 2065s
+ep 155 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.967 2078s
+ep 156 gate_m1_ptr_s0 raw --- jpeg +-+; main_m1_s1 raw +-- jpeg +++; main_m1_s2 raw ++- jpeg -++ | token cos raw/jpeg 0.972 2091s
+ep 157 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.967 2104s
+ep 158 gate_m1_ptr_s0 raw -++ jpeg +++; main_m1_s1 raw +-+ jpeg +-+; main_m1_s2 raw -++ jpeg +++ | token cos raw/jpeg 0.971 2118s
+ep 159 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +-+; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 2131s
+ep 160 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 2145s
+ep 161 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 2159s
+ep 162 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 2172s
+ep 163 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw -++ jpeg +++; main_m1_s2 raw --+ jpeg +-- | token cos raw/jpeg 0.965 2185s
+ep 164 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.965 2198s
+ep 165 gate_m1_ptr_s0 raw +++ jpeg +-+; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 2212s
+ep 166 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 2225s
+ep 167 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw -++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 2238s
+ep 168 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 2251s
+ep 169 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw ++- jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 2265s
+ep 170 gate_m1_ptr_s0 raw +++ jpeg ++-; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.967 2279s
+ep 171 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 2293s
+ep 172 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.965 2307s
+ep 173 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 2321s
+ep 174 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 2334s
+ep 175 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 2347s
+ep 176 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg -++; main_m1_s2 raw +++ jpeg -++ | token cos raw/jpeg 0.972 2360s
+ep 177 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 2374s
+ep 178 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 2387s
+ep 179 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 2400s
+ep 180 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.963 2413s
+ep 181 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 2426s
+ep 182 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.972 2439s
+ep 183 gate_m1_ptr_s0 raw -+- jpeg +--; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw --- jpeg +-- | token cos raw/jpeg 0.971 2452s
+ep 184 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +-- jpeg +++ | token cos raw/jpeg 0.972 2465s
+ep 185 gate_m1_ptr_s0 raw +-+ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 2477s
+ep 186 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.966 2490s
+ep 187 gate_m1_ptr_s0 raw --- jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 2503s
+ep 188 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.965 2516s
+ep 189 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 2529s
+ep 190 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 2542s
+ep 191 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.973 2555s
+ep 192 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.964 2568s
+ep 193 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 2581s
+ep 194 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 2594s
+ep 195 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.969 2607s
+ep 196 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.968 2621s
+ep 197 gate_m1_ptr_s0 raw --+ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.975 2634s
+ep 198 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.971 2647s
+ep 199 gate_m1_ptr_s0 raw +++ jpeg +++; main_m1_s1 raw +++ jpeg +++; main_m1_s2 raw +++ jpeg +++ | token cos raw/jpeg 0.970 2660s
+PROBE_DONE openarm_isaac/runs/rel_render_probe_seed100.json
+SUMMARY gate_m1_ptr_s0 raw: 576 of 600 decisions right (cylinder and goal within 2 cm); right cylinder 591
+SUMMARY gate_m1_ptr_s0 jpeg: 585 of 600 decisions right (cylinder and goal within 2 cm); right cylinder 594
+SUMMARY main_m1_s1 raw: 568 of 600 decisions right (cylinder and goal within 2 cm); right cylinder 592
+SUMMARY main_m1_s1 jpeg: 575 of 600 decisions right (cylinder and goal within 2 cm); right cylinder 593
+SUMMARY main_m1_s2 raw: 579 of 600 decisions right (cylinder and goal within 2 cm); right cylinder 592
+SUMMARY main_m1_s2 jpeg: 582 of 600 decisions right (cylinder and goal within 2 cm); right cylinder 594
+[2682.056s] Simulation App Shutting Down

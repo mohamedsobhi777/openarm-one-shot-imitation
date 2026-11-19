@@ -1,0 +1,1 @@
+{"ckpt": "../runs/sort_m7_s0/best.pt", "step": 15000, "splits": ["test", "test2", "test3", "held"], "no_demo": {"frames": 1722, "stops": 955, "first_frames": 600, "first_stops": 5}, "final_only": {"frames": 1722, "stops": 238, "first_frames": 600, "first_stops": 2}, "final_only_id0": {"frames": 1722, "stops": 754, "first_frames": 600, "first_stops": 2}}

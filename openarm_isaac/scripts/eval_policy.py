@@ -19,15 +19,20 @@ as the informative mode with a demonstration produced by another process, i.e. a
 verdict of the demonstration itself is recorded, and the summary also gives the success among episodes whose
 demonstration succeeded).
 
-Usage: run_isaac.sh scripts/eval_policy.py <checkpoint> <n_episodes> [seed] [--modes informative,no_demo,...] [--out file.json]
+--jpeg q: every rendered frame goes through the JPEG round trip of the datasets before it is encoded. The datasets
+store their frames as JPEG files of quality 92 (gen_dataset.py) and the training tokens are computed from those
+files; without the flag the rendered image is encoded as it is, which is how every run before 2026-11-17 was made.
+
+Usage: run_isaac.sh scripts/eval_policy.py <checkpoint> <n_episodes> [seed] [--modes informative,no_demo,...] [--out file.json] [--jpeg 92]
 """
-import json, sys, time
+import io, json, sys, time
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "openarm_isaac" / "train"))
 sys.argv += ["--portable-root", str(ROOT / "scene" / "extracted" / ".isaac_home" / "kit_portable")]
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 CKPT = Path(args[0]); N = int(args[1]); SEED = int(args[2]) if len(args) > 2 else 100
+JPEG = int(sys.argv[sys.argv.index("--jpeg") + 1]) if "--jpeg" in sys.argv else 0
 MODES = (sys.argv[sys.argv.index("--modes") + 1] if "--modes" in sys.argv else "informative,no_demo,final_only,wrong_demo,switch,switch_obj").split(",")
 OUT_FILE = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else CKPT.parent / f"eval_seed{SEED}.json"
 from openarm_isaac import layout as L, tasks as T
@@ -58,8 +63,18 @@ grid = ck["grids"]["overhead"]; ppx = CAM.res / grid
 RGB = cfg.get("rgb", False)   # the model also reads the mean colour of every token cell (icl.cache_rgb)
 
 
+def jpeg(img, q):
+    """The image after the round trip of the datasets: saved as JPEG with quality q and read again."""
+    from PIL import Image
+    buf = io.BytesIO(); Image.fromarray(img).save(buf, format="JPEG", quality=q)
+    return np.asarray(Image.open(io.BytesIO(buf.getvalue())).convert("RGB"))
+
+
 def encode_frame(imgs):
-    """(1, T, D[+3]) tokens per camera, built exactly like the training cache."""
+    """(1, T, D[+3]) tokens per camera, pooled like the training cache; with --jpeg the image is first compressed as
+    the dataset frames are (without it the frames differ from the training frames in their encoding)."""
+    if JPEG:
+        imgs = {c: jpeg(np.asarray(imgs[c]), JPEG) for c in cams}
     out = {}
     for c in cams:
         t = enc(c, imgs[c][None])[0].float()
@@ -254,5 +269,5 @@ for mode, rs in results.items():
     if mode == "wrong_demo" and rs:
         summary[mode]["followed_wrong_demo"] = float(np.mean([r["alt_goal_err_cm"] is not None and r["alt_goal_err_cm"] < 2.0 for r in rs]))
 print("SUMMARY", json.dumps(summary), flush=True)
-OUT_FILE.write_text(json.dumps({"checkpoint": str(CKPT), "seed": SEED, "summary": summary, "episodes": results}, indent=1))
+OUT_FILE.write_text(json.dumps({"checkpoint": str(CKPT), "seed": SEED, "jpeg": JPEG, "summary": summary, "episodes": results}, indent=1))
 app.close()

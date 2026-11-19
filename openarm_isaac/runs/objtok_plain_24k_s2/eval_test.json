@@ -1,0 +1,29 @@
+{
+ "checkpoint": "../runs/objtok_plain_24k_s2/best.pt",
+ "step": 24000,
+ "data": "../data/rel_test",
+ "all": {
+  "n": 300,
+  "pick_obj_acc": 0.9266666666666666,
+  "pick_obj_acc_multi": 0.8784530386740331,
+  "goal_err_cm_median": 0.8125493302941322,
+  "goal_within_2cm": 0.9833333333333333,
+  "both_obj_ok": 0.9133333333333333
+ },
+ "held_out": {
+  "n": 49,
+  "pick_obj_acc": 0.8775510204081632,
+  "pick_obj_acc_multi": 0.8,
+  "goal_err_cm_median": 0.851608719676733,
+  "goal_within_2cm": 0.9795918367346939,
+  "both_obj_ok": 0.8571428571428571
+ },
+ "swap": {
+  "pick_swaps": 214,
+  "pick_follow": 0.8551401869158879,
+  "pick_stay": 0.12149532710280374,
+  "rel_swaps": 166,
+  "rel_follow": 1.0,
+  "rel_stay": 0.0
+ }
+}

@@ -1,0 +1,92 @@
+head flow: train scenes 12881 from 2505 pairs, val pairs 300, params 6.84 M
+/home/mohamed/tries/2026-10-21-ISDN5240/openarm_isaac/train/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+step 100 loss 2.275 {'act': 0.5248730182647705, 'demo_ptr': 1.7505781650543213} 10s
+step 200 loss 2.152 {'act': 0.5121517181396484, 'demo_ptr': 1.639792799949646} 19s
+step 300 loss 1.231 {'act': 0.3025749921798706, 'demo_ptr': 0.928827166557312} 28s
+step 400 loss 1.050 {'act': 0.42388513684272766, 'demo_ptr': 0.626430869102478} 38s
+step 500 loss 1.104 {'act': 0.4294978380203247, 'demo_ptr': 0.6745005249977112} 47s
+step 600 loss 1.153 {'act': 0.404529869556427, 'demo_ptr': 0.7488976716995239} 57s
+step 700 loss 1.130 {'act': 0.41121000051498413, 'demo_ptr': 0.7185561656951904} 66s
+step 800 loss 1.063 {'act': 0.3442528545856476, 'demo_ptr': 0.7187275886535645} 77s
+step 900 loss 0.923 {'act': 0.29005664587020874, 'demo_ptr': 0.6324533820152283} 87s
+step 1000 loss 1.000 {'act': 0.3898995816707611, 'demo_ptr': 0.6097549796104431} 97s
+  eval@1000: all {'n': 300, 'pick_patch_acc': 0.07666666666666666, 'pick_within_2cm': 0.03333333333333333, 'pick_obj_acc': 0.5566666666666666, 'pick_obj_acc_multi': 0.38636363636363635, 'n_multi': 176, 'goal_err_cm_median': 10.899007692933083, 'goal_within_2cm': 0.01, 'both_ok': 0.0033333333333333335, 'both_obj_ok': 0.0033333333333333335, 'demo_ptr_acc': 0.4666666666666667} | held_out {'n': 47, 'pick_patch_acc': 0.0851063829787234, 'pick_within_2cm': 0.06382978723404255, 'pick_obj_acc': 0.574468085106383, 'pick_obj_acc_multi': 0.375, 'n_multi': 24, 'goal_err_cm_median': 10.246282070875168, 'goal_within_2cm': 0.02127659574468085, 'both_ok': 0.0, 'both_obj_ok': 0.0, 'demo_ptr_acc': 0.425531914893617} | swap {'pick_swaps': 216, 'pick_follow': 0.3472222222222222, 'pick_stay': 0.36574074074074076, 'rel_swaps': 157, 'rel_follow': 0.01910828025477707, 'rel_stay': 0.012738853503184714}
+step 1100 loss 0.884 {'act': 0.2724543511867523, 'demo_ptr': 0.6110849976539612} 109s
+step 1200 loss 0.948 {'act': 0.4440760612487793, 'demo_ptr': 0.5043748021125793} 119s
+step 1300 loss 0.772 {'act': 0.26890724897384644, 'demo_ptr': 0.5034607648849487} 129s
+step 1400 loss 0.692 {'act': 0.2750455141067505, 'demo_ptr': 0.41713374853134155} 139s
+step 1500 loss 0.658 {'act': 0.2634594440460205, 'demo_ptr': 0.394986093044281} 151s
+step 1600 loss 0.609 {'act': 0.2923011779785156, 'demo_ptr': 0.3167338967323303} 162s
+step 1700 loss 0.670 {'act': 0.2118190973997116, 'demo_ptr': 0.4585075378417969} 172s
+step 1800 loss 0.515 {'act': 0.26362016797065735, 'demo_ptr': 0.25127488374710083} 183s
+step 1900 loss 0.555 {'act': 0.22935126721858978, 'demo_ptr': 0.32596611976623535} 193s
+step 2000 loss 0.515 {'act': 0.21397621929645538, 'demo_ptr': 0.30145666003227234} 204s
+  eval@2000: all {'n': 300, 'pick_patch_acc': 0.14333333333333334, 'pick_within_2cm': 0.04, 'pick_obj_acc': 0.6166666666666667, 'pick_obj_acc_multi': 0.42613636363636365, 'n_multi': 176, 'goal_err_cm_median': 10.082734376192093, 'goal_within_2cm': 0.02, 'both_ok': 0.01, 'both_obj_ok': 0.02, 'demo_ptr_acc': 0.72} | held_out {'n': 47, 'pick_patch_acc': 0.19148936170212766, 'pick_within_2cm': 0.06382978723404255, 'pick_obj_acc': 0.6595744680851063, 'pick_obj_acc_multi': 0.5416666666666666, 'n_multi': 24, 'goal_err_cm_median': 10.957121104001999, 'goal_within_2cm': 0.02127659574468085, 'both_ok': 0.0, 'both_obj_ok': 0.02127659574468085, 'demo_ptr_acc': 0.7446808510638298} | swap {'pick_swaps': 216, 'pick_follow': 0.35648148148148145, 'pick_stay': 0.4166666666666667, 'rel_swaps': 157, 'rel_follow': 0.025477707006369428, 'rel_stay': 0.025477707006369428}
+step 2100 loss 0.612 {'act': 0.2887585163116455, 'demo_ptr': 0.3230966329574585} 216s
+step 2200 loss 0.465 {'act': 0.1528608500957489, 'demo_ptr': 0.31217190623283386} 228s
+step 2300 loss 0.295 {'act': 0.1530456840991974, 'demo_ptr': 0.14186014235019684} 238s
+step 2400 loss 0.464 {'act': 0.16363707184791565, 'demo_ptr': 0.2999002933502197} 249s
+step 2500 loss 0.286 {'act': 0.15958459675312042, 'demo_ptr': 0.12594470381736755} 259s
+step 2600 loss 0.280 {'act': 0.17334121465682983, 'demo_ptr': 0.10636292397975922} 269s
+step 2700 loss 0.429 {'act': 0.2893093228340149, 'demo_ptr': 0.13964858651161194} 280s
+step 2800 loss 0.163 {'act': 0.14395394921302795, 'demo_ptr': 0.019286518916487694} 291s
+step 2900 loss 0.177 {'act': 0.12011981755495071, 'demo_ptr': 0.0566929392516613} 302s
+step 3000 loss 0.424 {'act': 0.23720553517341614, 'demo_ptr': 0.18661613762378693} 312s
+  eval@3000: all {'n': 300, 'pick_patch_acc': 0.44666666666666666, 'pick_within_2cm': 0.20333333333333334, 'pick_obj_acc': 0.8833333333333333, 'pick_obj_acc_multi': 0.8522727272727273, 'n_multi': 176, 'goal_err_cm_median': 9.767035767436028, 'goal_within_2cm': 0.016666666666666666, 'both_ok': 0.0033333333333333335, 'both_obj_ok': 0.013333333333333334, 'demo_ptr_acc': 0.86} | held_out {'n': 47, 'pick_patch_acc': 0.48936170212765956, 'pick_within_2cm': 0.14893617021276595, 'pick_obj_acc': 0.8723404255319149, 'pick_obj_acc_multi': 0.9166666666666666, 'n_multi': 24, 'goal_err_cm_median': 11.576671153306961, 'goal_within_2cm': 0.0, 'both_ok': 0.0, 'both_obj_ok': 0.0, 'demo_ptr_acc': 0.851063829787234} | swap {'pick_swaps': 216, 'pick_follow': 0.8657407407407407, 'pick_stay': 0.0787037037037037, 'rel_swaps': 157, 'rel_follow': 0.09554140127388536, 'rel_stay': 0.01910828025477707}
+step 3100 loss 0.251 {'act': 0.15310952067375183, 'demo_ptr': 0.09835293889045715} 325s
+step 3200 loss 0.172 {'act': 0.06562325358390808, 'demo_ptr': 0.10670088231563568} 336s
+step 3300 loss 0.119 {'act': 0.07430440187454224, 'demo_ptr': 0.044989198446273804} 347s
+step 3400 loss 0.379 {'act': 0.1484616994857788, 'demo_ptr': 0.23089326918125153} 358s
+step 3500 loss 0.351 {'act': 0.27187636494636536, 'demo_ptr': 0.0789499506354332} 368s
+step 3600 loss 0.481 {'act': 0.22732305526733398, 'demo_ptr': 0.2538176476955414} 378s
+step 3700 loss 0.125 {'act': 0.11004152148962021, 'demo_ptr': 0.014676777645945549} 390s
+step 3800 loss 0.216 {'act': 0.0971863642334938, 'demo_ptr': 0.11853346973657608} 402s
+step 3900 loss 0.077 {'act': 0.07329705357551575, 'demo_ptr': 0.004036185331642628} 413s
+step 4000 loss 0.217 {'act': 0.13814997673034668, 'demo_ptr': 0.0791485384106636} 425s
+  eval@4000: all {'n': 300, 'pick_patch_acc': 0.56, 'pick_within_2cm': 0.35, 'pick_obj_acc': 0.9733333333333334, 'pick_obj_acc_multi': 0.9602272727272727, 'n_multi': 176, 'goal_err_cm_median': 5.469645746052265, 'goal_within_2cm': 0.11, 'both_ok': 0.07, 'both_obj_ok': 0.11, 'demo_ptr_acc': 0.87} | held_out {'n': 47, 'pick_patch_acc': 0.6170212765957447, 'pick_within_2cm': 0.40425531914893614, 'pick_obj_acc': 0.9787234042553191, 'pick_obj_acc_multi': 1.0, 'n_multi': 24, 'goal_err_cm_median': 7.503543049097061, 'goal_within_2cm': 0.1276595744680851, 'both_ok': 0.06382978723404255, 'both_obj_ok': 0.1276595744680851, 'demo_ptr_acc': 0.9361702127659575} | swap {'pick_swaps': 216, 'pick_follow': 0.9629629629629629, 'pick_stay': 0.032407407407407406, 'rel_swaps': 157, 'rel_follow': 0.16560509554140126, 'rel_stay': 0.0}
+step 4100 loss 0.150 {'act': 0.11025571078062057, 'demo_ptr': 0.04007984325289726} 437s
+step 4200 loss 0.120 {'act': 0.09857463836669922, 'demo_ptr': 0.021460456773638725} 448s
+step 4300 loss 0.076 {'act': 0.024068433791399002, 'demo_ptr': 0.051742371171712875} 458s
+step 4400 loss 0.149 {'act': 0.0368279367685318, 'demo_ptr': 0.11201375722885132} 468s
+step 4500 loss 0.183 {'act': 0.1507628858089447, 'demo_ptr': 0.032110828906297684} 478s
+step 4600 loss 0.144 {'act': 0.13361623883247375, 'demo_ptr': 0.010148757137358189} 489s
+step 4700 loss 0.109 {'act': 0.10782867670059204, 'demo_ptr': 0.0011055483482778072} 499s
+step 4800 loss 0.116 {'act': 0.11172027885913849, 'demo_ptr': 0.004179238807410002} 511s
+step 4900 loss 0.127 {'act': 0.11200152337551117, 'demo_ptr': 0.014731200411915779} 522s
+step 5000 loss 0.043 {'act': 0.023606041446328163, 'demo_ptr': 0.01920497789978981} 533s
+  eval@5000: all {'n': 300, 'pick_patch_acc': 0.7966666666666666, 'pick_within_2cm': 0.7266666666666667, 'pick_obj_acc': 0.9933333333333333, 'pick_obj_acc_multi': 0.9886363636363636, 'n_multi': 176, 'goal_err_cm_median': 3.872738592326641, 'goal_within_2cm': 0.17333333333333334, 'both_ok': 0.14333333333333334, 'both_obj_ok': 0.17, 'demo_ptr_acc': 0.86} | held_out {'n': 47, 'pick_patch_acc': 0.8085106382978723, 'pick_within_2cm': 0.7021276595744681, 'pick_obj_acc': 1.0, 'pick_obj_acc_multi': 1.0, 'n_multi': 24, 'goal_err_cm_median': 4.208274185657501, 'goal_within_2cm': 0.2553191489361702, 'both_ok': 0.2127659574468085, 'both_obj_ok': 0.2553191489361702, 'demo_ptr_acc': 0.8936170212765957} | swap {'pick_swaps': 216, 'pick_follow': 0.9814814814814815, 'pick_stay': 0.009259259259259259, 'rel_swaps': 157, 'rel_follow': 0.3248407643312102, 'rel_stay': 0.0}
+step 5100 loss 0.047 {'act': 0.04235687106847763, 'demo_ptr': 0.005139488726854324} 545s
+step 5200 loss 0.153 {'act': 0.14610056579113007, 'demo_ptr': 0.006741671357303858} 556s
+step 5300 loss 0.118 {'act': 0.03076363168656826, 'demo_ptr': 0.087069571018219} 567s
+step 5400 loss 0.078 {'act': 0.0773797482252121, 'demo_ptr': 0.00036171620013192296} 577s
+step 5500 loss 0.058 {'act': 0.05743575841188431, 'demo_ptr': 0.0009312684996984899} 588s
+step 5600 loss 0.070 {'act': 0.06832611560821533, 'demo_ptr': 0.0011807525297626853} 598s
+step 5700 loss 0.058 {'act': 0.055610865354537964, 'demo_ptr': 0.002661927603185177} 609s
+step 5800 loss 0.053 {'act': 0.05023536831140518, 'demo_ptr': 0.0030257271137088537} 620s
+step 5900 loss 0.102 {'act': 0.0997641310095787, 'demo_ptr': 0.0020570631604641676} 630s
+step 6000 loss 0.074 {'act': 0.07330785691738129, 'demo_ptr': 0.00048396651982329786} 640s
+  eval@6000: all {'n': 300, 'pick_patch_acc': 0.74, 'pick_within_2cm': 0.6033333333333334, 'pick_obj_acc': 0.9833333333333333, 'pick_obj_acc_multi': 0.9829545454545454, 'n_multi': 176, 'goal_err_cm_median': 2.5808295235037804, 'goal_within_2cm': 0.39, 'both_ok': 0.2833333333333333, 'both_obj_ok': 0.38666666666666666, 'demo_ptr_acc': 0.8766666666666667} | held_out {'n': 47, 'pick_patch_acc': 0.7659574468085106, 'pick_within_2cm': 0.6382978723404256, 'pick_obj_acc': 0.9787234042553191, 'pick_obj_acc_multi': 1.0, 'n_multi': 24, 'goal_err_cm_median': 3.13502699136734, 'goal_within_2cm': 0.3191489361702128, 'both_ok': 0.2553191489361702, 'both_obj_ok': 0.3191489361702128, 'demo_ptr_acc': 0.9574468085106383} | swap {'pick_swaps': 216, 'pick_follow': 0.9907407407407407, 'pick_stay': 0.004629629629629629, 'rel_swaps': 157, 'rel_follow': 0.6878980891719745, 'rel_stay': 0.0}
+step 6100 loss 0.057 {'act': 0.04349465295672417, 'demo_ptr': 0.013395514339208603} 653s
+step 6200 loss 0.040 {'act': 0.03468409925699234, 'demo_ptr': 0.005781935527920723} 663s
+step 6300 loss 0.061 {'act': 0.060441453009843826, 'demo_ptr': 0.0008637538412585855} 673s
+step 6400 loss 0.042 {'act': 0.04202750697731972, 'demo_ptr': 0.0003447340859565884} 683s
+step 6500 loss 0.069 {'act': 0.06851068139076233, 'demo_ptr': 0.0007138728396967053} 695s
+step 6600 loss 0.035 {'act': 0.034731872379779816, 'demo_ptr': 0.0004595080390572548} 706s
+step 6700 loss 0.006 {'act': 0.006129601038992405, 'demo_ptr': 0.00015938823344185948} 716s
+step 6800 loss 0.026 {'act': 0.023288549855351448, 'demo_ptr': 0.003091467311605811} 727s
+step 6900 loss 0.014 {'act': 0.013816960155963898, 'demo_ptr': 0.00019613160111475736} 737s
+step 7000 loss 0.053 {'act': 0.0523059144616127, 'demo_ptr': 0.00036836223443970084} 747s
+  eval@7000: all {'n': 300, 'pick_patch_acc': 0.8066666666666666, 'pick_within_2cm': 0.8133333333333334, 'pick_obj_acc': 0.9933333333333333, 'pick_obj_acc_multi': 0.9886363636363636, 'n_multi': 176, 'goal_err_cm_median': 1.4788638800382614, 'goal_within_2cm': 0.7066666666666667, 'both_ok': 0.5733333333333334, 'both_obj_ok': 0.7, 'demo_ptr_acc': 0.8733333333333333} | held_out {'n': 47, 'pick_patch_acc': 0.8085106382978723, 'pick_within_2cm': 0.851063829787234, 'pick_obj_acc': 1.0, 'pick_obj_acc_multi': 1.0, 'n_multi': 24, 'goal_err_cm_median': 1.510006282478571, 'goal_within_2cm': 0.6808510638297872, 'both_ok': 0.5319148936170213, 'both_obj_ok': 0.6808510638297872, 'demo_ptr_acc': 0.9361702127659575} | swap {'pick_swaps': 216, 'pick_follow': 0.9907407407407407, 'pick_stay': 0.004629629629629629, 'rel_swaps': 157, 'rel_follow': 0.9044585987261147, 'rel_stay': 0.0}
+step 7100 loss 0.025 {'act': 0.024913476780056953, 'demo_ptr': 0.00011842833191622049} 760s
+step 7200 loss 0.017 {'act': 0.015324492938816547, 'demo_ptr': 0.00201000296510756} 771s
+step 7300 loss 0.060 {'act': 0.05958390235900879, 'demo_ptr': 0.00044591171899810433} 782s
+step 7400 loss 0.021 {'act': 0.015169430524110794, 'demo_ptr': 0.005517028737813234} 792s
+step 7500 loss 0.040 {'act': 0.039939217269420624, 'demo_ptr': 0.0002277249877806753} 802s
+step 7600 loss 0.075 {'act': 0.0748603492975235, 'demo_ptr': 0.00041427178075537086} 813s
+step 7700 loss 0.043 {'act': 0.0425243005156517, 'demo_ptr': 0.0008740975754335523} 823s
+step 7800 loss 0.049 {'act': 0.04771749675273895, 'demo_ptr': 0.0009283035760745406} 833s
+step 7900 loss 0.014 {'act': 0.013308102265000343, 'demo_ptr': 0.0005038126255385578} 844s
+step 8000 loss 0.036 {'act': 0.019565578550100327, 'demo_ptr': 0.01598021201789379} 854s
+  eval@8000: all {'n': 300, 'pick_patch_acc': 0.8466666666666667, 'pick_within_2cm': 0.87, 'pick_obj_acc': 0.9933333333333333, 'pick_obj_acc_multi': 0.9943181818181818, 'n_multi': 176, 'goal_err_cm_median': 1.3301017228513956, 'goal_within_2cm': 0.7766666666666666, 'both_ok': 0.6633333333333333, 'both_obj_ok': 0.77, 'demo_ptr_acc': 0.8766666666666667} | held_out {'n': 47, 'pick_patch_acc': 0.851063829787234, 'pick_within_2cm': 0.8936170212765957, 'pick_obj_acc': 0.9787234042553191, 'pick_obj_acc_multi': 1.0, 'n_multi': 24, 'goal_err_cm_median': 1.3524897396564484, 'goal_within_2cm': 0.7659574468085106, 'both_ok': 0.6595744680851063, 'both_obj_ok': 0.7446808510638298, 'demo_ptr_acc': 0.9361702127659575} | swap {'pick_swaps': 216, 'pick_follow': 0.9907407407407407, 'pick_stay': 0.004629629629629629, 'rel_swaps': 157, 'rel_follow': 0.9872611464968153, 'rel_stay': 0.0}
+{"test": true, "step": 8000, "all": {"n": 300, "pick_patch_acc": 0.7966666666666666, "pick_within_2cm": 0.8733333333333333, "pick_obj_acc": 0.9933333333333333, "pick_obj_acc_multi": 0.994475138121547, "n_multi": 181, "goal_err_cm_median": 1.3554825447499752, "goal_within_2cm": 0.74, "both_ok": 0.5933333333333334, "both_obj_ok": 0.7333333333333333, "demo_ptr_acc": 0.8633333333333333}, "held_out": {"n": 49, "pick_patch_acc": 0.8571428571428571, "pick_within_2cm": 0.8979591836734694, "pick_obj_acc": 0.9795918367346939, "pick_obj_acc_multi": 1.0, "n_multi": 30, "goal_err_cm_median": 1.4782997779548168, "goal_within_2cm": 0.7755102040816326, "both_ok": 0.673469387755102, "both_obj_ok": 0.7551020408163265, "demo_ptr_acc": 0.8571428571428571}, "swap": {"pick_swaps": 214, "pick_follow": 0.9906542056074766, "pick_stay": 0.009345794392523364, "rel_swaps": 166, "rel_follow": 0.927710843373494, "rel_stay": 0.0}}

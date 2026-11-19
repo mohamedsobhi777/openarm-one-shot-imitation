@@ -1,0 +1,98 @@
+{
+ "checkpoint": "../runs/head_flow_s2/best.pt",
+ "step": 7000,
+ "data": "../data/rel_test",
+ "k": 16,
+ "samplers": {
+  "one draw, 10 steps": {
+   "all": {
+    "pick_obj_acc": 0.99,
+    "goal_within_2cm": 0.66,
+    "goal_err_cm_median": 1.5142624732106924,
+    "both_obj_ok": 0.6566666666666666
+   },
+   "held_out": {
+    "pick_obj_acc": 1.0,
+    "goal_within_2cm": 0.6938775510204082,
+    "goal_err_cm_median": 1.3701405376195908,
+    "both_obj_ok": 0.6938775510204082
+   }
+  },
+  "mean of 16 draws, 10 steps": {
+   "all": {
+    "pick_obj_acc": 0.9866666666666667,
+    "goal_within_2cm": 0.7366666666666667,
+    "goal_err_cm_median": 1.4429057948291302,
+    "both_obj_ok": 0.73
+   },
+   "held_out": {
+    "pick_obj_acc": 1.0,
+    "goal_within_2cm": 0.7755102040816326,
+    "goal_err_cm_median": 1.376012247055769,
+    "both_obj_ok": 0.7755102040816326
+   }
+  },
+  "from zero, 10 steps": {
+   "all": {
+    "pick_obj_acc": 0.99,
+    "goal_within_2cm": 0.7366666666666667,
+    "goal_err_cm_median": 1.4041178859770298,
+    "both_obj_ok": 0.73
+   },
+   "held_out": {
+    "pick_obj_acc": 1.0,
+    "goal_within_2cm": 0.6938775510204082,
+    "goal_err_cm_median": 1.4095102436840534,
+    "both_obj_ok": 0.6938775510204082
+   }
+  },
+  "one draw, 50 steps": {
+   "all": {
+    "pick_obj_acc": 0.9833333333333333,
+    "goal_within_2cm": 0.51,
+    "goal_err_cm_median": 1.9653609953820705,
+    "both_obj_ok": 0.5066666666666667
+   },
+   "held_out": {
+    "pick_obj_acc": 1.0,
+    "goal_within_2cm": 0.5102040816326531,
+    "goal_err_cm_median": 1.7954103648662567,
+    "both_obj_ok": 0.5102040816326531
+   }
+  },
+  "mean of 16 draws, 50 steps": {
+   "all": {
+    "pick_obj_acc": 0.9866666666666667,
+    "goal_within_2cm": 0.7133333333333334,
+    "goal_err_cm_median": 1.5069606248289347,
+    "both_obj_ok": 0.7133333333333334
+   },
+   "held_out": {
+    "pick_obj_acc": 1.0,
+    "goal_within_2cm": 0.7755102040816326,
+    "goal_err_cm_median": 1.53111657127738,
+    "both_obj_ok": 0.7755102040816326
+   }
+  },
+  "from zero, 50 steps": {
+   "all": {
+    "pick_obj_acc": 0.99,
+    "goal_within_2cm": 0.7266666666666667,
+    "goal_err_cm_median": 1.4068819116801023,
+    "both_obj_ok": 0.7233333333333334
+   },
+   "held_out": {
+    "pick_obj_acc": 1.0,
+    "goal_within_2cm": 0.7142857142857143,
+    "goal_err_cm_median": 1.3166696764528751,
+    "both_obj_ok": 0.7142857142857143
+   }
+  }
+ },
+ "goal_spread_cm": {
+  "median": 0.6966677487744185,
+  "p90": 1.0014391044831044,
+  "max": 1.489187098484371
+ },
+ "pick_on_several_cylinders": 0.07666666666666666
+}

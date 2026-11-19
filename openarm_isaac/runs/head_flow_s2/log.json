@@ -1,0 +1,402 @@
+[
+ {
+  "step": 1000,
+  "all": {
+   "n": 300,
+   "pick_patch_acc": 0.09,
+   "pick_within_2cm": 0.03333333333333333,
+   "pick_obj_acc": 0.57,
+   "pick_obj_acc_multi": 0.39204545454545453,
+   "n_multi": 176,
+   "goal_err_cm_median": 10.894123837351799,
+   "goal_within_2cm": 0.023333333333333334,
+   "both_ok": 0.0,
+   "both_obj_ok": 0.006666666666666667,
+   "demo_ptr_acc": 0.5866666666666667
+  },
+  "seen": {
+   "n": 253,
+   "pick_patch_acc": 0.08300395256916997,
+   "pick_within_2cm": 0.02766798418972332,
+   "pick_obj_acc": 0.5770750988142292,
+   "pick_obj_acc_multi": 0.40131578947368424,
+   "n_multi": 152,
+   "goal_err_cm_median": 10.657232999801636,
+   "goal_within_2cm": 0.023715415019762844,
+   "both_ok": 0.0,
+   "both_obj_ok": 0.007905138339920948,
+   "demo_ptr_acc": 0.6047430830039525
+  },
+  "held_out": {
+   "n": 47,
+   "pick_patch_acc": 0.1276595744680851,
+   "pick_within_2cm": 0.06382978723404255,
+   "pick_obj_acc": 0.5319148936170213,
+   "pick_obj_acc_multi": 0.3333333333333333,
+   "n_multi": 24,
+   "goal_err_cm_median": 11.704394966363907,
+   "goal_within_2cm": 0.02127659574468085,
+   "both_ok": 0.0,
+   "both_obj_ok": 0.0,
+   "demo_ptr_acc": 0.48936170212765956
+  },
+  "swap": {
+   "pick_swaps": 216,
+   "pick_follow": 0.3888888888888889,
+   "pick_stay": 0.37962962962962965,
+   "rel_swaps": 157,
+   "rel_follow": 0.03184713375796178,
+   "rel_stay": 0.01910828025477707
+  }
+ },
+ {
+  "step": 2000,
+  "all": {
+   "n": 300,
+   "pick_patch_acc": 0.19,
+   "pick_within_2cm": 0.06666666666666667,
+   "pick_obj_acc": 0.7366666666666667,
+   "pick_obj_acc_multi": 0.6079545454545454,
+   "n_multi": 176,
+   "goal_err_cm_median": 10.86159460246563,
+   "goal_within_2cm": 0.01,
+   "both_ok": 0.006666666666666667,
+   "both_obj_ok": 0.006666666666666667,
+   "demo_ptr_acc": 0.82
+  },
+  "seen": {
+   "n": 253,
+   "pick_patch_acc": 0.16996047430830039,
+   "pick_within_2cm": 0.05533596837944664,
+   "pick_obj_acc": 0.7351778656126482,
+   "pick_obj_acc_multi": 0.6052631578947368,
+   "n_multi": 152,
+   "goal_err_cm_median": 10.784705728292465,
+   "goal_within_2cm": 0.007905138339920948,
+   "both_ok": 0.003952569169960474,
+   "both_obj_ok": 0.003952569169960474,
+   "demo_ptr_acc": 0.8142292490118577
+  },
+  "held_out": {
+   "n": 47,
+   "pick_patch_acc": 0.2978723404255319,
+   "pick_within_2cm": 0.1276595744680851,
+   "pick_obj_acc": 0.7446808510638298,
+   "pick_obj_acc_multi": 0.625,
+   "n_multi": 24,
+   "goal_err_cm_median": 11.906635761260986,
+   "goal_within_2cm": 0.02127659574468085,
+   "both_ok": 0.02127659574468085,
+   "both_obj_ok": 0.02127659574468085,
+   "demo_ptr_acc": 0.851063829787234
+  },
+  "swap": {
+   "pick_swaps": 216,
+   "pick_follow": 0.5925925925925926,
+   "pick_stay": 0.2824074074074074,
+   "rel_swaps": 157,
+   "rel_follow": 0.03184713375796178,
+   "rel_stay": 0.025477707006369428
+  }
+ },
+ {
+  "step": 3000,
+  "all": {
+   "n": 300,
+   "pick_patch_acc": 0.5366666666666666,
+   "pick_within_2cm": 0.29333333333333333,
+   "pick_obj_acc": 0.85,
+   "pick_obj_acc_multi": 0.7670454545454546,
+   "n_multi": 176,
+   "goal_err_cm_median": 6.558628007769585,
+   "goal_within_2cm": 0.04666666666666667,
+   "both_ok": 0.023333333333333334,
+   "both_obj_ok": 0.03666666666666667,
+   "demo_ptr_acc": 0.8666666666666667
+  },
+  "seen": {
+   "n": 253,
+   "pick_patch_acc": 0.525691699604743,
+   "pick_within_2cm": 0.2845849802371542,
+   "pick_obj_acc": 0.8458498023715415,
+   "pick_obj_acc_multi": 0.756578947368421,
+   "n_multi": 152,
+   "goal_err_cm_median": 6.54718354344368,
+   "goal_within_2cm": 0.043478260869565216,
+   "both_ok": 0.023715415019762844,
+   "both_obj_ok": 0.03557312252964427,
+   "demo_ptr_acc": 0.8616600790513834
+  },
+  "held_out": {
+   "n": 47,
+   "pick_patch_acc": 0.5957446808510638,
+   "pick_within_2cm": 0.3404255319148936,
+   "pick_obj_acc": 0.8723404255319149,
+   "pick_obj_acc_multi": 0.8333333333333334,
+   "n_multi": 24,
+   "goal_err_cm_median": 6.611728668212891,
+   "goal_within_2cm": 0.06382978723404255,
+   "both_ok": 0.02127659574468085,
+   "both_obj_ok": 0.0425531914893617,
+   "demo_ptr_acc": 0.8936170212765957
+  },
+  "swap": {
+   "pick_swaps": 216,
+   "pick_follow": 0.8148148148148148,
+   "pick_stay": 0.11574074074074074,
+   "rel_swaps": 157,
+   "rel_follow": 0.12738853503184713,
+   "rel_stay": 0.006369426751592357
+  }
+ },
+ {
+  "step": 4000,
+  "all": {
+   "n": 300,
+   "pick_patch_acc": 0.63,
+   "pick_within_2cm": 0.3233333333333333,
+   "pick_obj_acc": 0.94,
+   "pick_obj_acc_multi": 0.9090909090909091,
+   "n_multi": 176,
+   "goal_err_cm_median": 3.7227530032396317,
+   "goal_within_2cm": 0.2,
+   "both_ok": 0.15333333333333332,
+   "both_obj_ok": 0.19,
+   "demo_ptr_acc": 0.87
+  },
+  "seen": {
+   "n": 253,
+   "pick_patch_acc": 0.6363636363636364,
+   "pick_within_2cm": 0.308300395256917,
+   "pick_obj_acc": 0.9367588932806324,
+   "pick_obj_acc_multi": 0.9013157894736842,
+   "n_multi": 152,
+   "goal_err_cm_median": 3.703029453754425,
+   "goal_within_2cm": 0.2015810276679842,
+   "both_ok": 0.15019762845849802,
+   "both_obj_ok": 0.19367588932806323,
+   "demo_ptr_acc": 0.8616600790513834
+  },
+  "held_out": {
+   "n": 47,
+   "pick_patch_acc": 0.5957446808510638,
+   "pick_within_2cm": 0.40425531914893614,
+   "pick_obj_acc": 0.9574468085106383,
+   "pick_obj_acc_multi": 0.9583333333333334,
+   "n_multi": 24,
+   "goal_err_cm_median": 3.992513194680214,
+   "goal_within_2cm": 0.19148936170212766,
+   "both_ok": 0.1702127659574468,
+   "both_obj_ok": 0.1702127659574468,
+   "demo_ptr_acc": 0.9148936170212766
+  },
+  "swap": {
+   "pick_swaps": 216,
+   "pick_follow": 0.8796296296296297,
+   "pick_stay": 0.08333333333333333,
+   "rel_swaps": 157,
+   "rel_follow": 0.31210191082802546,
+   "rel_stay": 0.0
+  }
+ },
+ {
+  "step": 5000,
+  "all": {
+   "n": 300,
+   "pick_patch_acc": 0.6233333333333333,
+   "pick_within_2cm": 0.3566666666666667,
+   "pick_obj_acc": 0.9533333333333334,
+   "pick_obj_acc_multi": 0.9318181818181818,
+   "n_multi": 176,
+   "goal_err_cm_median": 3.4049835056066513,
+   "goal_within_2cm": 0.20333333333333334,
+   "both_ok": 0.13,
+   "both_obj_ok": 0.18333333333333332,
+   "demo_ptr_acc": 0.8733333333333333
+  },
+  "seen": {
+   "n": 253,
+   "pick_patch_acc": 0.6245059288537549,
+   "pick_within_2cm": 0.3557312252964427,
+   "pick_obj_acc": 0.9604743083003953,
+   "pick_obj_acc_multi": 0.9407894736842105,
+   "n_multi": 152,
+   "goal_err_cm_median": 3.440670296549797,
+   "goal_within_2cm": 0.19367588932806323,
+   "both_ok": 0.1225296442687747,
+   "both_obj_ok": 0.16996047430830039,
+   "demo_ptr_acc": 0.8695652173913043
+  },
+  "held_out": {
+   "n": 47,
+   "pick_patch_acc": 0.6170212765957447,
+   "pick_within_2cm": 0.3617021276595745,
+   "pick_obj_acc": 0.9148936170212766,
+   "pick_obj_acc_multi": 0.875,
+   "n_multi": 24,
+   "goal_err_cm_median": 3.0649784952402115,
+   "goal_within_2cm": 0.2553191489361702,
+   "both_ok": 0.1702127659574468,
+   "both_obj_ok": 0.2553191489361702,
+   "demo_ptr_acc": 0.8936170212765957
+  },
+  "swap": {
+   "pick_swaps": 216,
+   "pick_follow": 0.9166666666666666,
+   "pick_stay": 0.06018518518518518,
+   "rel_swaps": 157,
+   "rel_follow": 0.3630573248407643,
+   "rel_stay": 0.0
+  }
+ },
+ {
+  "step": 6000,
+  "all": {
+   "n": 300,
+   "pick_patch_acc": 0.7466666666666667,
+   "pick_within_2cm": 0.5533333333333333,
+   "pick_obj_acc": 0.9733333333333334,
+   "pick_obj_acc_multi": 0.9602272727272727,
+   "n_multi": 176,
+   "goal_err_cm_median": 2.213362604379654,
+   "goal_within_2cm": 0.4633333333333333,
+   "both_ok": 0.35333333333333333,
+   "both_obj_ok": 0.44666666666666666,
+   "demo_ptr_acc": 0.87
+  },
+  "seen": {
+   "n": 253,
+   "pick_patch_acc": 0.7509881422924901,
+   "pick_within_2cm": 0.5533596837944664,
+   "pick_obj_acc": 0.9802371541501976,
+   "pick_obj_acc_multi": 0.9671052631578947,
+   "n_multi": 152,
+   "goal_err_cm_median": 2.277021110057831,
+   "goal_within_2cm": 0.43873517786561267,
+   "both_ok": 0.33992094861660077,
+   "both_obj_ok": 0.4308300395256917,
+   "demo_ptr_acc": 0.8656126482213439
+  },
+  "held_out": {
+   "n": 47,
+   "pick_patch_acc": 0.723404255319149,
+   "pick_within_2cm": 0.5531914893617021,
+   "pick_obj_acc": 0.9361702127659575,
+   "pick_obj_acc_multi": 0.9166666666666666,
+   "n_multi": 24,
+   "goal_err_cm_median": 1.8485147505998611,
+   "goal_within_2cm": 0.5957446808510638,
+   "both_ok": 0.425531914893617,
+   "both_obj_ok": 0.5319148936170213,
+   "demo_ptr_acc": 0.8936170212765957
+  },
+  "swap": {
+   "pick_swaps": 216,
+   "pick_follow": 0.9537037037037037,
+   "pick_stay": 0.032407407407407406,
+   "rel_swaps": 157,
+   "rel_follow": 0.7388535031847133,
+   "rel_stay": 0.0
+  }
+ },
+ {
+  "step": 7000,
+  "all": {
+   "n": 300,
+   "pick_patch_acc": 0.8366666666666667,
+   "pick_within_2cm": 0.82,
+   "pick_obj_acc": 0.9633333333333334,
+   "pick_obj_acc_multi": 0.9431818181818182,
+   "n_multi": 176,
+   "goal_err_cm_median": 1.5313703566789627,
+   "goal_within_2cm": 0.7233333333333334,
+   "both_ok": 0.6133333333333333,
+   "both_obj_ok": 0.7066666666666667,
+   "demo_ptr_acc": 0.8766666666666667
+  },
+  "seen": {
+   "n": 253,
+   "pick_patch_acc": 0.841897233201581,
+   "pick_within_2cm": 0.8221343873517787,
+   "pick_obj_acc": 0.9644268774703557,
+   "pick_obj_acc_multi": 0.9473684210526315,
+   "n_multi": 152,
+   "goal_err_cm_median": 1.5696026384830475,
+   "goal_within_2cm": 0.6996047430830039,
+   "both_ok": 0.6007905138339921,
+   "both_obj_ok": 0.6837944664031621,
+   "demo_ptr_acc": 0.8695652173913043
+  },
+  "held_out": {
+   "n": 47,
+   "pick_patch_acc": 0.8085106382978723,
+   "pick_within_2cm": 0.8085106382978723,
+   "pick_obj_acc": 0.9574468085106383,
+   "pick_obj_acc_multi": 0.9166666666666666,
+   "n_multi": 24,
+   "goal_err_cm_median": 1.4117485843598843,
+   "goal_within_2cm": 0.851063829787234,
+   "both_ok": 0.6808510638297872,
+   "both_obj_ok": 0.8297872340425532,
+   "demo_ptr_acc": 0.9148936170212766
+  },
+  "swap": {
+   "pick_swaps": 216,
+   "pick_follow": 0.9629629629629629,
+   "pick_stay": 0.027777777777777776,
+   "rel_swaps": 157,
+   "rel_follow": 0.9426751592356688,
+   "rel_stay": 0.0
+  }
+ },
+ {
+  "step": 8000,
+  "all": {
+   "n": 300,
+   "pick_patch_acc": 0.8266666666666667,
+   "pick_within_2cm": 0.81,
+   "pick_obj_acc": 0.97,
+   "pick_obj_acc_multi": 0.9488636363636364,
+   "n_multi": 176,
+   "goal_err_cm_median": 1.414442528039217,
+   "goal_within_2cm": 0.7066666666666667,
+   "both_ok": 0.5766666666666667,
+   "both_obj_ok": 0.69,
+   "demo_ptr_acc": 0.88
+  },
+  "seen": {
+   "n": 253,
+   "pick_patch_acc": 0.8260869565217391,
+   "pick_within_2cm": 0.8102766798418972,
+   "pick_obj_acc": 0.9723320158102767,
+   "pick_obj_acc_multi": 0.9539473684210527,
+   "n_multi": 152,
+   "goal_err_cm_median": 1.4553203247487545,
+   "goal_within_2cm": 0.691699604743083,
+   "both_ok": 0.5652173913043478,
+   "both_obj_ok": 0.6798418972332015,
+   "demo_ptr_acc": 0.8735177865612648
+  },
+  "held_out": {
+   "n": 47,
+   "pick_patch_acc": 0.8297872340425532,
+   "pick_within_2cm": 0.8085106382978723,
+   "pick_obj_acc": 0.9574468085106383,
+   "pick_obj_acc_multi": 0.9166666666666666,
+   "n_multi": 24,
+   "goal_err_cm_median": 1.2011686339974403,
+   "goal_within_2cm": 0.7872340425531915,
+   "both_ok": 0.6382978723404256,
+   "both_obj_ok": 0.7446808510638298,
+   "demo_ptr_acc": 0.9148936170212766
+  },
+  "swap": {
+   "pick_swaps": 216,
+   "pick_follow": 0.9675925925925926,
+   "pick_stay": 0.023148148148148147,
+   "rel_swaps": 157,
+   "rel_follow": 0.9554140127388535,
+   "rel_stay": 0.0
+  }
+ }
+]

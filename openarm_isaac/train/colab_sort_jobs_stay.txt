@@ -1,0 +1,9 @@
+# The last sorting model with the stay pointer (K, --stay-pointer): a third pointer to the objects the demonstration
+# left on the table; a query patch that matches one of them better than any moved object loses pick evidence.
+# Reason: the last model goes on after the last object almost only where an object that must stay shares its colour
+# or its size with a moved demonstration object (tables.py sortstopwhy). Run with TRAIN=sort_train3k.
+# sort_m7_s0: --max-pairs 1082 selects exactly the 1082 seen-rule pairs of sort_train (the first 1500 pairs of
+# sort_train3k are sort_train, and its 1082nd seen pair is pair 1499): compare with sort_m4_s0 (same data, same seed).
+# sort_m7_3k_s0: all 2146 seen-rule pairs: compare with sort_m4_3k_s0.
+sort_m7_s0 --steps 15000 --seed 0 --demo-pointer --goal-given-pick --dest-pointer --rule-aug 0.5 --joint-stop --app-context --stay-pointer --max-pairs 1082
+sort_m7_3k_s0 --steps 15000 --seed 0 --demo-pointer --goal-given-pick --dest-pointer --rule-aug 0.5 --joint-stop --app-context --stay-pointer
