@@ -1,0 +1,20 @@
+{
+ "name": "example_transcribed_clip",
+ "source": {"dataset": "<e.g. RH20T>", "clip": "<scene/task id>", "camera": "<serial or view>",
+            "t_start_s": 0.0, "t_end_s": 0.0,
+            "how": "start/end object positions measured on the table plane in the robot base frame; then translated/scaled into our pick boxes (transform below)",
+            "transform": {"scale": 1.0, "translate_xy": [0.0, 0.0]},
+            "object_map": {"<external target object>": "cyl0 (red cylinder)", "<external reference>": "cup", "<other object>": "cyl1 (blue cylinder)"}},
+ "demo": {
+  "relation": "left",
+  "target": "cyl0",
+  "ref": "cup",
+  "goal_xy": [0.30, 0.30],
+  "objects": {
+   "cup":  {"kind": "cup",      "colour": "white", "xy": [0.30, 0.17]},
+   "cyl0": {"kind": "cylinder", "colour": "red",   "xy": [0.20, 0.10]},
+   "cyl1": {"kind": "cylinder", "colour": "blue",  "xy": [0.25, -0.20]}
+  }
+ },
+ "execution_seed": 0
+}

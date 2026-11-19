@@ -1,0 +1,93 @@
+{
+ "name": "handmade_left_red",
+ "source": {
+  "dataset": "hand-written test record (no external clip yet)",
+  "how": "explicit demo and execution layouts; execution goal inside the right arm's box"
+ },
+ "demo": {
+  "relation": "left",
+  "target": "cyl0",
+  "ref": "cup",
+  "goal_xy": [
+   0.3,
+   0.3
+  ],
+  "objects": {
+   "cup": {
+    "kind": "cup",
+    "colour": "white",
+    "xy": [
+     0.3,
+     0.17
+    ]
+   },
+   "cyl0": {
+    "kind": "cylinder",
+    "colour": "red",
+    "xy": [
+     0.18,
+     0.12
+    ]
+   },
+   "cyl1": {
+    "kind": "cylinder",
+    "colour": "blue",
+    "xy": [
+     0.18,
+     0.36
+    ]
+   },
+   "cyl2": {
+    "kind": "cylinder",
+    "colour": "green",
+    "xy": [
+     0.25,
+     -0.25
+    ]
+   }
+  }
+ },
+ "execution": {
+  "relation": "left",
+  "target": "cyl0",
+  "ref": "cup",
+  "goal_xy": [
+   0.25,
+   -0.17
+  ],
+  "objects": {
+   "cup": {
+    "kind": "cup",
+    "colour": "white",
+    "xy": [
+     0.25,
+     -0.3
+    ]
+   },
+   "cyl0": {
+    "kind": "cylinder",
+    "colour": "red",
+    "xy": [
+     0.18,
+     -0.06
+    ]
+   },
+   "cyl1": {
+    "kind": "cylinder",
+    "colour": "blue",
+    "xy": [
+     0.34,
+     -0.08
+    ]
+   },
+   "cyl2": {
+    "kind": "cylinder",
+    "colour": "green",
+    "xy": [
+     0.25,
+     0.25
+    ]
+   }
+  }
+ }
+}

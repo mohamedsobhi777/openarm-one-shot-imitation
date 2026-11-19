@@ -1,0 +1,7 @@
+{"source": "lt010_00000 k24", "start_frame": 0, "end_frame": 41,
+ "target": "yellow heart", "ref": "green star",
+ "objects": {"yellow heart": {"start": 1, "end": 2}, "green star": {"start": 4},
+             "yellow hexagon": {"start": 2}, "green circle": {"start": 3},
+             "red star": {"start": [537, 137]}, "red circle": {"start": [498, 140]},
+             "blue cube": {"start": [520, 100]}, "blue triangle": {"start": [482, 105]}},
+ "note": "red and blue pairs merge into one blob each, split by hand; end heart partly behind the effector; the green star itself moved ~1 cm during the episode"}

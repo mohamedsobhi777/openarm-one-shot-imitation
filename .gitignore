@@ -42,3 +42,15 @@ __pycache__/
 # state files of running queues and evaluations
 /openarm_isaac/runs/.queue_done_*
 *.partial.json
+
+# Retargeting PoC: code, docs, records, results (JSON) and tools are tracked; downloaded data, extracted frames,
+# renders, videos, logs and the local progress notes stay local (RH20T frames show volunteers: never commit them)
+!/retarget_poc/
+/retarget_poc/*
+!/retarget_poc/*.py
+!/retarget_poc/*.md
+!/retarget_poc/records/
+!/retarget_poc/results/
+!/retarget_poc/tools/
+/retarget_poc/PROGRESS.md
+/retarget_poc/lt_figure.py

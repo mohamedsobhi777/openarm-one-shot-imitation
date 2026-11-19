@@ -1,0 +1,13 @@
+{
+ "clip": "RH20T cfg3 task_0008_user_0016_scene_0001_cfg_0003_human (320x180 mirror tonyfanggalaxies/RH20T)",
+ "task": "Grab the block and place it at the designated location",
+ "calib": "1634723025226",
+ "calib_note": "latest calibration before the recording (1641610591204); 1913 h earlier, no later one; scene metadata.json (in the LowDim package) not downloaded",
+ "image_size": [320, 180],
+ "how": "pixel positions read by eye on 3x zoomed frames with a 10 px grid (first and last frame of each video); dot = centre of the black marker, block = centre of the top face",
+ "points": {
+  "dot":         {"cam_036422060909": [161.7, 78.7], "cam_038522062288": [119.0, 107.7], "cam_104422070011": [148.7, 90.0], "cam_104122063550": [150.0, 113.3]},
+  "block_start": {"cam_036422060909": [188.3, 49.3], "cam_038522062288": [83.3, 77.3],   "cam_104422070011": [115.0, 94.3], "cam_104122063550": [165.0, 148.3]},
+  "block_end":   {"cam_036422060909": [162.3, 68.3], "cam_038522062288": [118.3, 96.0],  "cam_104422070011": [151.7, 81.7], "cam_104122063550": [148.3, 110.0]}
+ }
+}
