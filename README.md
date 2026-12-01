@@ -1,136 +1,55 @@
-# One-Shot In-Context Imitation on a Bimanual OpenArm
+# One-shot imitation on OpenArm
 
-ISDN5240 RoboFab course project (HKUST). Team: Mohamed Sobhy Mohamed Morsi, Hongyi Chen, Qiuxiao Feng.
+Show a robot a blue cylinder being placed to the left of a cup. Move the cup, rearrange the cylinders, and give the robot a fresh view of the table. Can it pick out blue and place it on the correct side of the cup?
 
-Can a compact policy carry out a manipulation task after seeing **one demonstration**, in a rearranged scene, without
-any parameter update? This repository holds the whole pipeline on a bimanual OpenArm in Isaac Sim 6.1: scene and
-scripted expert, demonstration/execution pair generators, frozen-encoder in-context decision models, offline
-diagnostics and closed-loop evaluation in the simulator. The report is written on Overleaf; its LaTeX source is
-mirrored in `ISDN5240_Final_Report/`.
+We study that question with a simulated two-armed OpenArm robot in Isaac Sim. A trained visual policy reads the example and the new scene, then chooses an object and a destination. A scripted controller handles the grasp and placement. The same policy can take a different instruction through a new demonstration without retraining.
 
-[Watch the OpenArm demos](https://mohamedsobhi777.github.io/openarm-one-shot-imitation/) for a side-by-side comparison and individual placement runs.
+**HKUST · ISDN5240 RoboFab**
 
-Start with [the fresh-clone setup and release download guide](openarm_isaac/SETUP.md).
-Trained checkpoints, datasets and optional feature caches are distributed through the private
-[`baseline-v1` release](https://github.com/mohamedsobhi777/openarm-one-shot-imitation/releases/tag/baseline-v1).
+Mohamed Sobhy Mohamed Morsi, Hongyi Chen, and Qiuxiao Feng
 
-## Layout
+## Watch the robot
 
-| Path | Contents |
-|---|---|
-| `openarm_isaac/layout.py`, `kinematics.py`, `isaac_scene.py` | table layout, OpenArm inverse kinematics, scene, objects and cameras |
-| `openarm_isaac/expert.py` | scripted pick-and-place expert under full physics (the execution ceiling) |
-| `openarm_isaac/tasks.py`, `sorting.py`, `task_env.py` | relational placement and selective sorting tasks, judges, the task environment |
-| `openarm_isaac/scripts/` | dataset generators, physics checks, closed-loop evaluators, probes (run through `run_isaac.sh`) |
-| `openarm_isaac/train/icl/` | frozen DINOv2 token caches, datasets, models, training, offline evaluation and diagnostics |
-| `openarm_isaac/out/`, `runs/`, `runs_old/` | logs, configs and metrics of every check and training run (checkpoints, datasets and images stay local) |
-| `sim/` | the earlier MuJoCo/Franka prototype, kept for reference |
-| `scene/render/` | render script for the pour preview scene |
-| `ISDN5240_Final_Report/` | report source |
+**[Open the demo gallery](https://mohamedsobhi777.github.io/openarm-one-shot-imitation/)** to play the full recordings, pause, or scrub through a grasp. Two excerpts are shown below.
 
-## Environments
+### Same table, two different picks
 
-- **Simulator**: Isaac Sim 6.1.0.0 from pip in `scene/.venv-isaac` (Python 3.12). Exact packages:
-  `openarm_isaac/requirements-isaac-lock.txt`. The OpenArm model is the `openarm_bimanual.usd` shipped with Isaac Sim 6.1
-  assets (v1 kinematics), loaded from NVIDIA's asset server.
-- **Training**: `cd openarm_isaac/train && uv sync` (Python 3.12, torch, timm). Exact packages:
-  `openarm_isaac/train/requirements-lock.txt`.
-- Tested on one RTX 4090 Laptop GPU (16 GB), driver 580, 31 GB RAM, Ubuntu 24.04. Run the simulator and a training
-  job one at a time: together they exhaust the RAM.
-- If ROS 2 is sourced in the shell, its `PYTHONPATH` breaks Kit and pytest: `run_isaac.sh` unsets it, and training
-  commands below use `env -u PYTHONPATH`.
+Both arms below start from the same arrangement. On the left, OpenArm sees an example of blue going to the left of the cup and repeats that placement. On the right, we omit the example. Watch which cylinder the gripper reaches for this time.
 
-## Reproduce
+[![Side-by-side animation. The arm shown an example picks blue, while the arm without an example picks yellow.](docs/media/previews/paired.gif)](https://mohamedsobhi777.github.io/openarm-one-shot-imitation/media/paired-demo.mp4)
 
-Simulator steps run from the project root through `openarm_isaac/run_isaac.sh <script> [args]`:
+### Green in front of the cup
+
+For this run, we mapped the start and end positions from a real-robot video into Isaac Sim by hand. The excerpt shows OpenArm carrying out the green placement. The [full recording](https://mohamedsobhi777.github.io/openarm-one-shot-imitation/media/green-run.mp4) also shows the original example and its simulated replay.
+
+[![OpenArm lifts the green cylinder and places it in front of the cup.](docs/media/previews/green.gif)](https://mohamedsobhi777.github.io/openarm-one-shot-imitation/media/green-run.mp4)
+
+## What did the robot learn?
+
+- **Which cylinder to move.** We gave the robot two different demonstrations for each of 100 starting scenes, resetting the table between runs. It moved the demonstrated cylinder in 199 of 200 executions. Both placements succeeded in 82 of the 100 scenes.
+- **Where to put it.** In a separate 100-episode test, the policy chose the correct cylinder and destination 96 times. The robot finished 84 placements. Even with the right decision, a cylinder could topple or land outside the target area.
+- **Which objects to leave alone.** In sorting, the demonstration specifies which objects belong in each tray. The robot must also know when to stop. With camera images compressed as they were during training, it completed two different sorting rules on the same table in 43 of 50 scenes, with a reset between rules.
+
+## Run an experiment
+
+Start with the [setup and download guide](openarm_isaac/SETUP.md). It covers the tested Linux and NVIDIA RTX environment, installs Isaac Sim and the training dependencies, and walks through a single placement using a trained policy. The [baseline release](https://github.com/mohamedsobhi777/openarm-one-shot-imitation/releases/tag/baseline-v1) contains checkpoints, datasets, and optional cached image features.
+
+Once the environment and placement checkpoint are installed, run this from the repository root to try one episode and save the result:
 
 ```bash
-R=openarm_isaac/run_isaac.sh
-$R openarm_isaac/scripts/expert_check.py 20 3                     # scripted pick-and-place, 20 episodes, seed 3
-$R openarm_isaac/scripts/task_check.py 8 0                        # relational tasks with the judge
-$R openarm_isaac/scripts/sort_check.py 12 0                       # sorting episodes under physics
-$R openarm_isaac/scripts/gen_dataset.py openarm_isaac/data/rel_train 3000 1   # val: 300 pairs seed 2, test: 300 seed 3
-$R openarm_isaac/scripts/gen_sort_dataset.py openarm_isaac/data/sort_train 1500 1
+openarm_isaac/run_isaac.sh openarm_isaac/scripts/eval_policy.py \
+  openarm_isaac/runs/gate_m1_ptr_s0/best.pt 1 100 --modes informative \
+  --out /tmp/openarm-placement.json
 ```
 
-Token caches and training run from `openarm_isaac/train`:
+For a sorting run, see the [simulator examples](openarm_isaac/SETUP.md#simulator-smoke-run). To score a policy on saved images or retrain it, see [offline evaluation and training data](openarm_isaac/SETUP.md#offline-evaluation-and-training-data).
 
-```bash
-P="env -u PYTHONPATH .venv/bin/python"
-for s in rel_train rel_val rel_test; do $P -m icl.cache_tokens ../data/$s --out tokens_pool2 --overhead-grid 16; done
-$P -m icl.cache_rgb ../data/rel_train --tokens-dir tokens_pool2       # cell colours, only for --rgb
-$P -m icl.train ../data/rel_train ../data/rel_val --out ../runs/main_m1_s0 --tokens-dir tokens_pool2 --seed 0 --steps 8000 --demo-pointer
-$P -m icl.eval_ckpt ../runs/main_m1_s0/best.pt ../data/rel_test --name test   # per-object metrics and swap tests
-$P -m icl.state_oracle ../data/rel_train ../data/rel_val --out ../runs/oracle_s0 [--match]   # exact-state diagnostic
-$P -m icl.train_sort ../data/sort_train ../data/sort_val --out ../runs/sort_m0_s0 --steps 20000 --seed 0   # sorting (token cache: tokens/)
-$P -m icl.eval_sort_ckpt ../runs/sort_m0_s0/best.pt ../data/sort_test --name test   # sorting: no-demo and swapped-demo controls
-```
+## Explore the code
 
-Options of the sorting model (`icl.train_sort`), with the letters used in the report: `--demo-pointer` (P, pointer
-to each demonstrated object and appearance match), `--goal-given-pick` (G), `--dest-pointer` (D, pointer to where
-each demonstrated object was put), `--rule-aug 0.5` (R, frames relabelled under other demonstrated rules),
-`--joint-stop` (S, stopping is one more class in the softmax over the patches), `--app-context` (N, the appearance
-embedding reads the neighbouring patches). The last model of the report uses all six for 15000 steps.
-The training runs of the report were executed on Colab GPUs: `train/colab_sort_queue2.sh <jobs file>` on the VM,
-`colab_sync.sh` on the laptop to copy the outputs and release the runtime when the queue has ended.
-
-Closed-loop evaluation of a checkpoint in the simulator (modes: informative, no_demo, final_only, wrong_demo, switch,
-switch_obj, scripted = the expert executes the true decision):
-
-```bash
-openarm_isaac/run_isaac.sh openarm_isaac/scripts/eval_policy.py openarm_isaac/runs/gate_m1_ptr_s0/best.pt 100 0
-openarm_isaac/run_isaac.sh openarm_isaac/scripts/eval_sort.py openarm_isaac/runs/sort_m4_s0/best.pt 50 100 --modes informative
-openarm_isaac/isaac_queue4.sh full openarm_isaac/runs/sort_m4_s0/best.pt   # sorting: informative, rule switch, controls
-```
-
-`eval_sort.py` has the same controls for sorting plus `switch` (the same scene executed under two demonstrated
-rules) and `physics_demo` (the demonstration is executed by the scripted expert instead of rendered by teleporting;
-`eval_policy.py` has the same mode for the relational task).
-
-Tables and figures of the report are generated from the run files (system Python with numpy and matplotlib):
-
-```bash
-cd openarm_isaac/train
-python3 figs/tables.py sort test                 # offline sorting table; also: main, closed, sortclosedcmp, sortswitch,
-python3 figs/tables.py sortpaired sort_m2_s0 sort_m4_s0   # sortseeds, sorterrors, sortpicks (see the docstring)
-python3 figs/fig_sort_errors.py /tmp/sort_errors.png test
-```
-
-## Status
-
-Every number below is traceable to a log or metrics file in this repository; the report has the details.
-
-- The scripted expert succeeds in every physics check run so far (40/40 placements, 8/8 judged relational tasks,
-  7/7 sorting episodes after three revisions).
-- Fixed demonstration/execution pairs are memorised. Re-pairing demonstrations across scenes and augmenting labels
-  makes the relation transfer: the goal follows a swapped demonstration's relation in 98% of validation queries.
-- The same model, trained for up to 7000 steps, ignores **which object** the demonstration moved: its picks are at
-  chance among the cylinders that can legally reach the goal, and a demonstration of another colour does not change
-  the pick (`icl/diag.py` swap tests, now computed at every evaluation).
-- A state oracle (`icl/state_oracle.py`, exact positions and colours) shows this is a learning-dynamics effect, not
-  missing information: the plain Transformer learns the goal first and only later, abruptly, the object rule
-  (pick loss 0.5 -> 0.01 between 10k and 14k steps), while an explicit pointer-and-match pathway learns it within 2000.
-- Image model, validation (seed 0): the unchanged model at 20k steps also makes the late transition (both pick and
-  goal right 0.95, follows a swapped demonstration 0.90); the pointer-and-match model (`--demo-pointer`) reaches 0.99
-  in 8000 steps (follows 0.99, held-out combinations 0.98).
-- Relational task, test split: three seeds of the pointer-and-match model are right in 99% of the queries (97% on
-  held-out combinations). Closed loop under physics (`scripts/eval_policy.py`): 84 of 100 tasks completed with an
-  informative demonstration, the decision right in 96; the scripted executor given the true decision completes 94;
-  20% without a demonstration, none with the demonstration of another task; shown one scene with two different
-  cylinders moved, the robot moves the demonstrated one in 199 of 200 executions.
-- Sorting (several objects, a rule to infer, a stop decision), test split of 150 pairs, episodes with every step
-  right: plain model 0.30; with the pathway for the object (P + G) 0.53 in each of three seeds, but the bin is still
-  chosen from the scene; with a second pointer to where each demonstrated object was put and rule relabelling
-  (D + R) 0.63; with a stop decision that competes with the pick evidence and an appearance embedding that reads the
-  neighbouring patches (S + N) 0.78 over three seeds. What is left is the stop decision: early stops occur only when
-  one object is left to sort, and missing stops mostly where the rule leaves three objects.
-- A second sorting test split (`data/sort_test2`, seed 4), rendered after the last model was trained, keeps the
-  order of the models and the level of the last one (0.76 over three seeds; 0.46 for P + G). Episodes with held-out
-  rules are lower there (0.54 against 0.80 on the first split), mostly because held-out rules sort more types and
-  every model gets worse with the number of sorted types (0.92, 0.72 and 0.63 of the episodes with one, two and
-  three types); at an equal number of types an unseen assignment costs between 7 points and none
-  (`figs/tables.py sortheld test,test2 <runs>`).
-- Closed-loop sorting (`scripts/eval_sort.py`, 50 episodes, scripted ceiling 46): 22 completed with P + G (13 with an
-  object in the wrong bin), 29 with D + R (no wrong bin), and 35 with all six changes. Rule switch, the same scene executed under two demonstrated
-  rules: both executions right in 7, 12 and 24 of 50 pairs for the three models; the last model completes nothing
-  without a demonstration (0 of 30).
+| If you want to… | Start here |
+| --- | --- |
+| See how the arm grasps and moves objects | [Scripted controller](openarm_isaac/expert.py) and [simulated workspace](openarm_isaac/isaac_scene.py) |
+| Check what counts as success | [Placement tasks](openarm_isaac/tasks.py) and [sorting rules](openarm_isaac/sorting.py) |
+| Generate demonstration pairs or evaluate a policy in simulation | [Data generation and evaluation scripts](openarm_isaac/scripts/) |
+| Train a visual policy or inspect how it chose an object | [Models, training, and diagnostics](openarm_isaac/train/icl/) |
+| Inspect individual episodes or regenerate a result table | [Run records](openarm_isaac/runs/) and [table generation](openarm_isaac/train/figs/tables.py) |

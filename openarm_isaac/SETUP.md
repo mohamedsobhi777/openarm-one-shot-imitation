@@ -8,8 +8,7 @@ and simulation separately to avoid exhausting RAM. Install `git`, GitHub CLI (`g
 
 ## Clone and create environments
 
-The repository and release are private: the owner must add your GitHub account as
-a collaborator, and you must accept the invitation and authenticate `gh`.
+The repository and baseline release are public. The commands below use an authenticated GitHub CLI session.
 
 ```bash
 gh auth login
