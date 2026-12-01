@@ -8,6 +8,8 @@ scripted expert, demonstration/execution pair generators, frozen-encoder in-cont
 diagnostics and closed-loop evaluation in the simulator. The report is written on Overleaf; its LaTeX source is
 mirrored in `ISDN5240_Final_Report/`.
 
+[Watch the OpenArm demos](https://mohamedsobhi777.github.io/openarm-one-shot-imitation/) for a side-by-side comparison and individual placement runs.
+
 Start with [the fresh-clone setup and release download guide](openarm_isaac/SETUP.md).
 Trained checkpoints, datasets and optional feature caches are distributed through the private
 [`baseline-v1` release](https://github.com/mohamedsobhi777/openarm-one-shot-imitation/releases/tag/baseline-v1).
