@@ -1,0 +1,140 @@
+445 episodes; categories: {'next_to': 31, 'other': 205, 'left_of': 24, 'to_block': 101, 'right_of': 33, 'below_of': 28, 'above_of': 23}
+next_to | 0 | 27 | push the blue triangle closer to yellow heart
+left_of | 4 | 7 | adjust the heart to the diagonal left of the green circle
+right_of | 12 | 27 | move the yellow heart to the right side of the yellow hexagon
+below_of | 14 | 37 | move the green circle below the blue triangle
+above_of | 17 | 17 | slide the red star above the yellow heart
+right_of | 20 | 12 | touch the right side of the red star
+above_of | 24 | 42 | move yellow heart above green star
+right_of | 25 | 12 | move the blue cube diagonally to the top right of the yellow hexagon
+next_to | 29 | 7 | push the yellow hexagon close to red star
+right_of | 36 | 17 | push blue triangle to the right side of the green circle
+below_of | 41 | 12 | place the green star at the bottom side of the blue cube
+next_to | 47 | 16 | move your arm closer to the blue cube
+above_of | 48 | 22 | adjust the blue cube red star vertically above the blue triangle
+below_of | 52 | 12 | place the green circle below the red star
+above_of | 56 | 7 | move red circle above red star
+below_of | 68 | 22 | move green star to the bottom of the yellow hexagon
+next_to | 73 | 17 | slide the red circle closer to the yellow heart
+left_of | 76 | 12 | move the red circle diagonally to the top left of the green circle
+next_to | 79 | 14 | move your arm closer to the blue triangle
+below_of | 84 | 7 | move red star to the bottom side of the blue cube
+left_of | 86 | 12 | move the red star towards the left side of the blue triangle
+above_of | 90 | 24 | push the blue cube to the top of the blue triangle
+above_of | 91 | 7 | place the heart above the green star
+next_to | 95 | 12 | move your arm closer to the green star
+above_of | 98 | 17 | push the blue cube parallel to the top of the yellow heart
+above_of | 101 | 7 | place your arm above the blue cube
+above_of | 103 | 27 | slide the green circle above the green star
+right_of | 104 | 10 | put the yellow heart at the right side of the yellow hexagon
+next_to | 110 | 27 | move the blue triangle closer to the red star and yellow hexagon
+left_of | 111 | 7 | slide the yellow hexagon to the top left of the blue triangle
+next_to | 115 | 12 | push the red star closer to the green circle
+below_of | 116 | 7 | push yellow hexagon diagonally below red star
+next_to | 119 | 17 | move the green star and red circle close to the red star
+next_to | 120 | 12 | push the green star closer to the red star
+right_of | 125 | 7 | move your arm to the right of the blue cube
+next_to | 129 | 7 | move the green star slightly near the green circle
+above_of | 133 | 12 | move the blue triangle above the blue cube
+below_of | 134 | 7 | slide the blue triangle below the yellow hexagon
+right_of | 135 | 17 | move blue triangle to the right of the red star
+right_of | 141 | 7 | move the arm to the bottom right of the green circle
+above_of | 142 | 12 | slide the red circle to the top of the yellow heart
+next_to | 149 | 12 | push yellow hexagon closer to blue cube
+next_to | 150 | 37 | move the green star closer to the red star
+right_of | 151 | 12 | move the blue cube parallel to the right of the yellow hexagon
+right_of | 154 | 7 | slightly push the blue cube to the right of the blue triangle
+below_of | 156 | 39 | slide the blue cube beneath the red circle
+left_of | 157 | 32 | place the blue triangle to the left of the red star
+below_of | 158 | 30 | push the green star along with blue triangle below the red circle
+left_of | 160 | 22 | move the yellow heart diagonally to the bottom left of the yellow hexagon
+next_to | 161 | 27 | move the green circle closer to the red circle
+right_of | 169 | 7 | slide the blue triangle to the bottom right side of the blue cube
+right_of | 173 | 27 | push the blue cube to the bottom right side of the red circle
+left_of | 174 | 7 | move the yellow hexagon to the left side of the blue cube
+below_of | 178 | 22 | push the green circle vertically below the red circle
+below_of | 179 | 37 | place the green star vertically below the green circle
+above_of | 181 | 17 | place the yellow hexagon above the yellow heart
+right_of | 185 | 12 | place the green circle diagonally to the top right of the blue triangle
+next_to | 189 | 7 | push the yellow heart closer to the green star and yellow hexagon
+right_of | 191 | 12 | move red circle to the right of red star
+below_of | 193 | 12 | push the yellow heart vertically below the red star
+below_of | 197 | 47 | push the blue cube diagonally right below the yellow hexagon
+next_to | 198 | 14 | move the blue triangle closer to the green circle
+next_to | 200 | 42 | move green circle closer to green star
+next_to | 201 | 12 | move the red star and green circle near the blue triangle
+right_of | 208 | 7 | touch the top right side of the yellow heart
+right_of | 213 | 12 | place the red star to the right of the red circle
+next_to | 217 | 22 | place the red star close to the blue triangle
+left_of | 218 | 40 | move the blue cube to the left side of the blue triangle
+next_to | 220 | 12 | push the yellow heart close to the blue cube
+left_of | 222 | 12 | push the green star towards left side of blue triangle
+above_of | 224 | 12 | move the green star towards the top of the green circle
+left_of | 226 | 12 | slide the green circle towards the top left of the blue blocks
+right_of | 229 | 12 | move the yellow heart towards the right of red circle
+below_of | 230 | 7 | place the blue cube below the yellow heart
+left_of | 233 | 12 | move your arm to the bottom left of the red star
+below_of | 235 | 12 | move the green star to the bottom of the green circle
+next_to | 240 | 12 | move the yellow hexagon close to the red circle
+below_of | 241 | 27 | place the hexagon and triangle below the red circle
+right_of | 251 | 8 | put your hand to the right of the green circle
+below_of | 252 | 7 | move the green star below the red star
+above_of | 257 | 32 | place the red circle above the blue triangle
+next_to | 260 | 22 | slide the blue cube closer to red star
+left_of | 263 | 22 | move the blue cube towards the bottom left of the blue triangle
+left_of | 264 | 7 | move your arm to the top left of the green star
+above_of | 266 | 22 | push the red circle right above the red star
+right_of | 273 | 12 | push the red star to the bottom right of the yellow heart
+right_of | 280 | 22 | slide the red circle to the right of the yellow heart
+below_of | 281 | 12 | touch the bottom of the green star
+right_of | 282 | 12 | place red circle right of green star
+right_of | 284 | 13 | move the red star diagonally to the top right of the red circle
+next_to | 285 | 17 | move the blue cube closer to the red star
+above_of | 288 | 18 | slide the red star above the yellow hexagon
+left_of | 293 | 13 | place the red circle to the left of the red star
+right_of | 294 | 7 | move the triangle near to the right side of the blue cube
+left_of | 296 | 12 | move the yellow hexagon diagonally to the top left of the yellow heart
+below_of | 299 | 12 | place your arm below the yellow blocks
+above_of | 301 | 37 | push the red star at the top of the yellow hexagon
+right_of | 314 | 17 | push the yellow heart to the bottom right of the blue cube
+below_of | 316 | 12 | move the blue triangle below the red star
+below_of | 317 | 12 | put the green star vertically below the red circle
+below_of | 320 | 12 | adjust the green star below the green circle
+right_of | 322 | 22 | locate the yellow heart horizontally at the right side of the green circle
+right_of | 324 | 12 | touch the bottom right side of the yellow hexagon
+below_of | 330 | 36 | place the yellow heart below the red circle
+right_of | 335 | 7 | bring the hexagon at the top right side of the red circle
+left_of | 342 | 12 | place the green circle to the left of green star
+left_of | 345 | 12 | place the red star diagonal to the top left of the green circle
+next_to | 349 | 32 | slightly move the blue cube close to the red circle
+right_of | 361 | 12 | move the green circle to the right of the green star
+left_of | 363 | 17 | move the red circle to the top left of the red star
+above_of | 365 | 32 | move the triangle vertically to the top of the green star
+right_of | 370 | 7 | move the green circle to the top right of the blue triangle
+right_of | 371 | 12 | drag the arm to the top right of the blue cube
+right_of | 376 | 12 | move the red star to the top right of the red circle
+above_of | 377 | 7 | slightly touch on the top of the red star
+above_of | 378 | 7 | place the heart top of the green circle
+next_to | 379 | 27 | move the green circle closer to the green star
+below_of | 387 | 28 | place the yellow heart below the blue cube
+right_of | 394 | 12 | push the yellow heart to right of yellow hexagon
+next_to | 395 | 12 | move the red circle closer to the green circle
+left_of | 396 | 17 | place the red star to the left of the red circle
+above_of | 398 | 7 | place the red circle above the green circle vertically
+below_of | 403 | 12 | move the green star below the green circle
+below_of | 405 | 6 | move the red circle to the bottom of the yellow hexagon
+below_of | 407 | 22 | push the red circle below the red star
+below_of | 408 | 12 | move the green star to the bottom of the red star
+next_to | 409 | 36 | move yellow hexagon closer to yellow heart
+next_to | 410 | 17 | move the blue triangle closer to the yellow heart
+above_of | 411 | 17 | place the red circle above the red star
+left_of | 418 | 12 | keep the yellow hexagon at the bottom left of the blue cube
+left_of | 422 | 32 | move the yellow heart to the left side of the yellow hexagon
+left_of | 425 | 17 | move the blue cube to the left side of the green circle
+next_to | 428 | 32 | slide blue cube closer to blue triangle
+above_of | 429 | 12 | touch the top of the yellow heart
+next_to | 430 | 12 | push the red star beside the yellow heart
+left_of | 437 | 12 | put the green star left of the blue triangle
+right_of | 440 | 32 | push the red star to the top right of the blue triangle
+left_of | 441 | 12 | push the cube to the top left of the green circle
+next_to | 442 | 12 | push the yellow hexagon closer to the blue triangle

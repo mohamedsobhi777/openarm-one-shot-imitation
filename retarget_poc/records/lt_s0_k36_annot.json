@@ -1,0 +1,5 @@
+{"source": "lt010_00000 k36", "start_frame": 0, "end_frame": 16,
+ "target": "blue triangle", "ref": "green circle",
+ "objects": {"blue triangle": {"start": 6, "end": 6}, "green circle": {"start": 5},
+             "red star": {"start": 0}, "red circle": {"start": 1}, "yellow hexagon": {"start": 2},
+             "yellow heart": {"start": 3}, "green star": {"start": 4}, "blue cube": {"start": 7}}}

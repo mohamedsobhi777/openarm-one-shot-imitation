@@ -1,0 +1,6 @@
+{"source": "lt010_00000 k103", "start_frame": 0, "end_frame": 26,
+ "target": "green circle", "ref": "green star",
+ "objects": {"green circle": {"start": 4, "end": [273, 215]}, "green star": {"start": 3},
+             "red star": {"start": 1}, "red circle": {"start": 0}, "blue cube": {"start": 6},
+             "yellow heart": {"start": 2}},
+ "note": "end: circle and star merge into one blob, circle centre read by hand (grid_f026_crop.jpg); blue blobs 7/8 are reflections on the gripper; blocks behind the arm are partly hidden"}

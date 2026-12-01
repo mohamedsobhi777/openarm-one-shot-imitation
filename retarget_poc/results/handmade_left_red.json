@@ -1,0 +1,223 @@
+{
+ "record": {
+  "name": "handmade_left_red",
+  "source": {
+   "dataset": "hand-written test record (no external clip yet)",
+   "how": "explicit demo and execution layouts; execution goal inside the right arm's box"
+  },
+  "demo": {
+   "relation": "left",
+   "target": "cyl0",
+   "ref": "cup",
+   "goal_xy": [
+    0.3,
+    0.3
+   ],
+   "objects": {
+    "cup": {
+     "kind": "cup",
+     "colour": "white",
+     "xy": [
+      0.3,
+      0.17
+     ]
+    },
+    "cyl0": {
+     "kind": "cylinder",
+     "colour": "red",
+     "xy": [
+      0.18,
+      0.12
+     ]
+    },
+    "cyl1": {
+     "kind": "cylinder",
+     "colour": "blue",
+     "xy": [
+      0.18,
+      0.36
+     ]
+    },
+    "cyl2": {
+     "kind": "cylinder",
+     "colour": "green",
+     "xy": [
+      0.25,
+      -0.25
+     ]
+    }
+   }
+  },
+  "execution": {
+   "relation": "left",
+   "target": "cyl0",
+   "ref": "cup",
+   "goal_xy": [
+    0.25,
+    -0.17
+   ],
+   "objects": {
+    "cup": {
+     "kind": "cup",
+     "colour": "white",
+     "xy": [
+      0.25,
+      -0.3
+     ]
+    },
+    "cyl0": {
+     "kind": "cylinder",
+     "colour": "red",
+     "xy": [
+      0.18,
+      -0.06
+     ]
+    },
+    "cyl1": {
+     "kind": "cylinder",
+     "colour": "blue",
+     "xy": [
+      0.34,
+      -0.08
+     ]
+    },
+    "cyl2": {
+     "kind": "cylinder",
+     "colour": "green",
+     "xy": [
+      0.25,
+      0.25
+     ]
+    }
+   }
+  }
+ },
+ "execution_used": {
+  "relation": "left",
+  "target": "cyl0",
+  "goal_xy": [
+   0.25,
+   -0.17
+  ],
+  "objects": {
+   "cup": {
+    "kind": "cup",
+    "colour": "white",
+    "xy": [
+     0.25,
+     -0.3
+    ]
+   },
+   "cyl0": {
+    "kind": "cylinder",
+    "colour": "red",
+    "xy": [
+     0.18,
+     -0.06
+    ]
+   },
+   "cyl1": {
+    "kind": "cylinder",
+    "colour": "blue",
+    "xy": [
+     0.34,
+     -0.08
+    ]
+   },
+   "cyl2": {
+    "kind": "cylinder",
+    "colour": "green",
+    "xy": [
+     0.25,
+     0.25
+    ]
+   }
+  }
+ },
+ "layout_checks": {
+  "demo": [],
+  "execution": []
+ },
+ "checkpoint": "openarm_isaac/runs/gate_m1_ptr_s0/best.pt",
+ "results": {
+  "informative": {
+   "picked": "cyl0",
+   "pick_correct": true,
+   "pred_pick": [
+    0.17908010270041586,
+    -0.06433933285128841
+   ],
+   "pred_goal": [
+    0.25593430785030324,
+    -0.16843257998884398
+   ],
+   "goal_err_cm": 0.6137818436019682,
+   "verdict": {
+    "success": true,
+    "reason": "success",
+    "pos_err": 0.006048583166829965,
+    "upright": 1.0,
+    "disturbed": 2.2494436792902498e-07
+   },
+   "expert": {
+    "place_mode": "upright",
+    "ik_ok": true
+   }
+  },
+  "no_demo": {
+   "picked": "cyl1",
+   "pick_correct": false,
+   "pred_pick": [
+    0.336999230735556,
+    -0.08230156125865273
+   ],
+   "pred_goal": [
+    0.2485839262742105,
+    -0.16908345332024513
+   ],
+   "goal_err_cm": 0.16868084102947373,
+   "verdict": {
+    "success": false,
+    "reason": "placement_error",
+    "pos_err": 0.13038390853716308,
+    "upright": 1.0,
+    "disturbed": 0.1275817494849258
+   },
+   "expert": {
+    "place_mode": "upright",
+    "ik_ok": true
+   }
+  },
+  "physics_demo": {
+   "picked": "cyl0",
+   "pick_correct": true,
+   "pred_pick": [
+    0.17789579063370398,
+    -0.06549282662285212
+   ],
+   "pred_goal": [
+    0.2545234300083338,
+    -0.16773499083919563
+   ],
+   "goal_err_cm": 0.505882254470566,
+   "verdict": {
+    "success": true,
+    "reason": "success",
+    "pos_err": 0.0049775048622137125,
+    "upright": 1.0,
+    "disturbed": 2.2494436792902498e-07
+   },
+   "expert": {
+    "place_mode": "upright",
+    "ik_ok": true
+   },
+   "demo_verdict": {
+    "success": true,
+    "reason": "success",
+    "pos_err": 0.00030171088013437045,
+    "upright": 1.0,
+    "disturbed": 0.002418517264005911
+   }
+  }
+ }
+}

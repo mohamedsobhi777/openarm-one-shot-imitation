@@ -1,0 +1,285 @@
+{
+ "record": {
+  "name": "lt_s0_k36",
+  "source": {
+   "dataset": "Language-Table (real, google-research/language-table 0.1.0)",
+   "episode": 36,
+   "instruction": "push blue triangle to the right side of the green circle",
+   "how": "board homography (lt_calib.py) + blob centroids; ref->cup; goal offset set to 13 cm; start layout scaled about the ref (layout_scale); snapped to the relation axis; translated into one arm's box",
+   "lt_positions_m": {
+    "blue triangle": {
+     "start": [
+      0.3283,
+      0.1209
+     ],
+     "end": [
+      0.3546,
+      0.0673
+     ]
+    },
+    "green circle": {
+     "start": [
+      0.352,
+      0.0299
+     ]
+    },
+    "red star": {
+     "start": [
+      0.2617,
+      0.0314
+     ]
+    },
+    "red circle": {
+     "start": [
+      0.2656,
+      0.0978
+     ]
+    },
+    "yellow hexagon": {
+     "start": [
+      0.4045,
+      0.2145
+     ]
+    },
+    "yellow heart": {
+     "start": [
+      0.4247,
+      0.1337
+     ]
+    },
+    "green star": {
+     "start": [
+      0.3536,
+      -0.05
+     ]
+    },
+    "blue cube": {
+     "start": [
+      0.354,
+      -0.011
+     ]
+    }
+   },
+   "measured_offset_m": [
+    0.0026,
+    0.0374
+   ],
+   "offset_angle_deg": 4.0,
+   "goal_offset_scale": 3.468,
+   "layout_scale": 2.453,
+   "names": {
+    "green circle": "cup",
+    "blue triangle": "cyl0",
+    "blue cube": "cyl1",
+    "red circle": "cyl2",
+    "green star": "cyl3"
+   },
+   "recoloured": {
+    "blue cube": "red",
+    "red circle": "green",
+    "green star": "yellow"
+   },
+   "dropped_distractors": [
+    "red star",
+    "yellow heart",
+    "yellow hexagon"
+   ],
+   "relocated_distractors_m": {
+    "blue cube": 0.011,
+    "red circle": 0.09,
+    "green star": 0.024
+   },
+   "side": "left"
+  },
+  "demo": {
+   "relation": "left",
+   "target": "cyl0",
+   "ref": "cup",
+   "goal_xy": [
+    0.29,
+    0.11
+   ],
+   "objects": {
+    "cup": {
+     "kind": "cup",
+     "colour": "white",
+     "xy": [
+      0.29,
+      -0.02
+     ]
+    },
+    "cyl0": {
+     "kind": "cylinder",
+     "colour": "blue",
+     "xy": [
+      0.2318,
+      0.203
+     ]
+    },
+    "cyl1": {
+     "kind": "cylinder",
+     "colour": "red",
+     "xy": [
+      0.29,
+      -0.13
+     ]
+    },
+    "cyl2": {
+     "kind": "cylinder",
+     "colour": "green",
+     "xy": [
+      0.16,
+      0.11
+     ]
+    },
+    "cyl3": {
+     "kind": "cylinder",
+     "colour": "yellow",
+     "xy": [
+      0.29,
+      -0.24
+     ]
+    }
+   }
+  },
+  "execution_seed": 0
+ },
+ "execution_used": {
+  "relation": "left",
+  "target": "cyl0",
+  "goal_xy": [
+   0.16661105421141165,
+   0.38887130290577243
+  ],
+  "objects": {
+   "cup": {
+    "kind": "cup",
+    "colour": "white",
+    "xy": [
+     0.16661105421141165,
+     0.25061619136021795
+    ]
+   },
+   "cyl0": {
+    "kind": "cylinder",
+    "colour": "blue",
+    "xy": [
+     0.281327155153436,
+     0.3026187619542394
+    ]
+   },
+   "cyl1": {
+    "kind": "cylinder",
+    "colour": "red",
+    "xy": [
+     0.33148085531751387,
+     -0.38790919289003284
+    ]
+   },
+   "cyl2": {
+    "kind": "cylinder",
+    "colour": "green",
+    "xy": [
+     0.1848566552999128,
+     -0.15857521071029307
+    ]
+   },
+   "cyl3": {
+    "kind": "cylinder",
+    "colour": "yellow",
+    "xy": [
+     0.28307702229625076,
+     0.17812391953427806
+    ]
+   }
+  }
+ },
+ "layout_checks": {
+  "demo": [
+   "cyl1-cyl3 only 11.0 cm apart (< 11)"
+  ],
+  "execution": []
+ },
+ "checkpoint": "openarm_isaac/runs/gate_m1_ptr_s0/best.pt",
+ "results": {
+  "informative": {
+   "picked": "cyl0",
+   "pick_correct": true,
+   "pred_pick": [
+    0.28162764451160016,
+    0.29631399320749463
+   ],
+   "pred_goal": [
+    0.17611769286070433,
+    0.37734597717565616
+   ],
+   "goal_err_cm": 1.4940191149831576,
+   "verdict": {
+    "success": false,
+    "reason": "placement_error",
+    "pos_err": 0.11293410453653882,
+    "upright": 1.0,
+    "disturbed": 0.06207385983328829
+   },
+   "expert": {
+    "place_mode": "upright",
+    "ik_ok": false
+   }
+  },
+  "physics_demo": {
+   "picked": "cyl0",
+   "pick_correct": true,
+   "pred_pick": [
+    0.28166232793155715,
+    0.2957998257749924
+   ],
+   "pred_goal": [
+    0.17552455854509907,
+    0.3747741085924495
+   ],
+   "goal_err_cm": 1.6678772347335689,
+   "verdict": {
+    "success": false,
+    "reason": "placement_error",
+    "pos_err": 0.15724718305114946,
+    "upright": 1.0,
+    "disturbed": 0.2510628985695733
+   },
+   "expert": {
+    "place_mode": "upright",
+    "ik_ok": false
+   },
+   "demo_verdict": {
+    "success": true,
+    "reason": "success",
+    "pos_err": 0.00035821670501178784,
+    "upright": 1.0,
+    "disturbed": 2.9674494309911813e-07
+   }
+  },
+  "no_demo": {
+   "picked": "cyl0",
+   "pick_correct": true,
+   "pred_pick": [
+    0.28126342213989375,
+    0.296093037253246
+   ],
+   "pred_goal": [
+    0.3061716779485303,
+    0.22986819235438233
+   ],
+   "goal_err_cm": 21.1563600042425,
+   "verdict": {
+    "success": false,
+    "reason": "placement_error",
+    "pos_err": 0.15477720536231315,
+    "upright": 1.0,
+    "disturbed": 0.05235231260457245
+   },
+   "expert": {
+    "place_mode": "upright",
+    "ik_ok": true
+   }
+  }
+ }
+}
