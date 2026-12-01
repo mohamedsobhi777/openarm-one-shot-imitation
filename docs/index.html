@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Watch a simulated OpenArm choose a cylinder and its destination after seeing one example placement.">
+  <title>OpenArm · One-shot imitation demos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="wordmark">OpenArm <span>/</span> HKUST RoboFab</span>
+    <nav aria-label="Project"><a href="#runs">Individual runs</a><a href="https://github.com/mohamedsobhi777/openarm-one-shot-imitation">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="project-title">
+      <div>
+        <h1 id="project-title">One-shot imitation on OpenArm</h1>
+        <p>Can a robot work out which cylinder to move and where to put it after seeing one placement? We tested a bimanual OpenArm on a rearranged table in Isaac Sim.</p>
+        <p class="byline">Mohamed Sobhy Mohamed Morsi · Hongyi Chen · Qiuxiao Feng</p>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" width="1280" height="720" poster="media/paired-poster.png" src="media/paired-demo.mp4" aria-label="Same starting scene, with and without a demonstration"></video>
+        <figcaption><strong>Same table, two picks.</strong> With an example, OpenArm places blue to the left of the cup. Without it, the arm places yellow in front.</figcaption>
+      </figure>
+    </section>
+    <section id="runs" aria-labelledby="runs-title">
+      <h2 id="runs-title">Individual runs</h2>
+      <p class="section-note">We mapped the start and end positions from real-robot videos into Isaac Sim by hand. Each placement video follows the source example, its simulated replay, and OpenArm’s attempt on the rearranged table.</p>
+      <div class="grid">
+        <figure>
+          <video controls playsinline preload="none" width="960" height="600" poster="media/blue-poster.png" src="media/blue-demo-30s.mp4" aria-label="Blue placement, 30-second edit"></video>
+          <figcaption><h3>Blue to the left of the cup</h3>30-second edit · <a href="media/blue-run.mp4">Watch the full run (40 s)</a></figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" width="960" height="600" poster="media/green-poster.png" src="media/green-run.mp4" aria-label="Green placement"></video>
+          <figcaption><h3>Green in front of the cup</h3>The demonstrated object changes to green.</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" width="960" height="600" poster="media/yellow-poster.png" src="media/yellow-run.mp4" aria-label="Yellow placement"></video>
+          <figcaption><h3>Yellow in front of the cup</h3>The destination stays the same as in the green run.</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" width="960" height="600" poster="media/control-poster.png" src="media/control-run.mp4" aria-label="Control run without an example"></video>
+          <figcaption><h3>Control run</h3>With the demonstration omitted, OpenArm picks yellow and places it in front of the cup.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer>Real-robot source footage from <a href="https://github.com/google-research/language-table">Language-Table, Google Research</a>.</footer>
+</body>
+</html>
