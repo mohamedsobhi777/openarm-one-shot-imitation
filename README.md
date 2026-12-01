@@ -132,3 +132,10 @@ Every number below is traceable to a log or metrics file in this repository; the
   object in the wrong bin), 29 with D + R (no wrong bin), and 35 with all six changes. Rule switch, the same scene executed under two demonstrated
   rules: both executions right in 7, 12 and 24 of 50 pairs for the three models; the last model completes nothing
   without a demonstration (0 of 30).
+
+## Prediction-head comparison
+
+Regression and conditional flow-matching variants, CPU checks, Slurm reproduction
+and a nine-run offline accuracy/latency study are documented in
+[HEAD_COMPARISON.md](openarm_isaac/HEAD_COMPARISON.md).
+The study includes 500 Isaac Sim executions on the same 50 relational scenes.

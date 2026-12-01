@@ -98,7 +98,7 @@ class ICLModel(nn.Module):
             parts.append(x)
         return self.drop(torch.cat(parts, dim=1))
 
-    def forward(self, tokens: dict, n_demo_frames: int = 2):
+    def encode_context(self, tokens: dict, n_demo_frames: int = 2):
         if self.diff_tokens:   # demo start, demo end, change (end - start), query
             frames = [self.embed(tokens, 0), self.embed(tokens, 1), self.embed(tokens, 1, frame_id=2, diff_from=0), self.embed(tokens, 2, frame_id=3)]
             n_demo_frames = 3
@@ -132,6 +132,10 @@ class ICLModel(nn.Module):
             match = (self.match_q(self.appearance(raw[:, 2])) * self.match_k(desc)[:, None]).sum(-1) * self.match_scale
             pick_logits = pick_logits + match
             out.update(dptr_start_logits=s_logits, dptr_end_logits=e_logits)
+        return ext, pick_logits, out
+
+    def forward(self, tokens: dict, n_demo_frames: int = 2):
+        ext, pick_logits, out = self.encode_context(tokens, n_demo_frames)
         out.update(pick_logits=pick_logits, goal_logits=self.goal_logit(ext).squeeze(-1),
                    pick_off=torch.sigmoid(self.pick_off(ext)), goal_off=torch.sigmoid(self.goal_off(ext)))
         return out
@@ -139,13 +143,24 @@ class ICLModel(nn.Module):
 
 def build_model(cfg: dict, grids: dict, in_dim: int = 384) -> ICLModel:
     """The model a training config describes (shared by training, offline tests and the simulator evaluators)."""
-    return ICLModel(in_dim=in_dim, d=cfg["d"], grids=grids, n_cross=cfg["n_cross"], n_spatial=cfg["n_spatial"],
-                    diff_tokens=cfg.get("diff_tokens", False), pick_head=cfg.get("pick_head", "linear"),
-                    rgb_dim=3 if cfg.get("rgb", False) else 0, demo_pointer=cfg.get("demo_pointer", False))
+    options = dict(in_dim=in_dim, d=cfg["d"], grids=grids, n_cross=cfg["n_cross"],
+                   n_spatial=cfg["n_spatial"], diff_tokens=cfg.get("diff_tokens", False),
+                   pick_head=cfg.get("pick_head", "linear"),
+                   rgb_dim=3 if cfg.get("rgb", False) else 0,
+                   demo_pointer=cfg.get("demo_pointer", False))
+    head = cfg.get("action_head", "pointer")
+    if head == "pointer":
+        return ICLModel(**options)
+    from .action_heads import ActionICLModel
+    return ActionICLModel(action_head=head, flow_steps=cfg.get("flow_steps", 10),
+                          flow_noise=cfg.get("flow_noise", "random"), **options)
 
 
 def decode(out, grid: int, ppx: float):
     """Argmax patch + its offset -> pixel coordinates (B, 2) for pick and goal."""
+    if "action" in out:
+        pixels = (out["action"].float() + 1) * (grid * ppx / 2)
+        return {"pick": pixels[:, :2], "goal": pixels[:, 2:]}
     res = {}
     for name in ("pick", "goal"):
         idx = out[f"{name}_logits"].argmax(-1)
@@ -157,11 +172,15 @@ def decode(out, grid: int, ppx: float):
 
 
 def loss_fn(out, batch, ptr_weight: float = 1.0):
-    b = torch.arange(batch["pick_idx"].shape[0], device=out["pick_logits"].device)
-    l_pick = F.cross_entropy(out["pick_logits"], batch["pick_idx"])
-    l_goal = F.cross_entropy(out["goal_logits"], batch["goal_idx"])
-    l_off = F.l1_loss(out["pick_off"][b, batch["pick_idx"]], batch["pick_off"]) + F.l1_loss(out["goal_off"][b, batch["goal_idx"]], batch["goal_off"])
-    loss, parts = l_pick + l_goal + l_off, {"pick": l_pick.item(), "goal": l_goal.item(), "off": l_off.item()}
+    if "action_loss" in out:
+        loss = out["action_loss"]
+        parts = {"action": loss.item()}
+    else:
+        b = torch.arange(batch["pick_idx"].shape[0], device=out["pick_logits"].device)
+        l_pick = F.cross_entropy(out["pick_logits"], batch["pick_idx"])
+        l_goal = F.cross_entropy(out["goal_logits"], batch["goal_idx"])
+        l_off = F.l1_loss(out["pick_off"][b, batch["pick_idx"]], batch["pick_off"]) + F.l1_loss(out["goal_off"][b, batch["goal_idx"]], batch["goal_off"])
+        loss, parts = l_pick + l_goal + l_off, {"pick": l_pick.item(), "goal": l_goal.item(), "off": l_off.item()}
     if "dptr_start_logits" in out and "demo_start_idx" in batch:   # auxiliary: where is the demonstrated object
         l_ptr = 0.5 * (F.cross_entropy(out["dptr_start_logits"], batch["demo_start_idx"]) + F.cross_entropy(out["dptr_end_logits"], batch["demo_end_idx"]))
         loss = loss + ptr_weight * l_ptr; parts["demo_ptr"] = l_ptr.item()

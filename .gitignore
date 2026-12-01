@@ -42,3 +42,9 @@ __pycache__/
 # state files of running queues and evaluations
 /openarm_isaac/runs/.queue_done_*
 *.partial.json
+
+# Portable head-comparison scripts and small result artifacts
+!/slurm/
+/slurm/*.tar.gz
+__pycache__/
+*.pyc

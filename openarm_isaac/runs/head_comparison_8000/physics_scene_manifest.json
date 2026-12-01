@@ -1,0 +1,5474 @@
+{
+ "scene_seed": 100,
+ "n": 50,
+ "scenes": [
+  {
+   "episode": 0,
+   "scene_sha256": "4ad71ff939e5201e450be486e1912adb954b6f5c46be3c37a2d31a0faf4f2c18",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.33277366811688575,
+      0.19842295498076423
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.20274218796962412,
+        0.19842295498076423
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.25326162072514785,
+        0.06652961402409535
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.20470221546550488,
+        -0.2909287384198861
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.3013261297488873,
+        -0.11690927000577056
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.22606641427115304,
+        0.36343104193977327
+       ]
+      },
+      "cyl4": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.34300289164012987,
+        0.39800157939747366
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.2855963964126243,
+      -0.12675265434315064
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.16018250975721218,
+        -0.12675265434315064
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.3053067877108117,
+        -0.3947261124307545
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.32330358198384335,
+        0.3674736767637507
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.33076689937927733,
+        0.13737279049909137
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.22186245467302743,
+        0.18422918208242503
+       ]
+      },
+      "cyl4": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.24090788339713823,
+        -0.25836675847705215
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 1,
+   "scene_sha256": "f9170cc5f12bf8f9c0ae2a0d6e576e23f0cf399d9a2d3fccc622123a3a57075f",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.21186113877736415,
+      -0.3631606974586604
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.34721648791539217,
+        -0.3631606974586604
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.33219630238652964,
+        -0.08197541769101657
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.2190624205369851,
+        -0.05007244093601532
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.33828308214231345,
+        0.3710855654623771
+       ]
+      },
+      "cyl3": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.22536552827265754,
+        0.10790867739982951
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.35831807902270624,
+      0.23970683599963416
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.4978976163066521,
+        0.23970683599963416
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.21517058199023933,
+        0.04950436808242961
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.3466750920478905,
+        0.38083913654424817
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.18763389928490046,
+        0.22824323216471176
+       ]
+      },
+      "cyl3": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.31665846940617104,
+        -0.1449057949294303
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 2,
+   "scene_sha256": "d6925dcfc9cc4dbeaf7a5bde9c247c819a9fe55823189425c1077709913271cf",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.26953285030722085,
+      -0.2257618803153025
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.40425435951780325,
+        -0.2257618803153025
+       ]
+      },
+      "cyl0": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.1966877531183785,
+        -0.11359690390932536
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.25796479942827194,
+        -0.3685311783241416
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.3010817249367065,
+      -0.3509434576678162
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.42465446070369606,
+        -0.3509434576678162
+       ]
+      },
+      "cyl0": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.2975148342481488,
+        -0.1476819216865335
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.204981032278069,
+        0.38677450849033673
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 3,
+   "scene_sha256": "4a8a7ec0b69f7ba8c15b28ba8ae61a9f91f537204015ea0d3695d5bea60e6192",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.17822881445793817,
+      -0.15817266816938386
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.17822881445793817,
+        -0.28715897300277354
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.276915385908685,
+        -0.17941934152648858
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.28341655078352573,
+        0.169129401656842
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.3017246476775055,
+        -0.30256291494501353
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.3380675268595835,
+      0.3297706612601641
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.3380675268595835,
+        0.20477778725154672
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2672459769001329,
+        0.043505391683553454
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.19428879681881536,
+        -0.31873527781565225
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.33711482410401905,
+        -0.1621124532614879
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 4,
+   "scene_sha256": "377c46a9f4cb5f5872ab626640f530f93d8e13a054cc3e4eac332c3f5dd1485f",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.21369163988904308,
+      -0.21661361278699887
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.21369163988904308,
+        -0.08279486264509134
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.3108141272094088,
+        -0.14810331674717964
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.33340515113418945,
+        0.3079097723439846
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.3490547776857372,
+      -0.2702877439760422
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.3490547776857372,
+        -0.14938388304450606
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2771962589662225,
+        -0.04459017291064066
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.32580875002028875,
+        0.235057719639364
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 5,
+   "scene_sha256": "6255a424ea21ff2a9f32a20676c558f90ccd4e57d406e24d4935f01a170bb04c",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.2512559193400905,
+      0.120054517014771
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2512559193400905,
+        -0.001081854586878983
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.17559644493426446,
+        0.21154283263913545
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.3556950928094167,
+        0.04777847647259238
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2068445149477538,
+        -0.2671537185082807
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.2228312243421412,
+      0.21190761493256918
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2228312243421412,
+        0.08290493711759633
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.34323036855807365,
+        0.357997907614933
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.27979063435943535,
+        -0.05497562527577282
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2616312288781035,
+        -0.3579398683651599
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 6,
+   "scene_sha256": "956d6cd352fedddd5597de86c38d4fd3b5d9471bdf433bf9077f4fc68d0053e6",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.289329843345524,
+      -0.040629264813133836
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.16792667713953574,
+        -0.040629264813133836
+       ]
+      },
+      "cyl0": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.29070600224760434,
+        -0.3419955961196506
+       ]
+      },
+      "cyl1": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.34328060041940023,
+        0.3852974817976609
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.3384163638421241,
+      0.220462918869465
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.21445062397901574,
+        0.220462918869465
+       ]
+      },
+      "cyl0": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.30392353238908715,
+        0.05879556627192087
+       ]
+      },
+      "cyl1": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.21489264021766638,
+        -0.1907853858094779
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 7,
+   "scene_sha256": "2c2c6e2a49a7d594404f2386e64529c708e3792ac2d1ef45f8e324e64f1a2066",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.33902023551009214,
+      0.17578925677850676
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.21807476603180492,
+        0.17578925677850676
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.2801999495061343,
+        0.3659135959436857
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.2910003627347859,
+        -0.0764857533205881
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2274375086002424,
+        -0.2094492866644848
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.20819470735080936,
+        -0.345146932124373
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.32258466240368755,
+      0.28566170924386547
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.1841391265377566,
+        0.28566170924386547
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.1911362407708017,
+        0.08245578106642022
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.2835773985364295,
+        -0.10179282506418896
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2509622674843789,
+        -0.3711979977127345
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.1837779190182246,
+        -0.17876055793583862
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 8,
+   "scene_sha256": "8148f4987454d13debbf97d11d515831eff46b6cdeebaff618799d1088660ec2",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.17562695924217495,
+      -0.13411860973084555
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.17562695924217495,
+        -0.2551245122279433
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.3247047462188899,
+        -0.3180026363852413
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.2647741667865342,
+        0.33343943109320134
+       ]
+      },
+      "cyl2": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.25290907588510697,
+        0.13184170027056658
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.27761168246137663,
+        -0.07129821687761884
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.2524018401900504,
+      0.13397395312617855
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2524018401900504,
+        0.01085109040456117
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.27998564686283905,
+        0.26557033544711517
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.19986189529111487,
+        -0.13596463880187315
+       ]
+      },
+      "cyl2": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.32918739808594133,
+        -0.3222269829360066
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.2963849067611505,
+        -0.19250463577487092
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 9,
+   "scene_sha256": "f912b5411b68f41149b5171e05dc049c035c85de5a318d968f530874277a5aee",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.2970582991614731,
+      0.14601620948010494
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2970582991614731,
+        0.019577603308071012
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.1701931697565903,
+        0.08390282633396502
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.23964866139662866,
+        0.2733879716054659
+       ]
+      },
+      "cyl2": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.3560466502708324,
+        -0.11844619132396378
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2709761689105873,
+        -0.29721362991918526
+       ]
+      },
+      "cyl4": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.2150228428907367,
+        -0.06286048399307359
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.3172264885457363,
+      0.3939650359050846
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.3172264885457363,
+        0.26360469118551844
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.25754045950283233,
+        0.1360091216839587
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.35108726151966596,
+        -0.13230704938356197
+       ]
+      },
+      "cyl2": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.22169988856763956,
+        -0.12384669605275606
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.19874631710486013,
+        -0.343845068615046
+       ]
+      },
+      "cyl4": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.1624396795362246,
+        0.04248227552400576
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 10,
+   "scene_sha256": "3e7125b3dd7158948d37766378f4ebb78011fc549c485e213e8fe2f5ed7379fd",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.2914039785684519,
+      0.06868712634681051
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2914039785684519,
+        -0.05976419004408379
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.3012163996985774,
+        0.39598757214098657
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.3232223469208083,
+        -0.2681930851067529
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.16840047699592545,
+        -0.2795423941451777
+       ]
+      },
+      "cyl3": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.3494920725742781,
+        0.18297477402205622
+       ]
+      },
+      "cyl4": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.26734158540322334,
+        0.2735057683415193
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.2711300580916772,
+      0.18957336627647042
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2711300580916772,
+        0.0532014472747111
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.2721781677878428,
+        0.34320828200046305
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.2579470540681119,
+        -0.18529391711686083
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.24263838400971824,
+        -0.378033773096718
+       ]
+      },
+      "cyl3": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.3409752292893117,
+        -0.29581020556864057
+       ]
+      },
+      "cyl4": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.33966771566134113,
+        -0.05312774129390457
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 11,
+   "scene_sha256": "2d617ec54a66d64837df1a8ad6f4d4091f3171ccb2d468a7b98f97aacef1045a",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.2282735603972989,
+      -0.1166723514440983
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2282735603972989,
+        -0.25323514083362864
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.298355202113619,
+        -0.36137729231995874
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.18894497335127894,
+        0.3702648785999133
+       ]
+      },
+      "cyl2": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.28045783419576426,
+        0.25705590120243393
+       ]
+      },
+      "cyl3": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.19008824833675525,
+        -0.3855132878277354
+       ]
+      },
+      "cyl4": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.29901101444453315,
+        0.3905160214327276
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.26944951160764286,
+      0.11214056106489612
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.26944951160764286,
+        -0.009357598306056425
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.35868839529295277,
+        0.29142889027160235
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.22418678524475624,
+        0.36331370722431183
+       ]
+      },
+      "cyl2": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.3391906609214632,
+        -0.3491858863166279
+       ]
+      },
+      "cyl3": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.34231771158967894,
+        -0.11711264701121843
+       ]
+      },
+      "cyl4": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.23005909602443436,
+        -0.16524473261828745
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 12,
+   "scene_sha256": "95a36645ef9998c3bf4e7c16ef6c8217759bbd4708a83f1192f7a86fca59f382",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.29364828300213797,
+      -0.07443798890422845
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.29364828300213797,
+        0.05418090505440187
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.21565098529214544,
+        -0.2812469140944965
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.3223790127989241,
+        0.3364875949448099
+       ]
+      },
+      "cyl2": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.17095533627531787,
+        0.30703301272256883
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.29580590939405205,
+        0.18590365012927784
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.35667214091208815,
+      -0.21427348378835387
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.35667214091208815,
+        -0.09395796180041299
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.19067188717486533,
+        -0.27292155942519825
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.16111064548346113,
+        -0.04534404287210203
+       ]
+      },
+      "cyl2": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.30500507618852923,
+        -0.3623224950914316
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.16969179242384325,
+        -0.3957811900339457
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 13,
+   "scene_sha256": "b0a261f6c6eed092d3e8a3e786a79d96be179956466cb0d3922eceee9a1b3f40",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.2923292428431351,
+      0.08536401900526347
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2923292428431351,
+        0.2231852206943422
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.21733592422657982,
+        0.3120413783046178
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.2612320314588157,
+        -0.3356294962013062
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.2994419757705937,
+        -0.07236948223085721
+       ]
+      },
+      "cyl3": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.35735716492400704,
+        -0.28080728002213895
+       ]
+      },
+      "cyl4": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.17499305416798344,
+        0.11993899048007911
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.32708898252631313,
+      -0.3536587013493703
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.32708898252631313,
+        -0.2299817053005757
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.16072585713135648,
+        -0.36447248089704554
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.18384522156879168,
+        -0.25278553056453906
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.351835896826621,
+        0.20864932054097912
+       ]
+      },
+      "cyl3": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.16724010141586088,
+        -0.09512449987158861
+       ]
+      },
+      "cyl4": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.20496015213690194,
+        0.09878055921056234
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 14,
+   "scene_sha256": "1e645b46866b32ce29b952db7c0cb7a91af9d04b8e763f4ef76b975014a090b2",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.30657608480066634,
+      -0.21700829979873212
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.30657608480066634,
+        -0.34725258416670535
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.20178394903009705,
+        -0.2572367345127114
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.32584445939155904,
+        0.12188435426234259
+       ]
+      },
+      "cyl2": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.17805488391237603,
+        0.3046704719063451
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2635884963281807,
+        0.2290861977996008
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.359581971100537,
+      -0.0475711469755801
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.359581971100537,
+        -0.18368489496815885
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.33626973978330205,
+        -0.2915013647139068
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.24037572890807146,
+        -0.12278006677727138
+       ]
+      },
+      "cyl2": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.3569238078144509,
+        0.2468417232944643
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.20900988890948646,
+        0.32068026763832297
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 15,
+   "scene_sha256": "10ce32f23efd6227d00992b0bbb871520edf8b0a1108a21bf500aefea8c6101f",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.2522137219177022,
+      0.16535769258329508
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2522137219177022,
+        0.03823583195892344
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.3231042315671936,
+        0.263208412922284
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.349853599604151,
+        0.11042802239561161
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2858108723762879,
+        -0.10664668442186703
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.30542168887251264,
+      -0.26223818844740787
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.30542168887251264,
+        -0.39706426232863096
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.18974830951152777,
+        -0.08317430048165214
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.24048615618823174,
+        0.34481991381575017
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.26173169387205014,
+        0.1923489039309792
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 16,
+   "scene_sha256": "e92922371607dc78852c67090aaa3ea17bf36bae1cc03160f7cbef0475bbc101",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.35708578024444637,
+      0.2951037236652885
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.23165763239008363,
+        0.2951037236652885
+       ]
+      },
+      "cyl0": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.20411603144407975,
+        0.1132687374000319
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.297067979648159,
+        -0.39694231289128423
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.21185695581146852,
+        -0.22862229250163793
+       ]
+      },
+      "cyl3": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.26832276985736253,
+        -0.1333973334915427
+       ]
+      },
+      "cyl4": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.17900360127104972,
+        -0.373889084602976
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.29877292962627355,
+      -0.09846875934912214
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.17014235036730904,
+        -0.09846875934912214
+       ]
+      },
+      "cyl0": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.3444607769513163,
+        -0.33206589984021606
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.3238564534375892,
+        0.042088072669937956
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.3118219461629582,
+        0.16071458656413234
+       ]
+      },
+      "cyl3": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.1805597114340901,
+        0.27321240532521346
+       ]
+      },
+      "cyl4": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.1750827154418396,
+        0.053363536266651704
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 17,
+   "scene_sha256": "bc743cb9d58d56607ffeca328cf2e3cff512c9af850f4230fe5f2bd18172f0ce",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.29915965949562495,
+      -0.28263305802207594
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.1745131526935606,
+        -0.28263305802207594
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.3567616136534788,
+        -0.15318673344899164
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.26285005312922627,
+        0.11138240833024013
+       ]
+      },
+      "cyl2": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.20932279898135675,
+        0.35355222804114256
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.34243478825441137,
+      0.21802470847645938
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2220668781782619,
+        0.21802470847645938
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.3162388915430885,
+        0.11356995426485025
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.25183381566506297,
+        -0.32450183636399216
+       ]
+      },
+      "cyl2": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.2161527833073622,
+        -0.15680349088661014
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 18,
+   "scene_sha256": "ae9fc0f12b237e38eb2edff72c660178c74d2a5d7bef35e44bec89db2c8866e8",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.17831582031619153,
+      -0.35506388829029706
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.31451137980291294,
+        -0.35506388829029706
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.3343476236711842,
+        -0.1719940495678629
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.18833519635545382,
+        0.3273412169774895
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.27389741388141875,
+        0.08941076106439183
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.22033580088467922,
+        -0.07281417877752283
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.23531432321430026,
+      -0.15076261337086772
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.3731581292177531,
+        -0.15076261337086772
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.25940910092244046,
+        -0.34935699585980284
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.18310624108779322,
+        0.21965317466340745
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.24706932685932298,
+        0.06510986915944848
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.3442800562980092,
+        0.1357615145915619
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 19,
+   "scene_sha256": "e72deffc18d42501c5dd427001260824566532cb144e98e94daada3fe7d54726",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.206985132814343,
+      0.3161772702103335
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.3276819190049996,
+        0.3161772702103335
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.2653935551757909,
+        0.08134634345640616
+       ]
+      },
+      "cyl1": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.3174585201040704,
+        -0.17577767887048124
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.1932484031452511,
+        -0.14560329489586732
+       ]
+      },
+      "cyl3": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.30058329399471906,
+        0.19894395564375913
+       ]
+      },
+      "cyl4": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.23748515308424828,
+        -0.26249821784374855
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.319653957938577,
+      -0.32035139789674294
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.4442227885208274,
+        -0.32035139789674294
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.2515019970154423,
+        -0.05466572703337014
+       ]
+      },
+      "cyl1": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2058439525739021,
+        -0.323253981287827
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.22282523122792813,
+        0.10944510209103539
+       ]
+      },
+      "cyl3": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.17851091977935626,
+        0.3496829555757038
+       ]
+      },
+      "cyl4": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.3299475168538707,
+        -0.1448518188784843
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 20,
+   "scene_sha256": "17235113a8e6d74a732b2883fb96ed95e5f90d91e3ce30ba8d1597c0dde1be4f",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.31171567984311166,
+      0.06432704823169014
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.31171567984311166,
+        -0.058580250073932416
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.32729777970488505,
+        0.23394880683504668
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.3057349375694063,
+        -0.23308498962927995
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.30979058046507585,
+      0.3213797733421181
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.30979058046507585,
+        0.18228933782256218
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.2038832695312305,
+        0.06624026820168863
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.2993997242184042,
+        -0.3950680716395761
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 21,
+   "scene_sha256": "5efd1af6a80b1bc60a70aa84664e7e978597fd16a5289ffb52950d7d35b3dbb5",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.1690395309147726,
+      -0.36879020140636776
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.1690395309147726,
+        -0.2347926914958298
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.29207490745471,
+        -0.13942416088767567
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.34793324023645433,
+        0.3530361572392426
+       ]
+      },
+      "cyl2": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.2109478890397468,
+        0.3871369753094433
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.19879396689121498,
+        0.21886372020086964
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.17288766502780586,
+      -0.05369842277523107
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.17288766502780586,
+        0.07424505501720874
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.1903592969969199,
+        -0.3234545576162304
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.21461265256816672,
+        0.3412266382052993
+       ]
+      },
+      "cyl2": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.30076667626220255,
+        -0.3959380190581594
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.35250153084592817,
+        -0.1670775763311122
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 22,
+   "scene_sha256": "0696ab50018d6de083928464edd23d3d872c6e23e5c6edf9cd4790804fcf4cb9",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.1761884759074717,
+      -0.3906965632611802
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.3110138580724751,
+        -0.3906965632611802
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.22556274387240585,
+        -0.11121780303058576
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.35057060059398726,
+        0.06845350932235793
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.3388893792798266,
+        0.1958512347820045
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.17868716929284226,
+        0.2575452961911674
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.27040131989815586,
+      -0.07342847307107137
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.39280800466151045,
+        -0.07342847307107137
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.19308530695626144,
+        -0.34141319486498317
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.2848627344592564,
+        0.17111338058595038
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.3105093223125711,
+        0.3777716791186399
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.1811459609588242,
+        0.33573673256404307
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 23,
+   "scene_sha256": "92e4029f5212a9f3f4577d6c750f1bbc3e6bae5e4066c28af83a3ceac8dc5fb7",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.26906453779397044,
+      -0.05210370910726142
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.26906453779397044,
+        -0.1895612546811945
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.2341516630362835,
+        -0.3879680344491083
+       ]
+      },
+      "cyl1": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.18282721988834558,
+        0.3227296831753512
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.20808076773432405,
+        0.06982600546268039
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.351796770867696,
+      0.3418074459815752
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.351796770867696,
+        0.21169612103937874
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.22433761571492095,
+        0.24636514351156658
+       ]
+      },
+      "cyl1": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.237337874995315,
+        -0.24273198854174005
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.24009189904271674,
+        -0.07561308368909991
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 24,
+   "scene_sha256": "39bc4dcb3b78b8870d6ce77dfbc356c28633192d4916ec0305589a482f75f421",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.16003941262653515,
+      0.3807032356953959
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.28572750709201233,
+        0.3807032356953959
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.3086457974759729,
+        0.12174175918948654
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.2258513958092987,
+        -0.258930232607449
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.18806220559201234,
+        0.09751705200823252
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.313410525211704,
+      -0.31579089402225513
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.44259004523704903,
+        -0.31579089402225513
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.23316466254561258,
+        -0.16581697793055744
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.18764597189640594,
+        0.3459699965535275
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.3018410229635353,
+        -0.05766209999210803
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 25,
+   "scene_sha256": "3eb55466d91a36eca16ada80a9936cdda33bc94f4b4eee4b55ff551668664704",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.3177712389897315,
+      -0.13103191930510846
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.3177712389897315,
+        0.0005865269189163635
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.21741230326221206,
+        -0.06813747818034088
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.17017727533832425,
+        -0.2456138914393737
+       ]
+      },
+      "cyl2": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.3425221929452694,
+        -0.2933143220518797
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.28546557998330324,
+        0.1884302218112418
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.26248801193628124,
+      -0.2267014107812872
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.26248801193628124,
+        -0.10243938904587718
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.3405929062536557,
+        -0.37122784784220714
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.28916037404600525,
+        0.3166398348068932
+       ]
+      },
+      "cyl2": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.22531689073162564,
+        -0.34186516021508795
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.18147506593781582,
+        0.25050812751290086
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 26,
+   "scene_sha256": "edcd204f0903beac25ec6edf678713022469b99d769628024c62c7d47d89915b",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.3050270488220118,
+      0.32255216864195535
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.17549246275856115,
+        0.32255216864195535
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.32574650840113284,
+        0.12599632621203766
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.2087175112534785,
+        0.16576705012705648
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.31181228236057185,
+      -0.22541601183387341
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.18856810951856035,
+        -0.22541601183387341
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.25599275592524395,
+        -0.3652841877028219
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.3344555079367359,
+        0.30877988268916234
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 27,
+   "scene_sha256": "7d8a80fce222e6046591da8c53e238fd128be3b04d3ddace49450f227fce23d2",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.16521915757305128,
+      -0.22033524394775414
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.16521915757305128,
+        -0.08629500503042797
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.19553522506714902,
+        -0.3470368164003069
+       ]
+      },
+      "cyl1": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.3475293795027133,
+        -0.18916389670602765
+       ]
+      },
+      "cyl2": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.3257885599129413,
+        0.24665222042913157
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.20281855556456155,
+      -0.1329785565042962
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.20281855556456155,
+        0.006812098052786819
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.314756090499698,
+        -0.29635787689255605
+       ]
+      },
+      "cyl1": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.1778023009917927,
+        0.3997846412519381
+       ]
+      },
+      "cyl2": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.3237926745629117,
+        -0.09474731558032345
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 28,
+   "scene_sha256": "b5b30aaa435fa6e0946d8c68c0a779af8f4a40f52f4c4b08dc4219b6328fda3e",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.2977064938346681,
+      0.13033307809277195
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2977064938346681,
+        0.0061628852142798785
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.19169476577382033,
+        0.21877402857424608
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.23500619520903765,
+        -0.2106098471348219
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.28902624488602846,
+        0.3921643150403935
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.28406474877621724,
+      -0.24228365421439102
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.28406474877621724,
+        -0.3820098636802974
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.2317348486409445,
+        -0.15176156802566554
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.20027945543401537,
+        0.23675218242676208
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.17859835795463094,
+        0.11387590744564963
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 29,
+   "scene_sha256": "8e1f51ab800852af59eb8009c9a7cace2a41da7b7b9302bcf75b9cdcee93c96d",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.21463489279814768,
+      0.17048862377391605
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.21463489279814768,
+        0.034054073910904925
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.2779881707506913,
+        0.38434564463076465
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.29469564860753883,
+        -0.05414791792223578
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.3318691869032795,
+        0.05012333410838105
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.17250452148479906,
+        -0.09498705811878055
+       ]
+      },
+      "cyl4": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.31435703804460946,
+        0.26817553474791705
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.30346706054104045,
+      0.22525162860218592
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.30346706054104045,
+        0.09591894942469714
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.19093350087008387,
+        0.3321354039584193
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.17194938477035585,
+        -0.2480544464317505
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.3580866159898844,
+        -0.04694938853985581
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.3312707093234999,
+        -0.3976561621189083
+       ]
+      },
+      "cyl4": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.22522096336966305,
+        -0.1064491170164798
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 30,
+   "scene_sha256": "21e57df06ea4176925170f82abedd8e148f8602f31893523451b7182fcbd487d",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.18025643887913248,
+      0.06606105522521244
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.3057443188149954,
+        0.06606105522521244
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.29416743325268285,
+        0.22231664360221065
+       ]
+      },
+      "cyl1": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.16401469983050848,
+        0.24225338512101374
+       ]
+      },
+      "cyl2": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.27771063717241457,
+        -0.19363623936221738
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.2886784902730021,
+      -0.36589001109046393
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.4105003873260634,
+        -0.36589001109046393
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.3195662225686887,
+        -0.11115804486390923
+       ]
+      },
+      "cyl1": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.2628167954414542,
+        0.21619822582574744
+       ]
+      },
+      "cyl2": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.2206251894129211,
+        0.3767335753716003
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 31,
+   "scene_sha256": "e7c705d27432a07d520febf1ea939380cd9212b6b8e22f5acf7902bcc852926e",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.31796723611396743,
+      -0.06567800682640418
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.19225892993581373,
+        -0.06567800682640418
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.30227084000700977,
+        -0.18082437315648678
+       ]
+      },
+      "cyl1": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2407044048685807,
+        0.34146382117270596
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.35448581550232944,
+        0.1636936454008307
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.3382843753724722,
+      0.1150900649856822
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.21623285550018018,
+        0.1150900649856822
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.2995786573111525,
+        0.31427777590795697
+       ]
+      },
+      "cyl1": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.21202966902185522,
+        -0.3343728192325219
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.34181038900322586,
+        -0.28653727933522743
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 32,
+   "scene_sha256": "6eaa052830d22f84a3698f6fd60f0df1ac7a914998d15c4c5d9fb8ef6aa2611b",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.22089738407981888,
+      -0.04663388623471129
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.22089738407981888,
+        -0.18014899086324565
+       ]
+      },
+      "cyl0": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.3252396302150258,
+        -0.3388381815826315
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.16427428279805542,
+        -0.2907849944618196
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.17546164395612246,
+        0.39073453620459575
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.1942594577614746,
+      0.3915253500767144
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.1942594577614746,
+        0.2648836871438006
+       ]
+      },
+      "cyl0": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.19712608026057377,
+        0.11140041175909471
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.19749477439915242,
+        -0.3539500553110696
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.25052172890665025,
+        -0.19897997645326435
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 33,
+   "scene_sha256": "f7c4b8a83f35aaf83d1039fabc5ef0339a5a961eb3b805c152eca5ead1606aa4",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.308603919717098,
+      -0.05670533040885922
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.447120366865426,
+        -0.05670533040885922
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.3431820365277281,
+        -0.26006096092604986
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.24889710903697415,
+        0.26546840579495184
+       ]
+      },
+      "cyl2": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.18363827267558894,
+        -0.38858252252224623
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.21004630014245623,
+      0.29417777562856995
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.33696010900583484,
+        0.29417777562856995
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.23500124798232727,
+        0.1952858454722135
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.2178052167684295,
+        0.08168974196884699
+       ]
+      },
+      "cyl2": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.20402064039028922,
+        -0.27187657187142145
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 34,
+   "scene_sha256": "ab9d21fe5938a12d7a7f547d3de202af952a523e5e72364b251dcf7b4be128ec",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.2329526974724259,
+      -0.12008632432815647
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.3584433711559099,
+        -0.12008632432815647
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.35312919530424597,
+        -0.31691464381971934
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.17504350232012586,
+        0.2744687446150328
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2652859119678307,
+        0.060354619594529854
+       ]
+      },
+      "cyl3": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.3436097061960966,
+        0.2532292503074242
+       ]
+      },
+      "cyl4": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.18249377221897256,
+        -0.2483631752791072
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.19198350786663398,
+      0.14392382818266847
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.3210087880744674,
+        0.14392382818266847
+       ]
+      },
+      "cyl0": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.3587080431116409,
+        0.3307030602563252
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.3295966975094983,
+        -0.18097127588883635
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.17574404931056603,
+        0.29739106091640805
+       ]
+      },
+      "cyl3": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.19692090633151077,
+        -0.04280045735244925
+       ]
+      },
+      "cyl4": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.19550243461405076,
+        -0.37044893182038574
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 35,
+   "scene_sha256": "e7ea98bacad4daf71acdb6d1ada66a3b2b0b96810cd9af7270d6a2b841d11368",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.340049066056778,
+      0.05270095732889429
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.340049066056778,
+        -0.07562182807366302
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.1647955797652443,
+        0.2809571823926301
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.35434216422634857,
+        0.25564619755068657
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.3097712676435849,
+      -0.18013951424871494
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.3097712676435849,
+        -0.3180119205394742
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.1745521120820052,
+        -0.15729153852507569
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.2626141018119504,
+        0.37168995120202536
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 36,
+   "scene_sha256": "5687c2403f48abff3890d192bbfb6293fd17aa67e184b7d5ac8dcda330ebe7a7",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.2672101041137076,
+      0.20281152947225725
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2672101041137076,
+        0.08012325593019076
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.17028463472650526,
+        0.3827377679537895
+       ]
+      },
+      "cyl1": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.1879473676783655,
+        -0.3508135865196073
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.3468076316793458,
+        -0.29231532945170935
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.35072980302885004,
+      0.1977494877033652
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.35072980302885004,
+        0.05962703446712814
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.2447727830760489,
+        0.3224238231580478
+       ]
+      },
+      "cyl1": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.3476884346587583,
+        -0.34381396874692177
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.17917223149985984,
+        -0.27626345755582155
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 37,
+   "scene_sha256": "597fe2594b088dbc6e9e3b8f73d44165a6390c9161abae71d162a60491b8dcf4",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.16475343756232408,
+      0.18269422609745928
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.16475343756232408,
+        0.060131423076427215
+       ]
+      },
+      "cyl0": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.29952089912093516,
+        0.28254396756004646
+       ]
+      },
+      "cyl1": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.3235894017935188,
+        -0.04473330069752923
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.20453977124971,
+        -0.1626287618460057
+       ]
+      },
+      "cyl3": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.3350111686912477,
+        -0.2498240466917047
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.19470610517633893,
+      0.09200378703155969
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.19470610517633893,
+        -0.03294821891259775
+       ]
+      },
+      "cyl0": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.2701815429379516,
+        0.3209022500832606
+       ]
+      },
+      "cyl1": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.2799629717401405,
+        -0.34323909144822096
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.324110404691668,
+        0.0707669561375561
+       ]
+      },
+      "cyl3": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.3298921429803072,
+        -0.06070666419979792
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 38,
+   "scene_sha256": "75983e18cd7ee73270e216f4d02bd252e3f02852e85ee6c282dd073439b345ff",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.3174884969815148,
+      -0.3948572531878961
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.4526404326701351,
+        -0.3948572531878961
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.2997253945421835,
+        -0.21725007862618015
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.17736227524831882,
+        -0.367143338524613
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.3076819311512845,
+        0.17204684315429292
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.16451143802534432,
+      -0.39252044658331053
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2986378454830499,
+        -0.39252044658331053
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.3480026548148082,
+        -0.24405970884546774
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.29561350491727423,
+        0.17550532773084915
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.30959455512791045,
+        -0.119041763657464
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 39,
+   "scene_sha256": "b25522d4d63074fca7b1f722538332918dcca5903c6160c354c91629a2a4b2f7",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.21194418669266862,
+      0.21150069013729234
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.21194418669266862,
+        0.08987206764772998
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.3312066169943948,
+        0.3870250783919637
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.207041068006108,
+        -0.06794794562806888
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.1914645102610178,
+      0.09085086547724774
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.1914645102610178,
+        -0.0345721483552035
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.23137652787393104,
+        0.3275181645163863
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.3410797684752545,
+        0.1956664851286264
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "left",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 40,
+   "scene_sha256": "9b2425e7459eb471669e3360b4065e8cd80fd405180b131e71d34335e8151415",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.17504000579026252,
+      -0.27718795076906877
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.17504000579026252,
+        -0.14032758967150294
+       ]
+      },
+      "cyl0": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.30238052610819977,
+        -0.32474849468763217
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.22417413853635845,
+        0.2718173156892075
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.28327605610285184,
+        -0.05320815908022375
+       ]
+      },
+      "cyl3": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.3292403261309953,
+        0.05106981550381645
+       ]
+      },
+      "cyl4": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.3481996765729276,
+        0.26766689360467
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.35262132673952085,
+      -0.2845506153274732
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.35262132673952085,
+        -0.14734152862782496
+       ]
+      },
+      "cyl0": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.22021973048447963,
+        -0.05427068753349046
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.31356676252890825,
+        0.07278739748091143
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.1759346584422969,
+        0.19049917232382213
+       ]
+      },
+      "cyl3": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.21288678263017835,
+        -0.3646971797652531
+       ]
+      },
+      "cyl4": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.30355670481155683,
+        0.23673143904839763
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 41,
+   "scene_sha256": "5b92d4bffb8cf383cb8eb195b2da017b1a27cb7018edd32b27293ff71cf1ef5a",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.31832315938617184,
+      -0.1247583208276849
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.19025647027579978,
+        -0.1247583208276849
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.2405106259422256,
+        -0.26849774270887317
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.17116809839496022,
+        0.3028597298331234
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.3552158793605419,
+      -0.23619017952479293
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.22732759451147483,
+        -0.23619017952479293
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.1855170761955169,
+        -0.1157485110271721
+       ]
+      },
+      "cyl1": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.2892816742325268,
+        0.11218732155718314
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 42,
+   "scene_sha256": "2626f304f6dccccc76ae940ee5c6998934530bfe5b7ec77e862086d358158952",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.3344670008698942,
+      -0.38882657464051146
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.1951014018532211,
+        -0.38882657464051146
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.32226153644278543,
+        -0.2064647951267281
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.2965692147739196,
+        0.20962991779765222
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.284800946864034,
+        -0.06530822243616646
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2"
+     ],
+     "goal_xy": [
+      0.35803956247234636,
+      0.23814069259807435
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2285171710939938,
+        0.23814069259807435
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.24341096736052031,
+        0.35258674371184895
+       ]
+      },
+      "cyl1": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.2943987587614235,
+        -0.29400714368201386
+       ]
+      },
+      "cyl2": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.30662661506108635,
+        -0.1683380500361728
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 43,
+   "scene_sha256": "8af0f5fc2162ad00ecc0cf8168f4459f82fdeffd36fc2efc468b84a679e5bdbc",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.3343963998413179,
+      -0.3149944210325193
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.2109279709439129,
+        -0.3149944210325193
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.22759835168787093,
+        -0.08686411696976126
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.3373955783994102,
+        0.13515362698378572
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.18403306377892337,
+        0.2862260886743784
+       ]
+      },
+      "cyl3": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.34822714023582546,
+        0.39504947119086276
+       ]
+      },
+      "cyl4": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.2202650038157984,
+        0.07692150170947332
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3",
+      "cyl4"
+     ],
+     "goal_xy": [
+      0.3286594247362534,
+      -0.2201885871280469
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.20021716742287846,
+        -0.2201885871280469
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.3058926579983171,
+        -0.052077318127651984
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.3492486825744794,
+        -0.37910144947011376
+       ]
+      },
+      "cyl2": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.23577711734432558,
+        0.23134062573306274
+       ]
+      },
+      "cyl3": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.26794952631485935,
+        0.3798906150817522
+       ]
+      },
+      "cyl4": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.20107616542931994,
+        -0.35581203851192966
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 44,
+   "scene_sha256": "117aa38f37037cc672dcc7cc54f04ebbc0da10a9c7c15e04b88db7a31894a097",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.3594873433046666,
+      0.08338083813540609
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.23651414064405976,
+        0.08338083813540609
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.16684701763784457,
+        0.18806888984469752
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.34881159833516195,
+        -0.12095138494306162
+       ]
+      },
+      "cyl2": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.29871930903201316,
+        -0.2644129981742013
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.21062291474952125,
+        -0.14013528221105642
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.30503262047458707,
+      0.3762993242702646
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.17584416123614602,
+        0.3762993242702646
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.35462857236199274,
+        0.18084540463066912
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.17497692722114735,
+        -0.07036561088580795
+       ]
+      },
+      "cyl2": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.2444108997764391,
+        0.15749864056838844
+       ]
+      },
+      "cyl3": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.17402921732642734,
+        -0.29776227082310086
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "behind",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 45,
+   "scene_sha256": "45472b044e8cf95b026aee44adf0b71bf4ddf9daeabceb8c3333d6d11fd54def",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.33525995118859786,
+      -0.1600889225169403
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.47015992057593836,
+        -0.1600889225169403
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.2434714527756094,
+        -0.3421535865700444
+       ]
+      },
+      "cyl1": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2213471076829101,
+        0.13350080582002571
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.2932809607628146,
+        0.30281471078952144
+       ]
+      },
+      "cyl3": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.21909405029118642,
+        0.3926528959200211
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.3348903333462257,
+      -0.2432333075174885
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.4681926025638403,
+        -0.2432333075174885
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.18249694041435277,
+        -0.2316690912778183
+       ]
+      },
+      "cyl1": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.24112284237522932,
+        0.1465756210898801
+       ]
+      },
+      "cyl2": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.2900319731688995,
+        -0.12359189931871428
+       ]
+      },
+      "cyl3": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.21762556073622305,
+        0.3740717495709667
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 46,
+   "scene_sha256": "f7d10eb112c0c2dbce55be6f5f915012d66dcf9c9d9a6a23f2281b39586b805a",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.22508554353864746,
+      -0.09337026148438943
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.364842545806361,
+        -0.09337026148438943
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.2851310492327188,
+        -0.31036488792005557
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.32321820355610487,
+        0.37472900568227874
+       ]
+      },
+      "cyl2": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.2939556757684205,
+        0.10452238309463777
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.2984007496759095,
+        0.24382418310728066
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.2113334243341251,
+      -0.3291591123502177
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.33858525613095036,
+        -0.3291591123502177
+       ]
+      },
+      "cyl0": {
+       "colour": "green",
+       "kind": "cylinder",
+       "xy": [
+        0.272254729034744,
+        -0.14867748463678232
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.2663349365365685,
+        0.22225012217612528
+       ]
+      },
+      "cyl2": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.16426307127872555,
+        0.37972224239795976
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.34369344310116606,
+        0.35078766928660027
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 47,
+   "scene_sha256": "10e025b00bdb533a47eaf6a2d36f63ed3c6548bf81c7432c6e4ad9a8d21751f9",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.28530481991381446,
+      0.1498144380679861
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.4223700358327931,
+        0.1498144380679861
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.34394328273828784,
+        0.2625642611721593
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.17427098917317307,
+        -0.25080684195373587
+       ]
+      },
+      "cyl2": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.3044568169860883,
+        0.3688264932962535
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.2724193548981869,
+        -0.3358778518365186
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1",
+      "cyl2",
+      "cyl3"
+     ],
+     "goal_xy": [
+      0.22964557084249393,
+      0.2128028251373133
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.35451767867585426,
+        0.2128028251373133
+       ]
+      },
+      "cyl0": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.24988570879898264,
+        0.33298667145026334
+       ]
+      },
+      "cyl1": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.3551603672769728,
+        -0.055563465979079185
+       ]
+      },
+      "cyl2": {
+       "colour": "yellow",
+       "kind": "cylinder",
+       "xy": [
+        0.2718963219366612,
+        -0.17124899490376988
+       ]
+      },
+      "cyl3": {
+       "colour": "red",
+       "kind": "cylinder",
+       "xy": [
+        0.2348589209339992,
+        -0.04215828524427062
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 48,
+   "scene_sha256": "89708c2eb35a3ed83380fa20a8084ffd678c44099e60954827179f00e11756c6",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.3094732163050558,
+      -0.09999800598309805
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.3094732163050558,
+        0.037382270266641426
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.29221107193685547,
+        -0.31901946611408116
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.20356225410788845,
+        -0.1400463717834604
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.20944388169730183,
+      -0.373409551572788
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.20944388169730183,
+        -0.24487188000829516
+       ]
+      },
+      "cyl0": {
+       "colour": "purple",
+       "kind": "cylinder",
+       "xy": [
+        0.19022440862984147,
+        -0.07026981903946367
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.32803628529242373,
+        0.08593932820791952
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "right",
+     "target": "cyl0"
+    }
+   }
+  },
+  {
+   "episode": 49,
+   "scene_sha256": "40d854e29800b564cfbc3856197c091d9396cd16df179c70849f328e43c6be7d",
+   "scene": {
+    "demo": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.20264845940704126,
+      -0.30890619037804345
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.3235918133103556,
+        -0.30890619037804345
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.3077658565412922,
+        -0.12193346758805479
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.29454832821073973,
+        0.3428905586175998
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    },
+    "execution": {
+     "distractors": [
+      "cyl1"
+     ],
+     "goal_xy": [
+      0.29858001231992937,
+      0.05621989136702171
+     ],
+     "objects": {
+      "cup": {
+       "colour": "white",
+       "kind": "cup",
+       "xy": [
+        0.43488747766818214,
+        0.05621989136702171
+       ]
+      },
+      "cyl0": {
+       "colour": "blue",
+       "kind": "cylinder",
+       "xy": [
+        0.1864771789555956,
+        0.3664058691738173
+       ]
+      },
+      "cyl1": {
+       "colour": "orange",
+       "kind": "cylinder",
+       "xy": [
+        0.35459011541828744,
+        -0.0569221645023808
+       ]
+      }
+     },
+     "ref": "cup",
+     "relation": "front",
+     "target": "cyl0"
+    }
+   }
+  }
+ ]
+}

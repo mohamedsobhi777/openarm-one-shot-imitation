@@ -34,7 +34,8 @@ def predict(model, ds, dev, queries, batch: int = 64):
     for i in range(0, len(queries), batch):
         items = [ds.context(k, h, d) for k, h, d in queries[i:i + batch]]
         toks = {c: torch.stack([it[c] for it in items]).to(dev) for c in items[0]}
-        with torch.autocast("cuda", dtype=torch.bfloat16):
+        device_type = torch.device(dev).type
+        with torch.autocast(device_type, dtype=torch.bfloat16, enabled=device_type == "cuda"):
             o = model(toks)
         dd = decode({k: v.float() for k, v in o.items()}, ds.grid, ds.ppx)
         picks.append(dd["pick"].cpu().numpy()); goals.append(dd["goal"].cpu().numpy())
