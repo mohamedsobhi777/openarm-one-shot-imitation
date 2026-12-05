@@ -11,11 +11,11 @@ from pathlib import Path
 import numpy as np
 
 
-ARCHIVES = (
-    "data-rel_train.tar.gz",
+TRAIN_CACHE_PARTS = (
     "cache-rel_train.tar.gz.part-000",
     "cache-rel_train.tar.gz.part-001",
 )
+VALIDATION_ARCHIVES = ("data-rel_val.tar.gz", "cache-rel_val.tar.gz")
 CAMERAS = ("overhead", "wrist_left", "wrist_right")
 
 
@@ -29,7 +29,7 @@ def prepare(root: Path):
     expected = {entry["file"]: entry for entry in manifest}
     verified = {}
     # Validate every upload before changing the extracted dataset.
-    for name in ARCHIVES:
+    for name in ("data-rel_train.tar.gz", *TRAIN_CACHE_PARTS, *VALIDATION_ARCHIVES):
         archive = root / name
         with archive.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -42,7 +42,7 @@ def prepare(root: Path):
     try:
         with tempfile.NamedTemporaryFile(dir=root, prefix=".cache-rel_train-", delete=False) as stream:
             temporary = Path(stream.name)
-            for name in ARCHIVES[1:]:
+            for name in TRAIN_CACHE_PARTS:
                 with (root / name).open("rb") as part:
                     shutil.copyfileobj(part, stream, length=16 * 1024 * 1024)
         # Validate the complete compressed tar before replacing an earlier merged copy.
@@ -58,7 +58,7 @@ def prepare(root: Path):
         if temporary is not None:
             temporary.unlink(missing_ok=True)
     print("MERGED cache-rel_train.tar.gz", flush=True)
-    for name in ("data-rel_train.tar.gz", "cache-rel_train.tar.gz"):
+    for name in ("data-rel_train.tar.gz", merged.name, *VALIDATION_ARCHIVES):
         with tarfile.open(root / name, "r:gz") as archive:
             archive.extractall(root, filter="data")
         print(f"EXTRACTED {name}", flush=True)

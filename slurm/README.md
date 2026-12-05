@@ -38,10 +38,11 @@ prepare_train_data.py and prepare_test_data.py verify official release archives
 against openarm_isaac/ARTIFACTS.json before unpacking the expected layouts.
 
 formal8000_manifest.json identifies the nine checkpoints from the recorded study.
-formal_evaluation.sbatch evaluates that fixed manifest serially. For retrained
-runs, create a new manifest with the actual checkpoint paths and their selected
-validation step. The fixed published names are not an automatic locator for
-new Slurm jobs. The simpler run_head_comparison.sh supports a fresh full rerun.
+formal_evaluation.sbatch checks all nine files against the SHA-256 values in
+`openarm_isaac/runs/head_comparison_8000/checkpoint_manifest.json` before scoring.
+For a fresh training and evaluation run, use run_head_comparison.sh. To use the
+formal evaluator for a separate retrained study, supply that study's paths and
+selected validation steps in the run manifest and its hashes in the checksum manifest.
 
 The scripts request no account or GPU allocation until explicitly submitted.
 No cluster driver diagnostics or personal support requests are included here.

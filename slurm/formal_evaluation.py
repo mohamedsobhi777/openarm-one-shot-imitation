@@ -48,11 +48,19 @@ def run(root):
     expected = {(head, seed) for head in ("pointer", "regression", "flow") for seed in range(3)}
     if len(runs) != 9 or {(r["head"], r["seed"]) for r in runs} != expected:
         raise ValueError("Manifest must contain each head and seed exactly once")
+    checksum_manifest = root / "openarm_isaac/runs/head_comparison_8000/checkpoint_manifest.json"
+    published = json.loads(checksum_manifest.read_text())["runs"]
+    expected_hashes = {(r["head"], r["seed"]): r["checkpoint_sha256"] for r in published}
+    if len(published) != len(expected) or expected_hashes.keys() != expected:
+        raise ValueError("Checkpoint checksum manifest must contain each head and seed exactly once")
     frozen = []
     for record in runs:
         checkpoint = (root / record["checkpoint"]).resolve()
         if not checkpoint.is_relative_to(root) or not checkpoint.is_file():
             raise ValueError(f"Invalid checkpoint: {checkpoint}")
+        digest = sha256(checkpoint)
+        if digest != expected_hashes[record["head"], record["seed"]]:
+            raise ValueError(f"Checkpoint SHA-256 differs from the published manifest: {checkpoint}")
         ck = torch.load(checkpoint, map_location="cpu", weights_only=False)
         cfg = ck["config"]
         if (cfg.get("action_head", "pointer") != record["head"]
@@ -60,12 +68,12 @@ def run(root):
                 or ck["step"] != record["best_checkpoint_validation"]["step"]):
             raise ValueError(f"Checkpoint config differs from recorded run: {checkpoint}")
         frozen.append({**record, "checkpoint_absolute": str(checkpoint),
-                       "checkpoint_sha256": sha256(checkpoint)})
+                       "checkpoint_sha256": digest})
         del ck
     result_root = root / "openarm_isaac/runs/comparison_results"
     result_root.mkdir(parents=True, exist_ok=True)
     output = Path(tempfile.mkdtemp(prefix=f"test_job{os.environ['SLURM_JOB_ID']}_", dir=result_root))
-    source_files = [root / "slurm/formal_evaluation.py", root / "slurm/formal8000_manifest.json",
+    source_files = [root / "slurm/formal_evaluation.py", root / "slurm/formal8000_manifest.json", checksum_manifest,
                     *sorted((root / "openarm_isaac/train/icl").glob("*.py"))]
     protocol = {"status": "started", "slurm_job_id": os.environ["SLURM_JOB_ID"],
                 "hostname": os.environ.get("HOSTNAME"), "gpu": torch.cuda.get_device_name(0),
