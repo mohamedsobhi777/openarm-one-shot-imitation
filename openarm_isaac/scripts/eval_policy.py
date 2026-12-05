@@ -19,13 +19,14 @@ as the informative mode with a demonstration produced by another process, i.e. a
 verdict of the demonstration itself is recorded, and the summary also gives the success among episodes whose
 demonstration succeeded).
 
-Usage: run_isaac.sh scripts/eval_policy.py <checkpoint> <n_episodes> [seed] [--modes informative,no_demo,...] [--out file.json]
+Usage: run_isaac.sh scripts/eval_policy.py <checkpoint> <n_episodes> [seed] [--modes informative,no_demo,...] [--out file.json] [--flow-noise zero|random --flow-steps 10]
 """
-import json, sys, time
+import json, sys, time, hashlib, os
 from pathlib import Path
+from dataclasses import asdict
 import numpy as np
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "openarm_isaac" / "train"))
-sys.argv += ["--portable-root", str(ROOT / "scene" / "extracted" / ".isaac_home" / "kit_portable")]
+sys.argv += ["--portable-root", os.environ.get("ROBO5240_KIT_PORTABLE_ROOT", str(ROOT / "scene" / "extracted" / ".isaac_home" / "kit_portable"))]
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 CKPT = Path(args[0]); N = int(args[1]); SEED = int(args[2]) if len(args) > 2 else 100
 MODES = (sys.argv[sys.argv.index("--modes") + 1] if "--modes" in sys.argv else "informative,no_demo,final_only,wrong_demo,switch,switch_obj").split(",")
@@ -48,7 +49,14 @@ scene.render(rt_subframes=4)
 scene.start_physics(); env.start()
 
 ck = torch.load(CKPT, map_location="cuda", weights_only=False)
-cfg = ck["config"]; cams = cfg["cams"].split(",")
+cfg = dict(ck["config"])
+# Evaluation-only overrides preserve the original checkpoint and make the Node7 Flow protocol reproducible.
+for flag, key, convert in (("--flow-noise", "flow_noise", str), ("--flow-steps", "flow_steps", int)):
+    if flag in sys.argv:
+        if cfg.get("action_head", "pointer") != "flow":
+            raise ValueError(f"{flag} is only valid for a Flow checkpoint")
+        cfg[key] = convert(sys.argv[sys.argv.index(flag) + 1])
+cams = cfg["cams"].split(",")
 enc = FrozenEncoder(grids=ck["grids"])   # same pooling as the training cache
 model = build_model(cfg, {c: ck["grids"][c] for c in cams}, in_dim=enc.dim).cuda()
 model.load_state_dict(ck["model"]); model.eval()
@@ -173,13 +181,22 @@ def sample_switch_obj(rng, max_tries=1000):
     raise RuntimeError("no object-switch pair found")
 
 
+def serialize_scene_pair(demo, execution):
+    """Record complete task geometry so paired evaluations can verify identical scenes."""
+    data = {"demo": asdict(demo), "execution": asdict(execution)}
+    text = json.dumps(data, default=lambda value: value.tolist(), sort_keys=True, separators=(",", ":"))
+    return json.loads(text), hashlib.sha256(text.encode()).hexdigest()
+
+
 rng = np.random.default_rng(SEED)
 results = {m: [] for m in MODES}
 t0 = time.perf_counter()
 ep = 0
 while ep < N:
+    episode_wall_start = time.perf_counter()
     demo = T.sample_relational_task(rng, int(rng.integers(1, 5)))
     execution = T.execution_variant(demo, rng)
+    scene_data, scene_sha = serialize_scene_pair(demo, execution)
     ds = de = None
     for mode in MODES:
         if mode not in ("switch", "switch_obj", "scripted", "physics_demo") and ds is None:
@@ -224,7 +241,14 @@ while ep < N:
             r = {"a": ra, "b": rb, "targets": (sd.objects[sd.target].colour, demo_b.objects[demo_b.target].colour),
                  "both_picks": ra["pick_correct"] and rb["pick_correct"],
                  "verdict": {"success": ra["verdict"]["success"] and rb["verdict"]["success"], "reason": "paired"}}
-        results[mode].append({"ep": ep, "demo": demo.instruction(), **r})
+        results[mode].append({"ep": ep, "demo": demo.instruction(),
+                              "scene": scene_data if mode in ("informative", "scripted") else None,
+                              "scene_sha256": scene_sha if mode in ("informative", "scripted") else None,
+                              "elapsed_since_episode_start_s": time.perf_counter() - episode_wall_start, **r})
+        OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with OUT_FILE.with_suffix(".episodes.jsonl").open("a") as progress_file:
+            progress_file.write(json.dumps({"mode": mode, **results[mode][-1]}) + "\n")
+            progress_file.flush()
         print(f"ep {ep} {mode}: {'OK' if r['verdict']['success'] else 'FAIL'} {r['verdict'].get('reason')} "
               f"{'pick ' + str(r.get('pick_correct')) + ' goal_err %.1f cm' % r['goal_err_cm'] if 'goal_err_cm' in r else ''} {time.perf_counter() - t0:.0f}s", flush=True)
     ep += 1
@@ -254,5 +278,14 @@ for mode, rs in results.items():
     if mode == "wrong_demo" and rs:
         summary[mode]["followed_wrong_demo"] = float(np.mean([r["alt_goal_err_cm"] is not None and r["alt_goal_err_cm"] < 2.0 for r in rs]))
 print("SUMMARY", json.dumps(summary), flush=True)
-OUT_FILE.write_text(json.dumps({"checkpoint": str(CKPT), "seed": SEED, "summary": summary, "episodes": results}, indent=1))
+with CKPT.open("rb") as checkpoint_file:
+    checkpoint_sha256 = hashlib.file_digest(checkpoint_file, "sha256").hexdigest()
+protocol = {"action_head": cfg.get("action_head", "pointer"), "training_seed": cfg.get("seed"),
+            "scene_seed": SEED, "flow_steps": getattr(model, "flow_steps", None),
+            "flow_noise": getattr(model, "flow_noise", None), "modes": MODES,
+            "torch": torch.__version__, "cuda_build": torch.version.cuda,
+            "gpu": torch.cuda.get_device_name(0), "controller": "scripted expert with privileged pick-to-object resolution"}
+OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+OUT_FILE.write_text(json.dumps({"checkpoint": str(CKPT), "checkpoint_sha256": checkpoint_sha256,
+                               "protocol": protocol, "seed": SEED, "summary": summary, "episodes": results}, indent=1))
 app.close()

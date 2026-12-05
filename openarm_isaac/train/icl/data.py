@@ -84,7 +84,8 @@ class PairDataset(torch.utils.data.Dataset):
                  repair: bool = False, demo_scenes: bool = False, augment: bool = False, tokens_dir: str = "tokens", rgb: bool = False):
         self.root = Path(root)
         self.tok = self.root / tokens_dir
-        self.pairs = [json.loads(l) for l in open(self.root / "index.jsonl")]
+        with (self.root / "index.jsonl").open() as index_file:
+            self.pairs = [json.loads(line) for line in index_file]
         self.meta = json.loads((self.tok / "meta.json").read_text())
         self.cams = list(cams)
         self.patch = {c: np.load(self.tok / f"{c}_patch.npy", mmap_mode="r") for c in self.cams}

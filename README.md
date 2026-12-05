@@ -53,3 +53,10 @@ For a sorting run, see the [simulator examples](openarm_isaac/SETUP.md#simulator
 | Generate demonstration pairs or evaluate a policy in simulation | [Data generation and evaluation scripts](openarm_isaac/scripts/) |
 | Train a visual policy or inspect how it chose an object | [Models, training, and diagnostics](openarm_isaac/train/icl/) |
 | Inspect individual episodes or regenerate a result table | [Run records](openarm_isaac/runs/) and [table generation](openarm_isaac/train/figs/tables.py) |
+
+## Prediction-head comparison
+
+Regression and conditional flow-matching variants, CPU checks, Slurm reproduction
+and a nine-run offline accuracy/latency study are documented in
+[HEAD_COMPARISON.md](openarm_isaac/HEAD_COMPARISON.md).
+The study includes 500 Isaac Sim executions on the same 50 relational scenes.

@@ -1,0 +1,429 @@
+{
+  "training_steps": 8000,
+  "selection": "validation both_obj_ok; latest step wins ties",
+  "flow_steps": 10,
+  "flow_noise": "random",
+  "eval_seed": 0,
+  "runs": [
+    {
+      "head": "pointer",
+      "seed": 0,
+      "array_task": "33485_0",
+      "training_steps": 8000,
+      "seconds_at_step8000": 794,
+      "checkpoint": "openarm_isaac/runs/formal8000/pointer_s0_8000_job33486.5MXRoF/best.pt",
+      "best_checkpoint_validation": {
+        "step": 8000,
+        "all": {
+          "n": 300,
+          "pick_patch_acc": 0.9533333333333334,
+          "pick_within_2cm": 0.9933333333333333,
+          "pick_obj_acc": 1.0,
+          "pick_obj_acc_multi": 1.0,
+          "n_multi": 176,
+          "goal_err_cm_median": 0.5904701771214604,
+          "goal_within_2cm": 0.99,
+          "both_ok": 0.9433333333333334,
+          "both_obj_ok": 0.99,
+          "demo_ptr_acc": 0.8733333333333333
+        },
+        "held_out": {
+          "n": 47,
+          "pick_patch_acc": 0.9361702127659575,
+          "pick_within_2cm": 1.0,
+          "pick_obj_acc": 1.0,
+          "pick_obj_acc_multi": 1.0,
+          "n_multi": 24,
+          "goal_err_cm_median": 0.47280131839215755,
+          "goal_within_2cm": 0.9787234042553191,
+          "both_ok": 0.9148936170212766,
+          "both_obj_ok": 0.9787234042553191,
+          "demo_ptr_acc": 0.8936170212765957
+        },
+        "swap": {
+          "pick_swaps": 216,
+          "pick_follow": 0.9861111111111112,
+          "pick_stay": 0.009259259259259259,
+          "rel_swaps": 157,
+          "rel_follow": 0.9872611464968153,
+          "rel_stay": 0.0
+        }
+      },
+      "error_log_empty": true
+    },
+    {
+      "head": "pointer",
+      "seed": 1,
+      "array_task": "33494_1",
+      "training_steps": 8000,
+      "checkpoint": "openarm_isaac/runs/formal8000/pointer_s1_8000_job33498.DNIPxT/best.pt",
+      "best_checkpoint_validation": {
+        "step": 8000,
+        "all": {
+          "n": 300,
+          "pick_patch_acc": 0.9566666666666667,
+          "pick_within_2cm": 0.9833333333333333,
+          "pick_obj_acc": 0.9966666666666667,
+          "pick_obj_acc_multi": 0.9943181818181818,
+          "n_multi": 176,
+          "goal_err_cm_median": 0.575865781866014,
+          "goal_within_2cm": 0.9833333333333333,
+          "both_ok": 0.94,
+          "both_obj_ok": 0.98,
+          "demo_ptr_acc": 0.8933333333333333
+        },
+        "held_out": {
+          "n": 47,
+          "pick_patch_acc": 0.9361702127659575,
+          "pick_within_2cm": 1.0,
+          "pick_obj_acc": 1.0,
+          "pick_obj_acc_multi": 1.0,
+          "n_multi": 24,
+          "goal_err_cm_median": 0.49627628177404404,
+          "goal_within_2cm": 0.9574468085106383,
+          "both_ok": 0.8936170212765957,
+          "both_obj_ok": 0.9574468085106383,
+          "demo_ptr_acc": 0.9148936170212766
+        },
+        "swap": {
+          "pick_swaps": 216,
+          "pick_follow": 0.9953703703703703,
+          "pick_stay": 0.0,
+          "rel_swaps": 157,
+          "rel_follow": 0.9872611464968153,
+          "rel_stay": 0.0
+        }
+      },
+      "error_log_empty": true,
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "head": "pointer",
+      "seed": 2,
+      "array_task": "33494_2",
+      "training_steps": 8000,
+      "checkpoint": "openarm_isaac/runs/formal8000/pointer_s2_8000_job33499.NWRnPy/best.pt",
+      "best_checkpoint_validation": {
+        "step": 7000,
+        "all": {
+          "n": 300,
+          "pick_patch_acc": 0.9466666666666667,
+          "pick_within_2cm": 0.9866666666666667,
+          "pick_obj_acc": 0.9966666666666667,
+          "pick_obj_acc_multi": 0.9943181818181818,
+          "n_multi": 176,
+          "goal_err_cm_median": 0.5942244548350573,
+          "goal_within_2cm": 0.9833333333333333,
+          "both_ok": 0.9333333333333333,
+          "both_obj_ok": 0.98,
+          "demo_ptr_acc": 0.8933333333333333
+        },
+        "held_out": {
+          "n": 47,
+          "pick_patch_acc": 0.9148936170212766,
+          "pick_within_2cm": 1.0,
+          "pick_obj_acc": 1.0,
+          "pick_obj_acc_multi": 1.0,
+          "n_multi": 24,
+          "goal_err_cm_median": 0.4453060682862997,
+          "goal_within_2cm": 0.9787234042553191,
+          "both_ok": 0.8936170212765957,
+          "both_obj_ok": 0.9787234042553191,
+          "demo_ptr_acc": 0.8936170212765957
+        },
+        "swap": {
+          "pick_swaps": 216,
+          "pick_follow": 0.9861111111111112,
+          "pick_stay": 0.009259259259259259,
+          "rel_swaps": 157,
+          "rel_follow": 0.9808917197452229,
+          "rel_stay": 0.0
+        }
+      },
+      "error_log_empty": true,
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "head": "regression",
+      "seed": 0,
+      "array_task": "33485_3",
+      "training_steps": 8000,
+      "seconds_at_step8000": 815,
+      "checkpoint": "openarm_isaac/runs/formal8000/regression_s0_8000_job33493.eLin8V/best.pt",
+      "best_checkpoint_validation": {
+        "step": 7000,
+        "all": {
+          "n": 300,
+          "pick_patch_acc": 0.8766666666666667,
+          "pick_within_2cm": 0.9333333333333333,
+          "pick_obj_acc": 0.9966666666666667,
+          "pick_obj_acc_multi": 0.9943181818181818,
+          "n_multi": 176,
+          "goal_err_cm_median": 0.712553272023797,
+          "goal_within_2cm": 0.9833333333333333,
+          "both_ok": 0.8633333333333333,
+          "both_obj_ok": 0.9833333333333333,
+          "demo_ptr_acc": 0.88
+        },
+        "held_out": {
+          "n": 47,
+          "pick_patch_acc": 0.8723404255319149,
+          "pick_within_2cm": 0.9361702127659575,
+          "pick_obj_acc": 1.0,
+          "pick_obj_acc_multi": 1.0,
+          "n_multi": 24,
+          "goal_err_cm_median": 0.5714285187423229,
+          "goal_within_2cm": 0.9574468085106383,
+          "both_ok": 0.8297872340425532,
+          "both_obj_ok": 0.9574468085106383,
+          "demo_ptr_acc": 0.9361702127659575
+        },
+        "swap": {
+          "pick_swaps": 216,
+          "pick_follow": 1.0,
+          "pick_stay": 0.0,
+          "rel_swaps": 157,
+          "rel_follow": 1.0,
+          "rel_stay": 0.0
+        }
+      },
+      "error_log_empty": true
+    },
+    {
+      "head": "regression",
+      "seed": 1,
+      "array_task": "33494_4",
+      "training_steps": 8000,
+      "checkpoint": "openarm_isaac/runs/formal8000/regression_s1_8000_job33500.VutWEC/best.pt",
+      "best_checkpoint_validation": {
+        "step": 8000,
+        "all": {
+          "n": 300,
+          "pick_patch_acc": 0.8766666666666667,
+          "pick_within_2cm": 0.94,
+          "pick_obj_acc": 1.0,
+          "pick_obj_acc_multi": 1.0,
+          "n_multi": 176,
+          "goal_err_cm_median": 1.23689123429358,
+          "goal_within_2cm": 0.7933333333333333,
+          "both_ok": 0.7,
+          "both_obj_ok": 0.7933333333333333,
+          "demo_ptr_acc": 0.9033333333333333
+        },
+        "held_out": {
+          "n": 47,
+          "pick_patch_acc": 0.851063829787234,
+          "pick_within_2cm": 0.8936170212765957,
+          "pick_obj_acc": 1.0,
+          "pick_obj_acc_multi": 1.0,
+          "n_multi": 24,
+          "goal_err_cm_median": 1.3189252465963364,
+          "goal_within_2cm": 0.7659574468085106,
+          "both_ok": 0.6595744680851063,
+          "both_obj_ok": 0.7659574468085106,
+          "demo_ptr_acc": 0.9148936170212766
+        },
+        "swap": {
+          "pick_swaps": 216,
+          "pick_follow": 0.9953703703703703,
+          "pick_stay": 0.004629629629629629,
+          "rel_swaps": 157,
+          "rel_follow": 0.8598726114649682,
+          "rel_stay": 0.0
+        }
+      },
+      "error_log_empty": true,
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "head": "regression",
+      "seed": 2,
+      "array_task": "33494_5",
+      "training_steps": 8000,
+      "checkpoint": "openarm_isaac/runs/formal8000/regression_s2_8000_job33502.rQMN6v/best.pt",
+      "best_checkpoint_validation": {
+        "step": 8000,
+        "all": {
+          "n": 300,
+          "pick_patch_acc": 0.88,
+          "pick_within_2cm": 0.9333333333333333,
+          "pick_obj_acc": 0.9933333333333333,
+          "pick_obj_acc_multi": 0.9886363636363636,
+          "n_multi": 176,
+          "goal_err_cm_median": 0.6708163302391768,
+          "goal_within_2cm": 0.9966666666666667,
+          "both_ok": 0.8766666666666667,
+          "both_obj_ok": 0.99,
+          "demo_ptr_acc": 0.8733333333333333
+        },
+        "held_out": {
+          "n": 47,
+          "pick_patch_acc": 0.8723404255319149,
+          "pick_within_2cm": 0.9361702127659575,
+          "pick_obj_acc": 1.0,
+          "pick_obj_acc_multi": 1.0,
+          "n_multi": 24,
+          "goal_err_cm_median": 0.561068207025528,
+          "goal_within_2cm": 1.0,
+          "both_ok": 0.8723404255319149,
+          "both_obj_ok": 1.0,
+          "demo_ptr_acc": 0.8936170212765957
+        },
+        "swap": {
+          "pick_swaps": 216,
+          "pick_follow": 0.9907407407407407,
+          "pick_stay": 0.004629629629629629,
+          "rel_swaps": 157,
+          "rel_follow": 1.0,
+          "rel_stay": 0.0
+        }
+      },
+      "error_log_empty": true,
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "head": "flow",
+      "seed": 0,
+      "array_task": "33485_6",
+      "training_steps": 8000,
+      "seconds_at_step8000": 805,
+      "checkpoint": "openarm_isaac/runs/formal8000/flow_s0_8000_job33485.C570LN/best.pt",
+      "best_checkpoint_validation": {
+        "step": 8000,
+        "all": {
+          "n": 300,
+          "pick_patch_acc": 0.8633333333333333,
+          "pick_within_2cm": 0.91,
+          "pick_obj_acc": 1.0,
+          "pick_obj_acc_multi": 1.0,
+          "n_multi": 176,
+          "goal_err_cm_median": 0.9944483172148466,
+          "goal_within_2cm": 0.8933333333333333,
+          "both_ok": 0.7766666666666666,
+          "both_obj_ok": 0.8933333333333333,
+          "demo_ptr_acc": 0.8733333333333333
+        },
+        "held_out": {
+          "n": 47,
+          "pick_patch_acc": 0.8723404255319149,
+          "pick_within_2cm": 0.8936170212765957,
+          "pick_obj_acc": 1.0,
+          "pick_obj_acc_multi": 1.0,
+          "n_multi": 24,
+          "goal_err_cm_median": 0.7636542432010174,
+          "goal_within_2cm": 0.8297872340425532,
+          "both_ok": 0.723404255319149,
+          "both_obj_ok": 0.8297872340425532,
+          "demo_ptr_acc": 0.9148936170212766
+        },
+        "swap": {
+          "pick_swaps": 216,
+          "pick_follow": 1.0,
+          "pick_stay": 0.0,
+          "rel_swaps": 157,
+          "rel_follow": 1.0,
+          "rel_stay": 0.0
+        }
+      },
+      "error_log_empty": true
+    },
+    {
+      "head": "flow",
+      "seed": 1,
+      "array_task": "33494_7",
+      "training_steps": 8000,
+      "checkpoint": "openarm_isaac/runs/formal8000/flow_s1_8000_job33503.4yx1oF/best.pt",
+      "best_checkpoint_validation": {
+        "step": 8000,
+        "all": {
+          "n": 300,
+          "pick_patch_acc": 0.8433333333333334,
+          "pick_within_2cm": 0.87,
+          "pick_obj_acc": 0.9833333333333333,
+          "pick_obj_acc_multi": 0.9772727272727273,
+          "n_multi": 176,
+          "goal_err_cm_median": 1.5699108131229877,
+          "goal_within_2cm": 0.6533333333333333,
+          "both_ok": 0.5533333333333333,
+          "both_obj_ok": 0.64,
+          "demo_ptr_acc": 0.8766666666666667
+        },
+        "held_out": {
+          "n": 47,
+          "pick_patch_acc": 0.8085106382978723,
+          "pick_within_2cm": 0.8723404255319149,
+          "pick_obj_acc": 0.9787234042553191,
+          "pick_obj_acc_multi": 1.0,
+          "n_multi": 24,
+          "goal_err_cm_median": 1.3876842334866524,
+          "goal_within_2cm": 0.723404255319149,
+          "both_ok": 0.6382978723404256,
+          "both_obj_ok": 0.7021276595744681,
+          "demo_ptr_acc": 0.8936170212765957
+        },
+        "swap": {
+          "pick_swaps": 216,
+          "pick_follow": 0.9768518518518519,
+          "pick_stay": 0.023148148148148147,
+          "rel_swaps": 157,
+          "rel_follow": 0.8726114649681529,
+          "rel_stay": 0.0
+        }
+      },
+      "error_log_empty": true,
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "head": "flow",
+      "seed": 2,
+      "array_task": "33494_8",
+      "training_steps": 8000,
+      "checkpoint": "openarm_isaac/runs/formal8000/flow_s2_8000_job33494.DfU2gb/best.pt",
+      "best_checkpoint_validation": {
+        "step": 8000,
+        "all": {
+          "n": 300,
+          "pick_patch_acc": 0.8133333333333334,
+          "pick_within_2cm": 0.82,
+          "pick_obj_acc": 0.9866666666666667,
+          "pick_obj_acc_multi": 0.9829545454545454,
+          "n_multi": 176,
+          "goal_err_cm_median": 0.9885269682854414,
+          "goal_within_2cm": 0.9466666666666667,
+          "both_ok": 0.7733333333333333,
+          "both_obj_ok": 0.9333333333333333,
+          "demo_ptr_acc": 0.89
+        },
+        "held_out": {
+          "n": 47,
+          "pick_patch_acc": 0.8723404255319149,
+          "pick_within_2cm": 0.8297872340425532,
+          "pick_obj_acc": 0.9787234042553191,
+          "pick_obj_acc_multi": 1.0,
+          "n_multi": 24,
+          "goal_err_cm_median": 0.90605104342103,
+          "goal_within_2cm": 0.9574468085106383,
+          "both_ok": 0.8297872340425532,
+          "both_obj_ok": 0.9361702127659575,
+          "demo_ptr_acc": 0.9361702127659575
+        },
+        "swap": {
+          "pick_swaps": 216,
+          "pick_follow": 0.9861111111111112,
+          "pick_stay": 0.013888888888888888,
+          "rel_swaps": 157,
+          "rel_follow": 1.0,
+          "rel_stay": 0.0
+        }
+      },
+      "error_log_empty": true,
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0"
+    }
+  ]
+}

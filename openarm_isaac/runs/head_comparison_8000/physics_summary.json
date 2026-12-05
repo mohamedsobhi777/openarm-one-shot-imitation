@@ -1,0 +1,241 @@
+{
+  "status": "completed",
+  "total_executions_including_seed0": 500,
+  "independent_scene_pairs": 50,
+  "runs": [
+    {
+      "head": "pointer",
+      "training_seed": 0,
+      "n": 50,
+      "physical_success": 46,
+      "decision_right": 50,
+      "gpu": "NVIDIA RTX PRO 4000 Blackwell",
+      "episode_key": "pointer_s0",
+      "checkpoint_sha256": "271a221a9fb2f41c7b835524b47105ad7068743842d6d2adadd5555d34200923"
+    },
+    {
+      "head": "regression",
+      "training_seed": 0,
+      "n": 50,
+      "physical_success": 48,
+      "decision_right": 50,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "episode_key": "regression_s0",
+      "checkpoint_sha256": "4911594ddb823e464483107ab6f5faf62dac8980bae63f6ef2b613094b743a0f"
+    },
+    {
+      "head": "flow",
+      "training_seed": 0,
+      "n": 50,
+      "physical_success": 41,
+      "decision_right": 44,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "episode_key": "flow_s0",
+      "checkpoint_sha256": "3f8c4c5d8e0dd36ab315f488358219ec67f3fb61a7f2103a94a669a244c8e7ee"
+    },
+    {
+      "head": "pointer",
+      "training_seed": 1,
+      "checkpoint_sha256": "94eccc0778f21c2633841391064fff133ebf8f938c168dec0f091fcfa4283e96",
+      "physical_success": 48,
+      "decision_right": 50,
+      "n": 50,
+      "failure_reasons": {
+        "toppled": 1,
+        "disturbed_scene": 1
+      },
+      "summary": {
+        "n": 50,
+        "success": 48,
+        "rate": 0.96,
+        "wilson95": [
+          0.8653966212204534,
+          0.9889613473391734
+        ],
+        "pick_acc": 1.0,
+        "goal_err_cm_median": 0.6485312723006953
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "episode_key": "pointer_s1"
+    },
+    {
+      "head": "regression",
+      "training_seed": 1,
+      "checkpoint_sha256": "2421a2fe580844f3dfe5f706d654dc7b45e5435223064e2f6656d1521e688e2e",
+      "physical_success": 35,
+      "decision_right": 38,
+      "n": 50,
+      "failure_reasons": {
+        "placement_error": 12,
+        "toppled": 2,
+        "disturbed_scene": 1
+      },
+      "summary": {
+        "n": 50,
+        "success": 35,
+        "rate": 0.7,
+        "wilson95": [
+          0.562493877226366,
+          0.8089661091039063
+        ],
+        "pick_acc": 1.0,
+        "goal_err_cm_median": 1.4301209837377562
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "episode_key": "regression_s1"
+    },
+    {
+      "head": "flow",
+      "training_seed": 1,
+      "checkpoint_sha256": "1e3aad998ce47db73acb2dc6eed1d40b486f2140a4ad550526ec476f4c108278",
+      "physical_success": 32,
+      "decision_right": 36,
+      "n": 50,
+      "failure_reasons": {
+        "placement_error": 16,
+        "disturbed_scene": 2
+      },
+      "summary": {
+        "n": 50,
+        "success": 32,
+        "rate": 0.64,
+        "wilson95": [
+          0.5014076201030195,
+          0.7586143703281711
+        ],
+        "pick_acc": 1.0,
+        "goal_err_cm_median": 1.539199816618503
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "episode_key": "flow_s1"
+    },
+    {
+      "head": "pointer",
+      "training_seed": 2,
+      "checkpoint_sha256": "73975a01172f6a349c53582c725a7bf6e6e25948718cd53f836763785d283f21",
+      "physical_success": 45,
+      "decision_right": 49,
+      "n": 50,
+      "failure_reasons": {
+        "placement_error": 2,
+        "toppled": 1,
+        "disturbed_scene": 2
+      },
+      "summary": {
+        "n": 50,
+        "success": 45,
+        "rate": 0.9,
+        "wilson95": [
+          0.7863950966521162,
+          0.956524876008429
+        ],
+        "pick_acc": 1.0,
+        "goal_err_cm_median": 0.6552819598296207
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "episode_key": "pointer_s2"
+    },
+    {
+      "head": "regression",
+      "training_seed": 2,
+      "checkpoint_sha256": "903f48adb7f39a2970dbe48af460329415fd5e405b260df175b903bfa851ceae",
+      "physical_success": 45,
+      "decision_right": 47,
+      "n": 50,
+      "failure_reasons": {
+        "placement_error": 3,
+        "toppled": 1,
+        "disturbed_scene": 1
+      },
+      "summary": {
+        "n": 50,
+        "success": 45,
+        "rate": 0.9,
+        "wilson95": [
+          0.7863950966521162,
+          0.956524876008429
+        ],
+        "pick_acc": 0.96,
+        "goal_err_cm_median": 0.8841127573096954
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "episode_key": "regression_s2"
+    },
+    {
+      "head": "flow",
+      "training_seed": 2,
+      "checkpoint_sha256": "5882dbe82047713b188b05a5ba3f73d1ca0126a4d188114734ff21c578b229ba",
+      "physical_success": 42,
+      "decision_right": 45,
+      "n": 50,
+      "failure_reasons": {
+        "placement_error": 6,
+        "disturbed_scene": 2
+      },
+      "summary": {
+        "n": 50,
+        "success": 42,
+        "rate": 0.84,
+        "wilson95": [
+          0.7148551903823401,
+          0.9166267863791231
+        ],
+        "pick_acc": 1.0,
+        "goal_err_cm_median": 0.9562236712902741
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "episode_key": "flow_s2"
+    }
+  ],
+  "scripted_reference": {
+    "label": "scripted",
+    "n": 50,
+    "physical_success": 47,
+    "decision_right": 50,
+    "decision_wilson95": [
+      0.9286499658256813,
+      1
+    ],
+    "decision_right_task_failed": 3,
+    "decision_wrong_task_succeeded": 0,
+    "wilson95": [
+      0.8378265662912299,
+      0.9793854036353695
+    ],
+    "failure_reasons": {
+      "toppled": 1,
+      "disturbed_scene": 2
+    },
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "checkpoint_sha256": "271a221a9fb2f41c7b835524b47105ad7068743842d6d2adadd5555d34200923",
+    "episode_key": "scripted"
+  },
+  "aggregate": {
+    "pointer": {
+      "n_training_seeds": 3,
+      "scenes_per_seed": 50,
+      "success_pct_mean": 92.66666666666667,
+      "success_pct_sample_sd": 3.0550504633038935,
+      "decision_pct_mean": 99.33333333333333,
+      "decision_pct_sample_sd": 1.1547005383792515
+    },
+    "regression": {
+      "n_training_seeds": 3,
+      "scenes_per_seed": 50,
+      "success_pct_mean": 85.33333333333333,
+      "success_pct_sample_sd": 13.613718571108091,
+      "decision_pct_mean": 90.0,
+      "decision_pct_sample_sd": 12.489995996796797
+    },
+    "flow": {
+      "n_training_seeds": 3,
+      "scenes_per_seed": 50,
+      "success_pct_mean": 76.66666666666667,
+      "success_pct_sample_sd": 11.015141094572204,
+      "decision_pct_mean": 83.33333333333333,
+      "decision_pct_sample_sd": 9.865765724632494
+    }
+  },
+  "scene_manifest_sha256": "10d56b45665a040b754e5231151b5475d907831c5aa39f4c0cb919f70734af5c",
+  "limitation": "Repeated same50 scenes across seeds; not150 independent scenes. Seed0 Pointer usedPRO4000, all new runs use4090. Scripted control not repeated."
+}

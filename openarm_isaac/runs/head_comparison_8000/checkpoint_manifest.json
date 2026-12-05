@@ -1,0 +1,59 @@
+{
+  "source": "node7 test job33510",
+  "runs": [
+    {
+      "head": "pointer",
+      "seed": 0,
+      "checkpoint": "openarm_isaac/runs/formal8000/pointer_s0_8000_job33486.5MXRoF/best.pt",
+      "checkpoint_sha256": "271a221a9fb2f41c7b835524b47105ad7068743842d6d2adadd5555d34200923"
+    },
+    {
+      "head": "pointer",
+      "seed": 1,
+      "checkpoint": "openarm_isaac/runs/formal8000/pointer_s1_8000_job33498.DNIPxT/best.pt",
+      "checkpoint_sha256": "94eccc0778f21c2633841391064fff133ebf8f938c168dec0f091fcfa4283e96"
+    },
+    {
+      "head": "pointer",
+      "seed": 2,
+      "checkpoint": "openarm_isaac/runs/formal8000/pointer_s2_8000_job33499.NWRnPy/best.pt",
+      "checkpoint_sha256": "73975a01172f6a349c53582c725a7bf6e6e25948718cd53f836763785d283f21"
+    },
+    {
+      "head": "regression",
+      "seed": 0,
+      "checkpoint": "openarm_isaac/runs/formal8000/regression_s0_8000_job33493.eLin8V/best.pt",
+      "checkpoint_sha256": "4911594ddb823e464483107ab6f5faf62dac8980bae63f6ef2b613094b743a0f"
+    },
+    {
+      "head": "regression",
+      "seed": 1,
+      "checkpoint": "openarm_isaac/runs/formal8000/regression_s1_8000_job33500.VutWEC/best.pt",
+      "checkpoint_sha256": "2421a2fe580844f3dfe5f706d654dc7b45e5435223064e2f6656d1521e688e2e"
+    },
+    {
+      "head": "regression",
+      "seed": 2,
+      "checkpoint": "openarm_isaac/runs/formal8000/regression_s2_8000_job33502.rQMN6v/best.pt",
+      "checkpoint_sha256": "903f48adb7f39a2970dbe48af460329415fd5e405b260df175b903bfa851ceae"
+    },
+    {
+      "head": "flow",
+      "seed": 0,
+      "checkpoint": "openarm_isaac/runs/formal8000/flow_s0_8000_job33485.C570LN/best.pt",
+      "checkpoint_sha256": "3f8c4c5d8e0dd36ab315f488358219ec67f3fb61a7f2103a94a669a244c8e7ee"
+    },
+    {
+      "head": "flow",
+      "seed": 1,
+      "checkpoint": "openarm_isaac/runs/formal8000/flow_s1_8000_job33503.4yx1oF/best.pt",
+      "checkpoint_sha256": "1e3aad998ce47db73acb2dc6eed1d40b486f2140a4ad550526ec476f4c108278"
+    },
+    {
+      "head": "flow",
+      "seed": 2,
+      "checkpoint": "openarm_isaac/runs/formal8000/flow_s2_8000_job33494.DfU2gb/best.pt",
+      "checkpoint_sha256": "5882dbe82047713b188b05a5ba3f73d1ca0126a4d188114734ff21c578b229ba"
+    }
+  ]
+}
